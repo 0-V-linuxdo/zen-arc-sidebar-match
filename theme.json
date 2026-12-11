@@ -1,0 +1,17 @@
+{
+  "id": "a94f327c-60d0-4a24-b070-2cfcad693f43",
+  "name": "Arc Sidebar Match",
+  "description": "Rounded Search, align essentials, Cmd+T keeps a Search slot, hover, footer, one Arc folder glyph.",
+  "homepage": "",
+  "style": "",
+  "readme": "",
+  "author": "p",
+  "version": "1.0.127",
+  "tags": [
+    "urlbar",
+    "essentials",
+    "sidebar"
+  ],
+  "createdAt": "2026-12-09",
+  "updatedAt": "2026-12-10"
+}

@@ -1,0 +1,1709 @@
+/* Arc Sidebar Match — local Zen Mod
+ * Idle Search radius, essentials vs Search align, sidebar Search chrome
+ * during Cmd+T breakout (does NOT flip zen.urlbar.replace-newtab),
+ * placeholder/hover, footer height, content-frame = sidebar fill,
+ * one Arc folder glyph for every space.
+ * Idle Search is GLOBAL — every space, even if space switch leaves
+ * zen-newtab / zen-workspace-id / focused on #urlbar. Do not key idle
+ * 36px/12px/placeholder/magnifier on one workspace or :not([zen-newtab]).
+ * Does not set sidebar width, 4-col grid, space colors, or folder userIcon.
+ */
+
+/* -------------------------------------------------------------------------- */
+/* 1. Idle sidebar Search radius ONLY                                          */
+/*    Arc Fun/To Do Search (272px sidebar, 36px-tall field): left-corner       */
+/*    quarter-circle fit is 11.75 CSS px — rounded-rect, NOT a 999px capsule   */
+/*    (half-height would be 18px). Use 12px. Unscoped radius also rounded the  */
+/*    command bar; native breakout uses --zen-border-radius-15 (15px).         */
+/* -------------------------------------------------------------------------- */
+:root {
+  --zen-arc-idle-search-radius: 12px;
+  /* Live 2.0x Fun/To Do, 272px sidebar: Arc Search fill is 72 device
+   * px = 36 CSS. Native padding:1px + .urlbar-background margin:1px
+   * on a 36px urlbar painted 34 CSS and looked short vs Arc. */
+  --zen-arc-idle-search-height: 36px;
+  /* Static leftover clone metrics. Same idle / cmd-open / cmd-close. */
+  --zen-arc-search-icon-start: 10px;
+  --zen-arc-search-icon-size: 16px;
+  --zen-arc-search-text-start: 32px;
+  /* Tab/folder hover is a LIGHTEN, not Search-chip tile and not a 0.55
+   * dark overlay (that was the 异常). Search + essentials keep --zen-arc-tile. */
+  --zen-arc-tab-hover: rgba(0, 0, 0, 0.06);
+  --zen-arc-tab-selected: rgba(0, 0, 0, 0.09);
+  --zen-arc-tab-selected-hover: rgba(0, 0, 0, 0.12);
+  --zen-arc-essential-ring: rgba(0, 0, 0, 0.22);
+  --zen-arc-footer-height: 32px;
+  /* Live Arc Fun: ~17 CSS from lowest glyph to inner window bottom; Zen was ~13.5. */
+  --zen-arc-footer-bottom-pad: 4px;
+  /* Arc Fun overflowing: ~22 CSS empty between last tab and icon top.
+   * Native overflowing pad is tab-min-height*3 (~48–116) — that was the
+   * hole above footer icons. Kill it; keep this small Arc gap. */
+  --zen-arc-footer-gap: 20px;
+  /* Native --border-radius-medium is 14px on the toolbox; Arc tab pills
+   * use --tab-border-radius 8px. Hover 异常 was the 14px capsule. */
+  --zen-arc-tab-radius: 8px;
+  /* Arc essential tiles: live Tools pair 47 CSS tall (1.0.98 60px overshot). */
+  --zen-arc-essential-radius: 12px;
+  --zen-arc-essential-height: 47px;
+}
+@media (-moz-system-dark-theme) {
+  :root {
+    --zen-arc-tab-hover: rgba(255, 255, 255, 0.07);
+    --zen-arc-tab-selected: rgba(255, 255, 255, 0.11);
+    --zen-arc-tab-selected-hover: rgba(255, 255, 255, 0.15);
+    --zen-arc-essential-ring: rgba(255, 255, 255, 0.22);
+  }
+}
+
+/* Leftover sidebar slot only. Do NOT zero #urlbar / .urlbar-input-container
+ * in breakout — that stripped the command-bar field (and any glass painted
+ * as a background-image) the same way unscoped radius rounded it. */
+#urlbar-container,
+#urlbar-wrapper {
+  appearance: none !important;
+  -moz-default-appearance: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+#navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar]),
+#navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  #urlbar-input-container,
+#navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  .urlbar-input-container {
+  appearance: none !important;
+  -moz-default-appearance: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+#navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar]) {
+  border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
+  box-sizing: border-box !important;
+  height: var(--zen-arc-idle-search-height, 36px) !important;
+  min-height: var(--zen-arc-idle-search-height, 36px) !important;
+  max-height: var(--zen-arc-idle-search-height, 36px) !important;
+  /* Native idle `#urlbar:not([breakout-extend]) { padding: 1px }`
+   * re-injects on space switch. Beat it on every workspace. */
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  .urlbar-background,
+#navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  #urlbar-background {
+  appearance: none !important;
+  -moz-default-appearance: none !important;
+  overflow: hidden !important;
+  border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: var(--zen-arc-idle-search-height, 36px) !important;
+  min-height: var(--zen-arc-idle-search-height, 36px) !important;
+  max-height: var(--zen-arc-idle-search-height, 36px) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 1b. Cmd bar: NON-HEIGHT alignment only.                                     */
+/*     HARD: do NOT set cmd bar / breakout / floating / ⌘L field HEIGHT.       */
+/*     Native height stays (62px container / 1.5em). Leftover idle stays 36.   */
+/*     Allowed: radius 12 (beat 15px + TZ 1em), magnifier 16 @ x 10,           */
+/*     text inset. identity-box STAYS VISIBLE. No 999px. No findbar/searchbar  */
+/*     height restyle.                                                         */
+/* -------------------------------------------------------------------------- */
+:root[zen-single-toolbar="true"] #urlbar[breakout-extend],
+:root[zen-single-toolbar="true"] #urlbar[zen-floating-urlbar],
+:root[zen-single-toolbar="true"] #urlbar[open][breakout-extend],
+:root[zen-single-toolbar="true"] #urlbar[open][zen-floating-urlbar],
+:root[zen-single-toolbar="true"] #urlbar[zen-newtab][breakout-extend],
+:root[zen-single-toolbar="true"] #urlbar[zen-newtab][zen-floating-urlbar],
+:root[zen-single-toolbar="true"] #urlbar[open][zen-floating-urlbar="true"] {
+  --urlbar-icon-border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
+  --urlbar-inner-border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
+  border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
+  overflow: visible !important;
+}
+
+:root[zen-single-toolbar="true"] #urlbar[breakout-extend] .urlbar-background,
+:root[zen-single-toolbar="true"] #urlbar[zen-floating-urlbar] .urlbar-background,
+:root[zen-single-toolbar="true"] #urlbar[zen-newtab][breakout-extend] .urlbar-background,
+:root[zen-single-toolbar="true"] #urlbar[zen-newtab][zen-floating-urlbar] .urlbar-background,
+:root[zen-single-toolbar="true"] #urlbar[open][breakout-extend] .urlbar-background,
+:root[zen-single-toolbar="true"] #urlbar[open][zen-floating-urlbar] .urlbar-background,
+:root[zen-single-toolbar="true"] #urlbar[open][zen-floating-urlbar="true"] .urlbar-background,
+:root[zen-single-toolbar="true"]
+  #urlbar[open][zen-floating-urlbar="true"][breakout-extend]
+  .urlbar-background {
+  border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
+}
+
+:root[zen-single-toolbar="true"] #urlbar[breakout-extend] #urlbar-input-container,
+:root[zen-single-toolbar="true"] #urlbar[zen-floating-urlbar] #urlbar-input-container,
+:root[zen-single-toolbar="true"] #urlbar[open][zen-floating-urlbar] #urlbar-input-container {
+  border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
+}
+
+/* identity-box is the cmd-bar magnifier. NEVER display:none. Do not
+ * set field height. Icon size/x only. */
+:root[zen-single-toolbar="true"] #urlbar[breakout-extend] #identity-box,
+:root[zen-single-toolbar="true"] #urlbar[zen-floating-urlbar] #identity-box {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+:root[zen-single-toolbar="true"] #urlbar[breakout-extend] #identity-icon-box,
+:root[zen-single-toolbar="true"] #urlbar[zen-floating-urlbar] #identity-icon-box,
+:root[zen-single-toolbar="true"] #urlbar[open][zen-floating-urlbar] #identity-icon-box {
+  margin-inline-start: var(--zen-arc-search-icon-start, 10px) !important;
+  width: var(--zen-arc-search-icon-size, 16px) !important;
+  min-width: var(--zen-arc-search-icon-size, 16px) !important;
+  height: var(--zen-arc-search-icon-size, 16px) !important;
+  background: transparent !important;
+}
+
+:root[zen-single-toolbar="true"] #urlbar[breakout-extend] #identity-icon,
+:root[zen-single-toolbar="true"] #urlbar[zen-floating-urlbar] #identity-icon {
+  width: var(--zen-arc-search-icon-size, 16px) !important;
+  height: var(--zen-arc-search-icon-size, 16px) !important;
+}
+
+:root[zen-single-toolbar="true"] #urlbar[breakout-extend] #urlbar-input,
+:root[zen-single-toolbar="true"] #urlbar[zen-floating-urlbar] #urlbar-input {
+  padding-inline-start: 6px !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. Essentials grid aligned to the Search pill                               */
+/*    Live 2.0x Fun: Arc chip-to-chip ≈ 8 CSS px. Tabs use margin:0, so         */
+/*    grid gap is 8 (not 4). Keep 4-col, 272px, no userIcon.                   */
+/* -------------------------------------------------------------------------- */
+#zen-essentials {
+  margin-left: 0 !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  padding: 4px 0 0 !important;
+}
+
+#zen-essentials-container,
+.zen-essentials-container,
+hbox.zen-essentials-container {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  /* 1.0.98 Search→tile was ~6.5 CSS vs Arc ~8.5; +2px top pad. */
+  padding: 4px 0 8px !important;
+  gap: 8px !important;
+  column-gap: 8px !important;
+  row-gap: 8px !important;
+}
+
+#zen-essentials .tab-icon-image,
+#zen-essentials-container .tab-icon-image,
+.zen-essentials-container .tab-icon-image {
+  width: 16px !important;
+  height: 16px !important;
+  opacity: 1 !important;
+}
+
+/* Arc essentials: ~47px tall in 4-col @ 272px (live Tools pair). */
+.tabbrowser-tab[zen-essential],
+#zen-essentials .tabbrowser-tab[zen-essential],
+.zen-essentials-container .tabbrowser-tab[zen-essential] {
+  min-height: var(--zen-arc-essential-height, 47px) !important;
+  height: var(--zen-arc-essential-height, 47px) !important;
+  max-height: var(--zen-arc-essential-height, 47px) !important;
+  --tab-min-height: var(--zen-arc-essential-height, 47px) !important;
+}
+.tabbrowser-tab[zen-essential] .tab-background {
+  min-height: var(--zen-arc-essential-height, 47px) !important;
+  height: var(--zen-arc-essential-height, 47px) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. Cmd+T / breakout: keep a Search chrome in the sidebar slot               */
+/*    replace-newtab stays TRUE.                                               */
+/*    Native zen-omnibox paints leftover as:                                   */
+/*      #urlbar[open][zen-floating-urlbar] #urlbar-container:has(&) {         */
+/*        height: var(--urlbar-height);                                        */
+/*        margin-inline: calc(0.15 * var(--space-large));                      */
+/*        border-radius: var(--border-radius-medium);                          */
+/*      }                                                                      */
+/*    plus --urlbar-container-height: 62px on the floating urlbar. That        */
+/*    reflows the sidebar Search (width, y, radius) when the bar opens.        */
+/*    Lock the SIDEBAR slot to a constant 36×width box in both states.         */
+/* -------------------------------------------------------------------------- */
+:root[zen-single-toolbar="true"] #nav-bar {
+  /* Native single-toolbar --zen-toolbar-height is 37px. A 34px field
+   * inside 37px left a 3px dead band that became Search→essentials
+   * 11.5 CSS vs Arc 8. Slot = field = 36. margin-top 2px restores Arc
+   * Search y (46 CSS) after dropping the 1px padding + 1px toolbar. */
+  --zen-toolbar-height: var(--zen-arc-idle-search-height, 36px);
+  min-height: var(--zen-arc-idle-search-height, 36px) !important;
+  height: var(--zen-arc-idle-search-height, 36px) !important;
+  max-height: var(--zen-arc-idle-search-height, 36px) !important;
+  margin-top: 2px !important;
+  padding-block: 0 !important;
+}
+
+/* Constant slot. Beat native leftover:
+ *   #urlbar[open][zen-floating-urlbar] #urlbar-container:has(&) {
+ *     height: var(--urlbar-height); margin-inline; border-radius-medium;
+ *     background: toolbarbutton-hover;
+ *   }
+ *   plus --urlbar-container-height: 62px on the floating urlbar.
+ * Arc sidebar Search is a SEPARATE persistent control. Zen has ONE
+ * #urlbar that teleports into the cmd bar (identity-box leaves). Outer
+ * height lock is not enough — inner magnifier/placeholder jittered.
+ * Paint a fully independent leftover pill on #urlbar-container that is
+ * ALWAYS on and NEVER keys on breakout / floating / open. */
+:root[zen-single-toolbar="true"] #urlbar-container,
+:root[zen-single-toolbar="true"] #urlbar-container[breakout="true"],
+:root[zen-single-toolbar="true"]
+  #urlbar-container:has(#urlbar[breakout-extend]),
+:root[zen-single-toolbar="true"]
+  #urlbar-container:has(#urlbar[zen-newtab]),
+:root[zen-single-toolbar="true"]
+  #urlbar-container:has(#urlbar[zen-floating-urlbar="true"]),
+:root[zen-single-toolbar="true"]
+  #urlbar-container:has(#urlbar[open][zen-floating-urlbar="true"]),
+:root[zen-single-toolbar="true"]
+  #urlbar[open][zen-floating-urlbar="true"] #urlbar-container,
+:root[zen-single-toolbar="true"]
+  #urlbar[open][zen-floating-urlbar="true"] #urlbar-container:has(#urlbar),
+:root[zen-single-toolbar="true"]
+  #urlbar[breakout-extend] #urlbar-container,
+:root[zen-single-toolbar="true"]
+  #urlbar[zen-newtab] #urlbar-container {
+  position: relative !important;
+  box-sizing: border-box !important;
+  height: var(--zen-arc-idle-search-height, 36px) !important;
+  min-height: var(--zen-arc-idle-search-height, 36px) !important;
+  max-height: var(--zen-arc-idle-search-height, 36px) !important;
+  margin: 0 !important;
+  margin-inline: 0 !important;
+  margin-block: 0 !important;
+  padding: 0 !important;
+  padding-block: 0 !important;
+  width: -moz-available !important;
+  min-width: 0 !important;
+  flex-shrink: 0 !important;
+  --urlbar-container-height: var(--zen-arc-idle-search-height, 36px) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
+  /* Do NOT overflow:hidden or isolation:isolate — that makes the
+   * floating cmd-bar a contained/clipped descendant of the 36px slot. */
+  overflow: visible !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar]) {
+  box-sizing: border-box !important;
+  height: var(--zen-arc-idle-search-height, 36px) !important;
+  min-height: var(--zen-arc-idle-search-height, 36px) !important;
+  max-height: var(--zen-arc-idle-search-height, 36px) !important;
+  padding: 0 !important;
+  z-index: 2 !important;
+}
+
+/* ALWAYS-ON clone. Not :has([breakout-extend]). Magnifier + placeholder
+ * x/y never change when #urlbar teleports. pointer-events:none so the
+ * real idle #urlbar still receives clicks. */
+:root[zen-single-toolbar="true"] #urlbar-container::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset-inline-start: var(--zen-arc-search-icon-start, 10px) !important;
+  top: 50% !important;
+  width: var(--zen-arc-search-icon-size, 16px) !important;
+  height: var(--zen-arc-search-icon-size, 16px) !important;
+  margin-top: calc(var(--zen-arc-search-icon-size, 16px) / -2) !important;
+  background-color: var(
+    --zen-arc-fg-muted,
+    color-mix(in srgb, currentColor 55%, transparent)
+  ) !important;
+  -moz-context-properties: fill;
+  mask-image: url("chrome://global/skin/icons/search-glass.svg") !important;
+  mask-size: var(--zen-arc-search-icon-size, 16px)
+    var(--zen-arc-search-icon-size, 16px) !important;
+  mask-repeat: no-repeat !important;
+  mask-position: center !important;
+  -webkit-mask-image: url("chrome://global/skin/icons/search-glass.svg") !important;
+  -webkit-mask-size: var(--zen-arc-search-icon-size, 16px)
+    var(--zen-arc-search-icon-size, 16px) !important;
+  -webkit-mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  pointer-events: none !important;
+  z-index: 4 !important;
+}
+
+:root[zen-single-toolbar="true"] #urlbar-container::after {
+  content: "Search or Enter URL…" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  padding-inline: var(--zen-arc-search-text-start, 32px) 12px !important;
+  font-size: 13px !important;
+  font-weight: var(--zen-font-weight-medium, 500) !important;
+  line-height: 1 !important;
+  letter-spacing: normal !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  background: var(--zen-arc-tile, rgba(35, 34, 51, 0.88)) !important;
+  background-color: var(--zen-arc-tile, rgba(35, 34, 51, 0.88)) !important;
+  border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
+  color: var(
+    --zen-arc-fg-muted,
+    color-mix(in srgb, currentColor 55%, transparent)
+  ) !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
+  /* Esc / attr flip must not flash a focus fill. */
+  transition: none !important;
+  animation: none !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3b. Leftover pill is ALWAYS idle unless the user is typing IN that field.  */
+/*     Same class as ⌘T false-focus. Native leftover paints                   */
+/*     toolbarbutton-hover on #urlbar-container:has(&). #urlbar stays a       */
+/*     descendant, so ALL of these leaked focus chrome onto the slot:         */
+/*       :focus-within, [focused], [open], [breakout-extend],                 */
+/*       [zen-floating-urlbar], Cmd+L / Open Location, Esc close flash,       */
+/*       find-in-page (toolbox :focus-within), window-inactive.               */
+/*     Bare [breakout] stays on idle — do not key on it. Bare [zen-newtab]    */
+/*     is left by space switch on the in-sidebar urlbar — do not treat it     */
+/*     as cmd-bar. Cmd bar uses leftover 36/12 geometry; leftover stays idle. */
+/* -------------------------------------------------------------------------- */
+:root[zen-single-toolbar="true"] #urlbar-container,
+:root[zen-single-toolbar="true"] #urlbar-container:focus-within,
+:root[zen-single-toolbar="true"] #urlbar-container[breakout="true"],
+:root[zen-single-toolbar="true"] #urlbar-container:has(#urlbar[focused]),
+:root[zen-single-toolbar="true"] #urlbar-container:has(#urlbar[open]),
+:root[zen-single-toolbar="true"] #urlbar-container:has(#urlbar[zen-newtab]),
+:root[zen-single-toolbar="true"] #urlbar-container:has(#urlbar[breakout-extend]),
+:root[zen-single-toolbar="true"] #urlbar-container:has(#urlbar[zen-floating-urlbar]),
+:root[zen-single-toolbar="true"] #urlbar-container:-moz-window-inactive,
+:root[zen-single-toolbar="true"] #urlbar-container:window-inactive,
+:root[zen-single-toolbar="true"] #navigator-toolbox:focus-within #urlbar-container,
+:root[zen-single-toolbar="true"] #navigator-toolbox:has(findbar:not([hidden])) #urlbar-container {
+  outline: none !important;
+  outline-offset: 0 !important;
+  outline-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+:root[zen-single-toolbar="true"] #urlbar-container:focus-within::after,
+:root[zen-single-toolbar="true"] #urlbar-container:has(#urlbar[focused])::after,
+:root[zen-single-toolbar="true"] #urlbar-container:has(#urlbar[open])::after,
+:root[zen-single-toolbar="true"] #urlbar-container:has(#urlbar[breakout-extend])::after,
+:root[zen-single-toolbar="true"] #urlbar-container:has(#urlbar[zen-floating-urlbar])::after,
+:root[zen-single-toolbar="true"] #urlbar-container:hover:has(#urlbar[breakout-extend])::after,
+:root[zen-single-toolbar="true"] #urlbar-container:hover:has(#urlbar[zen-floating-urlbar])::after,
+:root[zen-single-toolbar="true"] #urlbar-container:hover:has(#urlbar[focused])::after,
+:root[zen-single-toolbar="true"] #urlbar-container:hover:has(#urlbar[open])::after,
+:root[zen-single-toolbar="true"] #urlbar-container:-moz-window-inactive::after,
+:root[zen-single-toolbar="true"] #urlbar-container:window-inactive::after {
+  background: var(--zen-arc-tile, rgba(35, 34, 51, 0.88)) !important;
+  background-color: var(--zen-arc-tile, rgba(35, 34, 51, 0.88)) !important;
+  box-shadow: none !important;
+  outline: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  z-index: 20 !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+:root[zen-single-toolbar="true"] #urlbar-container:focus-within::before,
+:root[zen-single-toolbar="true"] #urlbar-container:has(#urlbar[breakout-extend])::before,
+:root[zen-single-toolbar="true"] #urlbar-container:has(#urlbar[zen-floating-urlbar])::before,
+:root[zen-single-toolbar="true"] #urlbar-container:has(#urlbar[focused])::before,
+:root[zen-single-toolbar="true"] #urlbar-container:has(#urlbar[open])::before {
+  z-index: 21 !important;
+}
+
+/* Hover OK, after false-focus so it wins only when those :has() don't match. */
+:root[zen-single-toolbar="true"]
+  #urlbar-container:hover:not(:focus-within):not(:has(#urlbar[breakout-extend])):not(
+    :has(#urlbar[zen-floating-urlbar])
+  ):not(:has(#urlbar[focused])):not(:has(#urlbar[open]))::after {
+  background: var(
+    --zen-arc-tile-hover,
+    var(--zen-toolbar-element-bg-hover)
+  ) !important;
+  background-color: var(
+    --zen-arc-tile-hover,
+    var(--zen-toolbar-element-bg-hover)
+  ) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 4. Hide native slot chrome so the clone is the only inner layout.           */
+/*    Do NOT display:none #identity-box — cmd bar still owns it. Opacity 0     */
+/*    in the SIDEBAR slot only. Magnifier stays visible via the clone.         */
+/*    Kill the old input-box::after overlay (different text-x than leftover).  */
+/* -------------------------------------------------------------------------- */
+:root[zen-single-toolbar="true"]
+  #navigator-toolbox
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  :is(
+    .urlbar-background,
+    #urlbar-background,
+    #identity-box,
+    #identity-icon-box,
+    .identity-box-button,
+    #urlbar-input,
+    .urlbar-input-box
+  ) {
+  opacity: 0 !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #navigator-toolbox
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  .urlbar-input-box::after,
+:root[zen-single-toolbar="true"]
+  #navigator-toolbox
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  #urlbar-input::placeholder,
+:root[zen-single-toolbar="true"]
+  #navigator-toolbox
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  #urlbar-input::-moz-placeholder {
+  content: none !important;
+  color: transparent !important;
+  opacity: 0 !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar]):not([open])
+  :is(
+    .unified-extensions-item,
+    #tracking-protection-icon-container
+  ),
+:root[zen-single-toolbar="true"][zen-has-empty-tab="true"]
+  #navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar]):not([open])
+  :is(
+    .unified-extensions-item,
+    #tracking-protection-icon-container
+  ) {
+  display: none !important;
+  visibility: collapse !important;
+  opacity: 0 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 5. Footer + New Tab. Arc Fun live: pinned tabs, Clear divider, then + New  */
+/*    Tab in-flow, then unpinned (Client Challenge / live tab). Zen Clear is   */
+/*    .pinned-tabs-container-separator / close-unpinned .label=Clear.          */
+/*    Put #tabs-newtab-button first in the UNPINNED section (order:-1) so it   */
+/*    sits under Clear — NOT under the last tab, NOT sticky/absolute overlay,  */
+/*    NOT show-newtab-button-top (pref stays false).                           */
+/*    Path: workspace top:0; bottom:32; height:auto; contain:layout.           */
+/*    Kill XUL empty-space flex="1" and native overflowing pad *3.             */
+/*    Do NOT: display:flex toolbox/titlebar, 16px toolbox pad, 72px hole,      */
+/*    cmd-bar field height.                                                    */
+/* -------------------------------------------------------------------------- */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"] zen-workspace {
+  position: absolute !important;
+  top: 0 !important;
+  /* Footer is in-flow inside #TabsToolbar (32px). Extra bottom here double-
+   * counted that row: Fun last folder clipped at ~76 CSS with a 50 CSS hole
+   * above icons (Arc last tab sits at ~54 CSS / ~22 CSS gap). 0 = fill the
+   * tabs pane that already sits above the in-flow footer. */
+  bottom: 0 !important;
+  height: auto !important;
+  contain: layout !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  -moz-box-orient: vertical !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  zen-workspace
+  > .zen-current-workspace-indicator {
+  flex: 0 0 auto !important;
+  -moz-box-flex: 0 !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  zen-workspace
+  > arrowscrollbox {
+  /* flex-basis 0 + height 0: fill leftover workspace so Fun does not leave
+   * a ~50 CSS dead band above footer icons while clipping the next folder. */
+  flex: 1 1 0% !important;
+  -moz-box-flex: 1 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  zen-workspace
+  > .zen-workspace-scroll-to-tab {
+  display: none !important;
+  visibility: collapse !important;
+  height: 0 !important;
+}
+
+/* XUL vbox flex="1" ignored CSS flex:0/height:0 in 1.0.80 — Fun still had
+ * ~50 CSS empty between clipped last folder and footer icons. display:none
+ * removes it from the XUL box. Ideas empty is the leftover workspace paint
+ * under a short arrowscrollbox, not this spacer. */
+.zen-workspace-empty-space,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  zen-workspace
+  > .zen-workspace-empty-space {
+  display: none !important;
+  flex: 0 0 0 !important;
+  -moz-box-flex: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  visibility: collapse !important;
+  pointer-events: none !important;
+}
+
+/* Native: zen-workspace > arrowscrollbox[overflowing]::part(scrollbox)
+ * padding-block-end: calc(var(--tab-min-height)*3 + var(--tab-margin-block)*4).
+ * :root-prefixed ::part in 1.0.79 did not win — Fun still had ~50 CSS hole
+ * above icons (last tab at 80 CSS vs Arc 54). Unprefixed host + both parts. */
+arrowscrollbox::part(scrollbox),
+arrowscrollbox[overflowing]::part(scrollbox),
+arrowscrollbox::part(items-wrapper),
+zen-workspace > arrowscrollbox::part(scrollbox),
+zen-workspace > arrowscrollbox[overflowing]::part(scrollbox) {
+  padding-block-end: var(--zen-arc-footer-gap, 20px) !important;
+  padding-bottom: var(--zen-arc-footer-gap, 20px) !important;
+}
+
+/* If ::part still loses: collapse the native calc via inherited vars, then
+ * restore row height on light-DOM tabs so Fun tiles do not shrink. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  zen-workspace
+  > arrowscrollbox[overflowing] {
+  --tab-min-height: 0px;
+  --tab-margin-block: 5px;
+}
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  zen-workspace
+  > arrowscrollbox[overflowing]
+  :is(
+    .tabbrowser-tab,
+    #tabs-newtab-button,
+    zen-folder,
+    .tab-group-label-container,
+    .pinned-tabs-container-separator,
+    .zen-workspace-tabs-section
+  ) {
+  --tab-min-height: 36px;
+  --tab-margin-block: 3px;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  .zen-workspace-normal-tabs-section {
+  display: flex !important;
+  flex-direction: column !important;
+  -moz-box-orient: vertical !important;
+  padding-block-end: 8px !important;
+}
+
+/* 1.0.107: sidebar Search buttons appear on hover; clone fill moves behind them */
+/* 1.0.106: the overflowing pinned-section bottom pad (20) and last-child
+ * margin (12) sat BETWEEN the Clear separator and + New Tab, because New Tab
+ * is the first child of the following normal-tabs section. That opened the
+ * ~45 CSS hole the user marked 空隙异常. Footer clearance stays on the
+ * scrollbox ::part padding-block-end, which is after the whole tab list. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  zen-workspace
+  > arrowscrollbox[overflowing]
+  .zen-workspace-pinned-tabs-section {
+  padding-block-end: 0 !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  zen-workspace
+  > arrowscrollbox[overflowing]
+  .zen-workspace-pinned-tabs-section
+  > :last-child {
+  margin-block-end: 0 !important;
+}
+
+/* Below Clear: first row of the unpinned stack. In-flow, not sticky. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  .zen-workspace-normal-tabs-section
+  > #tabbrowser-arrowscrollbox-periphery {
+  order: -1 !important;
+  -moz-box-ordinal-group: 0 !important;
+  position: static !important;
+  inset: auto !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"] #zen-sidebar-foot-buttons {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  z-index: 3 !important;
+  height: var(--zen-arc-footer-height, 32px) !important;
+  min-height: var(--zen-arc-footer-height, 32px) !important;
+  max-height: var(--zen-arc-footer-height, 32px) !important;
+  padding: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  box-sizing: border-box !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"] #TabsToolbar {
+  padding-bottom: var(--zen-arc-footer-bottom-pad, 4px) !important;
+  box-sizing: border-box !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons
+  > .toolbarbutton-1,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons
+  toolbarbutton {
+  min-height: var(--zen-arc-footer-height, 32px) !important;
+  height: var(--zen-arc-footer-height, 32px) !important;
+  max-height: var(--zen-arc-footer-height, 32px) !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"] #tabs-newtab-button {
+  display: flex !important;
+  position: static !important;
+  inset: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+}
+
+/* Footer glyphs: match Arc muted luminance (was forced white @ opacity 1).
+ * Hover = opacity only. No tab-hover / tile fill disk. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons toolbarbutton,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-workspaces-button toolbarbutton {
+  color: var(--zen-arc-fg-muted, rgba(255, 255, 255, 0.55)) !important;
+  opacity: 0.48 !important;
+  filter: grayscale(0.92);
+  fill: currentColor !important;
+  fill-opacity: 0.55 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons toolbarbutton .toolbarbutton-icon,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-workspaces-button toolbarbutton .toolbarbutton-icon,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons toolbarbutton image {
+  width: 19px !important;
+  height: 19px !important;
+  min-width: 19px !important;
+  min-height: 19px !important;
+}
+
+/* Arc + is a large glyph, not a 12px toolbar icon. It is a sibling of
+ * #zen-workspaces-button, not a space toolbarbutton. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons
+  > toolbarbutton:not(#zen-workspaces-button) {
+  opacity: 0.72 !important;
+  filter: none !important;
+  font-size: 18px !important;
+}
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons
+  > toolbarbutton:not(#zen-workspaces-button)
+  .toolbarbutton-icon,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons
+  > toolbarbutton:not(#zen-workspaces-button)
+  image,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons
+  > toolbarbutton:not(#zen-workspaces-button)
+  svg {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+}
+
+#zen-create-new-button {
+  opacity: 0.95 !important;
+  filter: none !important;
+  color: var(--zen-arc-fg-muted, rgba(255, 255, 255, 0.88)) !important;
+}
+#zen-create-new-button image,
+#zen-create-new-button .toolbarbutton-icon {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  opacity: 1 !important;
+  transform: scale(2.68);
+  transform-origin: center;
+  filter: contrast(1.28) brightness(1.04);
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons toolbarbutton:hover,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-workspaces-button toolbarbutton:hover,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-workspaces-button toolbarbutton[selected],
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-workspaces-button toolbarbutton[active] {
+  opacity: 0.72 !important;
+  filter: grayscale(0.35);
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* 1.0.102: Arc footer hover paints a rounded square behind the glyph.
+ * Button opacity 0.72 dims the fill, so use white 0.14 (~0.10 effective).
+ * Do not change footer height. Selected-but-not-hovered stays transparent. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons toolbarbutton:hover,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-workspaces-button toolbarbutton:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border-radius: 8px !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 5b. Hover / selected class — same-class vs Arc, not one tab row.            */
+/*    Abnormal: fill too bright/dark, radius/height jump, leak, folder faces   */
+/*    flattening, focus ring on hover, New Tab/footer using tab-hover token    */
+/*    as a chip, leftover Search looking focused on hover.                     */
+/* -------------------------------------------------------------------------- */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"] zen-workspace {
+  --tab-background-color-hover: var(--zen-arc-tab-hover) !important;
+  --tab-background-color-selected: var(--zen-arc-tab-selected) !important;
+  --toolbarbutton-background-color-hover: var(--zen-arc-tab-hover) !important;
+}
+
+/* Regular + pinned tabs: idle transparent; hover lighten; selected modest
+ * lighten. NEVER --zen-arc-tile (Search chip). Clip so fill cannot leak. */
+#navigator-toolbox .tabbrowser-tab:not([zen-essential]) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+#navigator-toolbox .tabbrowser-tab:not([zen-essential]):is(:hover, :focus, :focus-visible, :focus-within) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+#navigator-toolbox .tabbrowser-tab:not([zen-essential]) .tab-background {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border: none !important;
+  overflow: hidden !important;
+  border-radius: var(--zen-arc-tab-radius, var(--tab-border-radius, 8px)) !important;
+}
+#navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not([visuallyselected]):not([selected]):hover
+  .tab-background {
+  background: var(--zen-arc-tab-hover) !important;
+  background-color: var(--zen-arc-tab-hover) !important;
+}
+#navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):is([visuallyselected], [selected], [multiselected="true"])
+  .tab-background {
+  background: var(--zen-arc-tab-selected) !important;
+  background-color: var(--zen-arc-tab-selected) !important;
+}
+#navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):is([visuallyselected], [selected], [multiselected="true"]):hover
+  .tab-background {
+  background: var(--zen-arc-tab-selected-hover) !important;
+  background-color: var(--zen-arc-tab-selected-hover) !important;
+}
+
+/* Arc sidebar rows have no URL subtitle — hide zen-show-sublabel (height
+ * jump + "Google Searc" overflow). */
+#navigator-toolbox .tabbrowser-tab:not([zen-essential]) .tab-label,
+#navigator-toolbox .tabbrowser-tab[zen-show-sublabel] .tab-label {
+  transform: none !important;
+}
+#navigator-toolbox .tabbrowser-tab .zen-tab-sublabel,
+#tabs-newtab-button .zen-tab-sublabel {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+#tabs-newtab-button[zen-paste-and-search] .toolbarbutton-text {
+  transform: none !important;
+}
+
+/* Essentials: idle = Search chip; hover = slight lighten; selected = same
+ * chip + 1px muted stroke. Kill native 2px inset ::before (thick ring)
+ * and favicon-bg blur ::after. Clip the tab itself so 16px radius is visible. */
+.tabbrowser-tab[zen-essential] {
+  border-radius: var(--zen-arc-essential-radius, 12px) !important;
+  overflow: hidden !important;
+}
+.tabbrowser-tab[zen-essential] .tab-background {
+  background: var(--zen-arc-tile) !important;
+  background-color: var(--zen-arc-tile) !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border: none !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  border-radius: var(--zen-arc-essential-radius, 12px) !important;
+}
+.tabbrowser-tab[zen-essential] .tab-background::before,
+.tabbrowser-tab[zen-essential] .tab-background::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  margin: 0 !important;
+  filter: none !important;
+  inset: auto !important;
+}
+.tabbrowser-tab[zen-essential]:hover .tab-background {
+  background: var(--zen-arc-tile-hover) !important;
+  background-color: var(--zen-arc-tile-hover) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.tabbrowser-tab[zen-essential]:is([visuallyselected], [selected]) .tab-background {
+  background: var(--zen-arc-tile) !important;
+  background-color: var(--zen-arc-tile) !important;
+  outline: 1px solid var(--zen-arc-essential-ring) !important;
+  outline-offset: -1px !important;
+  box-shadow: none !important;
+}
+.tabbrowser-tab[zen-essential]:is([visuallyselected], [selected]):hover .tab-background {
+  background: var(--zen-arc-tile-hover) !important;
+  background-color: var(--zen-arc-tile-hover) !important;
+  outline: 1px solid var(--zen-arc-essential-ring) !important;
+  outline-offset: -1px !important;
+}
+
+/* + New Tab: idle transparent; hover = tab-hover lighten; never selected
+ * tile / Search chip. */
+#tabs-newtab-button {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-radius: var(--zen-arc-tab-radius, var(--tab-border-radius, 8px)) !important;
+  --toolbarbutton-background-color-hover: var(--zen-arc-tab-hover) !important;
+  --tab-background-color-selected: var(--zen-arc-tab-hover) !important;
+  min-height: 34px !important;
+  --tab-min-height: 34px !important;
+}
+#tabs-newtab-button > .toolbarbutton-icon,
+#tabs-newtab-button > .toolbarbutton-text,
+#tabs-newtab-button:is(:hover, :active, [open], [in-urlbar], [checked]) > .toolbarbutton-icon,
+#tabs-newtab-button:is(:hover, :active, [open], [in-urlbar], [checked]) > .toolbarbutton-text {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+#tabs-newtab-button:is(:hover, :active, [open], [in-urlbar], [checked]) {
+  background: color-mix(in srgb, var(--zen-arc-tab-hover) 55%, transparent) !important;
+  background-color: color-mix(in srgb, var(--zen-arc-tab-hover) 55%, transparent) !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-radius: var(--zen-arc-tab-radius, var(--tab-border-radius, 8px)) !important;
+}
+
+/* Empty gutter between last tab and + New Tab must not paint a hover pill. */
+.zen-workspace-empty-space,
+.zen-workspace-empty-space:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Leftover Search hover: slight tile-hover is OK (Arc Search lightens).
+ * Must NOT look focused (no ring, no 15px, no glass). Idle-lock above
+ * already covers :has([focused])/breakout. Reinforce no-ring on hover. */
+:root[zen-single-toolbar="true"] #urlbar-container:hover,
+:root[zen-single-toolbar="true"] #urlbar-container:hover::after,
+:root[zen-single-toolbar="true"] #urlbar-container:hover::before {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 6. Folder glyph — ONE Arc chip, NOT a solid dump                            */
+/*    Native widget is 3D: .back = tab (peeks above the body), .front = body.  */
+/*    Live Arc (zoomed Fun): pale tab + thick pale outline + electric body.    */
+/*    Do NOT paint both faces #1F2AFF and do NOT hide .front (that was 填死).  */
+/*    Same vars on every space. userIcon stays "".                             */
+/* -------------------------------------------------------------------------- */
+zen-folder {
+  --zen-primary-color: #1f2aff !important;
+  --zen-colors-primary: #1f2aff !important;
+  --zen-folder-behind-bgcolor: #868cff !important;
+  --zen-folder-front-bgcolor: #1f2aff !important;
+  --zen-folder-stroke: #ecedff !important;
+}
+
+zen-folder .tab-group-folder-icon {
+  color: #ecedff !important;
+}
+
+zen-folder .tab-group-folder-icon svg {
+  filter: none !important;
+}
+
+zen-folder .tab-group-folder-icon svg image {
+  fill: #ecedff !important;
+}
+
+/* Folder hover: wash only. Do NOT flatten 3D faces or swap idle colors.
+ * Native [selected]::before uses --zen-toolbar-element-bg-hover (tile) —
+ * too bright. Use tab-hover lighten. */
+zen-folder:is(:hover, [selected], [has-active]) {
+  --zen-folder-behind-bgcolor: #868cff !important;
+  --zen-folder-front-bgcolor: #1f2aff !important;
+  --zen-folder-stroke: #ecedff !important;
+  --zen-primary-color: #1f2aff !important;
+}
+zen-folder:hover .tab-group-folder-icon svg,
+zen-folder[selected] .tab-group-folder-icon svg {
+  filter: none !important;
+}
+/* 1.0.102: ::before had no content, so the hover wash never generated a box.
+ * Arc folder hover is an inset rounded highlight, white ~0.10, radius ~8,
+ * inset ~8px inline and ~2px block (highlight ~36px in a 40px row). */
+zen-folder > .tab-group-label-container::before {
+  content: "" !important;
+  position: absolute !important;
+  inset-block: 2px !important;
+  inset-inline: 8px !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-radius: var(--zen-arc-tab-radius, var(--tab-border-radius, 8px)) !important;
+}
+zen-folder > .tab-group-label-container > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+/* 1.0.103: the 1.0.102 "> *" rule turned the native absolutely-positioned
+ * folder icon into a flow item (28px + label padding-left 32px → title ~70 CSS).
+ * Put ONLY the icon back to absolute; keep z-index 1 so it stays above the
+ * hover ::before (z-index 0). */
+zen-folder > .tab-group-label-container > .tab-group-folder-icon {
+  position: absolute !important;
+  z-index: 1 !important;
+}
+zen-folder > .tab-group-label-container:hover::before {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+}
+zen-folder[selected] > .tab-group-label-container:not(:hover)::before {
+  background-color: transparent !important;
+}
+zen-folder[selected] > .tab-group-label-container:hover::before {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 7. Chrome around the rounded page = SAME Fun indigo glass as the sidebar.   */
+/*    Native .browserSidebarContainer is border-radius + overflow:clip. The    */
+/*    four corner wedges of that rect (and --zen-element-separation gutter)    */
+/*    showed through as an empty/black halo. Arc has no hole: the rounded      */
+/*    card sits in sidebar-colored chrome. Fill #zen-appcontent-wrapper with   */
+/*    --zen-navigator-toolbox-background (alpha, not 0.97). Keep inner         */
+/*    tabbox/tabpanels transparent so we do not stack a second 0.66 sheet.     */
+/*    Kill native --zen-big-shadow (black ring). Do not un-round the page.     */
+/*    Empty inner card stays lavender glass on browser[type=content] only.     */
+/* -------------------------------------------------------------------------- */
+:root {
+  --zen-sidebar-background: transparent;
+  --zen-appcontent-border: none;
+  --zen-arc-canvas-fill: var(--zen-arc-canvas-start, rgba(52, 30, 78, 0.52));
+  --zen-arc-canvas-gradient: linear-gradient(
+    180deg,
+    var(--zen-arc-canvas-start, rgba(52, 30, 78, 0.52)) 0%,
+    var(--zen-arc-canvas-mid, rgba(56, 28, 80, 0.58)) 52%,
+    var(--zen-arc-canvas-end, rgba(60, 24, 82, 0.64)) 100%
+  );
+}
+
+#zen-appcontent-wrapper {
+  background: var(--zen-navigator-toolbox-background) !important;
+  background-color: var(--zen-navigator-toolbox-background) !important;
+}
+
+#zen-appcontent-navbar-wrapper,
+#zen-tabbox-wrapper,
+#tabbrowser-tabbox,
+#tabbrowser-tabpanels {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+/* Native zen-browser-container.css: box-shadow: var(--zen-big-shadow)
+ * (rgba(0,0,0,0.24) 0 3px 8px) around the rounded card = extra black halo.
+ * Chrome fill is the wrapper; drop the dark ring. Keep the radius. */
+:root:not([inDOMFullscreen="true"]):not([popup-window]):not([zen-no-padding="true"])
+  #tabbrowser-tabbox
+  #tabbrowser-tabpanels
+  .browserSidebarContainer:not(.zen-glance-overlay) {
+  box-shadow: none !important;
+}
+
+#tabbrowser-tabpanels browser[type="content"] {
+  border: none !important;
+  border-color: transparent !important;
+  outline: none !important;
+}
+
+/* Empty inner card: through-desktop lavender, not solid #262333.
+ * Loaded pages are NOT selected here. */
+:root[zen-has-empty-tab="true"] {
+  --zen-browser-content-background: transparent !important;
+  --zen-transparent-browser-background: transparent !important;
+}
+
+/* One glass layer only. Painting container+stack+browser stacked the
+ * 0.52–0.64 ramp back to ~opaque. Loaded pages unmatched. */
+:root[zen-has-empty-tab="true"]
+  #tabbrowser-tabpanels
+  > .browserSidebarContainer.deck-selected:not([zen-split="true"]),
+:root[zen-has-empty-tab="true"]
+  #tabbrowser-tabpanels
+  > .browserSidebarContainer.deck-selected:not([zen-split="true"])
+  .browserContainer,
+:root[zen-has-empty-tab="true"]
+  #tabbrowser-tabpanels
+  > .browserSidebarContainer.deck-selected:not([zen-split="true"])
+  .browserStack {
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+}
+
+:root[zen-has-empty-tab="true"]
+  #tabbrowser-tabpanels
+  > .browserSidebarContainer.deck-selected:not([zen-split="true"])
+  browser[type="content"] {
+  background-image: var(--zen-arc-canvas-gradient) !important;
+  background-color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+}
+
+:root[zen-has-empty-tab="true"]
+  #tabbrowser-tabpanels
+  > .browserSidebarContainer.deck-selected:not([zen-split="true"]) {
+  scrollbar-width: none !important;
+}
+
+@media (-moz-system-dark-theme) {
+  #zen-toolbar-background::before,
+  .zen-toolbar-background::before,
+  #zen-browser-background::before,
+  .zen-browser-generic-background::before {
+    opacity: 0 !important;
+    background: none !important;
+  }
+}
+
+/* One Fun layer: native focused acrylic token. Do not re-paint
+ * .zen-toolbar-background — that stacked with ::after and toolbox. */
+:root {
+  --zen-compact-mode-toolbar-acrylic-background: transparent !important;
+  --zen-main-browser-background: transparent !important;
+  --zen-main-browser-background-toolbar: transparent !important;
+  --zen-navigator-toolbox-background: rgba(229, 230, 254, 0.32) !important;
+}
+@media (-moz-system-dark-theme) {
+  :root {
+    --zen-navigator-toolbox-background: rgba(16, 11, 38, 0.66) !important;
+  }
+}
+/* Focused: child stays transparent so toolbox 0.66 Fun glass shows through.
+ * Inactive: this child is the vibrancy host — leaving it transparent is why
+ * live unfocused still read ~(43,40,66) instead of Arc ~(32,30,46). */
+:is(#navigator-toolbox, .zen-library-space)
+  .zen-toolbar-background:not(:-moz-window-inactive),
+#zen-toolbar-background:not(:-moz-window-inactive) {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+:is(#navigator-toolbox, .zen-library-space)
+  .zen-toolbar-background:-moz-window-inactive,
+:is(#navigator-toolbox, .zen-library-space)
+  .zen-toolbar-background:window-inactive,
+#zen-toolbar-background:-moz-window-inactive,
+#zen-toolbar-background:window-inactive {
+  background: var(--zen-arc-sidebar-inactive) !important;
+  background-color: var(--zen-arc-sidebar-inactive) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  opacity: 1 !important;
+}
+#navigator-toolbox {
+  background: var(--zen-navigator-toolbox-background) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 8. Inactive window = Arc: glass ONLY when focused.                          */
+/*    Native acrylic is already :not(:-moz-window-inactive). Window-level      */
+/*    NSVisualEffectView (zen.widget.macos.window-vibrancy +                   */
+/*    widget.macos.sidebar-blend-mode.behind-window, both stay TRUE) still     */
+/*    mixes when inactive. grey-out MUST stay TRUE (off = unfocused glass).    */
+/*    Native grey-out paints InactiveCaption on #zen-main-app-wrapper.         */
+/*    Override THAT host with opaque Fun indigo, isolation layer, and          */
+/*    --inactive-titlebar-opacity:1. Do not disable focused blend.             */
+/* -------------------------------------------------------------------------- */
+#navigator-toolbox {
+  --inactive-titlebar-opacity: 1 !important;
+}
+
+@media (-moz-pref("zen.view.grey-out-inactive-windows")) {
+  #zen-main-app-wrapper:-moz-window-inactive,
+  #zen-main-app-wrapper:window-inactive {
+    appearance: none !important;
+    -moz-default-appearance: none !important;
+    background: var(--zen-arc-sidebar-inactive) !important;
+    background-color: var(--zen-arc-sidebar-inactive) !important;
+    background-image: none !important;
+  }
+}
+:root {
+  --zen-arc-sidebar-inactive: rgb(229, 230, 254);
+  --zen-arc-canvas-inactive: rgb(244, 238, 246);
+}
+@media (-moz-system-dark-theme) {
+  :root {
+    --zen-arc-sidebar-inactive: rgb(32, 30, 46);
+    --zen-arc-canvas-inactive: rgb(41, 34, 51);
+  }
+}
+
+:root:-moz-window-inactive,
+:root:window-inactive {
+  --zen-navigator-toolbox-background: var(--zen-arc-sidebar-inactive) !important;
+  --zen-themed-toolbar-bg-transparent: var(--zen-arc-sidebar-inactive) !important;
+  --zen-themed-toolbar-bg: var(--zen-arc-sidebar-inactive) !important;
+  --zen-compact-mode-toolbar-acrylic-background: var(--zen-arc-sidebar-inactive) !important;
+  --zen-arc-canvas-start: var(--zen-arc-canvas-inactive) !important;
+  --zen-arc-canvas-mid: var(--zen-arc-canvas-inactive) !important;
+  --zen-arc-canvas-end: var(--zen-arc-canvas-inactive) !important;
+  --zen-arc-canvas-gradient: none !important;
+  --zen-main-browser-background: var(--zen-arc-sidebar-inactive) !important;
+}
+
+#main-window:-moz-window-inactive,
+#main-window:window-inactive,
+#navigator-toolbox:-moz-window-inactive,
+#navigator-toolbox:window-inactive,
+#zen-appcontent-wrapper:-moz-window-inactive,
+#zen-appcontent-wrapper:window-inactive,
+.zen-browser-generic-background:-moz-window-inactive,
+.zen-browser-generic-background:window-inactive,
+:root:-moz-window-inactive #main-window,
+:root:window-inactive #main-window,
+:root:-moz-window-inactive #navigator-toolbox,
+:root:window-inactive #navigator-toolbox,
+:root:-moz-window-inactive #zen-appcontent-wrapper,
+:root:window-inactive #zen-appcontent-wrapper,
+:root:-moz-window-inactive #zen-main-app-wrapper,
+:root:window-inactive #zen-main-app-wrapper,
+:root:-moz-window-inactive #browser,
+:root:window-inactive #browser,
+:root:-moz-window-inactive .zen-browser-generic-background,
+:root:window-inactive .zen-browser-generic-background {
+  appearance: none !important;
+  -moz-default-appearance: none !important;
+  background: var(--zen-arc-sidebar-inactive) !important;
+  background-color: var(--zen-arc-sidebar-inactive) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Firefox fades .browser-titlebar (that is #TabsToolbar) via
+ * --inactive-titlebar-opacity. Kill that fade so inactive Fun indigo
+ * stays at full strength. Do not isolation/gradient-stack: that live-
+ * sampled ~(21,17,34), darker than Arc ~(32,30,46). */
+:root[customtitlebar] .browser-titlebar:-moz-window-inactive,
+#TabsToolbar.browser-titlebar:-moz-window-inactive,
+#titlebar:-moz-window-inactive {
+  opacity: 1 !important;
+}
+
+#navigator-toolbox:-moz-window-inactive,
+#navigator-toolbox:window-inactive,
+:root:-moz-window-inactive #navigator-toolbox,
+:root:window-inactive #navigator-toolbox {
+  box-shadow: inset 0 0 0 100vmax var(--zen-arc-sidebar-inactive) !important;
+}
+
+:root[zen-has-empty-tab="true"]:-moz-window-inactive
+  #tabbrowser-tabpanels
+  > .browserSidebarContainer.deck-selected:not([zen-split="true"])
+  browser[type="content"],
+:root[zen-has-empty-tab="true"]:window-inactive
+  #tabbrowser-tabpanels
+  > .browserSidebarContainer.deck-selected:not([zen-split="true"])
+  browser[type="content"] {
+  background-image: none !important;
+  background-color: var(--zen-arc-canvas-inactive) !important;
+}
+
+
+/* 1.0.101: floating command-bar placeholder -> Arc "Search or Enter URL…".
+ * Live pair: Arc command bar placeholder is "Search or Enter URL…";
+ * Zen floating #urlbar still paints native "Search...".
+ * Overlay only while the input is empty (:placeholder-shown).
+ * Do NOT set command-bar / floating field height. */
+:root[zen-single-toolbar="true"]
+  #urlbar:is([zen-floating-urlbar], [breakout-extend])
+  .urlbar-input-box {
+  position: relative !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #urlbar:is([zen-floating-urlbar], [breakout-extend])
+  #urlbar-input:placeholder-shown {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #urlbar:is([zen-floating-urlbar], [breakout-extend])
+  .urlbar-input-box:has(#urlbar-input:placeholder-shown)::after {
+  content: "Search or Enter URL…" !important;
+  position: absolute !important;
+  inset-inline-start: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  pointer-events: none !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  color: var(
+    --zen-arc-fg-muted,
+    color-mix(in srgb, currentColor 55%, transparent)
+  ) !important;
+  white-space: nowrap !important;
+}
+
+
+/* 1.0.102: sidebar Search clone hover. The earlier hover rule is excluded by
+ * :focus-within / focused / open / floating / breakout locks that repaint
+ * ::after with the idle tile. This later rule wins on hover for the sidebar
+ * slot clone. Does not change command-bar height or replace-newtab. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container:hover::after {
+  background: color-mix(in srgb, #ffffff 6%, var(--zen-arc-tile)) !important;
+  background-color: color-mix(in srgb, #ffffff 6%, var(--zen-arc-tile)) !important;
+}
+
+
+/* 1.0.107: sidebar Search right-side buttons on hover.
+ * The leftover clone ::after is an opaque fill (z-index 3) over #urlbar
+ * (z-index 2), and .urlbar-input-container was opacity 0, so page actions,
+ * the extensions button and the shield could not appear even when native
+ * Zen reveals them on sidebar hover. On hover of the leftover pill only,
+ * drop the clone fill, paint the same hover tile on #urlbar-container
+ * (behind the buttons), and undo the mod display:none on extensions/shield.
+ * Keep native input text, identity and search-mode switcher hidden so the
+ * clone magnifier and "Search or Enter URL…" stay the only left chrome.
+ * Do not apply while the urlbar is breakout/floating (command bar).
+ * Does not change command-bar height or zen.urlbar.replace-newtab. */
+:root[zen-single-toolbar="true"]
+  #navigator-toolbox
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  .searchmode-switcher {
+  display: none !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container:hover:not(:has(#urlbar[breakout-extend])):not(
+    :has(#urlbar[zen-floating-urlbar])
+  ) {
+  background: color-mix(in srgb, #ffffff 6%, var(--zen-arc-tile)) !important;
+  background-color: color-mix(in srgb, #ffffff 6%, var(--zen-arc-tile)) !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container:hover:not(:has(#urlbar[breakout-extend])):not(
+    :has(#urlbar[zen-floating-urlbar])
+  )::after {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container:hover:not(:has(#urlbar[breakout-extend])):not(
+    :has(#urlbar[zen-floating-urlbar])
+  )
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  :is(
+    #page-action-buttons,
+    .unified-extensions-item,
+    #tracking-protection-icon-container
+  ) {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Undo only the mod's display:none on the extensions button and shield.
+ * Do not force display on hidden page actions (reader, PiP, share). */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container:hover:not(:has(#urlbar[breakout-extend])):not(
+    :has(#urlbar[zen-floating-urlbar])
+  )
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  :is(
+    .unified-extensions-item,
+    #tracking-protection-icon-container
+  ) {
+  display: flex !important;
+}
+
+
+/* 1.0.108: the floating command bar is window-centered by native
+ * left:50% + translate:-50%. With the 272px sidebar its left edge sits
+ * about 132 CSS px inside the sidebar and covers folder-name starts.
+ * Shift it right by half the sidebar so it centers in the content area.
+ * Do not set command-bar height. Only when the sidebar is expanded on the left. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-right-side="true"])
+  #urlbar[open][zen-floating-urlbar="true"] {
+  left: calc(50% + (var(--zen-sidebar-width, 272px) / 2)) !important;
+}
+
+
+/* 1.0.109: footer end icons sat about 8 CSS px closer to the sidebar edges
+ * than Arc. Middle space icons already match, so do not pad the footer
+ * container. Move only the two end buttons inward. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-right-side="true"])
+  #zen-sidebar-foot-buttons > #zen-expand-sidebar-button {
+  translate: 8px 0 !important;
+}
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-right-side="true"])
+  #zen-sidebar-foot-buttons > #zen-create-new-button {
+  translate: -8px 0 !important;
+}
+
+/* 1.0.110: the left footer button itself did not move with translate.
+ * Move its glyph instead. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-right-side="true"])
+  #zen-sidebar-foot-buttons > #zen-expand-sidebar-button :is(.toolbarbutton-icon, image, svg) {
+  translate: 8px 0 !important;
+}
+
+/* 1.0.111: customized footer left button is #zen-library-button, not #zen-expand-sidebar-button. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-right-side="true"])
+  #zen-sidebar-foot-buttons > #zen-library-button {
+  translate: 8px 0 !important;
+}
+
+
+/* 1.0.112: remove the floating command bar translate so fixed descendants
+ * are not trapped inside it. Keep the current content-area centering:
+ * start at the sidebar, end at the window edge, and let auto margins center
+ * the bar in that span. Do not change command-bar width or height. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-right-side="true"])
+  #urlbar[open][zen-floating-urlbar="true"] {
+  translate: none !important;
+  left: var(--zen-sidebar-width, 272px) !important;
+  right: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+
+/* 1.0.113 diagnostic: after removing the floating-bar translate, see which
+ * box a fixed .unified-extensions-item is positioned against.
+ * Place the real buttons at left 24px, top 140px and outline them.
+ * Shown without hover only for this placement check.
+ * Do not change command-bar height, width, or zen.urlbar.replace-newtab. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #urlbar[open][zen-floating-urlbar="true"]
+  .unified-extensions-item {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: fixed !important;
+  left: 24px !important;
+  top: 140px !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  translate: none !important;
+  outline: 2px solid #ff00aa !important;
+  z-index: 10000 !important;
+}
+
+
+/* 1.0.114 diagnostic: 1.0.113 showed fixed coordinates are viewport-relative
+ * once the floating-bar translate is gone. Move the real pinned extension
+ * buttons onto the right side of the sidebar Search pill.
+ * Also outline pinned .webextension-browser-action buttons in cyan, in case
+ * the other two sidebar-search icons are those rather than
+ * .unified-extensions-item. Shown without hover only for placement.
+ * Do not change command-bar height, width, or zen.urlbar.replace-newtab. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #urlbar[open][zen-floating-urlbar="true"]
+  .unified-extensions-item {
+  left: 228px !important;
+  top: 51px !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #urlbar[open][zen-floating-urlbar="true"]
+  .unified-extensions-item:has(+ .unified-extensions-item) {
+  left: 202px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #urlbar[open][zen-floating-urlbar="true"]
+  .unified-extensions-item:has(+ .unified-extensions-item + .unified-extensions-item) {
+  left: 176px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  .webextension-browser-action {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  outline: 2px solid #00e5ff !important;
+}
+
+
+/* 1.0.115: 1.0.114 placed the three real pinned extension buttons on the
+ * right of the sidebar Search pill, close to Arc. Hide them while idle,
+ * show them when the sidebar Search pill is hovered, and drop the
+ * diagnostic outlines. Keep the 1.0.114 positions.
+ * Do not change command-bar height, width, or zen.urlbar.replace-newtab. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #urlbar[open][zen-floating-urlbar="true"]
+  .unified-extensions-item {
+  outline: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #urlbar-container:hover
+  #urlbar[open][zen-floating-urlbar="true"]
+  .unified-extensions-item {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  .webextension-browser-action {
+  outline: none !important;
+}
+
+
+/* 1.0.116: the sidebar Search extension buttons were only placed and shown
+ * while the floating command bar stayed open. Clicking a plugin icon can
+ * close that command bar, and the buttons then drop back to hidden, so the
+ * pill looks gray again. Keep the same viewport placement whether or not
+ * the command bar is floating. Keep them visible while the pill is hovered
+ * and while one of those plugin buttons has its panel open.
+ * Idle stays hidden. Do not change command-bar height, width, or
+ * zen.urlbar.replace-newtab. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #urlbar
+  .unified-extensions-item {
+  display: flex !important;
+  position: fixed !important;
+  top: 51px !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  translate: none !important;
+  outline: none !important;
+  filter: none !important;
+  z-index: 10000 !important;
+  left: 228px !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #urlbar
+  .unified-extensions-item:has(+ .unified-extensions-item) {
+  left: 202px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #urlbar
+  .unified-extensions-item:has(+ .unified-extensions-item + .unified-extensions-item) {
+  left: 176px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #urlbar-container:hover
+  #urlbar
+  .unified-extensions-item,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #urlbar:has(.unified-extensions-item[open])
+  .unified-extensions-item,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #urlbar[has-popup-open="true"]
+  .unified-extensions-item {
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
+}
+
+/* While hovered or while a plugin panel is open, let the real icons show
+ * through the opaque sidebar Search clone. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #urlbar-container:hover::after,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #urlbar-container:has(.unified-extensions-item[open])::after,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #urlbar-container:has(#urlbar[has-popup-open="true"])::after {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+
+/* 1.0.121: native Zen gives .unified-extensions-item height 100% while
+ * #urlbar is not breakout-extend. Those buttons are position:fixed against
+ * the viewport, so height 100% stretches each item down the window and the
+ * vertically centered icon lands between LINUX DO and Chat. That happens
+ * after the AdGuard popup is closed and the command bar is no longer
+ * breakout. Keep the items the height of the sidebar Search button.
+ * Idle stays hidden; hover still reveals them on the pill.
+ * Do not change command-bar height, width, or zen.urlbar.replace-newtab. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #urlbar
+  .unified-extensions-item,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #urlbar
+  .unified-extensions-item
+  .webextension-browser-action {
+  height: 28px !important;
+  max-height: 28px !important;
+  min-height: 0 !important;
+  align-items: center !important;
+}
+
+
+/* 1.0.122: after the AdGuard popup closes, the three extension buttons stay
+ * on the sidebar Search pill, but the opaque clone ::after still covers them.
+ * Earlier hover rules clear that fill only while the command bar is not
+ * breakout or floating, and the later 1.0.102 hover fill plus the focus lock
+ * can repaint it. On hover, and while a plugin panel is open, clear the clone
+ * fill and drop its z-index below #urlbar so the real buttons show through.
+ * Idle stays covered and hidden. Keep the 28px height limit.
+ * Do not change command-bar height, width, or zen.urlbar.replace-newtab. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:hover::after,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:has(.unified-extensions-item[open])::after,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:has(#urlbar[has-popup-open="true"])::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  z-index: 1 !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container:hover
+  #urlbar#urlbar
+  .unified-extensions-item,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar:has(.unified-extensions-item[open])
+  .unified-extensions-item,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar[has-popup-open="true"]
+  .unified-extensions-item {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* 1.0.123: Arc main-window Cmd+T opens the command bar centered on the
+ * whole window, not in the area to the right of the sidebar.
+ * 1.0.108 and 1.0.112 moved the floating bar into that content area.
+ * Center it on the window again, and keep translate none so the fixed
+ * extension buttons are not trapped inside the floating bar.
+ * Do not change command-bar width or height, or zen.urlbar.replace-newtab. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-right-side="true"])
+  #urlbar[open][zen-floating-urlbar="true"] {
+  translate: none !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* 1.0.125: open command bars are both centered on the window, but Zen is
+ * narrower. Visible Zen border width is about 680.5 CSS; visible Arc border
+ * width is about 764. Native layout width is min(window width / 1.5, 750),
+ * and the visible border is about 40.5 wider than that layout width.
+ * 1.0.124 added 83.5 to an assumed 640 layout width, but the visible
+ * border only grew from about 680.5 to about 722. The visible border
+ * tracks the CSS width, so set that width to the measured Arc 764.
+ * Keep window centering and translate none.
+ * Do not change command-bar height, or zen.urlbar.replace-newtab. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-right-side="true"])
+  #urlbar[open][zen-floating-urlbar="true"] {
+  width: 764px !important;
+  min-width: 764px !important;
+}
+
+
+/* 1.0.127: after 1.0.126 gap 1.8px, middle span 135.0 vs Arc 136.14
+ * (icons 2–4 already matched; 1/5 residual ~0.5–0.6 was overshoot).
+ * Native gap --zen-space-3=3px gave span 141. Set gap 2.0px.
+ * Do not move end buttons; do not chase dock height 50. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"] #zen-workspaces-button {
+  gap: 2.0px !important;
+}
