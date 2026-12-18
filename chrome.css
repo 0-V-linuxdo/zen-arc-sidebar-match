@@ -316,24 +316,24 @@ hbox.zen-essentials-container {
   content: "" !important;
   display: block !important;
   position: absolute !important;
-  inset-inline-start: var(--zen-arc-search-icon-start, 10px) !important;
+  /* 1.0.128: Arc search glyph = icomoon U+E9CC, 14pt NSImage (Rea, Arc 1.169.0).
+   * 14x14 box centered on the same point as the old 16px box (start 10 + 8 = 18):
+   * start 11. Color is the dedicated token, not --zen-arc-fg-muted (0.55). */
+  inset-inline-start: var(--zen-arc-search-glyph-start, 11px) !important;
   top: 50% !important;
-  width: var(--zen-arc-search-icon-size, 16px) !important;
-  height: var(--zen-arc-search-icon-size, 16px) !important;
-  margin-top: calc(var(--zen-arc-search-icon-size, 16px) / -2) !important;
-  background-color: var(
-    --zen-arc-fg-muted,
-    color-mix(in srgb, currentColor 55%, transparent)
-  ) !important;
+  width: var(--zen-arc-search-glyph-size, 14px) !important;
+  height: var(--zen-arc-search-glyph-size, 14px) !important;
+  margin-top: calc(var(--zen-arc-search-glyph-size, 14px) / -2) !important;
+  background-color: var(--zen-arc-search-icon-color, rgba(0, 0, 0, 0.4)) !important;
   -moz-context-properties: fill;
-  mask-image: url("chrome://global/skin/icons/search-glass.svg") !important;
-  mask-size: var(--zen-arc-search-icon-size, 16px)
-    var(--zen-arc-search-icon-size, 16px) !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1024 1024%22%3E%3Cg transform=%22translate(0,960) scale(1,-1)%22%3E%3Cpath fill=%22black%22 d=%22M684 262Q683 261 682.0 260.0Q681 259 680 258Q679 257 678.0 256.0Q677 255 676 254Q636 215 583.0 193.0Q530 171 469 171Q407 171 353.0 194.5Q299 218 258 258Q218 299 194.5 353.0Q171 407 171 469Q171 531 194.5 585.5Q218 640 258 681Q299 721 353.0 744.5Q407 768 469 768Q531 768 585.5 744.5Q640 721 681 681Q721 640 744.5 585.5Q768 531 768 469Q768 409 745.5 355.5Q723 302 684 262ZM926 73 769 230Q809 279 831.0 340.0Q853 401 853 469Q853 549 823.0 619.0Q793 689 741 741Q689 793 619.0 823.0Q549 853 469 853Q390 853 320.0 823.0Q250 793 198 741Q146 689 115.5 619.0Q85 549 85 469Q85 390 115.5 320.0Q146 250 198 198Q250 146 320.0 115.5Q390 85 469 85Q537 85 598.5 107.5Q660 130 709 169L866 13Q878 0 896.0 0.0Q914 0 926 13Q939 25 939.0 42.5Q939 60 926 73Z%22/%3E%3C/g%3E%3C/svg%3E") !important;
+  mask-size: var(--zen-arc-search-glyph-size, 14px)
+    var(--zen-arc-search-glyph-size, 14px) !important;
   mask-repeat: no-repeat !important;
   mask-position: center !important;
-  -webkit-mask-image: url("chrome://global/skin/icons/search-glass.svg") !important;
-  -webkit-mask-size: var(--zen-arc-search-icon-size, 16px)
-    var(--zen-arc-search-icon-size, 16px) !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1024 1024%22%3E%3Cg transform=%22translate(0,960) scale(1,-1)%22%3E%3Cpath fill=%22black%22 d=%22M684 262Q683 261 682.0 260.0Q681 259 680 258Q679 257 678.0 256.0Q677 255 676 254Q636 215 583.0 193.0Q530 171 469 171Q407 171 353.0 194.5Q299 218 258 258Q218 299 194.5 353.0Q171 407 171 469Q171 531 194.5 585.5Q218 640 258 681Q299 721 353.0 744.5Q407 768 469 768Q531 768 585.5 744.5Q640 721 681 681Q721 640 744.5 585.5Q768 531 768 469Q768 409 745.5 355.5Q723 302 684 262ZM926 73 769 230Q809 279 831.0 340.0Q853 401 853 469Q853 549 823.0 619.0Q793 689 741 741Q689 793 619.0 823.0Q549 853 469 853Q390 853 320.0 823.0Q250 793 198 741Q146 689 115.5 619.0Q85 549 85 469Q85 390 115.5 320.0Q146 250 198 198Q250 146 320.0 115.5Q390 85 469 85Q537 85 598.5 107.5Q660 130 709 169L866 13Q878 0 896.0 0.0Q914 0 926 13Q939 25 939.0 42.5Q939 60 926 73Z%22/%3E%3C/g%3E%3C/svg%3E") !important;
+  -webkit-mask-size: var(--zen-arc-search-glyph-size, 14px)
+    var(--zen-arc-search-glyph-size, 14px) !important;
   -webkit-mask-repeat: no-repeat !important;
   -webkit-mask-position: center !important;
   pointer-events: none !important;
@@ -1706,4 +1706,45 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
  * Do not move end buttons; do not chase dock height 50. */
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"] #zen-workspaces-button {
   gap: 2.0px !important;
+}
+
+
+/* 1.0.128: sidebar Search magnifier -> Arc icomoon U+E9CC glyph (14pt),
+ * idle alpha 0.4 (Arc CommandBarPlaceholderIconLockSecure x0.4).
+ * Cmd+T floating command bar: same glyph, 14x14 centered in the 16x16
+ * #identity-icon, BasePrimary alpha 1.0, ONLY while the identity box is in
+ * search state (pageproxystate="invalid"), so lock icons / favicons on
+ * normal pages are untouched. Command-bar height/width/centering unchanged.
+ * zen.urlbar.replace-newtab stays true. */
+:root {
+  --zen-arc-search-glyph-size: 14px;
+  --zen-arc-search-glyph-start: 11px;
+  --zen-arc-search-icon-color: rgba(0, 0, 0, 0.4);
+  --zen-arc-cmdbar-search-icon-color: #000000;
+}
+@media (-moz-system-dark-theme) {
+  :root {
+    --zen-arc-search-icon-color: rgba(255, 255, 255, 0.4);
+    --zen-arc-cmdbar-search-icon-color: #ffffff;
+  }
+}
+
+/* 1.0.129: 1.0.128 used fill=context-fill in the data: SVG for #identity-icon;
+ * context-fill is not resolved for data: list-style-image, so it fell back to
+ * black on the dark command bar. Use explicit fills instead: #000000 in light
+ * mode, #ffffff in dark mode (Arc BasePrimary, alpha 1.0). The 16x16
+ * #identity-icon box is unchanged; the SVG viewBox is padded so the 14pt glyph
+ * canvas fills 14/16 of it, i.e. a centered 14x14 glyph. Scoped to
+ * pageproxystate=invalid only. Command-bar height/width/centering unchanged. */
+:root[zen-single-toolbar="true"] #urlbar[breakout-extend] #identity-box[pageproxystate="invalid"] #identity-icon,
+:root[zen-single-toolbar="true"] #urlbar[zen-floating-urlbar] #identity-box[pageproxystate="invalid"] #identity-icon {
+  list-style-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-73.143 -73.143 1170.286 1170.286%22%3E%3Cg transform=%22translate(0,960) scale(1,-1)%22%3E%3Cpath fill=%22%23000000%22 d=%22M684 262Q683 261 682.0 260.0Q681 259 680 258Q679 257 678.0 256.0Q677 255 676 254Q636 215 583.0 193.0Q530 171 469 171Q407 171 353.0 194.5Q299 218 258 258Q218 299 194.5 353.0Q171 407 171 469Q171 531 194.5 585.5Q218 640 258 681Q299 721 353.0 744.5Q407 768 469 768Q531 768 585.5 744.5Q640 721 681 681Q721 640 744.5 585.5Q768 531 768 469Q768 409 745.5 355.5Q723 302 684 262ZM926 73 769 230Q809 279 831.0 340.0Q853 401 853 469Q853 549 823.0 619.0Q793 689 741 741Q689 793 619.0 823.0Q549 853 469 853Q390 853 320.0 823.0Q250 793 198 741Q146 689 115.5 619.0Q85 549 85 469Q85 390 115.5 320.0Q146 250 198 198Q250 146 320.0 115.5Q390 85 469 85Q537 85 598.5 107.5Q660 130 709 169L866 13Q878 0 896.0 0.0Q914 0 926 13Q939 25 939.0 42.5Q939 60 926 73Z%22/%3E%3C/g%3E%3C/svg%3E") !important;
+  opacity: 1 !important;
+  fill-opacity: 1 !important;
+}
+@media (-moz-system-dark-theme) {
+  :root[zen-single-toolbar="true"] #urlbar[breakout-extend] #identity-box[pageproxystate="invalid"] #identity-icon,
+  :root[zen-single-toolbar="true"] #urlbar[zen-floating-urlbar] #identity-box[pageproxystate="invalid"] #identity-icon {
+    list-style-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-73.143 -73.143 1170.286 1170.286%22%3E%3Cg transform=%22translate(0,960) scale(1,-1)%22%3E%3Cpath fill=%22%23ffffff%22 d=%22M684 262Q683 261 682.0 260.0Q681 259 680 258Q679 257 678.0 256.0Q677 255 676 254Q636 215 583.0 193.0Q530 171 469 171Q407 171 353.0 194.5Q299 218 258 258Q218 299 194.5 353.0Q171 407 171 469Q171 531 194.5 585.5Q218 640 258 681Q299 721 353.0 744.5Q407 768 469 768Q531 768 585.5 744.5Q640 721 681 681Q721 640 744.5 585.5Q768 531 768 469Q768 409 745.5 355.5Q723 302 684 262ZM926 73 769 230Q809 279 831.0 340.0Q853 401 853 469Q853 549 823.0 619.0Q793 689 741 741Q689 793 619.0 823.0Q549 853 469 853Q390 853 320.0 823.0Q250 793 198 741Q146 689 115.5 619.0Q85 549 85 469Q85 390 115.5 320.0Q146 250 198 198Q250 146 320.0 115.5Q390 85 469 85Q537 85 598.5 107.5Q660 130 709 169L866 13Q878 0 896.0 0.0Q914 0 926 13Q939 25 939.0 42.5Q939 60 926 73Z%22/%3E%3C/g%3E%3C/svg%3E") !important;
+  }
 }
