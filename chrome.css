@@ -1837,10 +1837,7 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
     [breakout-extend],
     [zen-floating-urlbar],
     [open],
-    :popover-open,
-    [focused]:not(:has(.unified-extensions-item:is([open], :has([open])))):not(
-      :has(#zen-site-data-icon-button:is([open], [showing]))
-    ):not([has-popup-open="true"])
+    :popover-open
   )
   .unified-extensions-item {
   display: none !important;
@@ -1895,7 +1892,7 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
 }
 
 
-/* 1.0.135 + 1.0.136: restore Zen 1.27b's right-side unified More Tools / Site
+/* 1.0.135 + 1.0.137: restore Zen 1.27b's right-side unified More Tools / Site
  * Controls / Extensions entry (#zen-site-data-icon-button, permissions.svg
  * two-sliders) inside the sidebar Search pill and refine all 7 sidebar Search
  * interaction states to match Arc 1.169.0:
@@ -2228,9 +2225,13 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
   pointer-events: auto !important;
 }
 
-/* Hide all fixed sidebar Search buttons during in-place URL edit or floating
- * command bar, while guarding [focused]-only against self-hiding an open
- * extension or site-data popup anchor. */
+/* 1.0.137: after switching Spaces onto an empty tab (or pressing Esc to collapse
+ * the urlbar), Zen 1.27b leaves passive [focused] on collapsed 36px #urlbar
+ * without [breakout-extend]/[open]/[zen-floating-urlbar]. Keying button hiding
+ * on bare [focused] suppressed right-side extension icons on post-switch hover
+ * while ::after mask-image still faded the placeholder. Key button hiding
+ * strictly on expanded/open/floating states ([breakout-extend],
+ * [zen-floating-urlbar], [open], :popover-open). */
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
   #navigator-toolbox
   #urlbar-container#urlbar-container
@@ -2238,10 +2239,7 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
     [breakout-extend],
     [zen-floating-urlbar],
     [open],
-    :popover-open,
-    [focused]:not(:has(.unified-extensions-item:is([open], :has([open])))):not(
-      :has(#zen-site-data-icon-button:is([open], [showing]))
-    ):not([has-popup-open="true"])
+    :popover-open
   )
   :is(.unified-extensions-item, #zen-site-data-icon-button) {
   display: none !important;

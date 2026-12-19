@@ -1,6 +1,6 @@
 # Arc Sidebar Match
 
-Local Zen Mod (`1.0.136`, not published to the store). Aligns Zen Browser (`1.27b+`) single-toolbar sidebar with Arc:
+Local Zen Mod (`1.0.137`, not published to the store). Aligns Zen Browser (`1.27b+`) single-toolbar sidebar with Arc:
 
 1. **Idle Search (`36px` tall, `12px` radius)** — Arc-measured `--zen-arc-idle-search-height: 36px`, `12px` corner radius, `14×14` Arc magnifier glyph at `0.4` alpha, and `"Search or Enter URL…"` overlay on `#urlbar-container::after`. Command bar keeps `15px` radius and its own native height/width (`764px` centered).
 2. **Right-side hover controls & unified More Tools entry (`#zen-site-data-icon-button`)** — Restores Zen `1.27b`'s two-sliders unified Site Data & Extensions button (`#zen-site-data-icon-button` inside `#identity-box`) at the rightmost slot on loaded tabs (`left: 230px`), with pinned toolbar extensions aligned to its left (`24×24px` non-overlapping hitboxes, `26px` pitch / `2px` gap, `6px` radius). Automatically shifts pinned extensions right on empty tabs, dynamically adjusts `#urlbar-container::after` right-edge fade stops (`mask-image`) for 1–5 visible icons, preserves pill hover fill (`--zen-arc-pill-hover`, light/dark mode aware) while extension or More Tools popups are open, and hides all right-side icons cleanly during in-place URL editing or `Cmd+T` floating command bar.
