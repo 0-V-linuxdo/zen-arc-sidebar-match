@@ -1379,8 +1379,7 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
   #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
   :is(
     #page-action-buttons,
-    .unified-extensions-item,
-    #tracking-protection-icon-container
+    .unified-extensions-item
   ) {
   visibility: visible !important;
   opacity: 1 !important;
@@ -1394,10 +1393,7 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
     :has(#urlbar[zen-floating-urlbar])
   )
   #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
-  :is(
-    .unified-extensions-item,
-    #tracking-protection-icon-container
-  ) {
+  .unified-extensions-item {
   display: flex !important;
 }
 
@@ -1504,13 +1500,6 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
   left: 176px !important;
 }
 
-:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
-  .webextension-browser-action {
-  display: flex !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  outline: 2px solid #00e5ff !important;
-}
 
 
 /* 1.0.115: 1.0.114 placed the three real pinned extension buttons on the
@@ -1534,10 +1523,6 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
   visibility: visible !important;
 }
 
-:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
-  .webextension-browser-action {
-  outline: none !important;
-}
 
 
 /* 1.0.116: the sidebar Search extension buttons were only placed and shown
@@ -1596,7 +1581,7 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
 /* While hovered or while a plugin panel is open, let the real icons show
  * through the opaque sidebar Search clone. */
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
-  #urlbar-container:hover::after,
+  #urlbar-container:hover:not(:has(#urlbar[breakout-extend])):not(:has(#urlbar[zen-floating-urlbar]))::after,
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
   #urlbar-container:has(.unified-extensions-item[open])::after,
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
@@ -1638,7 +1623,7 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
  * Do not change command-bar height, width, or zen.urlbar.replace-newtab. */
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
   #navigator-toolbox
-  #urlbar-container#urlbar-container:hover::after,
+  #urlbar-container#urlbar-container:hover:not(:has(#urlbar[breakout-extend])):not(:has(#urlbar[zen-floating-urlbar]))::after,
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
   #navigator-toolbox
   #urlbar-container#urlbar-container:has(.unified-extensions-item[open])::after,
@@ -1747,4 +1732,520 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
   :root[zen-single-toolbar="true"] #urlbar[zen-floating-urlbar] #identity-box[pageproxystate="invalid"] #identity-icon {
     list-style-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-73.143 -73.143 1170.286 1170.286%22%3E%3Cg transform=%22translate(0,960) scale(1,-1)%22%3E%3Cpath fill=%22%23ffffff%22 d=%22M684 262Q683 261 682.0 260.0Q681 259 680 258Q679 257 678.0 256.0Q677 255 676 254Q636 215 583.0 193.0Q530 171 469 171Q407 171 353.0 194.5Q299 218 258 258Q218 299 194.5 353.0Q171 407 171 469Q171 531 194.5 585.5Q218 640 258 681Q299 721 353.0 744.5Q407 768 469 768Q531 768 585.5 744.5Q640 721 681 681Q721 640 744.5 585.5Q768 531 768 469Q768 409 745.5 355.5Q723 302 684 262ZM926 73 769 230Q809 279 831.0 340.0Q853 401 853 469Q853 549 823.0 619.0Q793 689 741 741Q689 793 619.0 823.0Q549 853 469 853Q390 853 320.0 823.0Q250 793 198 741Q146 689 115.5 619.0Q85 549 85 469Q85 390 115.5 320.0Q146 250 198 198Q250 146 320.0 115.5Q390 85 469 85Q537 85 598.5 107.5Q660 130 709 169L866 13Q878 0 896.0 0.0Q914 0 926 13Q939 25 939.0 42.5Q939 60 926 73Z%22/%3E%3C/g%3E%3C/svg%3E") !important;
   }
+}
+
+
+/* 1.0.130: sidebar Search hover showed Zen 1.27's trust-panel shield
+ * (#trust-icon-container, browser.urlbar.trustPanel.featureGate=true) on top of
+ * the clone magnifier. The mod hid #identity-box and, on hover,
+ * #tracking-protection-icon-container, but never this newer shield. Idle, the
+ * opaque clone ::after covered it; on hover (or while an extension panel is
+ * open) the clone fill is cleared so the right-side buttons show, and the
+ * shield appeared at the left, overlapping the clone magnifier.
+ * Hide it in the SIDEBAR slot only; breakout/floating command bar untouched.
+ * Does not change command-bar height, width, centering, or replace-newtab. */
+:root[zen-single-toolbar="true"]
+  #navigator-toolbox
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  #trust-icon-container {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+
+/* 1.0.131: audit of the Zen 1.27b #urlbar DOM. Zen sets
+ * browser.urlbar.trustPanel.featureGate=false, so #trust-icon-container is
+ * natively display:none; the left shield seen on sidebar Search hover is
+ * #tracking-protection-icon-container. The 1.0.107 hover rule forced
+ * display:flex on it, overriding Zen's own hide
+ * (zen.urlbar.show-protections-icon=false), so the shield appeared over the
+ * clone magnifier once the clone ::after fill was cleared. It is a left-side
+ * icon, not one of the right-side extension buttons.
+ * Hide it in the SIDEBAR slot in every state (idle, hover, popup open).
+ * Right-side .unified-extensions-item buttons are untouched.
+ * Breakout/floating command bar untouched; no change to command-bar height,
+ * width, centering, or zen.urlbar.replace-newtab. */
+:root[zen-single-toolbar="true"]
+  #navigator-toolbox
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  #tracking-protection-icon-container {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+
+/* 1.0.132: real-site hover (bilibili) still showed the left shield and a
+ * white link icon overlapping AdGuard.
+ * Left shield: the 1.0.107 hover reveal of #tracking-protection-icon-container
+ * has specificity (6,16,0) because of the two :has(#urlbar...) in :not(),
+ * so it beat the 1.0.131 hide at (3,6,0). Root fix: the shield is removed
+ * from both 1.0.107 hover reveal lists above (visibility/opacity and
+ * display:flex); only .unified-extensions-item (and #page-action-buttons
+ * visibility) stay revealed. The 1.0.131 hide below remains as a backstop.
+ * Right link icon: #zen-copy-url-button (class urlbar-page-action, link.svg),
+ * inserted by ZenSiteDataPanel.#initCopyUrlButton right after
+ * #page-action-buttons. zen.urlbar.single-toolbar-show-copy-url defaults to
+ * true; on a copyable https page it is not [disabled]. On sidebar hover
+ * #navigator-toolbox gets zen-has-implicit-hover, and Zen's rule makes
+ * .urlbar-page-action opacity 1 / visible. It stays in normal flow at the
+ * right end while the pinned extension buttons are position:fixed there,
+ * so it overlaps AdGuard/Bitwarden.
+ * Hide the copy-url button and any other .urlbar-page-action (reader, PiP,
+ * share, addon page actions) in the SIDEBAR slot only. Pinned extension
+ * buttons (.unified-extensions-item) are not .urlbar-page-action.
+ * Breakout/floating command bar untouched; no change to command-bar height,
+ * width, centering, or zen.urlbar.replace-newtab. */
+:root[zen-single-toolbar="true"]
+  #navigator-toolbox
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  :is(#zen-copy-url-button, .urlbar-page-action) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+
+/* 1.0.133: clicking the sidebar Search to edit the current URL (urlbar
+ * expanded in place, URL selected) left the three pinned extension buttons
+ * floating over the URL text, and they reappeared whenever the pointer was
+ * over their area while the input had focus.
+ * Cause: 1.0.116 pins #urlbar .unified-extensions-item with position:fixed
+ * (viewport left 228/202/176, top 51, z-index 10000) in every urlbar state.
+ * The later reveal rules
+ *   #urlbar-container:hover #urlbar .unified-extensions-item            (2,5,0)
+ *   #navigator-toolbox #urlbar-container:hover #urlbar#urlbar
+ *     .unified-extensions-item                                          (4,5,0)
+ *   and the :has(.unified-extensions-item[open]) / [has-popup-open] twins
+ * have no exclusion for the expanded state, unlike the 1.0.107 hover rule.
+ * Zen 1.27b: clicking the sidebar urlbar opens its popover and sets
+ * [breakout-extend]; with zen.urlbar.behavior=floating-on-type and focus via
+ * mousedown it does NOT get [zen-floating-urlbar]. Zen's own
+ * "#urlbar[breakout-extend] .unified-extensions-item { display:none }"
+ * (2,2,0) loses to the mod's (4,5,0) hover display:flex.
+ * Fix: while the sidebar urlbar is expanded/focused/open/floating, hide the
+ * pinned extension buttons and stop them receiving pointer events, so the
+ * URL text can be clicked and selected. Specificity (6,6,0) beats every
+ * reveal rule above. Idle hover and extension-popup states (urlbar not
+ * expanded) are unchanged. No change to command-bar height, width,
+ * centering, or zen.urlbar.replace-newtab. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container
+  #urlbar#urlbar#urlbar:is(
+    [breakout-extend],
+    [zen-floating-urlbar],
+    [open],
+    :popover-open,
+    [focused]:not(:has(.unified-extensions-item:is([open], :has([open])))):not(
+      :has(#zen-site-data-icon-button:is([open], [showing]))
+    ):not([has-popup-open="true"])
+  )
+  .unified-extensions-item {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+
+/* 1.0.134: live verification on Zen 1.27b showed that clicking a right-side
+ * sidebar Search extension icon (e.g. Bitwarden) opened its popup panel, but
+ * all three extension icons vanished back behind the opaque Search pill as
+ * soon as the pointer moved into the popup.
+ * Two causes in Zen 1.27b:
+ *   1. panelUI.js sets open="true" on the inner toolbarbutton
+ *      (.unified-extensions-item-action-button.webextension-browser-action),
+ *      not on the outer <toolbaritem class="unified-extensions-item">, so
+ *      .unified-extensions-item[open] never matched.
+ *   2. The 1.0.122 popup-open reveal rules had specificity (2,6,0)/(2,5,0),
+ *      losing to the base sidebar hide rule's (3,5,0)/(3,6,0) (:is() inherits
+ *      the ID specificity of #tracking-protection-icon-container).
+ * Fix: clear the clone ::after fill and keep .unified-extensions-item visible
+ * at specificity (4,6,0) whenever any .unified-extensions-item or descendant
+ * button has [open] (or #urlbar has [has-popup-open="true"]). Specificity
+ * (4,6,0) beats the (3,6,0) idle hide while still yielding to 1.0.133's
+ * (6,6,0) hide whenever #urlbar is expanded/focused/floating. No change to
+ * command-bar height, width, centering, or zen.urlbar.replace-newtab. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:has(
+    .unified-extensions-item:is([open], :has([open]))
+  )::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  z-index: 1 !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar#urlbar:has(.unified-extensions-item:is([open], :has([open])))
+  .unified-extensions-item,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar#urlbar[has-popup-open="true"]
+  .unified-extensions-item {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+
+/* 1.0.135 + 1.0.136: restore Zen 1.27b's right-side unified More Tools / Site
+ * Controls / Extensions entry (#zen-site-data-icon-button, permissions.svg
+ * two-sliders) inside the sidebar Search pill and refine all 7 sidebar Search
+ * interaction states to match Arc 1.169.0:
+ *   1. Restore #identity-box wrapper opacity:1 in the sidebar slot (while
+ *      #identity-icon-box stays hidden) and place #zen-site-data-icon-button at
+ *      the rightmost slot (24x24 at left:230px, top:53px, center x=242/y=65)
+ *      on loaded tabs (:root:not([zen-has-empty-tab="true"])).
+ *   2. Eliminate the 2px adjacent button hitbox overlap (24x24 boxes at 26px
+ *      pitch -> 2px gap: 230/204/178/152/126px on loaded tabs, 230/204/178/152px
+ *      on empty tabs, preserving identical icon centers).
+ *   3. Mode-aware --zen-arc-pill-hover (darken 4.5% black in light mode;
+ *      lighten 5.2% white in dark mode matching Arc ΔRGB +9.6/+9.6/+8.7), kept
+ *      active on #urlbar-container both on :hover and while either an extension
+ *      popup or #zen-unified-site-data-panel (#zen-site-data-icon-button[open])
+ *      is open so the pill fill never vanishes when moving into a popup.
+ *   4. Dynamic :has()-driven right-edge placeholder gradient fade on
+ *      #urlbar-container::after adapting to 1..5 visible right-side icons.
+ *   5. Guard hover ::after clearing against [breakout-extend]/[zen-floating-urlbar]
+ *      (Cmd+T sidebar Search pill stays opaque on hover) and guard [focused]
+ *      button-hiding so an open popup anchor never hides itself; clean up
+ *      1.0.114 unscoped .webextension-browser-action diagnostic rules.
+ *   6. No change to command-bar height, width (764px), centering, or
+ *      zen.urlbar.replace-newtab (stays true). */
+:root {
+  --zen-arc-pill-hover: color-mix(in srgb, #000000 4.5%, var(--zen-arc-tile));
+}
+@media (-moz-system-dark-theme) {
+  :root {
+    --zen-arc-pill-hover: color-mix(in srgb, #ffffff 5.2%, var(--zen-arc-tile));
+  }
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:is(
+    :hover,
+    :has(.unified-extensions-item:is([open], :has([open]))),
+    :has(#zen-site-data-icon-button:is([open], [showing])),
+    :has(#urlbar[has-popup-open="true"])
+  ):not(:has(#urlbar[breakout-extend])):not(:has(#urlbar[zen-floating-urlbar])) {
+  background: var(--zen-arc-pill-hover) !important;
+  background-color: var(--zen-arc-pill-hover) !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  #identity-box {
+  opacity: 1 !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  #zen-site-data-icon-button {
+  display: flex !important;
+  position: fixed !important;
+  left: 230px !important;
+  top: 53px !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 24px !important;
+  height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  justify-content: center !important;
+  align-items: center !important;
+  border-radius: 6px !important;
+  translate: none !important;
+  outline: none !important;
+  filter: none !important;
+  z-index: 10000 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  #zen-site-data-icon-button
+  > image {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  #zen-site-data-icon-button:is(:hover, [open="true"], [showing="true"]) {
+  background-color: var(
+    --toolbarbutton-hover-background,
+    color-mix(in srgb, currentColor 10%, transparent)
+  ) !important;
+  fill-opacity: 1 !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item {
+  top: 53px !important;
+  left: 230px !important;
+  width: 24px !important;
+  height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  justify-content: center !important;
+  align-items: center !important;
+  border-radius: 6px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item
+  .webextension-browser-action {
+  width: 24px !important;
+  height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  justify-content: center !important;
+  align-items: center !important;
+  border-radius: 6px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item
+  .toolbarbutton-badge-stack {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Empty tab: no site-data button -> pinned extensions at 230 / 204 / 178 / 152px */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-has-empty-tab="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item:has(+ .unified-extensions-item) {
+  left: 204px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-has-empty-tab="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item:has(+ .unified-extensions-item + .unified-extensions-item) {
+  left: 178px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-has-empty-tab="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item:has(
+    + .unified-extensions-item + .unified-extensions-item + .unified-extensions-item
+  ) {
+  left: 152px !important;
+}
+
+/* Loaded tab: site-data at 230px -> pinned extensions shift left to 204 / 178 / 152 / 126px */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item {
+  left: 204px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item:has(+ .unified-extensions-item) {
+  left: 178px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item:has(+ .unified-extensions-item + .unified-extensions-item) {
+  left: 152px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item:has(
+    + .unified-extensions-item + .unified-extensions-item + .unified-extensions-item
+  ) {
+  left: 126px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:has(
+    #zen-site-data-icon-button:is([open], [showing])
+  )::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  z-index: 1 !important;
+}
+
+/* Dynamic right-edge text fade on ::after matching visible right-side button count */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container {
+  --zen-arc-pill-mask-end: 40px;
+  --zen-arc-pill-mask-start: 56px;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:has(.unified-extensions-item),
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-has-empty-tab="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:has(.unified-extensions-item + .unified-extensions-item) {
+  --zen-arc-pill-mask-end: 66px;
+  --zen-arc-pill-mask-start: 82px;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:has(.unified-extensions-item + .unified-extensions-item),
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-has-empty-tab="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:has(
+    .unified-extensions-item + .unified-extensions-item + .unified-extensions-item
+  ) {
+  --zen-arc-pill-mask-end: 92px;
+  --zen-arc-pill-mask-start: 108px;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:has(
+    .unified-extensions-item + .unified-extensions-item + .unified-extensions-item
+  ) {
+  --zen-arc-pill-mask-end: 118px;
+  --zen-arc-pill-mask-start: 134px;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:has(
+    .unified-extensions-item
+      + .unified-extensions-item
+      + .unified-extensions-item
+      + .unified-extensions-item
+  ) {
+  --zen-arc-pill-mask-end: 144px;
+  --zen-arc-pill-mask-start: 160px;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:is(
+    :hover,
+    :has(.unified-extensions-item:is([open], :has([open]))),
+    :has(#zen-site-data-icon-button:is([open], [showing])),
+    :has(#urlbar[has-popup-open="true"])
+  ):not(:has(#urlbar:is([breakout-extend], [zen-floating-urlbar], [open], :popover-open)))::after {
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 calc(100% - var(--zen-arc-pill-mask-start, 134px)),
+    transparent calc(100% - var(--zen-arc-pill-mask-end, 118px))
+  ) !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-has-empty-tab="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:not(:has(.unified-extensions-item))::after {
+  mask-image: none !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container:hover
+  #urlbar#urlbar
+  #zen-site-data-icon-button,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar#urlbar:has(.unified-extensions-item:is([open], :has([open])))
+  #zen-site-data-icon-button,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar#urlbar:has(#zen-site-data-icon-button:is([open], [showing]))
+  #zen-site-data-icon-button,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar#urlbar[has-popup-open="true"]
+  #zen-site-data-icon-button,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar#urlbar:has(#zen-site-data-icon-button:is([open], [showing]))
+  .unified-extensions-item {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+/* Hide all fixed sidebar Search buttons during in-place URL edit or floating
+ * command bar, while guarding [focused]-only against self-hiding an open
+ * extension or site-data popup anchor. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container
+  #urlbar#urlbar#urlbar:is(
+    [breakout-extend],
+    [zen-floating-urlbar],
+    [open],
+    :popover-open,
+    [focused]:not(:has(.unified-extensions-item:is([open], :has([open])))):not(
+      :has(#zen-site-data-icon-button:is([open], [showing]))
+    ):not([has-popup-open="true"])
+  )
+  :is(.unified-extensions-item, #zen-site-data-icon-button) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
