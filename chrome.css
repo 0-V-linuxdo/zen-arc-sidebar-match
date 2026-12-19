@@ -2261,7 +2261,7 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
   --zen-arc-split-divider: rgba(20, 16, 40, 0.17);
   --zen-arc-light-card-shadow: 0 1px 3px rgba(20, 16, 40, 0.10), inset 0 0 0 0.5px rgba(20, 16, 40, 0.06);
   --zen-arc-folder-chip-shadow: drop-shadow(0 1px 1.5px rgba(20, 16, 40, 0.16));
-  --zen-sidebar-themed-icon-fill: var(--zen-arc-fg) !important;
+  /* 1.0.139: moved --zen-sidebar-themed-icon-fill from :root to #navigator-toolbox */
 }
 
 @media (-moz-system-dark-theme) {
@@ -2682,5 +2682,230 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
   #zen-create-new-button image,
   #zen-create-new-button .toolbarbutton-icon {
     filter: contrast(1.12) !important;
+  }
+}
+
+/* === 1.0.139: Fix Site Data Popup Circular Icons, Global Branding/Popup Token Leaks & Control Overlays === */
+/* 1. Restore Zen 1.27b native branding contrast tokens on :root so
+ *    --in-content-primary-button-text-color, --button-primary-color,
+ *    --button-text-color-primary, --zen-branding-bg-reverse, --zen-colors-*,
+ *    #confirmation-hint, and Cmd+T Light-Mode row highlights never collapse
+ *    to transparent. Window transparency remains governed solely by
+ *    --zen-main-browser-background* and --zen-themed-toolbar-bg-transparent. */
+:root {
+  --zen-branding-dark: #101010 !important;
+  --zen-branding-paper: #e2e2e2 !important;
+  --zen-branding-bg: light-dark(var(--zen-branding-paper), var(--zen-branding-dark)) !important;
+  --zen-branding-bg-reverse: light-dark(var(--zen-branding-dark), var(--zen-branding-paper)) !important;
+  --in-content-primary-button-text-color: var(--zen-branding-bg) !important;
+  --button-primary-color: var(--in-content-primary-button-text-color) !important;
+  --zen-sidebar-themed-icon-fill: light-dark(
+    color-mix(in srgb, var(--zen-primary-color, #6b5baa) 50%, black),
+    color-mix(in srgb, var(--zen-colors-primary, #3f3d56) 15%, #ebebeb)
+  ) !important;
+}
+
+/* Scope sidebar themed icon fill strictly to #navigator-toolbox so sibling
+ * #mainPopupSet panels keep native light-dark() badge fills. */
+#navigator-toolbox {
+  --zen-sidebar-themed-icon-fill: var(--zen-arc-fg) !important;
+}
+
+/* 2. Shield <popupset id="mainPopupSet"> (sibling of #zen-main-app-wrapper)
+ *    from :root sidebar tile/text overrides, sync popup color-scheme with
+ *    macOS Light/Dark Appearance (matching #zen-main-app-wrapper), and ensure
+ *    crisp SVG icon fills inside #zen-unified-site-data-panel Settings circles
+ *    (Autoplay, Tracking Protection, Developer Mode), Boost circles, and active
+ *    top-header squircle buttons (Share, Screenshot, Boost, Bookmark). */
+:root:not([privatebrowsingmode="temporary"]) #mainPopupSet,
+:root:not([privatebrowsingmode="temporary"]) #mainPopupSet panel,
+:root:not([privatebrowsingmode="temporary"]) #mainPopupSet menupopup {
+  color-scheme: light !important;
+}
+
+@media (-moz-system-dark-theme) {
+  :root:not([privatebrowsingmode="temporary"]) #mainPopupSet,
+  :root:not([privatebrowsingmode="temporary"]) #mainPopupSet panel,
+  :root:not([privatebrowsingmode="temporary"]) #mainPopupSet menupopup {
+    color-scheme: dark !important;
+  }
+}
+
+#mainPopupSet {
+  --zen-toolbar-element-bg: light-dark(rgba(0, 0, 0, 0.055), rgba(255, 255, 255, 0.085)) !important;
+  --zen-toolbar-element-bg-hover: light-dark(rgba(0, 0, 0, 0.095), rgba(255, 255, 255, 0.145)) !important;
+  --toolbox-textcolor: light-dark(#141028, rgba(255, 255, 255, 0.92)) !important;
+  --toolbar-color: light-dark(#141028, rgba(255, 255, 255, 0.92)) !important;
+  --toolbar-field-color: light-dark(#141028, rgba(255, 255, 255, 0.92)) !important;
+  --lwt-text-color: light-dark(#141028, rgba(255, 255, 255, 0.92)) !important;
+  --zen-sidebar-themed-icon-fill: light-dark(
+    color-mix(in srgb, var(--zen-primary-color, #6b5baa) 50%, black),
+    color-mix(in srgb, var(--zen-colors-primary, #3f3d56) 15%, #ebebeb)
+  ) !important;
+}
+
+#zen-unified-site-data-panel
+  :is(.permission-popup-permission-icon, .permission-popup-boost-icon) {
+  -moz-context-properties: fill, fill-opacity !important;
+  fill: light-dark(#f7f7fb, #14121d) !important;
+  color: light-dark(#f7f7fb, #14121d) !important;
+  fill-opacity: 1 !important;
+}
+
+#zen-unified-site-data-panel
+  :is(.permission-popup-permission-icon, .permission-popup-boost-icon)
+  :is(image, .toolbarbutton-icon) {
+  -moz-context-properties: fill, fill-opacity !important;
+  fill: light-dark(#f7f7fb, #14121d) !important;
+  color: light-dark(#f7f7fb, #14121d) !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+#zen-unified-site-data-panel #zen-site-data-header toolbarbutton.active,
+#zen-unified-site-data-panel #zen-site-data-header toolbarbutton.active image {
+  -moz-context-properties: fill, fill-opacity !important;
+  color: light-dark(#f7f7fb, #14121d) !important;
+  fill: light-dark(#f7f7fb, #14121d) !important;
+  fill-opacity: 1 !important;
+}
+
+/* 3. Interactive controls, overlays & badge clipping guards across sidebar */
+/* 3a. Keep .tab-icon-overlay (audio/mute/blocked speaker pill) centered and
+ *     high-contrast on regular, folder, split-view, and Essential tabs. */
+:root[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential])
+  .tab-icon-overlay {
+  margin-inline-start: 0 !important;
+  margin-inline-end: 0 !important;
+}
+
+:root[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab
+  .tab-icon-overlay:is([soundplaying], [muted], [activemedia-blocked]) {
+  -moz-context-properties: fill, fill-opacity !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  background-color: var(--zen-arc-tile) !important;
+  background-image: none !important;
+  color: var(--zen-arc-fg, #141028) !important;
+  outline: 1px solid rgba(20, 16, 40, 0.14) !important;
+  outline-offset: -1px !important;
+}
+
+@media (-moz-system-dark-theme) {
+  :root[zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    .tabbrowser-tab
+    .tab-icon-overlay:is([soundplaying], [muted], [activemedia-blocked]) {
+    color: var(--zen-arc-fg, rgba(255, 255, 255, 0.92)) !important;
+    outline-color: rgba(255, 255, 255, 0.18) !important;
+  }
+}
+
+/* 3b. Reserve right-edge space on hovered closeable split-view panes so the
+ *     compact 18x18 close button never overlaps tab title text. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group]:not([zen-essential])
+  > .tab-group-container
+  > .tabbrowser-tab:not([pinned]:not([pending])):hover
+  .tab-content {
+  padding-inline-end: 24px !important;
+}
+
+/* 3c. Ensure Space header actions/chevron & live-folder reset button render
+ *     with crisp dark ink in Light Mode. */
+@media not (-moz-system-dark-theme) {
+  #navigator-toolbox .zen-current-workspace-indicator-chevron,
+  #navigator-toolbox .zen-workspaces-actions,
+  #navigator-toolbox zen-folder > .tab-group-label-container > .tab-reset-button {
+    color: rgba(20, 16, 40, 0.68) !important;
+    fill: rgba(20, 16, 40, 0.68) !important;
+    -moz-context-properties: fill, fill-opacity !important;
+  }
+}
+
+/* 3d. Prevent 24x24 extension action boxes in sidebar Search from clipping
+ *     .toolbarbutton-badge counter pills (AdGuard / Bitwarden) & attention dots,
+ *     and match bare [open]/[showing] highlight on #zen-site-data-icon-button. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item
+  .webextension-browser-action,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item
+  .unified-extensions-item-action-button {
+  overflow: visible !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item
+  .toolbarbutton-badge {
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  #zen-site-data-icon-button:is(:hover, [open], [showing]) {
+  background-color: var(
+    --toolbarbutton-hover-background,
+    color-mix(in srgb, currentColor 10%, transparent)
+  ) !important;
+  fill-opacity: 1 !important;
+}
+
+/* 3e. Preserve active download progress / attention color on #downloads-button. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons
+  #downloads-button:is([progress], [attention], [notification]) {
+  filter: none !important;
+  opacity: 0.92 !important;
+}
+/* 2b. Sync floating/breakout Cmd+T urlbar color-scheme with macOS Light/Dark
+ *     Appearance (beating zen-theme.css:851 scheme=0 dark lock) and shield it
+ *     from :root --zen-toolbar-element-bg tile overrides. Zero geometry change. */
+:root:not([privatebrowsingmode="temporary"]) #main-window #urlbar:is([breakout-extend], [zen-floating-urlbar]) {
+  color-scheme: light !important;
+  --zen-urlbar-outline-offset: 0px !important;
+  --zen-toolbar-element-bg: rgba(0, 0, 0, 0.045) !important;
+  --zen-toolbar-element-bg-hover: rgba(0, 0, 0, 0.09) !important;
+  --toolbox-textcolor: #141028 !important;
+  --toolbar-color: #141028 !important;
+  --toolbar-field-color: #141028 !important;
+  --lwt-text-color: #141028 !important;
+}
+
+@media (-moz-system-dark-theme) {
+  :root:not([privatebrowsingmode="temporary"]) #main-window #urlbar:is([breakout-extend], [zen-floating-urlbar]) {
+    color-scheme: dark !important;
+    --zen-urlbar-outline-offset: -1px !important;
+    --zen-toolbar-element-bg: rgba(255, 255, 255, 0.095) !important;
+    --zen-toolbar-element-bg-hover: rgba(255, 255, 255, 0.145) !important;
+    --toolbox-textcolor: rgba(255, 255, 255, 0.92) !important;
+    --toolbar-color: rgba(255, 255, 255, 0.92) !important;
+    --toolbar-field-color: rgba(255, 255, 255, 0.92) !important;
+    --lwt-text-color: rgba(255, 255, 255, 0.92) !important;
   }
 }
