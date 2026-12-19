@@ -1,0 +1,226 @@
+[
+  {
+    "property": "mod.arc-sidebar-match.search.height",
+    "label": "Search bar: Pill height (default 36px)",
+    "type": "dropdown",
+    "placeholder": "Select height",
+    "defaultValue": "36px",
+    "options": [
+      {
+        "label": "Compact (32px)",
+        "value": "32px"
+      },
+      {
+        "label": "Arc Default (36px)",
+        "value": "36px"
+      },
+      {
+        "label": "Relaxed (40px)",
+        "value": "40px"
+      }
+    ]
+  },
+  {
+    "property": "mod.arc-sidebar-match.search.radius",
+    "label": "Search bar: Corner radius (default 12px)",
+    "type": "dropdown",
+    "placeholder": "Select radius",
+    "defaultValue": "12px",
+    "options": [
+      {
+        "label": "Subtle (8px)",
+        "value": "8px"
+      },
+      {
+        "label": "Arc Default (12px)",
+        "value": "12px"
+      },
+      {
+        "label": "Full Capsule (18px)",
+        "value": "18px"
+      }
+    ]
+  },
+  {
+    "property": "mod.arc-sidebar-match.search.hover_reveal_tools",
+    "label": "Search bar: Reveal More Tools and pinned extensions on hover",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "mod.arc-sidebar-match.cmdbar.keep_sidebar_pill",
+    "label": "Command bar (Cmd+T): Keep persistent Search pill in sidebar",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "mod.arc-sidebar-match.essentials.height",
+    "label": "Essentials grid: Tile height (default 47px)",
+    "type": "dropdown",
+    "placeholder": "Select tile height",
+    "defaultValue": "47px",
+    "options": [
+      {
+        "label": "Compact (40px)",
+        "value": "40px"
+      },
+      {
+        "label": "Arc Default (47px)",
+        "value": "47px"
+      },
+      {
+        "label": "Tall (52px)",
+        "value": "52px"
+      }
+    ]
+  },
+  {
+    "property": "mod.arc-sidebar-match.essentials.radius",
+    "label": "Essentials grid: Tile corner radius (default 12px)",
+    "type": "dropdown",
+    "placeholder": "Select tile radius",
+    "defaultValue": "12px",
+    "options": [
+      {
+        "label": "Subtle (8px)",
+        "value": "8px"
+      },
+      {
+        "label": "Arc Default (12px)",
+        "value": "12px"
+      },
+      {
+        "label": "Rounded (16px)",
+        "value": "16px"
+      }
+    ]
+  },
+  {
+    "property": "mod.arc-sidebar-match.essentials.unloaded_icon_guard",
+    "label": "Essentials grid: Keep full icon clarity on unloaded tiles (uncheck to dim)",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "mod.arc-sidebar-match.folder.icon_preset",
+    "label": "Folders: 3D folder icon color preset (default Arc Electric Blue)",
+    "type": "dropdown",
+    "placeholder": "Select folder color",
+    "defaultValue": "arc",
+    "options": [
+      {
+        "label": "Arc Electric Blue (#1f2aff)",
+        "value": "arc"
+      },
+      {
+        "label": "Slate Gray",
+        "value": "slate"
+      },
+      {
+        "label": "Warm Amber",
+        "value": "amber"
+      },
+      {
+        "label": "Emerald Green",
+        "value": "emerald"
+      },
+      {
+        "label": "Twilight Violet",
+        "value": "violet"
+      },
+      {
+        "label": "Native Zen Monochrome Folder",
+        "value": "native"
+      }
+    ]
+  },
+  {
+    "property": "mod.arc-sidebar-match.folder.tree_indent",
+    "label": "Folders & child tabs: Tree indentation per level (default 12px)",
+    "type": "dropdown",
+    "placeholder": "Select indent step",
+    "defaultValue": "12px",
+    "options": [
+      {
+        "label": "Compact (8px)",
+        "value": "8px"
+      },
+      {
+        "label": "Arc Default (12px)",
+        "value": "12px"
+      },
+      {
+        "label": "Relaxed (16px)",
+        "value": "16px"
+      },
+      {
+        "label": "Deep (20px)",
+        "value": "20px"
+      }
+    ]
+  },
+  {
+    "property": "mod.arc-sidebar-match.tabs.radius",
+    "label": "Tab rows: Hover & active pill corner radius (default 8px)",
+    "type": "dropdown",
+    "placeholder": "Select tab radius",
+    "defaultValue": "8px",
+    "options": [
+      {
+        "label": "Sharp (6px)",
+        "value": "6px"
+      },
+      {
+        "label": "Arc Default (8px)",
+        "value": "8px"
+      },
+      {
+        "label": "Medium (10px)",
+        "value": "10px"
+      },
+      {
+        "label": "Rounded (12px)",
+        "value": "12px"
+      }
+    ]
+  },
+  {
+    "property": "mod.arc-sidebar-match.splitview.unified_pill",
+    "label": "Split View: Unified 36px dual-column Arc pill",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "mod.arc-sidebar-match.footer.height",
+    "label": "Workspace footer: Bar height (default 32px)",
+    "type": "dropdown",
+    "placeholder": "Select footer height",
+    "defaultValue": "32px",
+    "options": [
+      {
+        "label": "Compact (28px)",
+        "value": "28px"
+      },
+      {
+        "label": "Arc Default (32px)",
+        "value": "32px"
+      },
+      {
+        "label": "Standard (36px)",
+        "value": "36px"
+      }
+    ]
+  },
+  {
+    "property": "mod.arc-sidebar-match.footer.compact_spacing",
+    "label": "Workspace footer: Tight Space icon spacing & 8px end-button inset",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "mod.arc-sidebar-match.visual.contrast_polish",
+    "label": "Visual polish: High-contrast SVG icons & Light Mode active card shadow",
+    "type": "checkbox",
+    "defaultValue": true
+  }
+]
