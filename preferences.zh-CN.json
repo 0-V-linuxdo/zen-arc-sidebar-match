@@ -160,27 +160,31 @@
     ]
   },
   {
-    "property": "mod.arc-sidebar-match.tabs.radius",
-    "label": "\u666e\u901a\u4e0e\u56fa\u5b9a\u6807\u7b7e\u884c\uff1a\u60ac\u505c\u4e0e\u9009\u4e2d\u80f6\u56ca\u5706\u89d2\uff08\u9ed8\u8ba4 8px\uff09",
+    "property": "mod.arc-sidebar-match.tabs.pill_radius",
+    "label": "\u6807\u7b7e\u4e0e\u6587\u4ef6\u5939\u884c\uff1a\u60ac\u505c\u4e0e\u9009\u4e2d\u80f6\u56ca\u5706\u89d2\uff08\u9ed8\u8ba4 12px\uff09",
     "type": "dropdown",
     "placeholder": "\u9009\u62e9\u5706\u89d2",
-    "defaultValue": "8px",
+    "defaultValue": "12px",
     "options": [
       {
-        "label": "\u5fae\u9510\u89d2 (6px)",
+        "label": "\u7d27\u51d1\u76f4\u89d2 (6px)",
         "value": "6px"
       },
       {
-        "label": "Arc \u9ed8\u8ba4 (8px)",
+        "label": "\u5fae\u5706\u89d2 (8px)",
         "value": "8px"
       },
       {
-        "label": "\u67d4\u548c (10px)",
+        "label": "\u9002\u4e2d\u5706\u89d2 (10px)",
         "value": "10px"
       },
       {
-        "label": "\u5927\u5706\u89d2 (12px)",
+        "label": "Arc \u9ed8\u8ba4 (12px)",
         "value": "12px"
+      },
+      {
+        "label": "\u67d4\u548c\u5706\u89d2 (14px)",
+        "value": "14px"
       }
     ]
   },

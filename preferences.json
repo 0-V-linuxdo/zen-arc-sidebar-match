@@ -160,18 +160,18 @@
     ]
   },
   {
-    "property": "mod.arc-sidebar-match.tabs.radius",
-    "label": "Tab rows: Hover & active pill corner radius (default 8px)",
+    "property": "mod.arc-sidebar-match.tabs.pill_radius",
+    "label": "Tab & folder rows: Hover & active pill corner radius (default 12px)",
     "type": "dropdown",
     "placeholder": "Select tab radius",
-    "defaultValue": "8px",
+    "defaultValue": "12px",
     "options": [
       {
         "label": "Sharp (6px)",
         "value": "6px"
       },
       {
-        "label": "Arc Default (8px)",
+        "label": "Subtle (8px)",
         "value": "8px"
       },
       {
@@ -179,8 +179,12 @@
         "value": "10px"
       },
       {
-        "label": "Rounded (12px)",
+        "label": "Arc Default (12px)",
         "value": "12px"
+      },
+      {
+        "label": "Smooth (14px)",
+        "value": "14px"
       }
     ]
   },

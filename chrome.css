@@ -41,7 +41,7 @@
   --zen-arc-footer-gap: 20px;
   /* Native --border-radius-medium is 14px on the toolbox; Arc tab pills
    * use --tab-border-radius 8px. Hover defect was the 14px capsule. */
-  --zen-arc-tab-radius: 8px;
+  --zen-arc-tab-radius: 12px;
   /* Arc essential tiles: live Tools pair 47 CSS tall (1.0.98 60px overshot). */
   --zen-arc-essential-radius: 12px;
   --zen-arc-essential-height: 47px;
@@ -758,22 +758,7 @@ zen-workspace > arrowscrollbox::part(items-wrapper) {
   min-height: 20px !important;
 }
 
-#zen-create-new-button {
-  opacity: 0.95 !important;
-  filter: none !important;
-  color: var(--zen-arc-fg-muted, rgba(255, 255, 255, 0.88)) !important;
-}
-#zen-create-new-button image,
-#zen-create-new-button .toolbarbutton-icon {
-  width: 28px !important;
-  height: 28px !important;
-  min-width: 28px !important;
-  min-height: 28px !important;
-  opacity: 1 !important;
-  transform: scale(2.68);
-  transform-origin: center;
-  filter: contrast(1.28) brightness(1.04);
-}
+/* 1.0.147: legacy #zen-create-new-button scale(2.68) hack removed; clean square button + zero-padded 19px SVG rules below. */
 
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
   #zen-sidebar-foot-buttons toolbarbutton:hover,
@@ -832,7 +817,7 @@ zen-workspace > arrowscrollbox::part(items-wrapper) {
   outline: none !important;
   border: none !important;
   overflow: hidden !important;
-  border-radius: var(--zen-arc-tab-radius, var(--tab-border-radius, 8px)) !important;
+  border-radius: var(--zen-arc-tab-radius, 12px) !important;
 }
 #navigator-toolbox
   .tabbrowser-tab:not([zen-essential]):not([visuallyselected]):not([selected]):hover
@@ -924,7 +909,7 @@ zen-workspace > arrowscrollbox::part(items-wrapper) {
   background-color: transparent !important;
   box-shadow: none !important;
   outline: none !important;
-  border-radius: var(--zen-arc-tab-radius, var(--tab-border-radius, 8px)) !important;
+  border-radius: var(--zen-arc-tab-radius, 12px) !important;
   --toolbarbutton-background-color-hover: var(--zen-arc-tab-hover) !important;
   --tab-background-color-selected: var(--zen-arc-tab-hover) !important;
   min-height: 34px !important;
@@ -944,7 +929,7 @@ zen-workspace > arrowscrollbox::part(items-wrapper) {
   background-color: color-mix(in srgb, var(--zen-arc-tab-hover) 55%, transparent) !important;
   box-shadow: none !important;
   outline: none !important;
-  border-radius: var(--zen-arc-tab-radius, var(--tab-border-radius, 8px)) !important;
+  border-radius: var(--zen-arc-tab-radius, 12px) !important;
 }
 
 /* Empty gutter between last tab and + New Tab must not paint a hover pill. */
@@ -1019,7 +1004,7 @@ zen-folder > .tab-group-label-container::before {
   background-color: transparent !important;
   box-shadow: none !important;
   outline: none !important;
-  border-radius: var(--zen-arc-tab-radius, var(--tab-border-radius, 8px)) !important;
+  border-radius: var(--zen-arc-tab-radius, 12px) !important;
 }
 zen-folder > .tab-group-label-container > * {
   position: relative !important;
@@ -1409,29 +1394,25 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
 }
 
 
-/* 1.0.109: footer end icons sat about 8 CSS px closer to the sidebar edges
- * than Arc. Middle space icons already match, so do not pad the footer
- * container. Move only the two end buttons inward. */
+/* 1.0.147: with 28x28 square end buttons (widened +8px from 20px, moving
+ * un-translated centers 4px inward automatically), +-4px inward translate
+ * preserves exact Arc centroids (cx = 23.3px left, cx = 247.75px right) and
+ * mirrors cleanly for right-docked sidebars ([zen-right-side="true"]). */
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-right-side="true"])
-  #zen-sidebar-foot-buttons > #zen-expand-sidebar-button {
-  translate: 8px 0 !important;
+  #zen-sidebar-foot-buttons > :is(#zen-library-button, #zen-expand-sidebar-button, #downloads-button) {
+  translate: 4px 0 !important;
 }
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-right-side="true"])
   #zen-sidebar-foot-buttons > #zen-create-new-button {
-  translate: -8px 0 !important;
+  translate: -4px 0 !important;
 }
-
-/* 1.0.110: the left footer button itself did not move with translate.
- * Move its glyph instead. */
-:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-right-side="true"])
-  #zen-sidebar-foot-buttons > #zen-expand-sidebar-button :is(.toolbarbutton-icon, image, svg) {
-  translate: 8px 0 !important;
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-right-side="true"]
+  #zen-sidebar-foot-buttons > :is(#zen-library-button, #zen-expand-sidebar-button, #downloads-button) {
+  translate: -4px 0 !important;
 }
-
-/* 1.0.111: customized footer left button is #zen-library-button, not #zen-expand-sidebar-button. */
-:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-right-side="true"])
-  #zen-sidebar-foot-buttons > #zen-library-button {
-  translate: 8px 0 !important;
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-right-side="true"]
+  #zen-sidebar-foot-buttons > #zen-create-new-button {
+  translate: 4px 0 !important;
 }
 
 
@@ -2162,7 +2143,7 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
 :root {
   --zen-arc-folder-step: 12px;
   --zen-arc-footer-hover-bg: rgba(20, 16, 40, 0.08);
-  --zen-arc-folder-hover-bg: rgba(20, 16, 40, 0.065);
+  --zen-arc-folder-hover-bg: rgba(20, 16, 40, 0.06);
   --zen-arc-split-bg: rgba(255, 255, 255, 0.46);
   --zen-arc-split-bg-hover: rgba(255, 255, 255, 0.66);
   --zen-arc-split-bg-active: rgba(255, 255, 255, 0.84);
@@ -2177,7 +2158,7 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
 @media (-moz-system-dark-theme) {
   :root {
     --zen-arc-footer-hover-bg: rgba(255, 255, 255, 0.14);
-    --zen-arc-folder-hover-bg: rgba(255, 255, 255, 0.10);
+    --zen-arc-folder-hover-bg: rgba(255, 255, 255, 0.075);
     --zen-arc-split-bg: rgba(255, 255, 255, 0.075);
     --zen-arc-split-bg-hover: rgba(255, 255, 255, 0.11);
     --zen-arc-split-bg-active: rgba(255, 255, 255, 0.145);
@@ -2332,7 +2313,7 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
   margin-inline: 2px !important;
   padding: 0 !important;
   gap: 0 !important;
-  border-radius: var(--zen-arc-tab-radius, 8px) !important;
+  border-radius: var(--zen-arc-tab-radius, 12px) !important;
   overflow: clip !important;
   background-color: var(--zen-arc-split-bg) !important;
   box-shadow: inset 0 0 0 1px var(--zen-arc-split-border) !important;
@@ -2589,10 +2570,7 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
     filter: var(--zen-arc-folder-chip-shadow) !important;
   }
 
-  #zen-create-new-button image,
-  #zen-create-new-button .toolbarbutton-icon {
-    filter: contrast(1.12) !important;
-  }
+
 }
 
 /* === 1.0.139: Fix Site Data Popup Circular Icons, Global Branding/Popup Token Leaks & Control Overlays === */
@@ -3031,8 +3009,8 @@ tab-group[split-view-group] .tab-icon-image {
   padding-inline-start: 9px !important;
   padding-inline-end: 9px !important;
   border-radius: 0 !important;
-  border-start-start-radius: var(--zen-arc-tab-radius, 8px) !important;
-  border-end-start-radius: var(--zen-arc-tab-radius, 8px) !important;
+  border-start-start-radius: var(--zen-arc-tab-radius, 12px) !important;
+  border-end-start-radius: var(--zen-arc-tab-radius, 12px) !important;
 }
 
 :root[zen-sidebar-expanded="true"]
@@ -3425,22 +3403,34 @@ tab-group[split-view-group] .tab-icon-image {
   }
 }
 
-/* 10. Tab Rows: Hover & Selected Pill Radius (6px / 8px default / 10px / 12px) */
-@media -moz-pref("mod.arc-sidebar-match.tabs.radius", "6px") {
+/* 10. Tab & Folder Rows: Hover & Active Pill Corner Radius (6px / 8px / 10px / 12px Arc Default / 14px) */
+@media -moz-pref("mod.arc-sidebar-match.tabs.pill_radius", "6px") {
   :root {
     --zen-arc-tab-radius: 6px !important;
   }
 }
 
-@media -moz-pref("mod.arc-sidebar-match.tabs.radius", "10px") {
+@media -moz-pref("mod.arc-sidebar-match.tabs.pill_radius", "8px") {
+  :root {
+    --zen-arc-tab-radius: 8px !important;
+  }
+}
+
+@media -moz-pref("mod.arc-sidebar-match.tabs.pill_radius", "10px") {
   :root {
     --zen-arc-tab-radius: 10px !important;
   }
 }
 
-@media -moz-pref("mod.arc-sidebar-match.tabs.radius", "12px") {
+@media -moz-pref("mod.arc-sidebar-match.tabs.pill_radius", "12px") {
   :root {
     --zen-arc-tab-radius: 12px !important;
+  }
+}
+
+@media -moz-pref("mod.arc-sidebar-match.tabs.pill_radius", "14px") {
+  :root {
+    --zen-arc-tab-radius: 14px !important;
   }
 }
 
@@ -3473,7 +3463,7 @@ tab-group[split-view-group] .tab-icon-image {
     > .tab-group-container
     > .tabbrowser-tab
     .tab-background {
-    border-radius: var(--zen-arc-tab-radius, 8px) !important;
+    border-radius: var(--zen-arc-tab-radius, 12px) !important;
   }
 
   :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
@@ -3515,6 +3505,9 @@ tab-group[split-view-group] .tab-icon-image {
   :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"] #zen-sidebar-foot-buttons > toolbarbutton:last-child {
     margin-inline-end: 0 !important;
   }
+  :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"] #zen-sidebar-foot-buttons > toolbarbutton:not(#zen-workspaces-button) {
+    translate: none !important;
+  }
 }
 
 /* 14. Visual & Icon Contrast Polish (default true) */
@@ -3537,3 +3530,150 @@ tab-group[split-view-group] .tab-icon-image {
     fill: currentColor !important;
   }
 }
+
+/* === 1.0.147: Square 28x28 Footer End Buttons & Crisp 14px '+' Glyph + 12px Arc Row Contour Parity === */
+/* 1. Fix footer '+' (#zen-create-new-button) & left end button (#zen-library-button / #downloads-button):
+ *    - Eliminate 20x32 vertical oblong capsule by locking non-workspace footer buttons to a true
+ *      28x28 square (clamped to --zen-arc-footer-height when 28px compact mode is active) with 8px radius.
+ *    - Reset Firefox .toolbarbutton-1 > .toolbarbutton-icon inner padding (6px border-box was crushing
+ *      20x20 plus.svg down to 8x8 -> 5.8px '+' glyph) without transform:scale() hacks, rendering native
+ *      zen-icons/plus.svg (viewBox 0 0 18 18, arms 2.5..15.5) at crisp 19px -> 13.72px (~14px) arm span
+ *      and preserving ZenUIManager.mjs { rotate: degrees } popup spring animation. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons
+  > toolbarbutton:not(#zen-workspaces-button) {
+  --_zen-arc-foot-btn: min(28px, var(--zen-arc-footer-height, 32px));
+  --toolbarbutton-inner-padding: 0px !important;
+  --toolbarbutton-outer-padding: 0px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  flex: 0 0 var(--_zen-arc-foot-btn) !important;
+  width: var(--_zen-arc-foot-btn) !important;
+  min-width: var(--_zen-arc-foot-btn) !important;
+  max-width: var(--_zen-arc-foot-btn) !important;
+  height: var(--_zen-arc-foot-btn) !important;
+  min-height: var(--_zen-arc-foot-btn) !important;
+  max-height: var(--_zen-arc-foot-btn) !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 0 !important;
+  margin-block: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  transition: background-color 120ms ease !important;
+}
+
+@media not (-moz-system-dark-theme) {
+  :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+    #zen-sidebar-foot-buttons
+    > toolbarbutton:not(#zen-workspaces-button) {
+    color: rgba(20, 16, 40, 0.86) !important;
+  }
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons
+  > toolbarbutton:not(#zen-workspaces-button):focus:not(:hover):not(:active):not([open="true"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons
+  > toolbarbutton:not(#zen-workspaces-button):is(:hover, :active, [open="true"]) {
+  background: color-mix(in srgb, var(--zen-arc-footer-hover-bg) 72%, transparent) !important;
+  background-color: color-mix(in srgb, var(--zen-arc-footer-hover-bg) 72%, transparent) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  outline: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Direct & non-library footer action icons (#zen-create-new-button '+', #zen-expand-sidebar-button, #downloads-button) */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons
+  > toolbarbutton:not(#zen-workspaces-button):not(#zen-library-button)
+  :is(.toolbarbutton-icon, image, svg) {
+  box-sizing: content-box !important;
+  width: 19px !important;
+  height: 19px !important;
+  min-width: 19px !important;
+  min-height: 19px !important;
+  max-width: 19px !important;
+  max-height: 19px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  transform: none !important;
+  transform-origin: center center !important;
+  filter: none !important;
+  -moz-context-properties: fill, fill-opacity, stroke !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  opacity: 0.58 !important;
+  transition: opacity 120ms ease !important;
+}
+
+/* #zen-library-button sprite & icon centering inside 28x28 square without disturbing flying download badge stack */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons
+  > #zen-library-button
+  > .toolbarbutton-icon {
+  box-sizing: content-box !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons
+  > #zen-library-button
+  :is(.toolbarbutton-icon, .zen-library-sprite) {
+  opacity: 0.58 !important;
+  filter: none !important;
+  transition: opacity 120ms ease !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #zen-sidebar-foot-buttons
+  > toolbarbutton:not(#zen-workspaces-button):is(:hover, :active, [open="true"])
+  :is(.toolbarbutton-icon, image, svg, .zen-library-sprite) {
+  opacity: 0.95 !important;
+  filter: none !important;
+}
+
+/* 2. Propagate 12px Arc row contour radius across --tab-border-radius, folder label containers,
+ *    and dragover highlight so no native 4px/8px Nova sharp corners or outlines leak on hover. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"] #navigator-toolbox {
+  --tab-border-radius: var(--zen-arc-tab-radius, 12px) !important;
+}
+
+:root[zen-sidebar-expanded="true"] #navigator-toolbox zen-folder > .tab-group-label-container,
+:root[zen-sidebar-expanded="true"] #navigator-toolbox zen-folder > .tab-group-label-container > .tab-group-label {
+  border-radius: var(--zen-arc-tab-radius, 12px) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+#navigator-toolbox #zen-dragover-background {
+  border-radius: var(--zen-arc-tab-radius, 12px) !important;
+}
+

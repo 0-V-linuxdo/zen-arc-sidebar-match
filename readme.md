@@ -1,4 +1,4 @@
-# Arc Sidebar Match (`v1.0.146`)
+# Arc Sidebar Match (`v1.0.147`)
 
 Pixel-aligned Arc Browser (`1.169.0+`) sidebar experience for **Zen Browser (`1.27b+`)** in expanded single-toolbar layout (`272px`).
 
