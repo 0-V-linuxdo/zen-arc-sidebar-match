@@ -3677,3 +3677,440 @@ tab-group[split-view-group] .tab-icon-image {
   border-radius: var(--zen-arc-tab-radius, 12px) !important;
 }
 
+/* === 1.0.148: Live Site Domain in Sidebar Pill + Zero-Contour Idle Split-View & Chrome State Audit === */
+/* 1. Sidebar URL bar 4-state machine (matching Arc 1.169.0+ / 1.178.2):
+ *    - Move resting 36x12 pill surface fill onto #urlbar-container so the pill background
+ *      stays rock-solid whether showing an empty-tab placeholder or a live site domain.
+ *    - Keep #urlbar-container::before (14x14 magnifier) + ::after ("Search or Enter URL...")
+ *      visible ONLY when:
+ *        (a) #urlbar is floating/expanded in the center command bar (Cmd+T / Cmd+L), OR
+ *        (b) #urlbar is in the sidebar and #urlbar-input is empty (:placeholder-shown).
+ *    - Whenever #urlbar is in the sidebar and holds a live domain or internal about: page
+ *      (#urlbar-input:not(:placeholder-shown)), hide ::before and ::after cleanly and reveal
+ *      Zen's trimmed domain (#urlbar-input, e.g. support.mozilla.org) at 13px left inset,
+ *      uniform Arc muted contrast, zero idle caret/selection box, and dynamic 1..5 icon
+ *      right-edge hover gradient fade. */
+:root {
+  --zen-arc-domain-fg: rgba(20, 16, 40, 0.62);
+  --zen-arc-domain-fg-hover: rgba(20, 16, 40, 0.84);
+  --zen-arc-split-divider-idle: rgba(20, 16, 40, 0.14);
+}
+@media (-moz-system-dark-theme) {
+  :root {
+    --zen-arc-domain-fg: rgba(255, 255, 255, 0.64);
+    --zen-arc-domain-fg-hover: rgba(255, 255, 255, 0.86);
+    --zen-arc-split-divider-idle: rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* Pill surface lives on #urlbar-container in expanded single-toolbar mode */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container {
+  background: var(--zen-arc-tile, rgba(35, 34, 51, 0.88)) !important;
+  background-color: var(--zen-arc-tile, rgba(35, 34, 51, 0.88)) !important;
+  border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
+}
+
+/* Clear ::after's redundant opaque fill when in sidebar so #urlbar-container owns the fill cleanly */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container:not(:has(#urlbar:is([breakout-extend], [zen-floating-urlbar])))::after {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Hide clone magnifier (::before) & "Search or Enter URL..." (::after) whenever a non-empty
+ * domain/URL is active in the sidebar (both https:// sites and internal about:* pages). */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:has(
+    #urlbar:not([breakout-extend]):not([zen-floating-urlbar]) #urlbar-input:not(:placeholder-shown)
+  )::before,
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:has(
+    #urlbar:not([breakout-extend]):not([zen-floating-urlbar]) #urlbar-input:not(:placeholder-shown)
+  )::after {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  content: none !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+
+/* Respect cmdbar.keep_sidebar_pill = false by also clearing #urlbar-container fill while floating */
+@media -moz-pref("mod.arc-sidebar-match.cmdbar.keep_sidebar_pill", false) {
+  :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    #urlbar-container:has(#urlbar[open][zen-floating-urlbar]) {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+}
+
+/* Collapse leading idle URL bar chrome boxes to 0 width (without display:none on #identity-box or
+ * #notification-popup-box so site permission popups keep their anchor & active WebRTC sharing shows). */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  :is(
+    #identity-icon-box,
+    #identity-permission-box:not([open]):not(:has([showing])),
+    #tracking-protection-icon-container,
+    #trust-icon-container,
+    .searchmode-switcher,
+    #urlbar-scheme
+  ),
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  #notification-popup-box:not([open]):not(:has([showing])):not(:has(#webrtc-sharing-icon[sharing])) {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  overflow: hidden !important;
+  flex: 0 0 0px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Active permission / WebRTC camera-mic indicator inside sidebar pill when genuinely active */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+  #notification-popup-box:is([open], :has([showing]), :has(#webrtc-sharing-icon[sharing])) {
+  display: flex !important;
+  align-items: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  padding-inline-start: 10px !important;
+  margin: 0 !important;
+  pointer-events: auto !important;
+}
+
+/* Reveal & align live domain (#urlbar-input) inside the 36px sidebar pill (13px left inset matching Arc) */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar]):has(#urlbar-input:not(:placeholder-shown))
+  :is(#urlbar-input-container, .urlbar-input-container) {
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important;
+  padding-block: 0 !important;
+  padding-inline: 13px 12px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar]):has(#urlbar-input:not(:placeholder-shown))
+  .urlbar-input-box {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar]):has(#urlbar-input:not(:placeholder-shown))
+  #urlbar-input {
+  opacity: 1 !important;
+  visibility: visible !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 13px !important;
+  font-weight: var(--zen-font-weight-medium, 500) !important;
+  line-height: var(--zen-arc-idle-search-height, 36px) !important;
+  letter-spacing: normal !important;
+  text-align: start !important;
+  color: var(--zen-arc-domain-fg) !important;
+  -webkit-text-fill-color: var(--zen-arc-domain-fg) !important;
+  caret-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Prevent post-Esc residual selection blue box inside collapsed idle sidebar domain pill */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar]):not([open])
+  #urlbar-input::selection {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--zen-arc-domain-fg) !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container:is(
+    :hover,
+    :has(.unified-extensions-item:is([open], :has([open]))),
+    :has(#zen-site-data-icon-button:is([open], [showing])),
+    :has(#urlbar[has-popup-open="true"])
+  )
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar]):has(#urlbar-input:not(:placeholder-shown))
+  #urlbar-input {
+  color: var(--zen-arc-domain-fg-hover) !important;
+  -webkit-text-fill-color: var(--zen-arc-domain-fg-hover) !important;
+}
+
+/* Dynamic right-edge gradient fade on live domain text when hover-revealing 1..5 right-side icons
+ * Note: .urlbar-input-box spans [13px .. 244px] inside the 256px pill (12px right padding already subtracted),
+ * so subtract 12px from container-relative --zen-arc-pill-mask-start / --zen-arc-pill-mask-end stops! */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:is(
+    :hover,
+    :has(.unified-extensions-item:is([open], :has([open]))),
+    :has(#zen-site-data-icon-button:is([open], [showing])),
+    :has(#urlbar[has-popup-open="true"])
+  ):not(:has(#urlbar:is([breakout-extend], [zen-floating-urlbar], [open], :popover-open)))
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar]):has(#urlbar-input:not(:placeholder-shown))
+  .urlbar-input-box {
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 calc(100% - max(0px, calc(var(--zen-arc-pill-mask-start, 56px) - 12px))),
+    transparent calc(100% - max(0px, calc(var(--zen-arc-pill-mask-end, 40px) - 12px)))
+  ) !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:is(
+    :hover,
+    :has(.unified-extensions-item:is([open], :has([open]))),
+    :has(#zen-site-data-icon-button:is([open], [showing])),
+    :has(#urlbar[has-popup-open="true"])
+  ):not(:has(#urlbar:is([breakout-extend], [zen-floating-urlbar], [open], :popover-open)))
+  #urlbar:not([breakout-extend]):not([zen-floating-urlbar]):has(#urlbar-input:not(:placeholder-shown))
+  #urlbar-input {
+  text-overflow: clip !important;
+}
+
+@media -moz-pref("mod.arc-sidebar-match.search.hover_reveal_tools", false) {
+  :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    #urlbar-container#urlbar-container:hover
+    #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+    .urlbar-input-box {
+    mask-image: none !important;
+  }
+  :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    #urlbar-container#urlbar-container:hover
+    #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+    #urlbar-input {
+    text-overflow: ellipsis !important;
+  }
+}
+
+/* 2. Split-View Rows (tab-group[split-view-group]): Zero Idle Contour & Exact Arc Spacing
+ *    - Idle unselected split-view row is 100% transparent & borderless (no permanent pill fill,
+ *      no 1px wire outline, no .tab-group-container::after ring) -- only favicons, titles, and
+ *      the subtle 1px x 16px center divider, matching Arc 1.169.0+ / 1.178.2 pixel-for-pixel.
+ *    - Hovered unselected pane gets subtle --zen-arc-tab-hover without any wire ring.
+ *    - Selected split-view row gets --zen-arc-tab-selected (Dark) / elevated white card shadow
+ *      (Light) without any 1px wire border; unfocused sibling pane gently dims to 0.74.
+ *    - Align first pane icon & title to the exact 11px tab rail (padding-inline: 11px 8px; gap: 11px)
+ *      and right pane to 9px after the center divider with 11px icon-to-title gap. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group]:not([zen-essential])
+  > .tab-group-container {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group]:not([zen-essential])
+  > .tab-group-container::after {
+  content: none !important;
+  display: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group]:not([zen-essential]):not([hasactivetab]):not(
+    :has(> .tab-group-container > .tabbrowser-tab:is([selected], [visuallyselected]))
+  ):hover
+  > .tab-group-container {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group]:not([zen-essential]):is(
+    [hasactivetab],
+    :has(> .tab-group-container > .tabbrowser-tab:is([selected], [visuallyselected]))
+  )
+  > .tab-group-container {
+  background-color: var(--zen-arc-tab-selected) !important;
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group]:not([zen-essential]):is(
+    [hasactivetab],
+    :has(> .tab-group-container > .tabbrowser-tab:is([selected], [visuallyselected]))
+  ):hover
+  > .tab-group-container {
+  background-color: var(--zen-arc-tab-selected-hover) !important;
+  box-shadow: none !important;
+}
+
+@media not (-moz-system-dark-theme) {
+  :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    tab-group[split-view-group]:not([zen-essential]):is(
+      [hasactivetab],
+      :has(> .tab-group-container > .tabbrowser-tab:is([selected], [visuallyselected]))
+    )
+    > .tab-group-container {
+    background-color: rgba(255, 255, 255, 0.78) !important;
+    box-shadow: var(--zen-arc-light-card-shadow) !important;
+  }
+
+  :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    tab-group[split-view-group]:not([zen-essential]):is(
+      [hasactivetab],
+      :has(> .tab-group-container > .tabbrowser-tab:is([selected], [visuallyselected]))
+    ):hover
+    > .tab-group-container {
+    background-color: rgba(255, 255, 255, 0.88) !important;
+    box-shadow: var(--zen-arc-light-card-shadow) !important;
+  }
+}
+
+@media -moz-pref("mod.arc-sidebar-match.visual.contrast_polish", false) {
+  @media not (-moz-system-dark-theme) {
+    :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+      #navigator-toolbox
+      tab-group[split-view-group]:not([zen-essential]):is(
+        [hasactivetab],
+        :has(> .tab-group-container > .tabbrowser-tab:is([selected], [visuallyselected]))
+      )
+      > .tab-group-container {
+      box-shadow: none !important;
+    }
+  }
+}
+
+/* Differentiate focused vs unfocused split pane cleanly without wire borders */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group]:not([zen-essential]):is(
+    [hasactivetab],
+    :has(> .tab-group-container > .tabbrowser-tab:is([selected], [visuallyselected]))
+  )
+  > .tab-group-container
+  > .tabbrowser-tab:not([selected]):not([visuallyselected]):not(:hover)
+  :is(.tab-icon-image, .tab-label) {
+  opacity: 0.74 !important;
+}
+
+/* Exact Arc split-pane rail alignment (11px icon rail + 11px icon-to-title gap; 9px after center '|') */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group]:not([zen-essential])
+  > .tab-group-container
+  > .tabbrowser-tab:first-child
+  .tab-content {
+  padding-inline: 11px 8px !important;
+  gap: 11px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group]:not([zen-essential])
+  > .tab-group-container
+  > .tabbrowser-tab:not(:first-child)
+  .tab-content {
+  padding-inline: 9px 8px !important;
+  gap: 11px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group]:not([zen-essential])
+  > .tab-group-container
+  > .tabbrowser-tab:not(:last-child)::after {
+  background-color: var(--zen-arc-split-divider-idle) !important;
+}
+
+/* Keep un-merged splitview.unified_pill=false clean without container background/border as well */
+@media -moz-pref("mod.arc-sidebar-match.splitview.unified_pill", false) {
+  :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    tab-group[split-view-group]:not([zen-essential]):is(
+      [hasactivetab],
+      :has(> .tab-group-container > .tabbrowser-tab:is([selected], [visuallyselected]))
+    )
+    > .tab-group-container,
+  :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    tab-group[split-view-group]:not([zen-essential]):is(
+      [hasactivetab],
+      :has(> .tab-group-container > .tabbrowser-tab:is([selected], [visuallyselected]))
+    ):hover
+    > .tab-group-container {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
+
+/* 3. Similar Permanent-Contour & State-Masking Guards Across Sidebar Chrome:
+ *    - Prevent #tabs-newtab-button[in-urlbar] / [checked] from permanently lighting up a row pill
+ *      when Cmd+T or an empty tab is active (zen vertical-tabs.css:1183 + legacy [in-urlbar] rule).
+ *    - Keep 24x24 Glance mini-tabs (.tabbrowser-tab[zen-glance-tab]) at 6px rounded-square badge
+ *      radius (never 12px -> 50% circle, and never full-row Light Mode card shadow).
+ *    - Remove redundant Dark-Mode 1px outline on selected Essential tiles in Light Mode where
+ *      --zen-arc-light-card-shadow already provides crisp Arc card elevation. */
+#tabs-newtab-button:is([in-urlbar], [in-urlbar="true"], [checked]):not(:hover):not(:active):not([open="true"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+#navigator-toolbox .tabbrowser-tab[zen-glance-tab] .tab-background {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+
+@media not (-moz-system-dark-theme) {
+  .tabbrowser-tab[zen-essential]:is([visuallyselected], [selected]) .tab-background,
+  .tabbrowser-tab[zen-essential]:is([visuallyselected], [selected]):hover .tab-background {
+    outline: none !important;
+  }
+}
+
