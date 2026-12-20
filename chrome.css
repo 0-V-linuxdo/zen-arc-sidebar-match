@@ -4114,3 +4114,494 @@ tab-group[split-view-group] .tab-icon-image {
   }
 }
 
+/* === 1.0.149: Arc Unified Whole-Row Split-View Hover, Single Trailing 'x' & Sidebar Whole-Item Hover Parity === */
+/* 1. Unify row hover luminance across normal/pinned tabs, folders, and split-view rows */
+:root {
+  --zen-arc-tab-hover: rgba(20, 16, 40, 0.06);
+  --zen-arc-folder-hover-bg: rgba(20, 16, 40, 0.06);
+}
+@media (-moz-system-dark-theme) {
+  :root {
+    --zen-arc-tab-hover: rgba(255, 255, 255, 0.075);
+    --zen-arc-folder-hover-bg: rgba(255, 255, 255, 0.075);
+  }
+}
+
+/* 2. Split-View Row (tab-group[split-view-group]:not([zen-essential])):
+ *    Treat the entire split-view row as ONE unified whole (Arc 1.169.0+ / 1.178.2):
+ *    - Hovering anywhere on an unselected split-view row lights up the ENTIRE
+ *      .tab-group-container as one single 36px x 12px-radius pill (--zen-arc-tab-hover).
+ *    - Child .tabbrowser-tab .tab-background stays 100% transparent across idle, :hover,
+ *      :active, [selected], [visuallyselected], and [multiselected] (no half-pane hover box).
+ *    - Lock child .tabbrowser-tab:active scale/rotate to 1 / none and keep both panes'
+ *      icons & titles at uniform 1.0 opacity when hovered or active (no half-by-half flicker).
+ *    - Cancel legacy padding-inline-end: 24px hover jump and show ONLY ONE trailing 'x'
+ *      action button at the right edge of the unified row (9px from pill right edge,
+ *      center at 18px matching Arc's measured 17.75px) with smooth title gradient fade
+ *      and 0.00px shift to left pane, center '|' divider, or right pane. */
+@media not (-moz-pref("mod.arc-sidebar-match.splitview.unified_pill", false)) {
+  :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    tab-group[split-view-group]:not([zen-essential]):not([hasactivetab]):not(
+      :has(> .tab-group-container > .tabbrowser-tab:is([selected], [visuallyselected]))
+    ):hover
+    > .tab-group-container {
+    background: var(--zen-arc-tab-hover) !important;
+    background-color: var(--zen-arc-tab-hover) !important;
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+  }
+
+  :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    #tabbrowser-tabs
+    tab-group[split-view-group]:not([zen-essential])
+    > .tab-group-container
+    > .tabbrowser-tab:is(:hover, :active, [selected], [visuallyselected], [multiselected="true"], [multiselected])
+    .tab-background {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    border: none !important;
+  }
+
+  :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    #tabbrowser-tabs
+    tab-group[split-view-group]:not([zen-essential])
+    > .tab-group-container
+    > .tabbrowser-tab:active {
+    scale: 1 !important;
+    rotate: none !important;
+  }
+
+  /* Uniform whole-row icon & title legibility across both panes on hover or active */
+  :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    #tabbrowser-tabs
+    tab-group[split-view-group]:not([zen-essential]):is(
+      :hover,
+      [hasactivetab],
+      :has(> .tab-group-container > .tabbrowser-tab:is([selected], [visuallyselected]))
+    )
+    > .tab-group-container
+    > .tabbrowser-tab
+    :is(.tab-icon-image, .tab-label),
+  :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    #tabbrowser-tabs
+    tab-group[split-view-group]:not([zen-essential]):is(
+      [hasactivetab],
+      :has(> .tab-group-container > .tabbrowser-tab:is([selected], [visuallyselected]))
+    )
+    > .tab-group-container
+    > .tabbrowser-tab:not([selected]):not([visuallyselected]):not(:hover)
+    :is(.tab-icon-image, .tab-label) {
+    opacity: 1 !important;
+  }
+}
+
+/* Cancel legacy 24px hover padding jump on split-view panes -> strict 0.00px rail drift */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group]:not([zen-essential])
+  > .tab-group-container
+  > .tabbrowser-tab:first-child:is(:hover, :not(:hover))
+  .tab-content {
+  padding-inline: 11px 8px !important;
+  gap: 11px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group]:not([zen-essential])
+  > .tab-group-container
+  > .tabbrowser-tab:not(:first-child):is(:hover, :not(:hover))
+  .tab-content {
+  padding-inline: 9px 8px !important;
+  gap: 11px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group]:not([zen-essential]):hover
+  > .tab-group-container {
+  padding: 0 !important;
+  padding-inline-end: 0 !important;
+}
+
+/* Never show mid-row close/reset buttons on non-last split panes (before '|') */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group]:not([zen-essential])
+  > .tab-group-container
+  > .tabbrowser-tab:not(:last-child)
+  :is(.tab-close-button, .tab-reset-button) {
+  display: none !important;
+  visibility: collapse !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Loaded pinned / folder split-view ([has-active]): use Zen's group-level unload button
+ * styled with Arc's crisp 'x' (close.svg) at 9px from right pill edge, hiding per-tab buttons */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group][has-active]:not([zen-essential])
+  > .tab-group-container
+  > .tabbrowser-tab
+  :is(.tab-close-button, .tab-reset-button) {
+  display: none !important;
+  visibility: collapse !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group]:not([zen-essential])
+  > .tab-group-label-container {
+  z-index: 4 !important;
+  pointer-events: none !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group]:not([zen-essential])
+  > .tab-group-label-container
+  > .tab-reset-button {
+  list-style-image: url("chrome://browser/skin/zen-icons/close.svg") !important;
+  -moz-context-properties: fill, fill-opacity !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  color: var(--zen-arc-fg) !important;
+  position: absolute !important;
+  inset-inline-end: 11px !important;
+  top: 50% !important;
+  translate: 0 -50% !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
+  padding: 3px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border: none !important;
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 120ms ease !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group][has-active]:not([zen-essential]):hover
+  > .tab-group-label-container
+  > .tab-reset-button {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 0.62 !important;
+  pointer-events: auto !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group][has-active]:not([zen-essential]):hover
+  > .tab-group-label-container
+  > .tab-reset-button:hover {
+  opacity: 1 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Unpinned or pinned-pending split-view (:not([has-active])): reveal single trailing 'x'
+ * on :last-child whenever ANY part of the unified split-view row is hovered */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group]:not([zen-essential]):not([has-active])
+  > .tab-group-container
+  > .tabbrowser-tab:last-child
+  .tab-close-button {
+  position: absolute !important;
+  inset-inline-end: 9px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  margin: 0 !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  padding: 3px !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  visibility: collapse !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
+  transition: opacity 120ms ease !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group]:not([zen-essential]):not([has-active]):hover
+  > .tab-group-container
+  > .tabbrowser-tab:last-child:not([pinned]:not([pending]))
+  .tab-close-button {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 0.62 !important;
+  pointer-events: auto !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group]:not([zen-essential]):not([has-active]):hover
+  > .tab-group-container
+  > .tabbrowser-tab:last-child:not([pinned]:not([pending]))
+  .tab-close-button:hover {
+  opacity: 1 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Smooth right-edge title fade under the single trailing 'x' on whole-row hover (0.00px shift) */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group]:not([zen-essential]):is(
+    [has-active],
+    :has(> .tab-group-container > .tabbrowser-tab:last-child:not([pinned]:not([pending])))
+  ):hover
+  > .tab-group-container
+  > .tabbrowser-tab:last-child
+  .tab-label-container {
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 calc(100% - 30px),
+    transparent calc(100% - 18px)
+  ) !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group]:not([zen-essential]):is(
+    [has-active],
+    :has(> .tab-group-container > .tabbrowser-tab:last-child:not([pinned]:not([pending])))
+  ):hover
+  > .tab-group-container
+  > .tabbrowser-tab:last-child
+  .tab-label {
+  text-overflow: clip !important;
+}
+
+/* 3. Split-View [zen-pinned-changed="true"] left rail alignment with 11px / 9px pane padding */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group]:not([zen-essential])
+  > .tab-group-container
+  > .tabbrowser-tab:first-child[zen-pinned-changed="true"]
+  > .tab-stack
+  > .tab-content
+  > .tab-icon-stack {
+  inset-inline-start: 11px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group]:not([zen-essential])
+  > .tab-group-container
+  > .tabbrowser-tab:first-child[zen-pinned-changed="true"]
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button {
+  margin-inline-start: -11px !important;
+  padding-inline-start: 11px !important;
+  padding-inline-end: 7px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group]:not([zen-essential])
+  > .tab-group-container
+  > .tabbrowser-tab:not(:first-child)[zen-pinned-changed="true"]
+  > .tab-stack
+  > .tab-content
+  > .tab-icon-stack {
+  inset-inline-start: 9px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  tab-group[split-view-group]:not([zen-essential])
+  > .tab-group-container
+  > .tabbrowser-tab:not(:first-child)[zen-pinned-changed="true"]
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button {
+  margin-inline-start: -9px !important;
+  padding-inline-start: 9px !important;
+  padding-inline-end: 7px !important;
+}
+
+/* 4. Similar Whole-Row Hover Parity Across Normal/Pinned Tabs & Folders:
+ *    - Strip nested background boxes on .tab-close-button, .tab-reset-button,
+ *      .tab-reset-pin-button (which painted a sharp 0px-right-corner half-cap box across
+ *      the left of the 12px pill), and .tab-audio-button so every row stays ONE seamless pill;
+ *      express sub-button hover cleanly via glyph opacity (0.60 -> 1.0).
+ *    - Take zen-folder[has-active] > .tab-group-label-container > .tab-reset-button out of
+ *      flex flow (absolute at inset-inline-end: 11px with Arc 'x' close.svg + label gradient
+ *      fade) so folder hover never reflows label width.
+ *    - Keep collapsed selected zen-folder[selected][collapsed] elevated on hover instead of
+ *      dropping down to unselected hover luminance. */
+:root[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  :is(.tab-close-button, .tab-reset-button, .tab-reset-pin-button, .tab-audio-button),
+:root[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  :is(.tab-close-button, .tab-reset-button, .tab-reset-pin-button, .tab-audio-button):is(:hover, :active, :hover:active) {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+:root[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab])
+  > .tab-stack
+  > .tab-content
+  > :is(.tab-close-button, .tab-reset-button, .tab-reset-pin-button) {
+  opacity: 0.62 !important;
+  transition: opacity 120ms ease !important;
+}
+
+:root[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab])
+  > .tab-stack
+  > .tab-content
+  > :is(.tab-close-button, .tab-reset-button, .tab-reset-pin-button):hover {
+  opacity: 1 !important;
+}
+
+:root[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container
+  > .tab-reset-button:not([live-folder-action]) {
+  list-style-image: url("chrome://browser/skin/zen-icons/close.svg") !important;
+  -moz-context-properties: fill, fill-opacity !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  position: absolute !important;
+  inset-inline-end: 11px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  padding: 3px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  opacity: 0.62 !important;
+  z-index: 2 !important;
+  transition: opacity 120ms ease !important;
+}
+
+:root[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container
+  > .tab-reset-button:not([live-folder-action]):hover {
+  opacity: 1 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+:root[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder[has-active]
+  > .tab-group-label-container:hover
+  > .tab-group-label {
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 calc(100% - 34px),
+    transparent calc(100% - 22px)
+  ) !important;
+}
+
+:root[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder[selected][collapsed]
+  > .tab-group-label-container::before {
+  background-color: var(--zen-arc-tab-selected) !important;
+}
+
+:root[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder[selected][collapsed]
+  > .tab-group-label-container:hover::before {
+  background-color: var(--zen-arc-tab-selected-hover) !important;
+}
+
+@media not (-moz-system-dark-theme) {
+  :root[zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    zen-folder[selected][collapsed]
+    > .tab-group-label-container::before {
+    background-color: rgba(255, 255, 255, 0.78) !important;
+    box-shadow: var(--zen-arc-light-card-shadow) !important;
+  }
+
+  :root[zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    zen-folder[selected][collapsed]
+    > .tab-group-label-container:hover::before {
+    background-color: rgba(255, 255, 255, 0.88) !important;
+    box-shadow: var(--zen-arc-light-card-shadow) !important;
+  }
+
+  #navigator-toolbox tab-group[split-view-group] > .tab-group-label-container > .tab-reset-button {
+    color: rgba(20, 16, 40, 0.72) !important;
+    fill: rgba(20, 16, 40, 0.72) !important;
+  }
+}
+
+/* Essential split-view tile radius & Light Mode borderless parity */
+tab-group[split-view-group][zen-essential="true"] > .tab-group-container {
+  border-radius: var(--zen-arc-essential-radius, 12px) !important;
+}
+
