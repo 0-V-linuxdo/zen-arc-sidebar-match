@@ -4605,3 +4605,117 @@ tab-group[split-view-group][zen-essential="true"] > .tab-group-container {
   border-radius: var(--zen-arc-essential-radius, 12px) !important;
 }
 
+/* === 1.0.150: Zen 1.27.1b Top Favorites 4x3 Grid Lock & Focused Outer Shell Vibrancy Restoration === */
+/* 1. Top Favorites / Essentials 4x3 Grid Lock (Zen 1.27.1b vertical-tabs.css:1252-1261 regression fix):
+ *    Zen 1.27.1b introduced max(23.7%, var(--min-essentials-width-wrap)) plus [data-hack-type="1"|"2"|"3"]
+ *    (30% / 23% / 25%) calibrated for native 4px gap. Inside the 272px sidebar (256px content box) with
+ *    Arc's 8px column-gap (3 x 8px = 24px), 4 x (23.7% x 256px) + 24px = 266.69px > 256px, wrapping 12
+ *    Favorites from 4x3 (58x47px) into 3x4 (80x47px) and 4 Favorites into 2x2.
+ *    Keep 1..3 tiles stretching evenly (100% / 50% / 33.3%) and lock 4+ tiles strictly to 4 columns. */
+#zen-essentials-container,
+.zen-essentials-container,
+hbox.zen-essentials-container,
+.zen-essentials-container[data-hack-type],
+.zen-essentials-container[data-hack-type="1"],
+.zen-essentials-container[data-hack-type="2"],
+.zen-essentials-container[data-hack-type="3"] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  padding: 4px 0 8px !important;
+  gap: 8px !important;
+  column-gap: 8px !important;
+  row-gap: 8px !important;
+  --min-essentials-width-wrap: 46px !important;
+  grid-template-columns: repeat(auto-fit, minmax(max(21.5%, 46px), 1fr)) !important;
+}
+
+#zen-essentials-container:has(> .tabbrowser-tab[zen-essential]:nth-of-type(4)),
+.zen-essentials-container:has(> .tabbrowser-tab[zen-essential]:nth-of-type(4)),
+.zen-essentials-container[data-hack-type]:has(> .tabbrowser-tab[zen-essential]:nth-of-type(4)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+/* 2. Focused Outer Shell Vibrancy & Unfocused Solid Tint Parity (Zen 1.27.1b ZenGradientGenerator.mjs fix):
+ *    Zen 1.27.1b moved style.setProperty("--zen-main-browser-background*", gradient) and
+ *    "--zen-background-opacity: 1" from :root directly onto #zen-browser-background and
+ *    #zen-toolbar-background, shadowing :root custom properties and painting an opaque dark
+ *    space gradient on ::after behind #navigator-toolbox and #zen-appcontent-wrapper.
+ *    Also avoid invalid WebKit :window-inactive in plain comma lists so Gecko never drops rules. */
+:root:not(:-moz-window-inactive),
+#main-window[windowtype="navigator:browser"]:not([popup-window]):not(:-moz-window-inactive),
+:root:not(:-moz-window-inactive) #zen-main-app-wrapper,
+:root:not(:-moz-window-inactive) #browser,
+:root:not(:-moz-window-inactive) #zen-browser-background,
+:root:not(:-moz-window-inactive) #zen-toolbar-background,
+:root:not(:-moz-window-inactive) .zen-browser-generic-background,
+:root:not(:-moz-window-inactive) .zen-toolbar-background {
+  --zen-main-browser-background: transparent !important;
+  --zen-main-browser-background-toolbar: transparent !important;
+  --zen-main-browser-background-old: transparent !important;
+  --zen-main-browser-background-toolbar-old: transparent !important;
+  --zen-themed-toolbar-bg-transparent: transparent !important;
+  --zen-compact-mode-toolbar-acrylic-background: transparent !important;
+  --zen-background-opacity: 0 !important;
+}
+
+#main-window[windowtype="navigator:browser"]:not([popup-window]):not(:-moz-window-inactive),
+:root:not(:-moz-window-inactive) #zen-main-app-wrapper,
+:root:not(:-moz-window-inactive) #browser,
+:root:not(:-moz-window-inactive) #zen-browser-background,
+:root:not(:-moz-window-inactive) #zen-toolbar-background,
+:root:not(:-moz-window-inactive) .zen-browser-generic-background,
+:root:not(:-moz-window-inactive) .zen-toolbar-background {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+
+:root:not(:-moz-window-inactive) #zen-browser-background::before,
+:root:not(:-moz-window-inactive) #zen-browser-background::after,
+:root:not(:-moz-window-inactive) .zen-browser-generic-background::before,
+:root:not(:-moz-window-inactive) .zen-browser-generic-background::after,
+:root:not(:-moz-window-inactive) #zen-toolbar-background::before,
+:root:not(:-moz-window-inactive) #zen-toolbar-background::after,
+:root:not(:-moz-window-inactive) .zen-toolbar-background::before,
+:root:not(:-moz-window-inactive) .zen-toolbar-background::after {
+  opacity: 0 !important;
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+
+:root:not(:-moz-window-inactive) #navigator-toolbox,
+:root:not(:-moz-window-inactive) #zen-appcontent-wrapper {
+  background: var(--zen-navigator-toolbox-background) !important;
+  background-color: var(--zen-navigator-toolbox-background) !important;
+}
+
+/* Valid Gecko-only :-moz-window-inactive solid Arc inactive shell (no invalid :window-inactive comma drop) */
+:root:-moz-window-inactive {
+  --zen-navigator-toolbox-background: var(--zen-arc-sidebar-inactive) !important;
+  --zen-themed-toolbar-bg-transparent: var(--zen-arc-sidebar-inactive) !important;
+  --zen-themed-toolbar-bg: var(--zen-arc-sidebar-inactive) !important;
+  --zen-compact-mode-toolbar-acrylic-background: var(--zen-arc-sidebar-inactive) !important;
+  --zen-main-browser-background: var(--zen-arc-sidebar-inactive) !important;
+  --zen-main-browser-background-toolbar: var(--zen-arc-sidebar-inactive) !important;
+  --zen-arc-canvas-start: var(--zen-arc-canvas-inactive) !important;
+  --zen-arc-canvas-mid: var(--zen-arc-canvas-inactive) !important;
+  --zen-arc-canvas-end: var(--zen-arc-canvas-inactive) !important;
+  --zen-arc-canvas-gradient: none !important;
+}
+
+#main-window[windowtype="navigator:browser"]:not([popup-window]):-moz-window-inactive,
+:root:-moz-window-inactive #zen-main-app-wrapper,
+:root:-moz-window-inactive #zen-browser-background,
+:root:-moz-window-inactive #zen-toolbar-background,
+:root:-moz-window-inactive #navigator-toolbox,
+:root:-moz-window-inactive #zen-appcontent-wrapper {
+  background: var(--zen-arc-sidebar-inactive) !important;
+  background-color: var(--zen-arc-sidebar-inactive) !important;
+  background-image: none !important;
+  opacity: 1 !important;
+}
+
