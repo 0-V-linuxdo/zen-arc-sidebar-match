@@ -444,14 +444,7 @@ findbar,
   --zen-arc-essential-radius: 12px;
   --zen-arc-essential-height: 47px;
 }
-@media (-moz-system-dark-theme) {
-  :root {
-    --zen-arc-tab-hover: rgba(255, 255, 255, 0.07);
-    --zen-arc-tab-selected: rgba(255, 255, 255, 0.11);
-    --zen-arc-tab-selected-hover: rgba(255, 255, 255, 0.15);
-    --zen-arc-essential-ring: rgba(255, 255, 255, 0.22);
-  }
-}
+
 
 /* Leftover sidebar slot only. Do NOT zero #urlbar / .urlbar-input-container
  * in breakout -- that stripped the command-bar field (and any glass painted
@@ -7144,4 +7137,374 @@ tab-group[split-view-group][zen-essential="true"]:has(
       box-shadow: none !important;
     }
   }
+}
+
+/* === v1.0.158: Second-Order Interactive States, BrandBlue Controls & Popover Detail Parity === */
+/* Lands all 11 Tier-A second-order items grounded in Arc 1.178.2 Assets.car RGBA tokens & toolkit omni.ja
+ * (preserving macOS AppKit native translucent popover shells, existing 0.11 Dark active tab fill, and
+ * native container indicators untouched):
+ * - A1: Global interactive primary buttons, moz-toggle switches, checkboxes (#3139FB BrandBlue ->
+ *       #2C33E2 hover -> #2A30D5 active + #FFFFFF white text) & #458AFF FocusRing (decoupled from
+ *       ambient #6B5BAA Fun window glass token, fixing Dark Mode #101010 inverted button text).
+ * - A2: Secondary multi-selected tabs & Favorites ([multiselected="true"]:not([selected])) mapped to
+ *       Arc TabCellBackgroundMutiselected (rgba(0,0,0,0.10) Light / rgba(250,251,255,0.10) Dark, flat).
+ * - A3: Inline tab & folder rename (#tab-label-input) crisp #458AFF FocusRing & icon-safe folder offset.
+ * - A4: Loading tab spinner (.tab-throbber) 18px Favorites sizing parity & LoadingPageBorder tint
+ *       (#0C50FF Light / #2AB6F6 Dark).
+ * - A5: Sidebar resize splitter (#zen-sidebar-splitter) 0.15 alpha SidebarSeparator hover/drag line.
+ * - A6: Unselected tab press luminance shift (TabCellBackgroundPressed 0.065 alpha) + Section 1 :root dedup.
+ * - A7: In-window modal dialog sheets (.dialogBox) 12px radius, ModalBackground (#FFFFFF / #120F2E) &
+ *       FloatingScrimBorder (0.10 / 0.20 alpha).
+ * - A8: Page floating infobars (notification-message) & zen-sidebar-notification aligned to
+ *       CommandBarBannerBackground (#FDFDFE / #161616) & crisp secondary buttons.
+ * - A9: Tab hover preview card (#tab-preview-panel) PopoverTitle/PopoverMessage hierarchy & thumbnail hairline.
+ * - A10: Unified Site Control Center (#zen-unified-site-data-panel) BrandBlue #3139FB active circles &
+ *        PopoverIconBackground inactive circles with mode-accurate icon contrast.
+ * - A11: Downloads progress track/fill (#CED7E7 / #717782 + #3139FB), footer download progress ring,
+ *        Bookmark Edit (#editBookmarkPanel) & Space Creation (zen-workspace-creation) #3139FB primary CTAs. */
+
+/* --- A1: Global Chrome Interactive Primary Buttons, Toggles, Checkboxes & FocusRing --- */
+:root,
+#mainPopupSet,
+moz-toggle {
+  --in-content-primary-button-background: #3139FB !important;
+  --in-content-primary-button-background-hover: #2C33E2 !important;
+  --in-content-primary-button-background-active: #2A30D5 !important;
+  --in-content-primary-button-text-color: #FFFFFF !important;
+  --in-content-primary-button-border-color: light-dark(
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.18)
+  ) !important;
+  --button-background-color-primary: #3139FB !important;
+  --button-background-color-primary-hover: #2C33E2 !important;
+  --button-background-color-primary-active: #2A30D5 !important;
+  --button-primary-bgcolor: #3139FB !important;
+  --button-primary-hover-bgcolor: #2C33E2 !important;
+  --button-primary-active-bgcolor: #2A30D5 !important;
+  --button-primary-color: #FFFFFF !important;
+  --button-text-color-primary: #FFFFFF !important;
+  --zen-accent-button-background: #3139FB !important;
+  --toggle-background-color-pressed: #3139FB !important;
+  --toggle-background-color-pressed-hover: #2C33E2 !important;
+  --toggle-background-color-pressed-active: #2A30D5 !important;
+  --toggle-border-color-pressed: transparent !important;
+  --color-accent-primary: #3139FB !important;
+  --color-accent-primary-hover: #2C33E2 !important;
+  --color-accent-primary-active: #2A30D5 !important;
+  --checkbox-checked-bgcolor: #3139FB !important;
+  --checkbox-checked-hover-bgcolor: #2C33E2 !important;
+  --checkbox-checked-active-bgcolor: #2A30D5 !important;
+  --checkbox-checked-color: #FFFFFF !important;
+  --checkbox-checked-border-color: transparent !important;
+  --focus-outline-color: #458AFF !important;
+  accent-color: #3139FB;
+}
+
+checkbox[checked="true"] > .checkbox-check,
+.checkbox-check[checked] {
+  background-color: #3139FB !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+
+/* --- A2: Secondary Multi-Selected Tabs & Favorites (TabCellBackgroundMutiselected) --- */
+#navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not(tab-group[split-view-group] *)[multiselected="true"]:not([selected]):not([visuallyselected])
+  .tab-background {
+  background: light-dark(rgba(0, 0, 0, 0.10), rgba(250, 251, 255, 0.10)) !important;
+  background-color: light-dark(rgba(0, 0, 0, 0.10), rgba(250, 251, 255, 0.10)) !important;
+  box-shadow: none !important;
+}
+
+#navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not(tab-group[split-view-group] *)[multiselected="true"]:not([selected]):not([visuallyselected]):hover
+  .tab-background {
+  background: light-dark(rgba(0, 0, 0, 0.14), rgba(250, 251, 255, 0.14)) !important;
+  background-color: light-dark(rgba(0, 0, 0, 0.14), rgba(250, 251, 255, 0.14)) !important;
+  box-shadow: none !important;
+}
+
+#zen-essentials
+  .tabbrowser-tab[zen-essential][multiselected="true"]:not([selected]):not([visuallyselected])
+  > .tab-stack
+  > .tab-background {
+  background: light-dark(
+    color-mix(in srgb, #000000 10%, var(--zen-arc-tile)),
+    color-mix(in srgb, #fafbff 12%, var(--zen-arc-tile))
+  ) !important;
+  box-shadow: inset 0 0 0 1px light-dark(rgba(0, 0, 0, 0.18), rgba(250, 251, 255, 0.22)) !important;
+}
+
+/* --- A3: Inline Tab & Folder Rename Input (#tab-label-input) FocusRing & Icon-Safe Offset --- */
+#navigator-toolbox .tabbrowser-tab #tab-label-input {
+  box-sizing: border-box !important;
+  height: 22px !important;
+  padding-inline: 4px !important;
+  padding-block: 0 !important;
+  margin-inline-start: -4px !important;
+  background: light-dark(rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.10)) !important;
+  border: 1px solid #458AFF !important;
+  border-radius: 5px !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(69, 138, 255, 0.24) !important;
+}
+
+#navigator-toolbox zen-folder > .tab-group-label-container > #tab-label-input {
+  box-sizing: border-box !important;
+  height: 22px !important;
+  margin-inline-start: var(--zen-space-28, 28px) !important;
+  padding-inline: 4px !important;
+  padding-block: 0 !important;
+  width: calc(100% - var(--zen-space-32, 32px)) !important;
+  background: light-dark(rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.10)) !important;
+  border: 1px solid #458AFF !important;
+  border-radius: 5px !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(69, 138, 255, 0.24) !important;
+}
+
+/* --- A4: Tab Loading Spinner (.tab-throbber) 18px Favorites Match & Arc LoadingPageBorder Tint --- */
+:root[zen-sidebar-expanded="true"]
+  #zen-essentials
+  .tabbrowser-tab[zen-essential]
+  .tab-throbber {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+}
+
+@media -moz-pref("mod.arc-sidebar-match.essentials.arc_active_elevation", false) {
+  :root[zen-sidebar-expanded="true"]
+    #zen-essentials
+    .tabbrowser-tab[zen-essential]
+    .tab-throbber {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    min-height: 16px !important;
+  }
+}
+
+#navigator-toolbox .tabbrowser-tab[busy] .tab-throbber {
+  --tab-loading-fill: light-dark(#0C50FF, #2AB6F6) !important;
+  fill: light-dark(#0C50FF, #2AB6F6) !important;
+}
+
+/* --- A5: Sidebar Resize Splitter (#zen-sidebar-splitter) 0.15 Alpha SidebarSeparator Cue --- */
+#navigator-toolbox ~ #zen-sidebar-splitter:is(:hover, :active, [state="dragging"]),
+#zen-sidebar-splitter:is(:hover, :active, [state="dragging"]),
+splitter.zen-sidebar-splitter:is(:hover, :active, [state="dragging"]) {
+  background: linear-gradient(
+    to right,
+    transparent calc(50% - 1px),
+    light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15)) calc(50% - 1px),
+    light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15)) calc(50% + 1px),
+    transparent calc(50% + 1px)
+  ) !important;
+}
+
+/* --- A6: Unselected Tab Row Press Luminance Shift (TabCellBackgroundPressed 0.065 Alpha) --- */
+#navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not([visuallyselected]):not([selected]):not([multiselected="true"]):hover:active:not(
+    :has(:is(.tab-close-button, .tab-reset-button, .tab-reset-pin-button, .tab-icon-overlay, .tab-audio-button):active)
+  )
+  .tab-background {
+  background: light-dark(
+    rgba(14, 15, 16, 0.065),
+    rgba(250, 251, 255, 0.065)
+  ) !important;
+  background-color: light-dark(
+    rgba(14, 15, 16, 0.065),
+    rgba(250, 251, 255, 0.065)
+  ) !important;
+}
+
+/* --- A7: In-Window Modal Dialog Sheets (.dialogBox) 12px Radius & ModalBackground (#FFFFFF / #120F2E) --- */
+:root {
+  --zen-dialog-background: light-dark(#FFFFFF, #120F2E) !important;
+  --zen-dialog-border-color: light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.20)) !important;
+  --zen-dialog-box-shadow: light-dark(
+    0 18px 48px rgba(18, 15, 46, 0.16),
+    0 20px 56px rgba(0, 0, 0, 0.56)
+  ) !important;
+}
+
+.dialogBox {
+  border-radius: 12px !important;
+  corner-shape: round !important;
+  background-color: var(--zen-dialog-background) !important;
+  border: 1px solid var(--zen-dialog-border-color) !important;
+  box-shadow: var(--zen-dialog-box-shadow) !important;
+}
+
+/* --- A8: Floating Page Infobars & Sidebar Update Banner (CommandBarBannerBackground) --- */
+.notificationbox-stack[notificationside="top"] notification-message {
+  background: light-dark(#FDFDFE, #161616) !important;
+  color: light-dark(#171717, #FFFFFF) !important;
+  border: 1px solid light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.20)) !important;
+  border-radius: 12px !important;
+  box-shadow: light-dark(
+    0 8px 24px rgba(18, 15, 46, 0.12),
+    0 10px 28px rgba(0, 0, 0, 0.45)
+  ) !important;
+}
+
+.notificationbox-stack
+  notification-message
+  .notification-button-container
+  > button:not(.primary):not([default="true"]) {
+  background: light-dark(#FFFFFF, #232323) !important;
+  border: 1px solid light-dark(#DBDBDB, #6F6F6F) !important;
+  color: light-dark(#171717, #FFFFFF) !important;
+  border-radius: 8px !important;
+}
+
+:root {
+  --zen-sidebar-notification-bg: light-dark(#FDFDFE, #161616) !important;
+  --zen-sidebar-notification-outline: 1px solid light-dark(
+    rgba(0, 0, 0, 0.10),
+    rgba(255, 255, 255, 0.20)
+  ) !important;
+  --zen-sidebar-notification-shadow: light-dark(
+    0 2px 8px rgba(18, 15, 46, 0.10),
+    0 4px 14px rgba(0, 0, 0, 0.40)
+  ) !important;
+}
+
+/* --- A9: Tab Hover Preview Card (#tab-preview-panel) Typography & Thumbnail Hairline --- */
+#tab-preview-panel .tab-preview-title {
+  color: light-dark(#181B1F, #FFFFFF) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+#tab-preview-panel .tab-preview-uri {
+  color: light-dark(rgba(6, 14, 43, 0.68), rgba(238, 238, 246, 0.72)) !important;
+  font-size: 12px !important;
+}
+
+#tab-preview-panel .tab-preview-thumbnail-container {
+  border-top: 1px solid light-dark(rgba(21, 28, 50, 0.08), rgba(211, 206, 237, 0.14)) !important;
+}
+
+/* --- A10: Unified Site Control Center (#zen-unified-site-data-panel) BrandBlue Active Circles --- */
+#zen-unified-site-data-panel #zen-site-data-header toolbarbutton.active::before,
+#zen-unified-site-data-panel
+  .permission-popup-permission-item[state="allow"]
+  .permission-popup-permission-icon::before,
+#zen-unified-site-data-panel
+  .permission-popup-boost-item[state="enabled"]
+  .permission-popup-boost-icon::before {
+  background: #3139FB !important;
+  opacity: 1 !important;
+}
+
+#zen-unified-site-data-panel #zen-site-data-header toolbarbutton.active,
+#zen-unified-site-data-panel #zen-site-data-header toolbarbutton.active image,
+#zen-unified-site-data-panel
+  .permission-popup-permission-item[state="allow"]
+  .permission-popup-permission-icon,
+#zen-unified-site-data-panel
+  .permission-popup-permission-item[state="allow"]
+  .permission-popup-permission-icon
+  :is(image, .toolbarbutton-icon),
+#zen-unified-site-data-panel
+  .permission-popup-boost-item[state="enabled"]
+  .permission-popup-boost-icon,
+#zen-unified-site-data-panel
+  .permission-popup-boost-item[state="enabled"]
+  .permission-popup-boost-icon
+  :is(image, .toolbarbutton-icon) {
+  fill: #FAFBFF !important;
+  color: #FAFBFF !important;
+  fill-opacity: 1 !important;
+}
+
+#zen-unified-site-data-panel
+  .permission-popup-permission-item:not([state="allow"])
+  .permission-popup-permission-icon::before,
+#zen-unified-site-data-panel
+  .permission-popup-boost-item:not([state="enabled"])
+  .permission-popup-boost-icon::before {
+  background: light-dark(rgba(16, 19, 77, 0.10), rgba(195, 194, 253, 0.20)) !important;
+  opacity: 1 !important;
+}
+
+#zen-unified-site-data-panel
+  .permission-popup-permission-item:not([state="allow"])
+  .permission-popup-permission-icon,
+#zen-unified-site-data-panel
+  .permission-popup-permission-item:not([state="allow"])
+  .permission-popup-permission-icon
+  :is(image, .toolbarbutton-icon),
+#zen-unified-site-data-panel
+  .permission-popup-boost-item:not([state="enabled"])
+  .permission-popup-boost-icon,
+#zen-unified-site-data-panel
+  .permission-popup-boost-item:not([state="enabled"])
+  .permission-popup-boost-icon
+  :is(image, .toolbarbutton-icon) {
+  fill: light-dark(#141028, rgba(244, 246, 253, 0.90)) !important;
+  color: light-dark(#141028, rgba(244, 246, 253, 0.90)) !important;
+  fill-opacity: 1 !important;
+}
+
+/* --- A11: Downloads Progress Track/Fill, Footer Ring, Bookmark Edit & Space Creation Primary CTAs --- */
+#downloadsListBox > richlistitem,
+#downloadsListBox > richlistitem .downloadMainArea {
+  border-radius: 8px !important;
+}
+
+.downloadProgress {
+  background-color: light-dark(#CED7E7, #717782) !important;
+  border-radius: 999px !important;
+}
+
+.downloadProgress::-moz-progress-bar {
+  background-color: #3139FB !important;
+  border-radius: 999px !important;
+}
+
+.zen-library-download-badge[downloading] {
+  --zen-library-widget-progress-color: #3139FB !important;
+  box-shadow: 0 2px 8px light-dark(rgba(21, 28, 50, 0.16), rgba(0, 0, 0, 0.48)) !important;
+}
+
+.zen-library-download-progress .zen-library-download-progress-track {
+  stroke: light-dark(#CED7E7, #717782) !important;
+}
+
+.zen-library-download-progress .zen-library-download-progress-arc {
+  stroke: #3139FB !important;
+}
+
+#editBookmarkPanel .panel-footer > button.primary,
+#editBookmarkPanel button[default="true"],
+zen-workspace-creation .zen-workspace-creation-create-button {
+  background: #3139FB !important;
+  background-color: #3139FB !important;
+  border-color: transparent !important;
+  color: #FFFFFF !important;
+  border-radius: 8px !important;
+}
+
+#editBookmarkPanel .panel-footer > button.primary:hover,
+#editBookmarkPanel button[default="true"]:hover,
+zen-workspace-creation .zen-workspace-creation-create-button:hover {
+  background: #2C33E2 !important;
+  background-color: #2C33E2 !important;
+}
+
+#editBookmarkPanelContent input:focus-visible,
+#editBookmarkPanel .expander-up:focus-visible,
+#editBookmarkPanel .expander-down:focus-visible,
+#editBMPanel_newFolderButton:focus-visible,
+zen-workspace-creation .zen-workspace-creation-profile:focus-visible,
+zen-workspace-creation .zen-workspace-creation-edit-theme-button:focus-visible {
+  outline: 2px solid #458AFF !important;
+  outline-offset: 0px !important;
 }
