@@ -7,7 +7,8 @@
 set -eu
 
 MOD_ID="a94f327c-60d0-4a24-b070-2cfcad693f43"
-RAW_BASE="https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/main"
+REF="${ARC_SIDEBAR_REF:-main}"
+RAW_BASE="https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/${REF}"
 TS="$(date +%s)"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT

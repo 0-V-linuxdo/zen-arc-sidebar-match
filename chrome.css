@@ -16,7 +16,8 @@
 }
 
 /* Default = Arc Fun Light Mode tokens; @media (-moz-system-dark-theme) resolves Dark Mode. */
-:root {
+:root,
+:root#main-window {
   --zen-arc-glass-alpha: 0.34;
   --zen-arc-tile-alpha: 0.88;
   --zen-arc-canvas-alpha: 0.56;
@@ -62,7 +63,8 @@
 }
 
 @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
-  :root {
+  :root,
+  :root#main-window {
     --zen-arc-glass-alpha: 0.36;
     --zen-arc-tile-alpha: 0.88;
     --zen-arc-canvas-alpha: 0.44;
@@ -1539,14 +1541,16 @@ zen-folder[selected] .tab-group-folder-icon svg {
 
 /* One Fun layer: native focused acrylic token. Do not re-paint
  * .zen-toolbar-background -- that stacked with ::after and toolbox. */
-:root {
+:root,
+:root#main-window {
   --zen-compact-mode-toolbar-acrylic-background: transparent !important;
   --zen-main-browser-background: transparent !important;
   --zen-main-browser-background-toolbar: transparent !important;
   --zen-navigator-toolbox-background: rgba(229, 230, 254, 0.32) !important;
 }
 @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
-  :root {
+  :root,
+  :root#main-window {
     --zen-navigator-toolbox-background: linear-gradient(
       180deg,
       rgba(35, 46, 78, 0.56) 0%,
@@ -1657,8 +1661,8 @@ zen-folder[selected] .tab-group-folder-icon svg {
   opacity: 1 !important;
 }
 
-:root[zen-single-toolbar="true"]:not([zen-little-window]) #navigator-toolbox:-moz-window-inactive,
-:root[zen-single-toolbar="true"]:not([zen-little-window]):-moz-window-inactive #navigator-toolbox {
+:root[zen-single-toolbar="true"]:not([zen-compact-mode="true"]):not([zen-little-window]) #navigator-toolbox:-moz-window-inactive,
+:root[zen-single-toolbar="true"]:not([zen-compact-mode="true"]):not([zen-little-window]):-moz-window-inactive #navigator-toolbox {
   box-shadow: inset 0 0 0 100vmax var(--zen-arc-sidebar-inactive) !important;
 }
 
@@ -3203,8 +3207,8 @@ zen-folder[selected] .tab-group-folder-icon svg {
   content: "Search or Enter URL\2026" !important;
 }
 
-:root[zen-single-toolbar="true"]:not([zen-sidebar-expanded="true"]) #urlbar-container::before,
-:root[zen-single-toolbar="true"]:not([zen-sidebar-expanded="true"]) #urlbar-container::after {
+:root:not([zen-sidebar-expanded="true"]) #urlbar-container::before,
+:root:not([zen-sidebar-expanded="true"]) #urlbar-container::after {
   content: none !important;
   display: none !important;
 }
@@ -5494,7 +5498,7 @@ hbox.zen-essentials-container,
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([customizing])
   #zen-sidebar-top-buttons
   #zen-sidebar-top-buttons-customization-target
-  .toolbarbutton-1:not([hidden]):not([hidden="true"]):not([collapsed="true"]) {
+  .toolbarbutton-1:not(#unified-extensions-button):not(#add-ons-button):not([hidden]):not([hidden="true"]):not([collapsed="true"]) {
   width: 28px !important;
   min-width: 28px !important;
   max-width: 28px !important;
@@ -8090,8 +8094,7 @@ panel .panel-info-button:focus-visible,
   #urlbar-container#urlbar-container
   #urlbar#urlbar#urlbar
   #zen-copy-url-button:is([disabled], [disabled="true"], [hidden], [hidden="true"]),
-:root[zen-single-toolbar="true"]:not([zen-sidebar-expanded="true"]):not([zen-little-window])
-  #navigator-toolbox
+:root:not([zen-sidebar-expanded="true"]):not([zen-little-window])
   #urlbar
   #zen-copy-url-button {
   display: none !important;
@@ -10947,4 +10950,395 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
     background-color: #f4f4f6 !important;
     color: #141028 !important;
   }
+}
+
+/* ==========================================================================
+   v1.0.169 -- Unconditional Top-Bar Puzzle Button Elimination, Native Arc 1.178.2
+               Collapsed Sidebar Parity (noChrome Viewport + Floating Drawer)
+               & Collapsed Narrow Icon-Strip Rail Alignment
+   ========================================================================== */
+
+/* --- 1. Unconditional Top-Bar Puzzle Button (#unified-extensions-button & #add-ons-button) Elimination ---
+ *   - ZenSiteDataPanel.sys.mjs:70 already binds gUnifiedExtensions._button to #zen-site-data-icon-button
+ *     inside #urlbar, while More Menu (#zen-unified-site-data-panel) exposes the 4-column Extensions grid.
+ *   - ZenVerticalTabsManager.mjs:416 removes [zen-single-toolbar="true"] when [zen-sidebar-expanded] is false.
+ *   - Standalone maximum-specificity selectors under :root:not([customizing]) unconditionally hide both
+ *     puzzle buttons across expanded, compact, collapsed-rail, [showing], [attention], and [open] states.
+ */
+:root:not([customizing]):not([zen-little-window]):not([popup-window]) #unified-extensions-button,
+:root:not([customizing]):not([zen-little-window]):not([popup-window]) #add-ons-button,
+:root#main-window:not([customizing]):not([zen-little-window]):not([popup-window])
+  :is(#navigator-toolbox, #zen-sidebar-top-buttons, #nav-bar)
+  :is(#unified-extensions-button, #add-ons-button),
+:root#main-window:not([customizing]):not([zen-little-window]):not([popup-window])
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target
+  :is(#unified-extensions-button, #add-ons-button) {
+  display: none !important;
+  visibility: collapse !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+:root:not([zen-little-window]):not([popup-window])
+  #zen-site-data-section-addons:not([hidden]):not([hidden="true"]) {
+  display: flex !important;
+}
+
+/* --- 2. Native Arc 1.178.2 Collapsed Sidebar (Cmd+S / [zen-compact-mode="true"]) ---
+ *   - Idle Collapsed Viewport (Arc SidebarMode.noChrome): expands single-pane web content
+ *     flush edge-to-edge (0px top/left/right/bottom gutter; eliminates 4-sided translucent
+ *     wallpaper halo ring and unfocused 100vmax left-edge bar). Preserves Bookmarks bar
+ *     ([zen-has-bookmarks]) and Split-View inter-pane separation ([zen-split-view="true"]).
+ *   - Hover-Revealed Drawer (Arc.FloatingSidebarBackgroundView): locks 272px soft width
+ *     against co-installed Transparent Zen 165px crush, clears outer #navigator-toolbox /
+ *     #titlebar bleed, aligns header controls, and paints a 14px frosted-acrylic gradient card.
+ */
+:root#main-window[zen-compact-mode="true"][zen-single-toolbar="true"]:not([customizing]):not([inDOMFullscreen="true"]):not([zen-little-window]):not([popup-window]):not([zen-has-bookmarks])
+  #zen-appcontent-navbar-wrapper {
+  min-height: 0 !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+:root#main-window[zen-compact-mode="true"][zen-single-toolbar="true"]:not([customizing]):not([inDOMFullscreen="true"]):not([zen-little-window]):not([popup-window])
+  #zen-appcontent-wrapper {
+  background: var(--zen-arc-canvas-inactive) !important;
+  background-color: var(--zen-arc-canvas-inactive) !important;
+  background-image: none !important;
+}
+
+:root#main-window[zen-compact-mode="true"][zen-single-toolbar="true"]:not([customizing]):not([inDOMFullscreen="true"]):not([zen-little-window]):not([popup-window])
+  #zen-tabbox-wrapper:not(:has(#tabbrowser-tabpanels[zen-split-view="true"])) {
+  margin: 0 !important;
+}
+
+:root#main-window[zen-compact-mode="true"][zen-single-toolbar="true"]:not([customizing]):not([inDOMFullscreen="true"]):not([zen-little-window]):not([popup-window])
+  #tabbrowser-tabbox
+  #tabbrowser-tabpanels:not([zen-split-view="true"])
+  .browserSidebarContainer:not(.zen-glance-overlay) {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+:root#main-window[zen-compact-mode="true"][zen-single-toolbar="true"]:not([customizing]):not([inDOMFullscreen="true"]):not([zen-little-window]):not([popup-window])
+  #zen-tabbox-wrapper:has(#tabbrowser-tabpanels[zen-split-view="true"]) {
+  margin: 6px !important;
+}
+
+/* Clear outer hit-box wrapper (#navigator-toolbox) & #titlebar across focused + inactive */
+:root#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
+  #navigator-toolbox,
+:root#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]):-moz-window-inactive
+  #navigator-toolbox,
+:root#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
+  #navigator-toolbox
+  #titlebar,
+:root#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]):-moz-window-inactive
+  #navigator-toolbox
+  #titlebar {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+}
+
+:root#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
+  #navigator-toolbox:not([animate="true"]) {
+  --zen-compact-float: 12px !important;
+  width: auto !important;
+}
+
+:root#main-window[zen-compact-mode="true"][zen-sidebar-expanded="true"]:not([customizing]):not([inDOMFullscreen="true"])
+  #navigator-toolbox:not([animate="true"])
+  #titlebar {
+  --zen-sidebar-width: 272px;
+  width: var(--zen-sidebar-width, 272px) !important;
+  min-width: 240px !important;
+  max-width: min(480px, calc(100vw - 24px)) !important;
+  padding: 4px 6px 6px !important;
+  box-sizing: border-box !important;
+}
+
+:root#main-window[zen-compact-mode="true"][zen-sidebar-expanded="true"]:not([customizing]):not([inDOMFullscreen="true"])
+  #navigator-toolbox:not([animate="true"])
+  #zen-sidebar-top-buttons {
+  margin: 2px 0 !important;
+}
+
+:root#main-window[zen-compact-mode="true"][zen-sidebar-expanded="true"]:not([customizing]):not([inDOMFullscreen="true"])
+  #navigator-toolbox:not([animate="true"])
+  #zen-sidebar-top-buttons-customization-target {
+  padding-inline-start: 0 !important;
+}
+
+:root#main-window[zen-compact-mode="true"][zen-sidebar-expanded="true"]:not([customizing]):not([inDOMFullscreen="true"]):not([zen-right-side="true"]):not([zen-window-buttons-reversed="true"])
+  #navigator-toolbox:not([animate="true"])
+  .titlebar-buttonbox-container
+  > .titlebar-buttonbox {
+  margin-inline-start: 4px !important;
+}
+
+/* Eliminate Zen native .zen-toolbar-background::before / ::after double white outline */
+:root#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
+  #navigator-toolbox
+  :is(#zen-toolbar-background, .zen-toolbar-background)::before,
+:root#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
+  #navigator-toolbox
+  :is(#zen-toolbar-background, .zen-toolbar-background)::after {
+  opacity: 0 !important;
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Floating card frosted-acrylic surface: Effective Light default */
+:root#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]):not(:-moz-window-inactive)
+  #navigator-toolbox
+  :is(#zen-toolbar-background, .zen-toolbar-background) {
+  --zen-compact-mode-toolbar-acrylic-background: linear-gradient(
+    180deg,
+    rgba(243, 244, 255, 0.86) 0%,
+    rgba(238, 239, 254, 0.88) 52%,
+    rgba(234, 236, 252, 0.90) 100%
+  ) !important;
+  background: var(--zen-compact-mode-toolbar-acrylic-background) !important;
+  background-color: transparent !important;
+  backdrop-filter: blur(44px) saturate(165%) !important;
+  border-radius: 14px !important;
+  corner-shape: round !important;
+  outline: none !important;
+  border: none !important;
+  box-shadow:
+    0 16px 40px rgba(20, 16, 40, 0.18),
+    0 4px 12px rgba(20, 16, 40, 0.08),
+    inset 0 0 0 1px rgba(20, 16, 40, 0.10) !important;
+}
+
+/* Floating card frosted-acrylic surface: Effective Dark */
+@media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
+  :root#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]):not(:-moz-window-inactive)
+    #navigator-toolbox
+    :is(#zen-toolbar-background, .zen-toolbar-background) {
+    --zen-compact-mode-toolbar-acrylic-background: linear-gradient(
+      180deg,
+      rgba(36, 47, 79, 0.82) 0%,
+      rgba(24, 36, 70, 0.84) 52%,
+      rgba(21, 24, 50, 0.86) 100%
+    ) !important;
+    background: var(--zen-compact-mode-toolbar-acrylic-background) !important;
+    background-color: transparent !important;
+    box-shadow:
+      0 18px 44px rgba(0, 0, 0, 0.50),
+      0 4px 12px rgba(0, 0, 0, 0.24),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+  }
+}
+
+/* Floating card frosted-acrylic surface: Private / Incognito Window */
+:root#main-window[zen-compact-mode="true"]:is([privatebrowsingmode="temporary"], [zen-private-window="true"]):not([customizing]):not([inDOMFullscreen="true"]):not(:-moz-window-inactive)
+  #navigator-toolbox
+  :is(#zen-toolbar-background, .zen-toolbar-background) {
+  --zen-compact-mode-toolbar-acrylic-background: linear-gradient(
+    180deg,
+    rgba(36, 47, 79, 0.84) 0%,
+    rgba(24, 36, 70, 0.86) 52%,
+    rgba(21, 24, 50, 0.88) 100%
+  ) !important;
+  background: var(--zen-compact-mode-toolbar-acrylic-background) !important;
+  background-color: transparent !important;
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.52),
+    0 4px 12px rgba(0, 0, 0, 0.26),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Floating card frosted-acrylic surface: Opt-in shell.follow_space_theme */
+@media -moz-pref("mod.arc-sidebar-match.shell.follow_space_theme", true) {
+  :root#main-window[zen-compact-mode="true"][zen-should-be-dark-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]):not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not(:-moz-window-inactive)
+    #navigator-toolbox
+    :is(#zen-toolbar-background, .zen-toolbar-background) {
+    --zen-compact-mode-toolbar-acrylic-background: linear-gradient(
+      180deg,
+      rgba(36, 47, 79, 0.82) 0%,
+      rgba(24, 36, 70, 0.84) 52%,
+      rgba(21, 24, 50, 0.86) 100%
+    ) !important;
+    background: var(--zen-compact-mode-toolbar-acrylic-background) !important;
+    background-color: transparent !important;
+    box-shadow:
+      0 18px 44px rgba(0, 0, 0, 0.50),
+      0 4px 12px rgba(0, 0, 0, 0.24),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+  }
+
+  :root#main-window[zen-compact-mode="true"][zen-should-be-dark-mode="false"]:not([customizing]):not([inDOMFullscreen="true"]):not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not(:-moz-window-inactive)
+    #navigator-toolbox
+    :is(#zen-toolbar-background, .zen-toolbar-background) {
+    --zen-compact-mode-toolbar-acrylic-background: linear-gradient(
+      180deg,
+      rgba(243, 244, 255, 0.86) 0%,
+      rgba(238, 239, 254, 0.88) 52%,
+      rgba(234, 236, 252, 0.90) 100%
+    ) !important;
+    background: var(--zen-compact-mode-toolbar-acrylic-background) !important;
+    background-color: transparent !important;
+    box-shadow:
+      0 16px 40px rgba(20, 16, 40, 0.18),
+      0 4px 12px rgba(20, 16, 40, 0.08),
+      inset 0 0 0 1px rgba(20, 16, 40, 0.10) !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]):not(:-moz-window-inactive)
+    #navigator-toolbox
+    :is(#zen-toolbar-background, .zen-toolbar-background) {
+    backdrop-filter: none !important;
+    background: light-dark(rgb(238, 239, 254), rgb(30, 36, 57)) !important;
+    background-color: light-dark(rgb(238, 239, 254), rgb(30, 36, 57)) !important;
+  }
+}
+
+:root#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]):-moz-window-inactive
+  #navigator-toolbox
+  :is(#zen-toolbar-background, .zen-toolbar-background) {
+  background: var(--zen-arc-sidebar-inactive) !important;
+  background-color: var(--zen-arc-sidebar-inactive) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  border-radius: 14px !important;
+  corner-shape: round !important;
+  outline: none !important;
+  border: none !important;
+  box-shadow:
+    light-dark(
+      0 8px 22px rgba(20, 16, 40, 0.12),
+      0 10px 26px rgba(0, 0, 0, 0.36)
+    ),
+    inset 0 0 0 1px
+      light-dark(rgba(20, 16, 40, 0.08), rgba(255, 255, 255, 0.10)) !important;
+}
+
+/* --- 3. Collapsed Narrow Icon-Strip Rail (:root:not([zen-sidebar-expanded="true"])) Alignment ---
+ *   Keeps centered 36x36 / 10px-radius tiles, centered favicons (no hover close-button squish),
+ *   compact 28x28 top/footer buttons, and decluttered controls when Zen drops [zen-single-toolbar].
+ */
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window]) {
+  --tab-min-width: 40px;
+  --zen-toolbox-padding: 6px;
+  --zen-toolbox-max-width: 52px;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  :is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons)
+  :is(#PanelUI-button, #PanelUI-menu-button, #fxa-toolbar-menu-button, #library-button, #import-button, #new-tab-button):not([open="true"]):not([open]) {
+  display: none !important;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  :is(
+    #zen-essentials .tabbrowser-tab[zen-essential],
+    #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]),
+    #tabs-newtab-button
+  ) {
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  margin-inline: auto !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  corner-shape: round !important;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  :is(
+    #zen-essentials .tabbrowser-tab[zen-essential],
+    #tabbrowser-tabs .tabbrowser-tab:not([zen-essential])
+  )
+  > .tab-stack
+  > :is(.tab-background, .tab-content) {
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  corner-shape: round !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential])
+  :is(.tab-label-container, .tab-close-button, .tab-reset-button, .tab-reset-pin-button) {
+  display: none !important;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential])
+  :is(.tab-icon-image, .tab-icon-pending, .tab-throbber) {
+  margin: 0 !important;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #zen-sidebar-foot-buttons {
+  gap: 4px !important;
+  padding-block: 4px 2px !important;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #zen-sidebar-foot-buttons
+  toolbarbutton {
+  width: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  margin-inline: auto !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  justify-content: center !important;
+  align-items: center !important;
+  color: var(--zen-arc-fg) !important;
+  opacity: 0.58 !important;
+  background: transparent !important;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #zen-sidebar-foot-buttons
+  toolbarbutton:is(:hover, [selected], [active="true"], [active]) {
+  opacity: 0.86 !important;
+  background-color: var(--zen-arc-tab-hover) !important;
 }
