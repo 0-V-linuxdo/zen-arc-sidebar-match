@@ -6664,6 +6664,19 @@ tab-group[split-view-group][zen-essential="true"]:has(
   .tabbrowser-tab[zen-essential]
   > .tab-stack
   > .tab-content
+  > .tab-icon-stack {
+  position: relative !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+}
+
+:root[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential]
+  > .tab-stack
+  > .tab-content
   > .tab-icon-stack
   > .tab-icon-overlay:is([soundplaying], [muted], [activemedia-blocked]) {
   position: absolute !important;
@@ -7083,6 +7096,12 @@ tab-group[split-view-group][zen-essential="true"]:has(
 }
 
 @media -moz-pref("mod.arc-sidebar-match.essentials.arc_active_elevation", false) {
+  :root[zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    .tabbrowser-tab[zen-essential]
+    > .tab-stack
+    > .tab-content
+    > .tab-icon-stack,
   :root[zen-sidebar-expanded="true"]
     #zen-essentials
     .tabbrowser-tab[zen-essential]
