@@ -10,7 +10,7 @@
   --zen-sidebar-width: 272px;
 }
 
-#navigator-toolbox {
+:root[zen-sidebar-expanded="true"]:not([popup-window]):not([zen-little-window]) #navigator-toolbox {
   width: 272px;
   --zen-sidebar-width: 272px;
 }
@@ -456,18 +456,21 @@ findbar,
 /* Leftover sidebar slot only. Do NOT zero #urlbar / .urlbar-input-container
  * in breakout -- that stripped the command-bar field (and any glass painted
  * as a background-image) the same way unscoped radius rounded it. */
-#urlbar-container,
-#urlbar-wrapper {
+:root[zen-single-toolbar="true"]:not([zen-little-window]):not([popup-window]) #urlbar-container,
+:root[zen-single-toolbar="true"]:not([zen-little-window]):not([popup-window]) #urlbar-wrapper {
   appearance: none !important;
   -moz-default-appearance: none !important;
   background: transparent !important;
   background-color: transparent !important;
 }
 
-#navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar]),
-#navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+:root[zen-single-toolbar="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar]),
+:root[zen-single-toolbar="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
   #urlbar-input-container,
-#navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+:root[zen-single-toolbar="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
   .urlbar-input-container {
   appearance: none !important;
   -moz-default-appearance: none !important;
@@ -476,7 +479,8 @@ findbar,
   background-image: none !important;
 }
 
-#navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar]) {
+:root[zen-single-toolbar="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar]) {
   border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
   box-sizing: border-box !important;
   height: var(--zen-arc-idle-search-height, 36px) !important;
@@ -488,9 +492,11 @@ findbar,
   margin: 0 !important;
 }
 
-#navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+:root[zen-single-toolbar="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
   .urlbar-background,
-#navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+:root[zen-single-toolbar="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
   #urlbar-background {
   appearance: none !important;
   -moz-default-appearance: none !important;
@@ -794,7 +800,6 @@ hbox.zen-essentials-container {
 :root[zen-single-toolbar="true"] #urlbar-container:has(#urlbar[zen-newtab]),
 :root[zen-single-toolbar="true"] #urlbar-container:has(#urlbar[breakout-extend]),
 :root[zen-single-toolbar="true"] #urlbar-container:has(#urlbar[zen-floating-urlbar]),
-:root[zen-single-toolbar="true"] #urlbar-container:-moz-window-inactive,
 :root[zen-single-toolbar="true"] #urlbar-container:-moz-window-inactive,
 :root[zen-single-toolbar="true"] #navigator-toolbox:focus-within #urlbar-container,
 :root[zen-single-toolbar="true"] #navigator-toolbox:has(findbar:not([hidden])) #urlbar-container {
@@ -1617,22 +1622,13 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
 }
 
 #main-window:-moz-window-inactive,
-#main-window:-moz-window-inactive,
-#navigator-toolbox:-moz-window-inactive,
 #navigator-toolbox:-moz-window-inactive,
 #zen-appcontent-wrapper:-moz-window-inactive,
-#zen-appcontent-wrapper:-moz-window-inactive,
 .zen-browser-generic-background:-moz-window-inactive,
-.zen-browser-generic-background:-moz-window-inactive,
-:root:-moz-window-inactive #main-window,
-:root:-moz-window-inactive #main-window,
-:root:-moz-window-inactive #navigator-toolbox,
+:root#main-window:-moz-window-inactive,
 :root:-moz-window-inactive #navigator-toolbox,
 :root:-moz-window-inactive #zen-appcontent-wrapper,
-:root:-moz-window-inactive #zen-appcontent-wrapper,
 :root:-moz-window-inactive #zen-main-app-wrapper,
-:root:-moz-window-inactive #zen-main-app-wrapper,
-:root:-moz-window-inactive #browser,
 :root:-moz-window-inactive #browser,
 :root:-moz-window-inactive .zen-browser-generic-background,
 :root:-moz-window-inactive .zen-browser-generic-background {
@@ -1654,7 +1650,6 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
   opacity: 1 !important;
 }
 
-#navigator-toolbox:-moz-window-inactive,
 #navigator-toolbox:-moz-window-inactive,
 :root:-moz-window-inactive #navigator-toolbox,
 :root:-moz-window-inactive #navigator-toolbox {
@@ -3017,9 +3012,22 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
   }
 }
 
+:root:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #mainPopupSet,
+:root:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #mainPopupSet panel,
+:root:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #mainPopupSet menupopup {
+  color-scheme: dark !important;
+}
+
 #mainPopupSet {
   --zen-toolbar-element-bg: light-dark(rgba(0, 0, 0, 0.055), rgba(255, 255, 255, 0.085)) !important;
   --zen-toolbar-element-bg-hover: light-dark(rgba(0, 0, 0, 0.095), rgba(255, 255, 255, 0.145)) !important;
+  --input-background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.07)) !important;
+  --zen-colors-input-bg: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.07)) !important;
+  --toolbar-field-background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.07)) !important;
+  --zen-urlbar-background: light-dark(rgb(244, 244, 244), rgb(36, 36, 36)) !important;
+  --zen-urlbar-background-base: light-dark(rgb(244, 244, 244), rgb(36, 36, 36)) !important;
+  --urlbar-background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.07)) !important;
+  --urlbar-background-color-focus: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.11)) !important;
   --toolbox-textcolor: light-dark(#141028, rgba(255, 255, 255, 0.92)) !important;
   --toolbar-color: light-dark(#141028, rgba(255, 255, 255, 0.92)) !important;
   --toolbar-field-color: light-dark(#141028, rgba(255, 255, 255, 0.92)) !important;
@@ -3172,7 +3180,7 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
 /* 2b. Sync floating/breakout Cmd+T urlbar color-scheme with macOS Light/Dark
  *     Appearance (beating zen-theme.css:851 scheme=0 dark lock) and shield it
  *     from :root --zen-toolbar-element-bg tile overrides. Zero geometry change. */
-:root:not([privatebrowsingmode="temporary"]) #main-window #urlbar:is([breakout-extend], [zen-floating-urlbar]) {
+:root#main-window:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #urlbar:is([breakout-extend], [zen-floating-urlbar]) {
   color-scheme: light !important;
   --zen-urlbar-outline-offset: 0px !important;
   --zen-toolbar-element-bg: rgba(0, 0, 0, 0.045) !important;
@@ -3184,7 +3192,7 @@ zen-folder[selected] > .tab-group-label-container:hover::before {
 }
 
 @media (-moz-system-dark-theme) {
-  :root:not([privatebrowsingmode="temporary"]) #main-window #urlbar:is([breakout-extend], [zen-floating-urlbar]) {
+  :root#main-window:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #urlbar:is([breakout-extend], [zen-floating-urlbar]) {
     color-scheme: dark !important;
     --zen-urlbar-outline-offset: -1px !important;
     --zen-toolbar-element-bg: rgba(255, 255, 255, 0.095) !important;
@@ -4300,16 +4308,16 @@ tab-group[split-view-group] .tab-icon-image {
 
 @media -moz-pref("mod.arc-sidebar-match.search.hover_reveal_tools", false) {
   :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
-    #navigator-toolbox
-    #urlbar-container#urlbar-container:hover
-    #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+    #navigator-toolbox#navigator-toolbox
+    #urlbar-container#urlbar-container#urlbar-container:hover
+    #urlbar#urlbar:not([breakout-extend]):not([zen-floating-urlbar])
     .urlbar-input-box {
     mask-image: none !important;
   }
   :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
-    #navigator-toolbox
-    #urlbar-container#urlbar-container:hover
-    #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
+    #navigator-toolbox#navigator-toolbox
+    #urlbar-container#urlbar-container#urlbar-container:hover
+    #urlbar#urlbar:not([breakout-extend]):not([zen-floating-urlbar])
     #urlbar-input {
     text-overflow: ellipsis !important;
   }
@@ -6267,6 +6275,9 @@ tab-group[split-view-group][zen-essential="true"]:has(
     --zen-arc-little-open-space: #ffead1;
     --zen-arc-little-open-shortcut-bg: rgba(250, 251, 255, 0.12);
     --zen-arc-little-open-shortcut-fg: rgba(255, 255, 255, 0.74);
+
+    --zen-toolbar-element-bg: rgba(250, 251, 255, 0.10) !important;
+    --zen-toolbar-element-bg-hover: rgba(250, 251, 255, 0.15) !important;
   }
 }
 
@@ -6422,4 +6433,198 @@ tab-group[split-view-group][zen-essential="true"]:has(
 :root[zen-little-window] #zen-little-window-open-in-space #zen-little-window-open-shortcut {
   background: var(--zen-arc-little-open-shortcut-bg) !important;
   color: var(--zen-arc-little-open-shortcut-fg) !important;
+}
+
+/* === v1.0.156: Cross-Surface Contrast, Popup/Private/Collapsed Isolation & Pref Specificity Fixes === */
+/* Comprehensive fix of all sibling issues uncovered in full Zen 1.27.1b omni.ja cross-surface audit:
+ * 1. Zen Toasts (#zen-toast-container .zen-toast): child of #browser (outside #mainPopupSet) with dark
+ *    purple #6B5BAA->#594B8B gradient and no native color property; pins crisp light ink in Light & Dark.
+ * 2. Private Browsing (:root[privatebrowsingmode="temporary"] / [zen-private-window="true"]): preserves
+ *    dark color-scheme & dark Arc palette tokens even when macOS system appearance is Light Mode.
+ * 3. OAuth / Popup Windows (:root[popup-window]): isolates non-vibrant OAuth popups from translucent
+ *    --zen-navigator-toolbox-background, --zen-arc-sidebar-inactive blur fills, and sidebar tile inputs.
+ * 4. Collapsed Icon-Only Sidebar (:root:not([zen-sidebar-expanded="true"])): restores single-column
+ *    36px Favorites stack so 12-col/4-col grid never crushes tiles inside the ~52-60px narrow rail.
+ * 5. Auxiliary Sidebars (#sidebar-box: Cmd+B Bookmarks / Cmd+Shift+H History / AI Chatbot), DOM Fullscreen
+ *    ([inDOMFullscreen="true"]), Opt+Cmd+N urlbar-only blur, Transparent Zen floating command-bar bg,
+ *    and visual.contrast_polish = false specificity after v1.0.152. */
+
+/* 1. High-contrast white ink & icons on purple Zen Toasts (#6B5BAA -> #594B8B) in Light & Dark Mode */
+#zen-toast-container .zen-toast {
+  color: rgba(255, 255, 255, 0.94) !important;
+  fill: rgba(255, 255, 255, 0.94) !important;
+}
+
+#zen-toast-container .zen-toast label span {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+#zen-toast-container .zen-toast toolbarbutton {
+  color: rgba(255, 255, 255, 0.92) !important;
+  fill: currentColor !important;
+}
+
+/* 2. Private Browsing dark polarity lock (even when macOS system appearance is Light Mode) */
+:root:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) {
+  color-scheme: dark !important;
+  --zen-arc-sidebar-top: rgba(16, 11, 38, 0.66);
+  --zen-arc-sidebar: rgba(16, 11, 38, 0.66);
+  --zen-arc-toolbar: rgba(16, 11, 38, 0.66);
+  --zen-arc-tile: rgba(35, 34, 51, 0.88);
+  --zen-arc-tile-hover: rgba(42, 42, 62, 0.92);
+  --zen-arc-row-hover: rgba(255, 255, 255, 0.075);
+  --zen-arc-tab-hover: rgba(255, 255, 255, 0.075);
+  --zen-arc-tab-selected: rgba(255, 255, 255, 0.105);
+  --zen-arc-fg: rgba(255, 255, 255, 0.88);
+  --zen-arc-fg-muted: rgba(255, 255, 255, 0.55);
+  --zen-arc-domain-fg: rgba(255, 255, 255, 0.64);
+  --zen-arc-domain-fg-hover: rgba(255, 255, 255, 0.86);
+  --zen-arc-sidebar-inactive: rgb(32, 30, 46);
+  --zen-arc-canvas-inactive: rgb(41, 34, 51);
+  --zen-navigator-toolbox-background: rgba(16, 11, 38, 0.66) !important;
+}
+
+:root:is([privatebrowsingmode="temporary"], [zen-private-window="true"])
+  #zen-main-app-wrapper:not(:-moz-window-inactive),
+:root:is([privatebrowsingmode="temporary"], [zen-private-window="true"])
+  #browser:not(:-moz-window-inactive),
+:root:is([privatebrowsingmode="temporary"], [zen-private-window="true"])
+  #zen-main-app-wrapper,
+:root:is([privatebrowsingmode="temporary"], [zen-private-window="true"])
+  #browser {
+  color-scheme: dark !important;
+}
+
+/* 3. OAuth / Popup Browser Windows (:root[popup-window]) complete shell & field isolation */
+:root[popup-window] {
+  --zen-navigator-toolbox-background: transparent !important;
+  --zen-urlbar-background: light-dark(#f4f4f6, #1e1e24) !important;
+  --zen-urlbar-background-base: light-dark(#f4f4f6, #1e1e24) !important;
+  --urlbar-background-color: light-dark(#f4f4f6, #1e1e24) !important;
+  --urlbar-background-color-focus: light-dark(#ffffff, #26262e) !important;
+  --input-background-color: light-dark(#ffffff, #1e1e24) !important;
+  --toolbar-field-background-color: light-dark(#f4f4f6, #1e1e24) !important;
+  --zen-colors-input-bg: light-dark(#f4f4f6, #1e1e24) !important;
+  --zen-toolbar-element-bg: light-dark(rgba(0, 0, 0, 0.055), rgba(255, 255, 255, 0.085)) !important;
+  --zen-toolbar-element-bg-hover: light-dark(rgba(0, 0, 0, 0.095), rgba(255, 255, 255, 0.145)) !important;
+  --toolbox-textcolor: light-dark(#141028, rgba(255, 255, 255, 0.92)) !important;
+  --toolbar-color: light-dark(#141028, rgba(255, 255, 255, 0.92)) !important;
+  --toolbar-field-color: light-dark(#141028, rgba(255, 255, 255, 0.92)) !important;
+  --lwt-text-color: light-dark(#141028, rgba(255, 255, 255, 0.92)) !important;
+}
+
+:root[popup-window] #zen-main-app-wrapper,
+:root[popup-window] #zen-appcontent-wrapper,
+:root[popup-window] #browser,
+:root[popup-window]:-moz-window-inactive #zen-main-app-wrapper,
+:root[popup-window]:-moz-window-inactive #zen-appcontent-wrapper,
+:root[popup-window]:-moz-window-inactive #browser {
+  background: light-dark(#ffffff, #1c1b22) !important;
+  background-color: light-dark(#ffffff, #1c1b22) !important;
+  background-image: none !important;
+  color: light-dark(#141028, rgba(255, 255, 255, 0.92)) !important;
+}
+
+/* 4. Collapsed Icon-Only Sidebar (:root:not([zen-sidebar-expanded="true"])): single-column Favorites */
+:root:not([zen-sidebar-expanded="true"])
+  :is(
+    #zen-essentials > .zen-essentials-container,
+    #zen-essentials-container,
+    .zen-essentials-container
+  ):not([hidden="true"]) {
+  grid-template-columns: minmax(0, 1fr) !important;
+  column-gap: 0 !important;
+  row-gap: 4px !important;
+  gap: 4px 0 !important;
+  min-width: 0 !important;
+}
+
+:root:not([zen-sidebar-expanded="true"])
+  :is(
+    #zen-essentials > .zen-essentials-container,
+    #zen-essentials-container,
+    .zen-essentials-container
+  ):not([hidden="true"])
+  > :is(.tabbrowser-tab[zen-essential], tab[zen-essential], *):nth-child(n) {
+  grid-column: 1 / -1 !important;
+}
+
+:root:not([zen-sidebar-expanded="true"])
+  #zen-essentials
+  .tabbrowser-tab[zen-essential] {
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  --tab-min-height: 36px !important;
+}
+
+/* 5. Shield Firefox native auxiliary sidebars (#sidebar-box: Bookmarks Cmd+B, History Cmd+Shift+H,
+ *    Synced Tabs, AI Chatbot) from #browser transparency & :root sidebar-tile input overrides */
+#sidebar-box {
+  color-scheme: light !important;
+  background-color: #f6f6f9 !important;
+  color: #141028 !important;
+  --toolbox-textcolor: #141028 !important;
+  --toolbar-color: #141028 !important;
+  --toolbar-field-color: #141028 !important;
+  --lwt-text-color: #141028 !important;
+  --input-background-color: rgba(0, 0, 0, 0.05) !important;
+  --zen-colors-input-bg: rgba(0, 0, 0, 0.05) !important;
+  --toolbar-field-background-color: rgba(0, 0, 0, 0.05) !important;
+  --zen-toolbar-element-bg: rgba(0, 0, 0, 0.055) !important;
+  --zen-toolbar-element-bg-hover: rgba(0, 0, 0, 0.095) !important;
+}
+
+@media (-moz-system-dark-theme) {
+  #sidebar-box {
+    color-scheme: dark !important;
+    background-color: #1e1d26 !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    --toolbox-textcolor: rgba(255, 255, 255, 0.92) !important;
+    --toolbar-color: rgba(255, 255, 255, 0.92) !important;
+    --toolbar-field-color: rgba(255, 255, 255, 0.92) !important;
+    --lwt-text-color: rgba(255, 255, 255, 0.92) !important;
+    --input-background-color: rgba(255, 255, 255, 0.08) !important;
+    --zen-colors-input-bg: rgba(255, 255, 255, 0.08) !important;
+    --toolbar-field-background-color: rgba(255, 255, 255, 0.08) !important;
+    --zen-toolbar-element-bg: rgba(255, 255, 255, 0.085) !important;
+    --zen-toolbar-element-bg-hover: rgba(255, 255, 255, 0.145) !important;
+  }
+}
+
+:root:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #sidebar-box {
+  color-scheme: dark !important;
+  background-color: #1e1d26 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  --toolbox-textcolor: rgba(255, 255, 255, 0.92) !important;
+  --toolbar-color: rgba(255, 255, 255, 0.92) !important;
+  --toolbar-field-color: rgba(255, 255, 255, 0.92) !important;
+  --lwt-text-color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* 6. Keep DOM Fullscreen & Opt+Cmd+N urlbar-only Little Arc blur free of indigo backdrop tint */
+:root[inDOMFullscreen="true"] #zen-appcontent-wrapper,
+:root[inDOMFullscreen="true"]:-moz-window-inactive #zen-appcontent-wrapper,
+:root[zen-little-window][zen-little-window-urlbar-only]:-moz-window-inactive #zen-main-app-wrapper,
+:root[zen-little-window][zen-little-window-urlbar-only]:-moz-window-inactive #zen-appcontent-wrapper {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* 7. Preserve Cmd+T floating command-bar surface opacity when Transparent Zen zoom anim is active */
+:root[zen-single-toolbar="true"]:not([zen-little-window])
+  #urlbar[open][zen-floating-urlbar="true"]
+  .urlbar-background {
+  background-color: var(--zen-urlbar-background) !important;
+}
+
+/* 8. Ensure visual.contrast_polish = false beats v1.0.152 > .tab-stack > .tab-background ring in Light Mode */
+@media -moz-pref("mod.arc-sidebar-match.visual.contrast_polish", false) {
+  @media not (-moz-system-dark-theme) {
+    #zen-essentials .tabbrowser-tab[zen-essential]:is([visuallyselected], [selected]) > .tab-stack > .tab-background,
+    #zen-essentials .tabbrowser-tab[zen-essential]:is([visuallyselected], [selected]):hover > .tab-stack > .tab-background {
+      box-shadow: none !important;
+    }
+  }
 }
