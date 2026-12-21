@@ -5269,3 +5269,740 @@ hbox.zen-essentials-container,
   padding: 0 !important;
   fill-opacity: 1 !important;
 }
+/* ========================================================================== */
+/* v1.0.153: Arc 1.178.2 Source-Level Tier-A Chrome & Micro-Surface Parity    */
+/* 1. Cmd+S Compact Floating Sidebar frosted glass, 12px card & shadow fix    */
+/* 2. Cmd+T Command Bar #zen-urlbar-underlay 12px & ARC_CommandBar row tokens */
+/* 3. Hovered-link #statuspanel frosted StatusTextView pill (8px / blur 16px) */
+/* 4. Top header #zen-sidebar-top-buttons 28x28 (8px radius) & disabled alpha */
+/* 5. Pinned/Today separator & Clear button (UnpinnedSectionDividerCellView)  */
+/* 6. Sidebar Media Mini-Player (.zen-media-card 12px & PlaybackControl ink)  */
+/* 7. Cmd+F top-right floating FindInPageView card (12px, trailing close 'x') */
+/* 8. SidebarBouncyClickCell press feedback, scroll-to-tab pill, unread dots  */
+/*    & Essential split-view tile defense                                     */
+/* ========================================================================== */
+
+/* --- 1. Cmd+S Compact Floating Sidebar (Arc/FloatingSidebarBackgroundView) ---
+ * v1.0.150 cleared .zen-toolbar-background globally for expanded single-layer
+ * macOS behind-window vibrancy. In [zen-compact-mode="true"], the sidebar floats
+ * over opaque web content and requires .zen-toolbar-background's frosted acrylic
+ * blur, 12px card contour, subtle 1px inner border, and elevation shadow. */
+:root[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]):not(:-moz-window-inactive)
+  #navigator-toolbox {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+:root[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]):not(:-moz-window-inactive)
+  #navigator-toolbox
+  :is(#zen-toolbar-background, .zen-toolbar-background) {
+  --zen-compact-mode-toolbar-acrylic-background: light-dark(
+    rgba(238, 239, 254, 0.86),
+    rgba(24, 20, 44, 0.84)
+  ) !important;
+  background: var(--zen-compact-mode-toolbar-acrylic-background) !important;
+  background-color: var(--zen-compact-mode-toolbar-acrylic-background) !important;
+  backdrop-filter: blur(42px) saturate(150%) !important;
+  border-radius: 12px !important;
+  corner-shape: round !important;
+  box-shadow:
+    light-dark(
+      0 10px 28px rgba(20, 16, 40, 0.16),
+      0 14px 36px rgba(0, 0, 0, 0.46)
+    ),
+    inset 0 0 0 1px
+      light-dark(rgba(20, 16, 40, 0.10), rgba(255, 255, 255, 0.12)) !important;
+}
+
+:root[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]):-moz-window-inactive
+  #navigator-toolbox {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+:root[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]):-moz-window-inactive
+  #navigator-toolbox
+  :is(#zen-toolbar-background, .zen-toolbar-background) {
+  background: var(--zen-arc-sidebar-inactive) !important;
+  background-color: var(--zen-arc-sidebar-inactive) !important;
+  backdrop-filter: none !important;
+  border-radius: 12px !important;
+  corner-shape: round !important;
+  box-shadow:
+    light-dark(
+      0 6px 18px rgba(20, 16, 40, 0.10),
+      0 8px 22px rgba(0, 0, 0, 0.34)
+    ),
+    inset 0 0 0 1px
+      light-dark(rgba(20, 16, 40, 0.08), rgba(255, 255, 255, 0.08)) !important;
+}
+
+/* --- 2. Cmd+T Floating Command Bar Underlay & ARC_CommandBar.bundle Tokens ---
+ * Aligns #zen-urlbar-underlay (native 15px -> 12px) with the 12px command bar,
+ * and maps suggestion rows to ARC_CommandBar Assets.car RGBA values without
+ * altering command bar width (764px), centering, height, or replace-newtab. */
+#zen-urlbar-underlay {
+  border-radius: 12px !important;
+  corner-shape: round !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #urlbar[open]:is([zen-floating-urlbar], [zen-floating-urlbar="true"], [breakout-extend]) {
+  --urlbarview-separator-color: light-dark(
+    rgba(0, 0, 0, 0.10),
+    rgba(255, 255, 255, 0.10)
+  ) !important;
+  --urlbarview-row-min-height: 38px !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #urlbar[open]:is([zen-floating-urlbar], [zen-floating-urlbar="true"], [breakout-extend])
+  .urlbarView-body-inner {
+  border-top: 1px solid
+    light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.10)) !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #urlbar[open]:is([zen-floating-urlbar], [zen-floating-urlbar="true"], [breakout-extend])
+  .urlbarView-row {
+  --urlbarview-row-padding-inline: 10px !important;
+  --urlbarview-row-padding-block: 6px !important;
+  border-radius: 8px !important;
+  corner-shape: round !important;
+  border-block-width: 1px !important;
+}
+
+/* CommandBarRowHoverBackgroundColor = 0.05 alpha; remove nested favicon hover box */
+:root[zen-single-toolbar="true"]
+  #urlbar[open]:is([zen-floating-urlbar], [zen-floating-urlbar="true"], [breakout-extend])
+  .urlbarView-row:hover:not([selected]) {
+  background-color: light-dark(
+    rgba(0, 0, 0, 0.05),
+    rgba(255, 255, 255, 0.05)
+  ) !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #urlbar[open]:is([zen-floating-urlbar], [zen-floating-urlbar="true"], [breakout-extend])
+  .urlbarView-row:hover:not([selected])
+  .urlbarView-favicon {
+  background-color: transparent !important;
+}
+
+/* CommandBarTextPrimaryColor (0.80) & CommandBarTextSecondaryColor (0.33) */
+:root[zen-single-toolbar="true"]
+  #urlbar[open]:is([zen-floating-urlbar], [zen-floating-urlbar="true"], [breakout-extend])
+  .urlbarView-row:not([selected])
+  .urlbarView-title {
+  color: light-dark(
+    rgba(0, 0, 0, 0.82),
+    rgba(255, 255, 255, 0.84)
+  ) !important;
+  font-size: 13.5px !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #urlbar[open]:is([zen-floating-urlbar], [zen-floating-urlbar="true"], [breakout-extend])
+  .urlbarView-row:not([selected])
+  :is(.urlbarView-url, .urlbarView-title-separator::before) {
+  color: light-dark(
+    rgba(0, 0, 0, 0.36),
+    rgba(255, 255, 255, 0.38)
+  ) !important;
+  font-size: 13px !important;
+}
+
+/* CommandBarAccessoryBackgroundColor (0.05) & ForegroundColor (0.50 / 0.66) */
+:root[zen-single-toolbar="true"]
+  #urlbar[open]:is([zen-floating-urlbar], [zen-floating-urlbar="true"], [breakout-extend])
+  .urlbarView-row:not([selected])
+  :is(.urlbarView-prettyName, .urlbarView-tabGroup, .urlbarView-shortcutContent) {
+  background-color: light-dark(
+    rgba(0, 0, 0, 0.05),
+    rgba(255, 255, 255, 0.06)
+  ) !important;
+  color: light-dark(
+    rgba(0, 0, 0, 0.52),
+    rgba(255, 255, 255, 0.66)
+  ) !important;
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+/* Selected suggestion row -> Arc BrandBlue (#3139FB) with two-tier white text hierarchy */
+:root[zen-single-toolbar="true"]
+  #urlbar[open]:is([zen-floating-urlbar], [zen-floating-urlbar="true"], [breakout-extend])
+  .urlbarView-row[selected] {
+  --zen-selected-bg: light-dark(
+    rgb(49, 57, 251),
+    rgba(62, 72, 245, 0.90)
+  ) !important;
+  background-color: var(--zen-selected-bg) !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #urlbar[open]:is([zen-floating-urlbar], [zen-floating-urlbar="true"], [breakout-extend])
+  .urlbarView-row[selected]
+  .urlbarView-title {
+  color: rgba(255, 255, 255, 0.98) !important;
+  font-size: 13.5px !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #urlbar[open]:is([zen-floating-urlbar], [zen-floating-urlbar="true"], [breakout-extend])
+  .urlbarView-row[selected]
+  :is(.urlbarView-url, .urlbarView-title-separator::before) {
+  color: rgba(255, 255, 255, 0.68) !important;
+  font-size: 13px !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #urlbar[open]:is([zen-floating-urlbar], [zen-floating-urlbar="true"], [breakout-extend])
+  .urlbarView-row[selected]
+  :is(.urlbarView-prettyName, .urlbarView-tabGroup, .urlbarView-shortcutContent) {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+
+/* --- 3. Bottom-Left Hovered-Link Preview Pill (StatusText.StatusTextView) ---
+ * Replaces Zen's 16px semibold accent-tinted status capsule with Arc's compact
+ * 8px frosted glass StatusTextView overlay pill. */
+#statuspanel:not([hidden]) {
+  padding: 6px 8px !important;
+  max-width: min(540px, calc(100% - 16px)) !important;
+}
+
+#statuspanel > #statuspanel-label {
+  border-radius: 8px !important;
+  corner-shape: round !important;
+  padding: 3px 9px 4px !important;
+  font-size: 11.5px !important;
+  font-weight: 450 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.005em !important;
+  background: light-dark(
+    rgba(250, 250, 255, 0.88),
+    rgba(24, 22, 38, 0.86)
+  ) !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+  color: light-dark(
+    rgba(20, 16, 40, 0.78),
+    rgba(255, 255, 255, 0.84)
+  ) !important;
+  border: 1px solid
+    light-dark(rgba(20, 16, 40, 0.10), rgba(255, 255, 255, 0.12)) !important;
+  box-shadow: light-dark(
+    0 2px 8px rgba(20, 16, 40, 0.10),
+    0 3px 10px rgba(0, 0, 0, 0.32)
+  ) !important;
+}
+
+/* --- 4. Top Sidebar Navigation Buttons (Arc.SidebarHeaderView 28x28 / 8px) ---
+ * Unifies sidebar toggle, back, forward, and reload/stop toolbar buttons in
+ * #zen-sidebar-top-buttons with the 28x28 (8px radius) footer end buttons. */
+:root[zen-single-toolbar="true"]
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target
+  .toolbarbutton-1 {
+  width: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  corner-shape: round !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  transition: background-color 110ms ease, opacity 110ms ease !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target
+  .toolbarbutton-1
+  > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target
+  .toolbarbutton-1
+  .toolbarbutton-icon {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target
+  .toolbarbutton-1:not([disabled="true"]):is(:hover, [open="true"], [checked="true"]) {
+  background-color: var(--zen-arc-tab-hover) !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target
+  .toolbarbutton-1:not([disabled="true"]):not([open="true"]):active {
+  transform: scale(0.94) !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target
+  .toolbarbutton-1[disabled="true"] {
+  opacity: 0.30 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* --- 5. Pinned/Today Divider & Clear Action (Arc.UnpinnedSectionDividerCellView) ---
+ * Aligns 1px divider to the 9px sidebar rail, hides the extra broom icon so
+ * only crisp "Clear" text appears on sidebar hover, and seamlessly bridges the line. */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  .zen-workspace-pinned-tabs-section:not([hide-separator])
+  .pinned-tabs-container-separator {
+  padding-inline: 9px !important;
+  height: 22px !important;
+  align-items: center !important;
+  --zen-pinned-separator-color: light-dark(
+    rgba(20, 16, 40, 0.10),
+    rgba(255, 255, 255, 0.10)
+  ) !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  .zen-workspace-pinned-tabs-section[hide-separator]
+  .pinned-tabs-container-separator {
+  height: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  .pinned-tabs-container-separator
+  > toolbarseparator {
+  height: 1px !important;
+  margin-inline: 0 !important;
+  background: var(--zen-pinned-separator-color) !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  .pinned-tabs-container-separator
+  > .zen-workspace-close-unpinned-tabs-button {
+  margin: 0 !important;
+  padding: 0 0 0 8px !important;
+  min-height: 18px !important;
+  height: 18px !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 6px !important;
+  background-color: transparent !important;
+  background-image: linear-gradient(
+    var(--zen-pinned-separator-color),
+    var(--zen-pinned-separator-color)
+  ) !important;
+  background-position: 0 50% !important;
+  background-size: 100% 1px !important;
+  background-repeat: no-repeat !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  .pinned-tabs-container-separator
+  > .zen-workspace-close-unpinned-tabs-button
+  > .toolbarbutton-icon {
+  display: none !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  .pinned-tabs-container-separator
+  > .zen-workspace-close-unpinned-tabs-button
+  > .toolbarbutton-text {
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.01em !important;
+  color: var(--zen-arc-fg) !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox:is([zen-has-implicit-hover="true"], :hover)
+  .pinned-tabs-container-separator
+  > .zen-workspace-close-unpinned-tabs-button {
+  background-image: none !important;
+  pointer-events: auto !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox:is([zen-has-implicit-hover="true"], :hover)
+  .pinned-tabs-container-separator
+  > .zen-workspace-close-unpinned-tabs-button
+  > .toolbarbutton-text {
+  opacity: 0.50 !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  #navigator-toolbox:is([zen-has-implicit-hover="true"], :hover)
+  .pinned-tabs-container-separator
+  > .zen-workspace-close-unpinned-tabs-button:hover
+  > .toolbarbutton-text {
+  opacity: 0.92 !important;
+}
+
+/* --- 6. Sidebar Media Mini-Player (ARC_MediaControlsFeature.bundle MiniPlayerView) ---
+ * Integrates .zen-media-card into the 12px --zen-arc-tile card system and applies
+ * PlaybackControlForeground (0.50 light / 0.66 dark) without nested button boxes. */
+#zen-media-controls-toolbar .zen-media-card {
+  border-radius: 12px !important;
+  corner-shape: round !important;
+  background-color: var(
+    --zen-arc-tile,
+    light-dark(rgba(233, 233, 254, 0.88), rgba(35, 34, 51, 0.88))
+  ) !important;
+  outline: none !important;
+  box-shadow:
+    light-dark(0 1px 3px rgba(20, 16, 40, 0.10), none),
+    inset 0 0 0 1px
+      light-dark(rgba(20, 16, 40, 0.08), rgba(255, 255, 255, 0.10)) !important;
+}
+
+#zen-media-controls-toolbar .toolbarbutton-1 {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 7px !important;
+  color: light-dark(
+    rgba(0, 0, 0, 0.52),
+    rgba(255, 255, 255, 0.66)
+  ) !important;
+  fill: currentColor !important;
+  transition: background-color 110ms ease, color 110ms ease !important;
+}
+
+#zen-media-controls-toolbar .toolbarbutton-1 > image.toolbarbutton-icon {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#zen-media-controls-toolbar .toolbarbutton-1:hover {
+  background-color: var(--zen-arc-tab-hover) !important;
+  color: light-dark(
+    rgba(20, 16, 40, 0.90),
+    rgba(255, 255, 255, 0.95)
+  ) !important;
+}
+
+/* --- 7. Cmd+F Top-Right Floating Find Card (Arc.FindInPageView) ---
+ * Floats findbar at top-right of .browserContainer with 0px page height reflow,
+ * 12px frosted card contour, compact input, and trailing right-end close 'x'. */
+#tabbrowser-tabpanels .browserContainer {
+  position: relative !important;
+}
+
+#tabbrowser-tabpanels .browserContainer > findbar {
+  position: absolute !important;
+  top: 10px !important;
+  inset-inline-end: 14px !important;
+  inset-inline-start: auto !important;
+  bottom: auto !important;
+  z-index: 20 !important;
+  width: auto !important;
+  max-width: min(440px, calc(100% - 28px)) !important;
+  min-height: 38px !important;
+  margin: 0 !important;
+  padding: 5px 8px !important;
+  gap: 4px !important;
+  align-items: center !important;
+  border-radius: 12px !important;
+  corner-shape: round !important;
+  border: 1px solid
+    light-dark(rgba(20, 16, 40, 0.12), rgba(255, 255, 255, 0.14)) !important;
+  background: light-dark(
+    rgba(246, 246, 255, 0.90),
+    rgba(28, 25, 44, 0.88)
+  ) !important;
+  background-image: none !important;
+  backdrop-filter: blur(20px) saturate(145%) !important;
+  box-shadow: light-dark(
+    0 8px 24px rgba(20, 16, 40, 0.14),
+    0 10px 28px rgba(0, 0, 0, 0.42)
+  ) !important;
+  color: var(--zen-arc-fg) !important;
+  transition:
+    opacity 120ms ease,
+    transform 120ms cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+#tabbrowser-tabpanels .browserContainer > findbar[hidden] {
+  opacity: 0 !important;
+  visibility: collapse !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  transform: translateY(-6px) scale(0.98) !important;
+}
+
+#tabbrowser-tabpanels .browserContainer > findbar > .findbar-container {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 28px !important;
+  height: auto !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+#tabbrowser-tabpanels .browserContainer > findbar > .findbar-container > checkbox {
+  display: none !important;
+}
+
+#tabbrowser-tabpanels .browserContainer > findbar > .findbar-closebutton {
+  order: 10 !important;
+}
+
+#tabbrowser-tabpanels .browserContainer > findbar .findbar-textbox {
+  width: 176px !important;
+  min-height: 28px !important;
+  height: 28px !important;
+  padding: 0 9px !important;
+  border-radius: 8px !important;
+  border: 1px solid
+    light-dark(rgba(20, 16, 40, 0.09), rgba(255, 255, 255, 0.10)) !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: light-dark(
+    rgba(20, 16, 40, 0.045),
+    rgba(255, 255, 255, 0.07)
+  ) !important;
+  color: var(--zen-arc-fg) !important;
+  font-size: 12.5px !important;
+}
+
+#tabbrowser-tabpanels .browserContainer > findbar .findbar-textbox:focus {
+  border-color: light-dark(
+    rgba(49, 57, 251, 0.45),
+    rgba(130, 140, 255, 0.48)
+  ) !important;
+  background-color: light-dark(
+    rgba(255, 255, 255, 0.72),
+    rgba(255, 255, 255, 0.10)
+  ) !important;
+}
+
+#tabbrowser-tabpanels .browserContainer > findbar .findbar-textbox[status="notfound"] {
+  background-color: light-dark(
+    rgba(226, 40, 80, 0.14),
+    rgba(226, 40, 80, 0.24)
+  ) !important;
+}
+
+#tabbrowser-tabpanels .browserContainer > findbar :is(.found-matches, .findbar-find-status) {
+  margin-inline: 4px 2px !important;
+  font-size: 11.5px !important;
+  color: var(--zen-arc-fg-muted) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+#tabbrowser-tabpanels
+  .browserContainer
+  > findbar
+  :is(.findbar-find-previous, .findbar-find-next, .close-icon.findbar-closebutton) {
+  width: 26px !important;
+  min-width: 26px !important;
+  max-width: 26px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  max-height: 26px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#tabbrowser-tabpanels
+  .browserContainer
+  > findbar
+  :is(.findbar-find-previous, .findbar-find-next, .close-icon.findbar-closebutton):not([disabled]):hover {
+  background-color: var(--zen-arc-tab-hover) !important;
+}
+
+/* --- 8. Bouncy Click Press, Scroll-to-Tab Pill, Unread Dots & Essential Split Guard --- */
+
+/* 8a. Arc.SidebarBouncyClickCell subtle press feedback (0.0px layout shift; keeps XUL stack grid intact) */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([zen-renaming-tab="true"])
+    #tabbrowser-tabs:not([movingtab])
+    .tabbrowser-tab[zen-essential]
+    > .tab-stack,
+  :root:not([zen-renaming-tab="true"])
+    #tabbrowser-tabs:not([movingtab])
+    .tabbrowser-tab:not([zen-essential])
+    > .tab-stack,
+  :root:not([zen-renaming-tab="true"])
+    #tabbrowser-tabs:not([movingtab])
+    zen-folder
+    > .tab-group-label-container,
+  :root:not([zen-renaming-tab="true"])
+    #tabbrowser-tabs:not([movingtab])
+    tab-group[split-view-group]:not([zen-essential])
+    > .tab-group-container,
+  #tabs-newtab-button {
+    transition: transform 85ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  :root:not([zen-renaming-tab="true"])
+    #tabbrowser-tabs:not([movingtab])
+    .tabbrowser-tab[zen-essential]:active
+    > .tab-stack {
+    transform: scale(0.972);
+  }
+
+  :root:not([zen-renaming-tab="true"])
+    #tabbrowser-tabs:not([movingtab])
+    .tabbrowser-tab:not([zen-essential]):not(tab-group[split-view-group] .tabbrowser-tab):active:not(
+      :has(:is(.tab-close-button, .tab-reset-button, .tab-icon-overlay, .tab-audio-button):active)
+    )
+    > .tab-stack,
+  :root:not([zen-renaming-tab="true"])
+    #tabbrowser-tabs:not([movingtab])
+    zen-folder
+    > .tab-group-label-container:active:not(:has(toolbarbutton:active)),
+  :root:not([zen-renaming-tab="true"])
+    #tabbrowser-tabs:not([movingtab])
+    tab-group[split-view-group]:not([zen-essential])
+    > .tab-group-container:active:not(:has(:is(.tab-close-button, .tab-reset-button):active)),
+  #tabs-newtab-button:active {
+    transform: scale(0.988);
+  }
+}
+
+/* 8b. Arc.TablistOverflowIndicatorView -> restore absolute .zen-workspace-scroll-to-tab frosted pill */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  zen-workspace
+  > .zen-workspace-scroll-to-tab[hidden] {
+  display: none !important;
+  visibility: collapse !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  zen-workspace
+  > .zen-workspace-scroll-to-tab:not([hidden]) {
+  display: flex !important;
+  visibility: visible !important;
+  position: absolute !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  background: light-dark(
+    rgba(246, 246, 255, 0.90),
+    rgba(35, 34, 51, 0.90)
+  ) !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+  color: var(--zen-arc-fg) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  box-shadow:
+    light-dark(
+      0 3px 10px rgba(20, 16, 40, 0.14),
+      0 4px 12px rgba(0, 0, 0, 0.36)
+    ),
+    inset 0 0 0 1px
+      light-dark(rgba(20, 16, 40, 0.10), rgba(255, 255, 255, 0.14)) !important;
+}
+
+/* 8c. Arc.SidebarItemUnreadBadgeView -> subtle unread / title-changed indicator dots */
+.tabbrowser-tab[zen-essential]:is([zen-title-unread], [titlechanged]):not(
+    [visuallyselected],
+    [selected],
+    [pending]
+  )
+  > .tab-stack
+  > .tab-content {
+  background-image: radial-gradient(
+    circle,
+    light-dark(rgba(20, 16, 40, 0.52), rgba(255, 255, 255, 0.72)) 0 2px,
+    transparent 2.4px
+  ) !important;
+  background-position: center bottom 4px !important;
+  background-repeat: no-repeat !important;
+  background-size: 5px 5px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+  .tabbrowser-tab:not([zen-essential]):is([zen-title-unread], [titlechanged]):not(
+    [visuallyselected],
+    [selected],
+    [pending]
+  )
+  > .tab-stack {
+  background-image: radial-gradient(
+    circle,
+    light-dark(rgba(49, 57, 251, 0.78), rgba(255, 255, 255, 0.78)) 0 2px,
+    transparent 2.4px
+  ) !important;
+  background-position: 3px center !important;
+  background-repeat: no-repeat !important;
+  background-size: 5px 5px !important;
+}
+
+/* 8d. Defense for Split-View Group dragged into #zen-essentials */
+tab-group[split-view-group][zen-essential="true"] {
+  min-height: var(--zen-arc-essential-height, 47px) !important;
+  height: var(--zen-arc-essential-height, 47px) !important;
+  max-height: var(--zen-arc-essential-height, 47px) !important;
+  margin: 0 !important;
+}
+
+tab-group[split-view-group][zen-essential="true"] > .tab-group-container {
+  margin: 0 !important;
+  width: 100% !important;
+  height: var(--zen-arc-essential-height, 47px) !important;
+  min-height: var(--zen-arc-essential-height, 47px) !important;
+  background-color: var(
+    --zen-arc-tile,
+    light-dark(rgba(233, 233, 254, 0.88), rgba(35, 34, 51, 0.88))
+  ) !important;
+  border-radius: var(--zen-arc-essential-radius, 12px) !important;
+  corner-shape: round !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+tab-group[split-view-group][zen-essential="true"]:hover > .tab-group-container {
+  background-color: var(
+    --zen-arc-tile-hover,
+    light-dark(rgba(222, 222, 248, 0.92), rgba(42, 42, 62, 0.92))
+  ) !important;
+}
+
+tab-group[split-view-group][zen-essential="true"]:has(
+    .tabbrowser-tab:is([visuallyselected], [selected])
+  )
+  > .tab-group-container {
+  box-shadow: inset 0 0 0 1px
+    var(
+      --zen-arc-essential-ring,
+      light-dark(rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.22))
+    ) !important;
+}

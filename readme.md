@@ -1,4 +1,4 @@
-# Arc Sidebar Match (`v1.0.152`)
+# Arc Sidebar Match (`v1.0.153`)
 
 Pixel-aligned Arc Browser (`1.169.0+`) sidebar experience for **Zen Browser (`1.27b+`)** in expanded single-toolbar layout (`272px`).
 
@@ -13,6 +13,7 @@ Pixel-aligned Arc Browser (`1.169.0+`) sidebar experience for **Zen Browser (`1.
 - **Aligned `4x3` Essentials Grid (`47px` / `12px`, `8px` gap)**: Full-clarity unloaded/closed Essential icon guard and symmetric monochrome SVG contrast in Dark & Light modes.
 - **Zero-Drift Tab & Folder State Rail (`0.0px`)**: Eliminates horizontal/vertical icon & title jumps across `[zen-pinned-changed="true"]` URL navigation and reset-button hover, `[soundplaying]`/`[muted]` trailing audio badges, camera/mic/PiP icon overlays, `24x24` Glance mini-tabs, inline tab/folder renaming, and `12px` recursive nested `zen-folder` trees.
 - **Unified `36px` Split-View Pill & `32px` Compact Workspace Footer**.
+- **Arc `1.178.2` Secondary Chrome & Micro-Surface Parity (`v1.0.153`)**: Restores frosted acrylic card blur on `Cmd+S` compact floating sidebar, aligns `Cmd+T` underlay (`12px`) and `ARC_CommandBar` suggestion tokens, styles `#statuspanel` link-preview pill, `28x28` top nav buttons, `Clear` divider action, `.zen-media-card` mini-player, top-right floating `Cmd+F` find card, bouncy press feedback, `.zen-workspace-scroll-to-tab` floating pill, and unread dots.
 
 ## Native Zen Mod Settings (`Settings -> Zen Mods -> Arc Sidebar Match`)
 
