@@ -1,4 +1,4 @@
-# Arc Sidebar Match (`v1.0.153`)
+# Arc Sidebar Match (`v1.0.154`)
 
 Pixel-aligned Arc Browser (`1.169.0+`) sidebar experience for **Zen Browser (`1.27b+`)** in expanded single-toolbar layout (`272px`).
 
@@ -14,10 +14,11 @@ Pixel-aligned Arc Browser (`1.169.0+`) sidebar experience for **Zen Browser (`1.
 - **Zero-Drift Tab & Folder State Rail (`0.0px`)**: Eliminates horizontal/vertical icon & title jumps across `[zen-pinned-changed="true"]` URL navigation and reset-button hover, `[soundplaying]`/`[muted]` trailing audio badges, camera/mic/PiP icon overlays, `24x24` Glance mini-tabs, inline tab/folder renaming, and `12px` recursive nested `zen-folder` trees.
 - **Unified `36px` Split-View Pill & `32px` Compact Workspace Footer**.
 - **Arc `1.178.2` Secondary Chrome & Micro-Surface Parity (`v1.0.153`)**: Restores frosted acrylic card blur on `Cmd+S` compact floating sidebar, aligns `Cmd+T` underlay (`12px`) and `ARC_CommandBar` suggestion tokens, styles `#statuspanel` link-preview pill, `28x28` top nav buttons, `Clear` divider action, `.zen-media-card` mini-player, top-right floating `Cmd+F` find card, bouncy press feedback, `.zen-workspace-scroll-to-tab` floating pill, and unread dots.
+- **Dynamic `12`-Col LCM Favorites Grid, Web Split-View Handle & Opt-In Space Tint (`v1.0.154`)**: Auto-expands `1..3` leftover tail-row Favorites tiles evenly across the row while keeping `4/8/12` tiles `0.00pt` identical to `4x3`, replaces Zen's `2px` active web split-pane border with a `1px` Arc contour and pill dragger handle, and adds an opt-in `follow_space_theme` setting (default `false`).
 
 ## Native Zen Mod Settings (`Settings -> Zen Mods -> Arc Sidebar Match`)
 
-`preferences.json` ships in idiomatic English (matching Zen `en-US` and Zen Mod Store conventions). To switch the Settings dialog labels to Simplified Chinese locally, copy `preferences.zh-CN.json` over `preferences.json` in your profile's `chrome/zen-themes/a94f327c-60d0-4a24-b070-2cfcad693f43/` folder (all 14 `property` keys and `value` tokens are 100% identical).
+`preferences.json` ships in idiomatic English (matching Zen `en-US` and Zen Mod Store conventions). To switch the Settings dialog labels to Simplified Chinese locally, copy `preferences.zh-CN.json` over `preferences.json` in your profile's `chrome/zen-themes/a94f327c-60d0-4a24-b070-2cfcad693f43/` folder (all 15 `property` keys and `value` tokens are 100% identical).
 
 ## Recommended Companion Pref
 

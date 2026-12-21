@@ -226,5 +226,11 @@
     "label": "Visual polish: High-contrast SVG icons & Light Mode active card shadow",
     "type": "checkbox",
     "defaultValue": true
+  },
+  {
+    "property": "mod.arc-sidebar-match.shell.follow_space_theme",
+    "label": "Window shell: Blend Zen Space theme color into translucent glass",
+    "type": "checkbox",
+    "defaultValue": false
   }
 ]

@@ -226,5 +226,11 @@
     "label": "\u89c6\u89c9\u7cbe\u4fee\uff1a\u6d45\u8272\u6a21\u5f0f\u9009\u4e2d\u5361\u7247\u6d6e\u8d77\u9634\u5f71\u4e0e\u6df1\u6d45\u53cc\u8272\u5355\u8272\u56fe\u6807\u589e\u5f3a",
     "type": "checkbox",
     "defaultValue": true
+  },
+  {
+    "property": "mod.arc-sidebar-match.shell.follow_space_theme",
+    "label": "\u7a97\u53e3\u5916\u58f3\uff1a\u5c06 Zen \u5de5\u4f5c\u533a\u81ea\u5b9a\u4e49\u4e3b\u9898\u8272\u6df7\u5165\u534a\u900f\u660e\u6bdb\u73bb\u7483",
+    "type": "checkbox",
+    "defaultValue": false
   }
 ]
