@@ -232,5 +232,23 @@
     "label": "\u7a97\u53e3\u5916\u58f3\uff1a\u5c06 Zen \u5de5\u4f5c\u533a\u81ea\u5b9a\u4e49\u4e3b\u9898\u8272\u6df7\u5165\u534a\u900f\u660e\u6bdb\u73bb\u7483",
     "type": "checkbox",
     "defaultValue": false
+  },
+  {
+    "property": "mod.arc-sidebar-match.essentials.arc_active_elevation",
+    "label": "\u9876\u90e8\u6536\u85cf\u7f51\u683c\uff1aArc \u6fc0\u6d3b\u7816\u5757\u9ad8\u4eae\u6d6e\u8d77\u4e0e 18px \u9971\u6ee1\u56fe\u6807",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "mod.arc-sidebar-match.shell.viewport_card_border",
+    "label": "\u7f51\u9875\u89c6\u53e3\u5361\u7247\uff1aArc 1px \u7ec6\u817b\u63cf\u8fb9\u4e0e\u5fae\u6295\u5f71\u5c42\u6b21",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "mod.arc-sidebar-match.shell.inactive_dim_foreground",
+    "label": "\u5931\u7126\u7a97\u53e3\uff1a\u4fa7\u8fb9\u680f\u6587\u5b57\u4e0e\u56fe\u6807\u67d4\u548c\u964d\u6697\uff08\u5bf9\u9f50 Arc \u53cc\u5c4f\u5c42\u6b21\uff09",
+    "type": "checkbox",
+    "defaultValue": true
   }
 ]

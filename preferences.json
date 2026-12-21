@@ -232,5 +232,23 @@
     "label": "Window shell: Blend Zen Space theme color into translucent glass",
     "type": "checkbox",
     "defaultValue": false
+  },
+  {
+    "property": "mod.arc-sidebar-match.essentials.arc_active_elevation",
+    "label": "Essentials grid: Arc active tile elevation & 18px balanced icon",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "mod.arc-sidebar-match.shell.viewport_card_border",
+    "label": "Web viewport: Subtle Arc 1px card contour & soft shadow",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "mod.arc-sidebar-match.shell.inactive_dim_foreground",
+    "label": "Unfocused window: Dim sidebar text & icons (Arc macOS parity)",
+    "type": "checkbox",
+    "defaultValue": true
   }
 ]
