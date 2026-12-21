@@ -7508,3 +7508,420 @@ zen-workspace-creation .zen-workspace-creation-edit-theme-button:focus-visible {
   outline: 2px solid #458AFF !important;
   outline-offset: 0px !important;
 }
+/* === v1.0.159: Co-Installed Mod Guards, De-Purpled Sub-Surfaces & Right-Side Parity === */
+/* Lands all 12 Tier-A third-order parity & cascade-protection fixes grounded in Arc 1.178.2 Assets.car
+ * and Zen 1.27.1b omni.ja (leaving Tier-B items and all 18 preferences untouched):
+ * - A1: Guard #sidebar-box opaque readability shield, Cmd+T 12px .urlbar-background radius, and Glance
+ *       (Peek) 12px card / 0-margin frosted buttons when Transparent Zen 1.17.16 loads after this Mod.
+ * - A2: Eliminate #urlbar local --zen-accent-button-* purple shadowing (zen-buttons.css:154) and align
+ *       #urlbar-label-box & #urlbar-search-mode-indicator (@tabs/@bookmarks) to Arc neutral scoped pills.
+ * - A3: Align focused #urlbar-input::selection highlight to BrandBlue (#3139FB) translucent tint.
+ * - A4: Extend Cmd+T selected-row favicon contrast plate (CommandBarIconActiveBackground) to
+ *       [type="remote_tab"] & [type="tabtosearch"] while keeping [type="search"] white magnifier crisp.
+ * - A5: De-purple web split-view active pane outline (1px neutral hairline), .zen-split-view-actions
+ *       top floating pill (frosted glass), and [zen-split-dragging] / #zen-split-view-fake-browser border.
+ * - A6: Align #zen-drag-indicator, folder [dragover], and zen-essentials-promo empty-Favorites slot to
+ *       BrandBlue #3139FB & Arc DragHint neutral 0.20 alpha dashed contour.
+ * - A7: De-purple #zen-toast background (charcoal frosted HUD), #zen-loading-progress-bar
+ *       (LoadingPageBorder #0C50FF / #2AB6F6), .zen-library-download-badge fill, .zen-swipe-add-space-icon,
+ *       and #zen-little-window-intro (#3139FB).
+ * - A8: De-purple media mini-player broken artwork fallback & bottom Space switcher [icons-overflow] dots.
+ * - A9: Cover valueless [pending] & [discarded] unloaded tab attributes with 120ms instant opacity transition.
+ * - A10: Mirror 26px-pitch URL bar right action buttons & restore 764px window-centered Cmd+T on
+ *        right-docked sidebar (:root[zen-right-side="true"]).
+ * - A11: Add 0.15 alpha SidebarSeparator hover/drag cue to #sidebar-splitter, align #sidebar-box XUL tree
+ *        selection to #3139FB / #458AFF (killing #6B5BAA & #f3d982 yellow), and neutralize #mainPopupSet
+ *        --zen-sidebar-themed-icon-fill.
+ * - A12: Unify extension attention dot (--uei-button-attention-dot-color: #3139FB) & menu/panel
+ *        :focus-visible 2px #458AFF focus rings. */
+
+/* --- A1: Co-Installed Transparent Zen 1.17.16 Post-Order Cascade Guards --- */
+:root:not([popup-window]) #sidebar-box {
+  background-color: #f6f6f9 !important;
+}
+
+@media (-moz-system-dark-theme) {
+  :root:not([popup-window]) #sidebar-box {
+    background-color: #1e1d26 !important;
+  }
+}
+
+:root:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #sidebar-box {
+  background-color: #1e1d26 !important;
+}
+
+:root[zen-single-toolbar="true"]:not([zen-little-window])
+  #urlbar[open][zen-floating-urlbar="true"]
+  .urlbar-background {
+  background-color: var(--zen-urlbar-background) !important;
+  border-radius: 12px !important;
+  corner-shape: round !important;
+}
+
+:root:not([popup-window]) .zen-glance-overlay > vbox {
+  background-color: transparent !important;
+  border-radius: 12px !important;
+}
+
+:root:not([popup-window]) .zen-glance-sidebar-container {
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: var(--zen-space-12, 12px) !important;
+  gap: var(--zen-space-12, 12px) !important;
+}
+
+:root:not([popup-window]) .zen-glance-sidebar-container toolbarbutton {
+  margin: 0 !important;
+}
+
+/* --- A2: #urlbar Local Accent Shadowing Fix & Scoped Search Mode Pill (@tabs / @bookmarks) --- */
+#urlbar {
+  --zen-accent-button-background: #3139FB !important;
+  --zen-accent-button-color: #FFFFFF !important;
+}
+
+#urlbar #urlbar-label-box,
+#urlbar #urlbar-search-mode-indicator {
+  --zen-urlbar-pill-color: light-dark(
+    rgba(0, 0, 0, 0.07),
+    rgba(255, 255, 255, 0.12)
+  ) !important;
+  background-color: light-dark(
+    rgba(0, 0, 0, 0.07),
+    rgba(255, 255, 255, 0.12)
+  ) !important;
+  color: light-dark(#171717, #FFFFFF) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+
+/* --- A3: Focused URL Bar & Cmd+T Input Text Selection Tint --- */
+:root[zen-single-toolbar="true"]
+  #urlbar:is([focused], [open], [breakout-extend])
+  #urlbar-input::selection {
+  background-color: light-dark(
+    rgba(49, 57, 251, 0.24),
+    rgba(86, 98, 255, 0.38)
+  ) !important;
+  color: inherit !important;
+}
+
+/* --- A4: Cmd+T Selected Row Favicon Backing Parity Across Site Row Types --- */
+:root[zen-single-toolbar="true"]
+  #urlbar[open]:is([zen-floating-urlbar], [zen-floating-urlbar="true"], [breakout-extend]) {
+  --zen-urlbar-selected-favicon-background: light-dark(
+    #FFFFFF,
+    rgba(255, 255, 255, 0.92)
+  ) !important;
+}
+
+:root[zen-single-toolbar="true"]
+  #urlbar[open]:is([zen-floating-urlbar], [zen-floating-urlbar="true"], [breakout-extend])
+  .urlbarView-row[selected]:is([type="remote_tab"], [type="tabtosearch"])
+  .urlbarView-favicon {
+  background-color: var(--zen-urlbar-selected-favicon-background) !important;
+  border-radius: 4px !important;
+}
+
+/* --- A5: Web Split-View Active Outline, Frosted Floating Actions Pill & Drag Preview Border --- */
+#tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"] {
+  --zen-active-split-outline-color: light-dark(
+    rgba(20, 16, 40, 0.20),
+    rgba(255, 255, 255, 0.24)
+  ) !important;
+}
+
+:root:not([inDOMFullscreen="true"])
+  #tabbrowser-tabpanels[zen-split-view="true"]
+  .browserSidebarContainer.deck-selected:not(.zen-glance-overlay, [zen-split-dragging])::after {
+  border-width: 1px !important;
+}
+
+#zen-split-view-actions > .zen-split-view-actions,
+.zen-split-view-actions {
+  background: light-dark(
+    rgba(250, 250, 255, 0.90),
+    rgba(32, 30, 46, 0.88)
+  ) !important;
+  color: light-dark(
+    rgba(20, 16, 40, 0.86),
+    rgba(255, 255, 255, 0.90)
+  ) !important;
+  border: 1px solid light-dark(
+    rgba(20, 16, 40, 0.12),
+    rgba(255, 255, 255, 0.14)
+  ) !important;
+  backdrop-filter: blur(16px) saturate(145%) !important;
+}
+
+.browserSidebarContainer[zen-split-dragging],
+#zen-split-view-fake-browser {
+  border: 1.5px solid rgba(49, 57, 251, 0.52) !important;
+}
+
+/* --- A6: #zen-drag-indicator, Folder [dragover] & zen-essentials-promo Empty Slot --- */
+#zen-drag-indicator {
+  --zen-drag-indicator-bg: #3139FB !important;
+}
+
+#navigator-toolbox #tabbrowser-tabs {
+  --dragover-tab-group-color: #3139FB !important;
+  --dragover-tab-group-color-pale: rgba(49, 57, 251, 0.14) !important;
+}
+
+#navigator-toolbox .tab-group-label-container[dragover] {
+  background: rgba(49, 57, 251, 0.14) !important;
+}
+
+:root[zen-sidebar-expanded="true"] #navigator-toolbox zen-essentials-promo,
+:root[zen-sidebar-expanded="true"] #navigator-toolbox zen-essentials-promo:not([dragover="true"]) {
+  background: light-dark(
+    rgba(20, 16, 40, 0.04),
+    rgba(255, 255, 255, 0.05)
+  ) !important;
+  border: 1px dashed light-dark(
+    rgba(0, 0, 0, 0.20),
+    rgba(255, 255, 255, 0.20)
+  ) !important;
+  outline: none !important;
+  border-radius: 12px !important;
+}
+
+:root[zen-sidebar-expanded="true"] #navigator-toolbox zen-essentials-promo[dragover="true"] {
+  background: rgba(49, 57, 251, 0.12) !important;
+  border: 1px dashed rgba(49, 57, 251, 0.48) !important;
+  outline: none !important;
+}
+
+/* --- A7: #zen-toast Charcoal HUD, Top Loading Bar, Download Badge Fill, Swipe Add Space & Little Arc Intro --- */
+#zen-toast-container .zen-toast {
+  background: rgba(28, 26, 40, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+}
+
+#zen-loading-progress-bar {
+  --zen-loading-progress-bar-color: light-dark(#0C50FF, #2AB6F6) !important;
+}
+
+.zen-library-download-badge[downloading] {
+  background-color: light-dark(#FFFFFF, #23222E) !important;
+}
+
+.zen-swipe-add-space-container[readytoadd] .zen-swipe-add-space-icon {
+  fill: #3139FB !important;
+}
+
+#zen-little-window-intro {
+  background: #3139FB !important;
+  color: #FFFFFF !important;
+}
+
+/* --- A8: Media Mini-Player Broken Artwork Fallback & Space Switcher Overflow Dots --- */
+#zen-media-controls-toolbar .zen-media-focus-button image:-moz-broken {
+  background: light-dark(
+    rgba(20, 16, 40, 0.12),
+    rgba(255, 255, 255, 0.14)
+  ) !important;
+}
+
+#zen-workspaces-button[icons-overflow] toolbarbutton:not([active="true"])::after,
+#zen-workspaces-button[icons-overflow]:has(toolbarbutton:hover)
+  toolbarbutton[active="true"]:not([dragged="true"])::after {
+  background: light-dark(
+    rgba(0, 0, 0, 0.36),
+    rgba(255, 255, 255, 0.40)
+  ) !important;
+  filter: none !important;
+}
+
+/* --- A9: Unloaded [pending] / [discarded] Tab Attribute Coverage & 120ms Instant Transition --- */
+:root[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):is([pending="true"], [pending], [discarded])
+  .tab-icon-image {
+  opacity: 0.70 !important;
+  transition: opacity 120ms ease !important;
+}
+
+:root[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):is([pending="true"], [pending], [discarded])
+  .tab-label {
+  opacity: 0.80 !important;
+  transition: opacity 120ms ease !important;
+}
+
+:root[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):is([pending="true"], [pending], [discarded]):is(
+    :hover,
+    [selected],
+    [visuallyselected]
+  )
+  :is(.tab-icon-image, .tab-label) {
+  opacity: 1 !important;
+}
+
+/* --- A10: Right-Side Sidebar ([zen-right-side="true"]) 26px Action Button Pitch & 764px Centered Cmd+T --- */
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-right-side="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  #zen-site-data-icon-button {
+  left: auto !important;
+  right: 18px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-right-side="true"][zen-has-empty-tab="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item {
+  left: auto !important;
+  right: 18px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-right-side="true"][zen-has-empty-tab="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item:has(+ .unified-extensions-item) {
+  left: auto !important;
+  right: 44px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-right-side="true"][zen-has-empty-tab="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item:has(+ .unified-extensions-item + .unified-extensions-item) {
+  left: auto !important;
+  right: 70px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-right-side="true"][zen-has-empty-tab="true"]
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item:has(
+    + .unified-extensions-item + .unified-extensions-item + .unified-extensions-item
+  ) {
+  left: auto !important;
+  right: 96px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-right-side="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item {
+  left: auto !important;
+  right: 44px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-right-side="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item:has(+ .unified-extensions-item) {
+  left: auto !important;
+  right: 70px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-right-side="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item:has(+ .unified-extensions-item + .unified-extensions-item) {
+  left: auto !important;
+  right: 96px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-right-side="true"]:not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container
+  #urlbar
+  .unified-extensions-item:has(
+    + .unified-extensions-item + .unified-extensions-item + .unified-extensions-item
+  ) {
+  left: auto !important;
+  right: 122px !important;
+}
+
+:root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window])
+  #urlbar[open][zen-floating-urlbar="true"] {
+  translate: none !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 764px !important;
+  min-width: 764px !important;
+}
+
+/* --- A11: #sidebar-splitter 0.15 Alpha Hairline, XUL Tree #3139FB Selection & #mainPopupSet Neutral Icon Fill --- */
+#sidebar-splitter:is(:hover, :active, [state="dragging"]) {
+  background: linear-gradient(
+    to right,
+    transparent calc(50% - 1px),
+    light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15)) calc(50% - 1px),
+    light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15)) calc(50% + 1px),
+    transparent calc(50% + 1px)
+  ) !important;
+}
+
+#sidebar-splitter:focus-visible {
+  outline: 2px solid #458AFF !important;
+  outline-offset: 0px !important;
+}
+
+tree {
+  --color-accent-primary: #3139FB !important;
+  border-color: light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.12)) !important;
+}
+
+treechildren::-moz-tree-row(selected) {
+  background-color: light-dark(
+    rgba(20, 16, 40, 0.08),
+    rgba(255, 255, 255, 0.12)
+  ) !important;
+}
+
+treechildren::-moz-tree-row(selected, focus) {
+  background-color: #3139FB !important;
+}
+
+treechildren::-moz-tree-cell-text(selected, focus),
+treechildren::-moz-tree-image(selected, focus),
+treechildren::-moz-tree-twisty(selected, focus) {
+  color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+}
+
+treechildren::-moz-tree-row(selected, current, focus) {
+  outline-color: #458AFF !important;
+}
+
+#mainPopupSet {
+  --zen-sidebar-themed-icon-fill: light-dark(
+    #141028,
+    rgba(255, 255, 255, 0.90)
+  ) !important;
+}
+
+/* --- A12: Extension Attention Dot (#3139FB) & Menu/Panel :focus-visible (#458AFF) Focus Rings --- */
+:root {
+  --uei-button-attention-dot-color: #3139FB !important;
+}
+
+#unified-extensions-panel .unified-extensions-item-menu-button.subviewbutton:focus-visible > .toolbarbutton-icon,
+#unified-extensions-panel .unified-extensions-item-action-button:focus-visible,
+#appMenu-popup .subviewbutton:focus-visible,
+panel .panel-info-button:focus-visible,
+#sidebar-close:focus-visible {
+  outline: 2px solid #458AFF !important;
+  outline-offset: 0px !important;
+}
