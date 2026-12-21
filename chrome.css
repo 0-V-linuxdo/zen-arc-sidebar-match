@@ -130,6 +130,16 @@ zen-workspace {
   display: none !important;
 }
 
+:root {
+  color-scheme: light;
+}
+
+@media (-moz-system-dark-theme) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
 #zen-main-app-wrapper:not(:-moz-window-inactive),
 #browser:not(:-moz-window-inactive) {
   background: transparent !important;
@@ -140,7 +150,9 @@ zen-workspace {
 
 @media (-moz-system-dark-theme) {
   #zen-main-app-wrapper,
-  #browser {
+  #browser,
+  #zen-main-app-wrapper:not(:-moz-window-inactive),
+  #browser:not(:-moz-window-inactive) {
     color-scheme: dark;
   }
 }
@@ -380,7 +392,7 @@ findbar,
   color: var(--zen-arc-fg) !important;
 }
 
-#urlbar:not([focused]):not([usertyping]):not([breakout-extend]) #urlbar-input {
+:root:not([zen-little-window]) #urlbar:not([focused]):not([usertyping]):not([breakout-extend]) #urlbar-input {
   text-overflow: clip !important;
 }
 
@@ -6164,4 +6176,250 @@ tab-group[split-view-group][zen-essential="true"]:has(
     ) !important;
     --zen-navigator-toolbox-background: var(--zen-arc-sidebar-inactive) !important;
   }
+}
+
+/* === v1.0.155: Little Arc (:root[zen-little-window]) Isolation & ARC_LittleBrowser Parity === */
+/* Root-cause fix & native Arc 1.178.2 (ARC_LittleBrowser.bundle Assets.car) alignment:
+ * 1. Syncs color-scheme directly on :root[zen-little-window] so CSS light-dark() tokens never
+ *    evaluate their light (#ffffff / #fdfdff) branch in macOS Dark Mode.
+ * 2. Gives top-left #zen-little-window-container ("Default" / Multi-Account Container pill)
+ *    explicit high-contrast ink & subtle translucent pill fill (plus container accent tinting
+ *    when userContextId > 0), eliminating white-on-white "Default" text in Dark Mode.
+ * 3. Aligns Little Arc URL bar & right-side #zen-little-window-open-in-space ("Open in <Space>")
+ *    with Arc 1.178.2 ARC_LittleBrowser tokens (Light rgba(14,15,16,0.06->0.10),
+ *    Dark rgba(250,251,255,0.10->0.15)) and shields [zen-little-window-urlbar-only] (Opt+Cmd+N)
+ *    plus centered Little Arc domain from all 272px sidebar Search slot rules. */
+
+:root[zen-little-window] {
+  color-scheme: light !important;
+
+  /* Native Arc 1.178.2 ARC_LittleBrowser.bundle Assets.car tokens */
+  --zen-arc-little-bar-bg: rgba(14, 15, 16, 0.06);
+  --zen-arc-little-bar-bg-hover: rgba(14, 15, 16, 0.10);
+  --zen-arc-little-bar-border: rgba(14, 15, 16, 0.07);
+  --zen-arc-little-fg: rgba(20, 16, 40, 0.88);
+  --zen-arc-little-fg-muted: rgba(20, 16, 40, 0.56);
+
+  /* Top-left Profile / Container ("Default") pill tokens */
+  --zen-arc-little-chip-bg: rgba(14, 15, 16, 0.08);
+  --zen-arc-little-chip-bg-hover: rgba(14, 15, 16, 0.13);
+  --zen-arc-little-chip-fg: rgba(20, 16, 40, 0.86);
+
+  /* Top-right "Open in <Space> Cmd+O" split button tokens */
+  --zen-arc-little-open-bg: rgba(255, 255, 255, 0.78);
+  --zen-arc-little-open-bg-hover: rgba(14, 15, 16, 0.05);
+  --zen-arc-little-open-bg-active: rgba(14, 15, 16, 0.09);
+  --zen-arc-little-open-border: rgba(14, 15, 16, 0.11);
+  --zen-arc-little-open-fg: rgba(20, 16, 40, 0.88);
+  --zen-arc-little-open-muted: rgba(20, 16, 40, 0.56);
+  --zen-arc-little-open-space: #924400;
+  --zen-arc-little-open-shortcut-bg: rgba(14, 15, 16, 0.07);
+  --zen-arc-little-open-shortcut-fg: rgba(20, 16, 40, 0.62);
+
+  /* Neutralize 272px sidebar :root tile overrides inside Little Arc */
+  --zen-urlbar-background: var(--zen-arc-little-bar-bg) !important;
+  --zen-urlbar-background-base: var(--zen-arc-little-bar-bg) !important;
+  --urlbar-background-color: var(--zen-arc-little-bar-bg) !important;
+  --urlbar-background-color-focus: var(--zen-arc-little-bar-bg-hover) !important;
+  --input-background-color: var(--zen-arc-little-bar-bg) !important;
+  --toolbar-field-background-color: var(--zen-arc-little-bar-bg) !important;
+  --zen-colors-input-bg: var(--zen-arc-little-bar-bg) !important;
+  --zen-toolbar-element-bg: rgba(14, 15, 16, 0.06) !important;
+  --zen-toolbar-element-bg-hover: rgba(14, 15, 16, 0.11) !important;
+  --toolbox-textcolor: var(--zen-arc-little-fg) !important;
+  --toolbar-color: var(--zen-arc-little-fg) !important;
+  --toolbar-field-color: var(--zen-arc-little-fg) !important;
+  --lwt-text-color: var(--zen-arc-little-fg) !important;
+
+  /* Bind Zen native Little Arc tokens directly so no light-dark() desync can occur */
+  --zen-little-window-container-background: var(--zen-arc-little-chip-bg) !important;
+  --zen-little-window-open-background: var(--zen-arc-little-open-bg) !important;
+  --zen-little-window-open-color: var(--zen-arc-little-open-fg) !important;
+  --zen-little-window-open-muted-color: var(--zen-arc-little-open-muted) !important;
+  --zen-little-window-open-space-color: var(--zen-arc-little-open-space) !important;
+  --zen-little-window-open-shortcut-background: var(--zen-arc-little-open-shortcut-bg) !important;
+  --zen-little-window-open-shortcut-color: var(--zen-arc-little-open-shortcut-fg) !important;
+}
+
+@media (-moz-system-dark-theme) {
+  :root[zen-little-window] {
+    color-scheme: dark !important;
+
+    /* Native Arc 1.178.2 ARC_LittleBrowser.bundle Assets.car tokens (Dark) */
+    --zen-arc-little-bar-bg: rgba(250, 251, 255, 0.10);
+    --zen-arc-little-bar-bg-hover: rgba(250, 251, 255, 0.15);
+    --zen-arc-little-bar-border: rgba(250, 251, 255, 0.08);
+    --zen-arc-little-fg: rgba(255, 255, 255, 0.90);
+    --zen-arc-little-fg-muted: rgba(255, 255, 255, 0.58);
+
+    /* Top-left Profile / Container ("Default") pill tokens (Dark) */
+    --zen-arc-little-chip-bg: rgba(250, 251, 255, 0.13);
+    --zen-arc-little-chip-bg-hover: rgba(250, 251, 255, 0.19);
+    --zen-arc-little-chip-fg: rgba(255, 255, 255, 0.90);
+
+    /* Top-right "Open in <Space> Cmd+O" split button tokens (Dark) */
+    --zen-arc-little-open-bg: rgba(250, 251, 255, 0.10);
+    --zen-arc-little-open-bg-hover: rgba(250, 251, 255, 0.07);
+    --zen-arc-little-open-bg-active: rgba(250, 251, 255, 0.12);
+    --zen-arc-little-open-border: rgba(250, 251, 255, 0.12);
+    --zen-arc-little-open-fg: rgba(255, 255, 255, 0.90);
+    --zen-arc-little-open-muted: rgba(255, 255, 255, 0.60);
+    --zen-arc-little-open-space: #ffead1;
+    --zen-arc-little-open-shortcut-bg: rgba(250, 251, 255, 0.12);
+    --zen-arc-little-open-shortcut-fg: rgba(255, 255, 255, 0.74);
+  }
+}
+
+/* Defensive isolation: kill any sidebar Search slot ::before/::after clones, 36px height locks,
+ * or 272px fixed button coordinates if a Little Arc window ever carries single-toolbar attrs */
+:root[zen-little-window]:not([zen-little-window-urlbar-only]) #nav-bar#nav-bar {
+  height: auto !important;
+  min-height: calc(34px + 2 * var(--zen-space-6, 6px)) !important;
+  max-height: none !important;
+  margin-top: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+:root[zen-little-window] #urlbar-container#urlbar-container#urlbar-container {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  max-width: unset !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+:root[zen-little-window] #urlbar-container#urlbar-container#urlbar-container::before,
+:root[zen-little-window] #urlbar-container#urlbar-container#urlbar-container::after {
+  content: none !important;
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Shield Opt+Cmd+N standalone Little Arc command-bar window ([zen-little-window-urlbar-only])
+ * from main-window 764px width & 12px card rounding so #fitToUrlbar() fits 100% seamlessly */
+:root[zen-little-window][zen-little-window-urlbar-only] #urlbar#urlbar {
+  top: 0 !important;
+  left: 0 !important;
+  right: auto !important;
+  translate: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100vw !important;
+  margin: 0 !important;
+}
+
+:root[zen-little-window][zen-little-window-urlbar-only] #urlbar#urlbar > .urlbar-background {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Native Arc 1.178.2 Little Arc resting URL bar pill & centered domain */
+:root[zen-little-window]:not([zen-little-window-urlbar-only])
+  #urlbar#urlbar:not([breakout-extend]) > .urlbar-background {
+  margin: var(--space-xxsmall, 2px) !important;
+  border-radius: var(--zen-border-radius-10, 10px) !important;
+  background: var(--zen-arc-little-bar-bg) !important;
+  background-color: var(--zen-arc-little-bar-bg) !important;
+  border: 1px solid var(--zen-arc-little-bar-border) !important;
+  box-shadow: none !important;
+  transition: background-color 120ms ease, border-color 120ms ease !important;
+}
+
+:root[zen-little-window]:not([zen-little-window-urlbar-only])
+  #urlbar#urlbar:not([breakout-extend]):hover > .urlbar-background {
+  background: var(--zen-arc-little-bar-bg-hover) !important;
+  background-color: var(--zen-arc-little-bar-bg-hover) !important;
+}
+
+:root[zen-little-window]:not([zen-little-window-urlbar-only])
+  #urlbar#urlbar:not([breakout-extend]) .urlbar-input {
+  text-align: center !important;
+  color: var(--zen-arc-little-fg) !important;
+  -webkit-text-fill-color: var(--zen-arc-little-fg) !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Top-left Profile / Container ("Default" or named container) pill:
+ * - Default (no --zen-little-window-container-color): resolves cleanly to
+ *   --zen-arc-little-chip-fg on --zen-arc-little-chip-bg (high contrast in both Light & Dark).
+ * - Named Container (inline --zen-little-window-container-color set): tints icon at 100%,
+ *   label at 55% accent + 45% readable ink, and pill surface at 18%->24% accent. */
+:root[zen-little-window] #zen-little-window-container#zen-little-window-container {
+  color: color-mix(
+    in srgb,
+    var(--zen-little-window-container-color, var(--zen-arc-little-chip-fg)) 55%,
+    var(--zen-arc-little-chip-fg)
+  ) !important;
+  fill: var(--zen-little-window-container-color, var(--zen-arc-little-chip-fg)) !important;
+  background: color-mix(
+    in srgb,
+    var(--zen-little-window-container-color, var(--zen-arc-little-chip-bg)) 18%,
+    var(--zen-arc-little-chip-bg)
+  ) !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: background-color 120ms ease, color 120ms ease !important;
+}
+
+:root[zen-little-window] #zen-little-window-container#zen-little-window-container:hover {
+  background: color-mix(
+    in srgb,
+    var(--zen-little-window-container-color, var(--zen-arc-little-chip-bg-hover)) 24%,
+    var(--zen-arc-little-chip-bg-hover)
+  ) !important;
+}
+
+:root[zen-little-window] #zen-little-window-container#zen-little-window-container > label {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* Top-right "Open in <Space> Cmd+O" split button aligned to ARC_LittleBrowser */
+:root[zen-little-window] #zen-little-window-open-in-space#zen-little-window-open-in-space {
+  background: var(--zen-arc-little-open-bg) !important;
+  background-color: var(--zen-arc-little-open-bg) !important;
+  color: var(--zen-arc-little-open-fg) !important;
+  border: 1px solid var(--zen-arc-little-open-border) !important;
+  border-radius: var(--zen-border-radius-10, 10px) !important;
+  box-shadow: none !important;
+}
+
+:root[zen-little-window] #zen-little-window-open-in-space#zen-little-window-open-in-space > :last-child {
+  border-inline-start: 1px solid var(--zen-arc-little-open-border) !important;
+}
+
+:root[zen-little-window] #zen-little-window-open-in-space #zen-little-window-open-button:hover,
+:root[zen-little-window] #zen-little-window-open-in-space #zen-little-window-spaces-button:hover,
+:root[zen-little-window] #zen-little-window-open-in-space #zen-little-window-spaces-button[open] {
+  background: var(--zen-arc-little-open-bg-hover) !important;
+}
+
+:root[zen-little-window] #zen-little-window-open-in-space #zen-little-window-open-button:hover:active,
+:root[zen-little-window] #zen-little-window-open-in-space #zen-little-window-spaces-button:hover:active {
+  background: var(--zen-arc-little-open-bg-active) !important;
+}
+
+:root[zen-little-window] #zen-little-window-open-in-space #zen-little-window-open-label {
+  color: var(--zen-arc-little-open-muted) !important;
+}
+
+:root[zen-little-window] #zen-little-window-open-in-space #zen-little-window-open-label > b {
+  color: var(--zen-arc-little-open-space) !important;
+}
+
+:root[zen-little-window] #zen-little-window-open-in-space #zen-little-window-open-shortcut {
+  background: var(--zen-arc-little-open-shortcut-bg) !important;
+  color: var(--zen-arc-little-open-shortcut-fg) !important;
 }
