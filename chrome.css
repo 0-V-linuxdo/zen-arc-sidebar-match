@@ -219,14 +219,14 @@ zen-workspace {
 }
 
 @media (-moz-platform: macos) {
-  :root .titlebar-buttonbox-container,
-  :root#main-window:not([window-modal-open="true"]) .titlebar-buttonbox-container {
+  :root:not([inFullscreen]):not([inFullscreen="true"]) .titlebar-buttonbox-container,
+  :root#main-window:not([inFullscreen]):not([inFullscreen="true"]):not([window-modal-open="true"]) .titlebar-buttonbox-container {
     background-image: none !important;
     background-color: transparent !important;
   }
 
-  :root .titlebar-buttonbox-container > .titlebar-buttonbox,
-  :root#main-window:not([window-modal-open="true"])
+  :root:not([inFullscreen]):not([inFullscreen="true"]) .titlebar-buttonbox-container > .titlebar-buttonbox,
+  :root#main-window:not([inFullscreen]):not([inFullscreen="true"]):not([window-modal-open="true"])
     .titlebar-buttonbox-container:not([zen-has-hover="true"])
     > .titlebar-buttonbox {
     opacity: 1 !important;
@@ -11016,13 +11016,47 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
  *     #titlebar bleed, aligns header controls, and paints a 14px frosted-acrylic gradient card.
  */
 :root#main-window[zen-compact-mode="true"][zen-single-toolbar="true"]:not([customizing]):not([inDOMFullscreen="true"]):not([zen-little-window]):not([popup-window]):not([zen-has-bookmarks])
-  #zen-appcontent-navbar-wrapper {
+  #zen-appcontent-navbar-wrapper:not([should-hide="true"]) {
   min-height: 0 !important;
   height: 0 !important;
   max-height: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
   overflow: hidden !important;
+}
+
+/* Right-Side Sidebar ([zen-right-side="true"]) on macOS & Windows/Linux [should-hide="true"]:
+ * Keep 0px layout flow in idle noChrome while preserving a 6px fixed top-edge hover target
+ * that smoothly reveals full-color traffic lights / window controls on top-edge hover. */
+:root#main-window[zen-compact-mode="true"][zen-single-toolbar="true"]:not([customizing]):not([inDOMFullscreen="true"]):not([zen-little-window]):not([popup-window]):not([zen-has-bookmarks])
+  #zen-appcontent-navbar-wrapper[should-hide="true"]:not([zen-has-hover]):not([zen-has-hover="true"]):not([has-popup-menu]):not([zen-compact-mode-active]) {
+  position: fixed !important;
+  top: 0 !important;
+  inset-inline: 0 !important;
+  z-index: 15 !important;
+  min-height: 6px !important;
+  height: 6px !important;
+  max-height: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+:root#main-window[zen-compact-mode="true"][zen-single-toolbar="true"]:not([customizing]):not([inDOMFullscreen="true"]):not([zen-little-window]):not([popup-window]):not([zen-has-bookmarks])
+  #zen-appcontent-navbar-wrapper[should-hide="true"]:is([zen-has-hover], [zen-has-hover="true"], [has-popup-menu], [zen-compact-mode-active]) {
+  position: fixed !important;
+  top: 0 !important;
+  inset-inline: 0 !important;
+  z-index: 15 !important;
+  min-height: var(--zen-toolbar-height, 34px) !important;
+  height: var(--zen-toolbar-height, 34px) !important;
+  max-height: var(--zen-toolbar-height, 34px) !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  background: light-dark(rgba(242, 243, 254, 0.86), rgba(30, 39, 68, 0.84)) !important;
+  backdrop-filter: blur(32px) saturate(155%) !important;
 }
 
 :root#main-window[zen-compact-mode="true"][zen-single-toolbar="true"]:not([customizing]):not([inDOMFullscreen="true"]):not([zen-little-window]):not([popup-window])
@@ -11366,14 +11400,14 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
  *    Narrow Collapsed Rail, and Bookmarks Top Bar. Native macOS AppKit automatically renders
  *    focused buttons as Red/Yellow/Green (non-hover & hover) and inactive windows as grey. */
 @media (-moz-platform: macos) {
-  :root#main-window .titlebar-buttonbox-container,
-  :root#main-window:not([window-modal-open="true"]) .titlebar-buttonbox-container {
+  :root#main-window:not([inFullscreen]):not([inFullscreen="true"]) .titlebar-buttonbox-container,
+  :root#main-window:not([inFullscreen]):not([inFullscreen="true"]):not([window-modal-open="true"]) .titlebar-buttonbox-container {
     background-image: none !important;
     background-color: transparent !important;
   }
 
-  :root#main-window .titlebar-buttonbox-container > .titlebar-buttonbox,
-  :root#main-window:not([window-modal-open="true"])
+  :root#main-window:not([inFullscreen]):not([inFullscreen="true"]) .titlebar-buttonbox-container > .titlebar-buttonbox,
+  :root#main-window:not([inFullscreen]):not([inFullscreen="true"]):not([window-modal-open="true"])
     .titlebar-buttonbox-container:not([zen-has-hover="true"])
     > .titlebar-buttonbox {
     opacity: 1 !important;
@@ -11459,4 +11493,283 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
   :is(#zen-essentials > .zen-essentials-container, .zen-essentials-container):not([hidden="true"])
   > * {
   grid-column: 1 / -1 !important;
+}
+
+/* ==========================================================================
+   v1.0.171 -- Deep Blind-Spot Closure: In-Place Sidebar Search Solid Dropdown,
+               Toolbar-Agnostic & Split-Window-Safe 764px Cmd+T Command Bar,
+               52px Narrow-Rail Folders/Separators/Containers, Gecko 162 AI
+               Toolbar Clutter Guard, Native Fullscreen & Glance Border Clean
+   ========================================================================== */
+
+/* 1. Solid Opaque Surface for Both In-Place Clicked Search (#urlbar[breakout-extend])
+ *    and Floating Cmd+T (#urlbar[zen-floating-urlbar]) Across All Sidebar Modes.
+ *    Fixes zen.urlbar.behavior="floating-on-type" (Zen default) mouse-click opening
+ *    with 9%-alpha --zen-toolbar-element-bg over the 4x3 Essentials grid, AND fixes
+ *    Cmd+T losing solid surface & 12px contour when [zen-single-toolbar] drops in 52px rail. */
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"]) {
+  --urlbar-icon-border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
+  --urlbar-inner-border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
+  border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
+  overflow: visible !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar:is([breakout-extend], [open], [zen-floating-urlbar], [zen-floating-urlbar="true"])
+  > :is(.urlbar-background, #urlbar-background),
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar[open]:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"])
+  .urlbar-background {
+  background: var(--zen-arc-surface-solid) !important;
+  background-color: var(--zen-arc-surface-solid) !important;
+  border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
+  corner-shape: round !important;
+  border: 1px solid light-dark(rgba(20, 16, 40, 0.12), rgba(255, 255, 255, 0.14)) !important;
+  box-shadow: light-dark(
+    0 18px 48px rgba(20, 16, 40, 0.18),
+    0 22px 56px rgba(0, 0, 0, 0.56)
+  ) !important;
+}
+
+/* 2. Toolbar-Agnostic & Half-Screen Split-Window-Safe 764px Centered Cmd+T Command Bar
+ *    Preserves exact 764.000px on windows >= 796px across Expanded, Compact Floating,
+ *    Right-Side, AND 52px Narrow Collapsed Rail (where Zen drops [zen-single-toolbar]),
+ *    while clamping cleanly to calc(100vw - 32px) on 50/50 split-screen windows. */
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar[open]:is([zen-floating-urlbar], [zen-floating-urlbar="true"]) {
+  translate: none !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: min(764px, calc(100vw - 32px)) !important;
+  min-width: min(764px, calc(100vw - 32px)) !important;
+  max-width: calc(100vw - 32px) !important;
+  --urlbarview-separator-color: light-dark(
+    rgba(0, 0, 0, 0.10),
+    rgba(255, 255, 255, 0.10)
+  ) !important;
+  --urlbarview-row-min-height: 38px !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"])
+  #identity-box {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"])
+  #identity-icon-box {
+  margin-inline-start: var(--zen-arc-search-icon-start, 10px) !important;
+  width: var(--zen-arc-search-icon-size, 16px) !important;
+  min-width: var(--zen-arc-search-icon-size, 16px) !important;
+  height: var(--zen-arc-search-icon-size, 16px) !important;
+  background: transparent !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"])
+  #identity-icon {
+  width: var(--zen-arc-search-icon-size, 16px) !important;
+  height: var(--zen-arc-search-icon-size, 16px) !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar[open]:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"]):not([noresults])
+  :is(.urlbarView, .urlbarView-body-inner) {
+  border-top-color: light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.10)) !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar[open]:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"])
+  .urlbarView-row {
+  --urlbarview-row-padding-inline: 10px !important;
+  --urlbarview-row-padding-block: 6px !important;
+  border-radius: 8px !important;
+  corner-shape: round !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar[open]:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"])
+  .urlbarView-row:hover:not([selected]) {
+  background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)) !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar[open]:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"])
+  .urlbarView-row:not([selected])
+  .urlbarView-title {
+  color: light-dark(rgba(0, 0, 0, 0.82), rgba(255, 255, 255, 0.84)) !important;
+  font-size: 13.5px !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar[open]:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"])
+  .urlbarView-row:not([selected])
+  :is(.urlbarView-url, .urlbarView-title-separator::before) {
+  color: light-dark(rgba(0, 0, 0, 0.36), rgba(255, 255, 255, 0.38)) !important;
+  font-size: 13px !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar[open]:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"])
+  .urlbarView-row[selected]
+  .urlbarView-title {
+  color: rgba(255, 255, 255, 0.98) !important;
+  font-size: 13.5px !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar[open]:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"])
+  .urlbarView-row[selected]
+  :is(.urlbarView-url, .urlbarView-title-separator::before) {
+  color: rgba(255, 255, 255, 0.68) !important;
+  font-size: 13px !important;
+}
+
+/* 3. 52px Narrow Collapsed Icon-Strip Rail (:not([zen-sidebar-expanded="true"]))
+ *    Folders (zen-folder), Pinned/Today Divider, Workspace Header & Container Pills.
+ *    Fixes upstream zen-folders.css:88 missing-& nesting bug and aligns folders 1:1
+ *    with centered 36x36 / 10px Essential and Tab tiles. */
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  zen-folder {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-items: center !important;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container {
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  margin-inline: auto !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  corner-shape: round !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container::before {
+  border-radius: 10px !important;
+  corner-shape: round !important;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container
+  > .tab-group-folder-icon {
+  position: static !important;
+  inset: auto !important;
+  margin: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container
+  > :is(.tab-group-label, .tab-reset-button, .tab-close-button) {
+  display: none !important;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-container
+  > * {
+  --zen-folder-indent: 0px !important;
+  margin-inline: auto !important;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  .pinned-tabs-container-separator {
+  width: 24px !important;
+  min-width: 24px !important;
+  max-width: 24px !important;
+  height: 10px !important;
+  margin-inline: auto !important;
+  padding: 0 !important;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  .pinned-tabs-container-separator
+  > .zen-workspace-close-unpinned-tabs-button {
+  display: none !important;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  .zen-current-workspace-indicator {
+  width: 36px !important;
+  min-height: 32px !important;
+  margin-inline: auto !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  filter: none !important;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  .tabbrowser-tab[usercontextid]:not([zenDefaultUserContextId="true"]):not([zen-essential])
+  > .tab-stack
+  > .tab-background
+  > .tab-context-line {
+  width: 14px !important;
+  height: 2px !important;
+  margin: auto auto 3px auto !important;
+}
+
+/* 4. Gecko 162.0.1 / Zen 1.27.1b Pre-Seeded AI Window & SmartWindow Stray Button Guard
+ *    Prevents non-Arc #ai-window-toggle / #smartwindow-* buttons (pre-seeded in TabsToolbar)
+ *    from injecting into the vertical sidebar outside explicit [ai-window] or [customizing]. */
+:root#main-window:not([customizing]):not([ai-window]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  :is(
+    #ai-window-toggle,
+    #smartwindow-group-tabs-button,
+    #smartwindow-monitor-button,
+    #smartwindow-ask-button
+  ) {
+  display: none !important;
+}
+
+/* 5. Valueless/Valued macOS Native Fullscreen ([inFullscreen] / [macOSNativeFullscreen])
+ *    & Co-Installed Transparent Zen Glance 1px Wireframe Border Cleanup */
+:root:is([inFullscreen], [inFullscreen="true"]):not([inDOMFullscreen="true"]) #zen-appcontent-wrapper {
+  background: var(--zen-arc-canvas-inactive) !important;
+}
+
+:root:is([inFullscreen], [inFullscreen="true"]):not([inDOMFullscreen="true"])
+  #tabbrowser-tabbox
+  #tabbrowser-tabpanels:not([zen-split-view="true"])
+  .browserSidebarContainer:not(.zen-glance-overlay) {
+  box-shadow: none !important;
+}
+
+:root:not([popup-window]) .zen-glance-overlay > vbox,
+:root:not([popup-window]) .zen-glance-sidebar-container {
+  border: none !important;
+  outline: none !important;
 }
