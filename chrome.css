@@ -3410,9 +3410,7 @@ tab-group[split-view-group] .tab-icon-image {
   > .tab-stack
   > .tab-content
   > .tab-icon-stack {
-  inset-inline-start: 11px !important;
-  left: auto !important;
-  right: auto !important;
+  inset-inline: 12px auto !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
   margin: 0 !important;
@@ -3457,9 +3455,7 @@ tab-group[split-view-group] .tab-icon-image {
   > .tab-stack
   > .tab-content
   > .tab-icon-stack {
-  inset-inline-start: 8px !important;
-  left: auto !important;
-  right: auto !important;
+  inset-inline: 8px auto !important;
   margin: 0 !important;
 }
 
@@ -6791,10 +6787,8 @@ tab-group[split-view-group][zen-essential="true"]:has(
 :root[zen-sidebar-expanded="true"]
   #navigator-toolbox
   .zen-current-workspace-indicator::before {
-  inset-inline: 2px !important;
+  inset-inline: 8px !important;
   inset-block: 1px !important;
-  left: 2px !important;
-  right: 2px !important;
   width: auto !important;
   height: auto !important;
   border-radius: var(--zen-arc-tab-radius, 12px) !important;
@@ -13837,7 +13831,7 @@ findbar :is(.findbar-find-previous, .findbar-find-next, .findbar-closebutton):no
   opacity: 0.78 !important;
 }
 /* ==========================================================================
- * v1.0.180 -- Full-Sidebar 1:1 Arc 1.178.2 Alignment Across Top Navigation Bar,
+ * v1.0.181 -- Full-Sidebar 1:1 Arc 1.178.2 Alignment & Logical-Inset / Folder-Pack Fix Across Top Navigation Bar,
  *             Space Header Hierarchy, Unified 26px/45px Vertical Plumb Line
  *             (Folders, Tabs, Pinned/Today Divider, + New Tab), Unfocused
  *             Window Parity, Multiple-Toolbar Continuity & 52px Collapsed Rail
@@ -13846,10 +13840,16 @@ findbar :is(.findbar-find-previous, .findbar-find-next, .findbar-closebutton):no
 /* --- 1. Top Navigation Bar (#zen-sidebar-top-buttons): 34px Pitch (6px Gap),
  *        18px/19px Arc Glyph Scale, 0.60 Enabled / 0.25 Disabled / 0.86 Hover /
  *        0.50x Unfocused Hierarchy & Cross-Polarity Space Theme Parity --- */
-:root#main-window[zen-sidebar-expanded="true"]:not([customizing]):not([zen-little-window]):not([popup-window])
+:root#main-window[zen-sidebar-expanded="true"]:not([zen-window-buttons-reversed="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
   #zen-sidebar-top-buttons
   #zen-sidebar-top-buttons-customization-target {
   padding-inline-end: 2px !important;
+}
+
+:root#main-window[zen-sidebar-expanded="true"][zen-window-buttons-reversed="true"]:not([customizing]):not([zen-little-window]):not([popup-window])
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target {
+  padding-inline-start: 2px !important;
 }
 
 :root#main-window:not([customizing]):not([zen-little-window]):not([popup-window])
@@ -14144,7 +14144,7 @@ findbar :is(.findbar-find-previous, .findbar-find-next, .findbar-closebutton):no
   > .tab-stack
   > .tab-content
   > .tab-icon-stack {
-  inset-inline-start: 12px !important;
+  inset-inline: 12px auto !important;
 }
 
 :root#main-window[zen-sidebar-expanded="true"]
@@ -14162,7 +14162,10 @@ findbar :is(.findbar-find-previous, .findbar-find-next, .findbar-closebutton):no
   #navigator-toolbox
   zen-folder
   > .tab-group-label-container {
+  justify-content: flex-start !important;
+  box-sizing: border-box !important;
   padding-inline-start: 0 !important;
+  padding-inline-end: 8px !important;
 }
 
 :root#main-window[zen-sidebar-expanded="true"]
@@ -14170,9 +14173,7 @@ findbar :is(.findbar-find-previous, .findbar-find-next, .findbar-closebutton):no
   zen-folder
   > .tab-group-label-container
   > .tab-group-folder-icon {
-  inset-inline-start: 7px !important;
-  left: auto !important;
-  right: auto !important;
+  inset-inline: 6.5px auto !important;
 }
 
 :root#main-window[zen-sidebar-expanded="true"]
@@ -14180,7 +14181,36 @@ findbar :is(.findbar-find-previous, .findbar-find-next, .findbar-closebutton):no
   zen-folder
   > .tab-group-label-container
   > :is(.tab-group-label, label) {
+  box-sizing: border-box !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
   padding-inline-start: 39px !important;
+  padding-inline-end: 0 !important;
+  text-align: start !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+zen-library
+  .zen-library-space-body[zen-sidebar-expanded]
+  zen-folder
+  > .tab-group-label-container {
+  justify-content: flex-start !important;
+}
+
+zen-library
+  .zen-library-space-body[zen-sidebar-expanded]
+  zen-folder
+  > .tab-group-label-container
+  > :is(.tab-group-label, label) {
+  box-sizing: border-box !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  text-align: start !important;
 }
 
 :root#main-window[zen-sidebar-expanded="true"]
@@ -14263,8 +14293,13 @@ findbar :is(.findbar-find-previous, .findbar-find-next, .findbar-closebutton):no
   #navigator-toolbox
   #tabs-newtab-button
   > .toolbarbutton-text {
-  display: flex !important;
-  align-items: center !important;
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
   padding: 0 !important;
   margin: 0 !important;
   text-align: start !important;
