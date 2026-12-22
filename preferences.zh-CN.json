@@ -256,5 +256,11 @@
     "label": "失焦窗口：侧边栏文字与控件柔和降暗（保留网站图标原亮，对齐 Arc）",
     "type": "checkbox",
     "defaultValue": true
+  },
+  {
+    "property": "mod.arc-sidebar-match.cmdbar.zero_query_clean",
+    "label": "命令栏：未输入时隐藏零查询建议列表（建议配合 suggest.topsites=false）",
+    "type": "checkbox",
+    "defaultValue": false
   }
 ]

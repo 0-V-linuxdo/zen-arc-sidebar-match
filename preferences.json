@@ -256,5 +256,11 @@
     "label": "Unfocused window: Dim sidebar text & controls (keep favicons crisp, Arc parity)",
     "type": "checkbox",
     "defaultValue": true
+  },
+  {
+    "property": "mod.arc-sidebar-match.cmdbar.zero_query_clean",
+    "label": "Command bar: Hide zero-query suggestions before typing (pair with suggest.topsites=false)",
+    "type": "checkbox",
+    "defaultValue": false
   }
 ]
