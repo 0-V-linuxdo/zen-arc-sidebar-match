@@ -11109,6 +11109,10 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
   margin: 6px !important;
 }
 
+/* Gate floating-drawer #navigator-toolbox / #titlebar / .zen-toolbar-background overrides
+ * on hide-tabbar || use-single-toolbar (matching zen-compact-mode.css:64 1:1) so Multi-Toolbar
+ * 'Hide Top Toolbar Only' (hide-tabbar = false) keeps its docked stationary sidebar intact. */
+@media -moz-pref("zen.view.compact.hide-tabbar") or -moz-pref("zen.view.use-single-toolbar") {
 /* Clear outer hit-box wrapper (#navigator-toolbox) & #titlebar across focused + inactive */
 :root#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
   #navigator-toolbox,
@@ -11137,7 +11141,6 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
 :root#main-window[zen-compact-mode="true"][zen-sidebar-expanded="true"]:not([customizing]):not([inDOMFullscreen="true"])
   #navigator-toolbox:not([animate="true"])
   #titlebar {
-  --zen-sidebar-width: 272px;
   width: var(--zen-sidebar-width, 272px) !important;
   min-width: 240px !important;
   max-width: min(480px, calc(100vw - 24px)) !important;
@@ -11306,6 +11309,7 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
     ),
     inset 0 0 0 1px
       light-dark(rgba(20, 16, 40, 0.08), rgba(255, 255, 255, 0.10)) !important;
+}
 }
 
 /* --- 3. Collapsed Narrow Icon-Strip Rail (:root:not([zen-sidebar-expanded="true"])) Alignment ---
@@ -11534,9 +11538,9 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
  *    Cmd+T losing solid surface & 12px contour when [zen-single-toolbar] drops in 52px rail. */
 :root#main-window:not([zen-little-window]):not([popup-window])
   #urlbar:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"]) {
-  --urlbar-icon-border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
-  --urlbar-inner-border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
-  border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
+  --urlbar-icon-border-radius: 12px !important;
+  --urlbar-inner-border-radius: 12px !important;
+  border-radius: 12px !important;
   overflow: visible !important;
 }
 
@@ -11548,7 +11552,7 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
   .urlbar-background {
   background: var(--zen-arc-surface-solid) !important;
   background-color: var(--zen-arc-surface-solid) !important;
-  border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
+  border-radius: 12px !important;
   corner-shape: round !important;
   border: 1px solid light-dark(rgba(20, 16, 40, 0.12), rgba(255, 255, 255, 0.14)) !important;
   box-shadow: light-dark(
@@ -11944,4 +11948,211 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
   background: light-dark(rgba(242, 243, 254, 0.88), rgba(30, 39, 68, 0.86)) !important;
   backdrop-filter: blur(32px) saturate(155%) !important;
   border-bottom: 1px solid light-dark(rgba(20, 16, 40, 0.08), rgba(255, 255, 255, 0.10)) !important;
+}
+/* ==========================================================================
+ * v1.0.173: Third-Round Deep Blind-Spot Closure
+ *   1. 6+ Spaces Switcher Overflow Dots ([icons-overflow]) 0.88/0.96 Opacity Restoration
+ *   2. Co-Installed Transparent Zen Load-Order Guards (#titlebar::before & 165px Compact Crush)
+ *   3. Right-Side Sidebar ([zen-right-side="true"]) In-Place Search Clamp & Compact Header Mirror
+ *   4. Zen 1.27.1b #zen-urlbar-notification Arc CommandBar Footer & 12px Bottom Radius Alignment
+ *   5. #confirmation-hint ("Copied Current URL!" / "Saved to Bookmarks!") Arc #3139FB De-Purpling
+ *   6. #PersonalToolbar Overflow Chevron (#PlacesChevron), #OtherBookmarks, Dividers & Cross-Polarity
+ * ========================================================================== */
+
+/* 1. Restore 0.88 / 0.96 dot visibility when 6+ Spaces collapse into ::after dots ([icons-overflow]),
+ *    overriding v1.0.170's (2, 6, 1) 0.56 non-hover rule without re-introducing grayscale(). */
+:root#main-window:not([customizing])
+  #zen-workspaces-button[icons-overflow]:not([reorder-mode="true"])
+  toolbarbutton:not(:hover):not([active="true"]):not([active]):not([selected]) {
+  opacity: 0.88 !important;
+}
+
+:root#main-window:not([customizing])
+  #zen-workspaces-button[icons-overflow]:not([reorder-mode="true"])
+  toolbarbutton:hover:not([active="true"]):not([active]):not([selected]) {
+  opacity: 0.96 !important;
+}
+
+/* 2. Co-Installed Transparent Zen Load-Order Independence Guards:
+ *    Neutralize Transparent Zen's (2, 1, 1) #titlebar::before soft-mask slab and 165px
+ *    --zen-sidebar-custom-width crush even if Transparent Zen loads after Arc Sidebar Match. */
+@media -moz-pref("zen.view.compact.hide-tabbar") or -moz-pref("zen.view.use-single-toolbar") {
+  :root#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
+    #navigator-toolbox
+    #titlebar::before {
+    background: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  :root#main-window[zen-compact-mode="true"][zen-sidebar-expanded="true"]:not([customizing]):not([inDOMFullscreen="true"]):has(
+      [mod-sameerasw_zen_compact_sidebar_type="1"],
+      [mod-sameerasw_zen_compact_sidebar_type="2"]
+    )
+    #navigator-toolbox:not([animate="true"]) {
+    --zen-sidebar-width: 272px !important;
+    --actual-zen-sidebar-width: 272px !important;
+    width: auto !important;
+  }
+
+  :root#main-window[zen-compact-mode="true"][zen-sidebar-expanded="true"]:not([customizing]):not([inDOMFullscreen="true"]):has(
+      [mod-sameerasw_zen_compact_sidebar_type="1"],
+      [mod-sameerasw_zen_compact_sidebar_type="2"]
+    )
+    #navigator-toolbox:not([animate="true"])
+    #titlebar {
+    width: 272px !important;
+  }
+}
+
+/* 3. Right-Side Sidebar ([zen-right-side="true"]) In-Place Clicked Search Viewport Clamp
+ *    & Compact Floating Reversed Header Button Margin Parity */
+:root#main-window[zen-right-side="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar[open][breakout-extend]:not([zen-floating-urlbar]):not([zen-floating-urlbar="true"]) {
+  right: 0 !important;
+  left: auto !important;
+  max-width: calc(100vw - 16px) !important;
+}
+
+@media -moz-pref("zen.view.compact.hide-tabbar") or -moz-pref("zen.view.use-single-toolbar") {
+  :root#main-window[zen-compact-mode="true"][zen-sidebar-expanded="true"][zen-right-side="true"][zen-window-buttons-reversed="true"]:not([customizing]):not([inDOMFullscreen="true"])
+    #navigator-toolbox:not([animate="true"])
+    .titlebar-buttonbox-container
+    > .titlebar-buttonbox {
+    margin-inline-end: 4px !important;
+  }
+}
+
+/* 4. Zen 1.27.1b Inline URL Bar Notification Footer (#zen-urlbar-notification, zen-omnibox.css:798):
+ *    Eliminates muddy 25%-black overlay gradient on Light #FFFFFF and clips bottom corners to 12px. */
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar
+  #zen-urlbar-notification {
+  background: light-dark(rgba(244, 245, 252, 0.98), rgba(36, 35, 52, 0.98)) !important;
+  background-color: light-dark(rgba(244, 245, 252, 0.98), rgba(36, 35, 52, 0.98)) !important;
+  background-image: none !important;
+  color: var(--zen-arc-fg) !important;
+  border-top: 1px solid light-dark(rgba(20, 16, 40, 0.09), rgba(255, 255, 255, 0.10)) !important;
+  border-radius: 0 0 12px 12px !important;
+  corner-shape: round !important;
+  box-sizing: border-box !important;
+}
+
+:root#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]):not([zen-little-window]):not([popup-window])
+  #urlbar
+  #zen-urlbar-notification {
+  background: rgba(36, 35, 52, 0.98) !important;
+  background-color: rgba(36, 35, 52, 0.98) !important;
+  color: rgba(255, 255, 255, 0.90) !important;
+  border-top-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar
+  #zen-urlbar-notification
+  button {
+  border-radius: 8px !important;
+  corner-shape: round !important;
+  background-color: light-dark(rgba(49, 57, 251, 0.10), rgba(255, 255, 255, 0.12)) !important;
+  color: light-dark(#3139FB, #FFFFFF) !important;
+  transition: background-color 120ms ease !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar
+  #zen-urlbar-notification
+  button:hover {
+  background-color: light-dark(rgba(49, 57, 251, 0.16), rgba(255, 255, 255, 0.18)) !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar
+  #zen-urlbar-notification
+  button:focus-visible {
+  outline: 2px solid #458AFF !important;
+  outline-offset: 1px !important;
+}
+
+/* 5. #confirmation-hint ("Copied Current URL!" / "Saved to Bookmarks!") Arc BrandBlue #3139FB Toast:
+ *    Eliminates zen-popup.css:53 --zen-colors-primary (#352D55 / #221F2F muddy purple) leak. */
+#mainPopupSet #confirmation-hint {
+  --arrowpanel-background: #3139FB !important;
+  --panel-background: #3139FB !important;
+  --panel-background-color: #3139FB !important;
+  --panel-color: #FFFFFF !important;
+  --panel-text-color: #FFFFFF !important;
+  --arrowpanel-color: #FFFFFF !important;
+  --panel-border-color: rgba(255, 255, 255, 0.18) !important;
+  --arrowpanel-border-color: rgba(255, 255, 255, 0.18) !important;
+  --panel-border-radius: 10px !important;
+  color: #FFFFFF !important;
+}
+
+#mainPopupSet #confirmation-hint::part(content) {
+  background: #3139FB !important;
+  background-color: #3139FB !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 10px !important;
+  box-shadow:
+    0 10px 28px rgba(18, 22, 92, 0.34),
+    0 2px 8px rgba(0, 0, 0, 0.18) !important;
+}
+
+#mainPopupSet #confirmation-hint :is(#confirmation-hint-message, #confirmation-hint-description, label, description) {
+  color: #FFFFFF !important;
+}
+
+#mainPopupSet #confirmation-hint #confirmation-hint-checkmark-image {
+  -moz-context-properties: fill, stroke !important;
+  fill: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+/* 6. Bookmarks Toolbar (#PersonalToolbar) Overflow Chevron (#PlacesChevron), #OtherBookmarks,
+ *    Separators, and follow_space_theme Cross-Polarity Compact Hover Backdrop */
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #PersonalToolbar
+  :is(#PlacesChevron, #OtherBookmarks, toolbarbutton.toolbarbutton-1) {
+  min-height: 26px !important;
+  height: 26px !important;
+  padding: 0 8px !important;
+  margin-inline: 1px !important;
+  border-radius: 8px !important;
+  corner-shape: round !important;
+  color: var(--zen-arc-fg) !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: background-color 120ms ease !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #PersonalToolbar
+  :is(#PlacesChevron, #OtherBookmarks, toolbarbutton.toolbarbutton-1):hover {
+  background-color: var(--zen-arc-tab-hover) !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #PersonalToolbar
+  :is(#PlacesChevron, #OtherBookmarks, toolbarbutton.toolbarbutton-1):is(:active, [open="true"], [open]) {
+  background-color: var(--zen-arc-tab-selected) !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #PersonalToolbar
+  #PlacesToolbarItems
+  > toolbarseparator {
+  appearance: none !important;
+  width: 1px !important;
+  min-width: 1px !important;
+  height: 14px !important;
+  margin-block: auto !important;
+  margin-inline: 4px !important;
+  padding: 0 !important;
+  background-color: light-dark(rgba(20, 16, 40, 0.14), rgba(255, 255, 255, 0.16)) !important;
+  border: none !important;
 }
