@@ -54,6 +54,12 @@
     "defaultValue": true
   },
   {
+    "property": "mod.arc-sidebar-match.cmdbar.arc_geometry",
+    "label": "Cmd+T 浮动命令栏：1:1 Arc 764px 几何共线轴、46px 五行节律与独立跳转键帽",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
     "property": "mod.arc-sidebar-match.essentials.height",
     "label": "顶部常用磁贴 (Essentials)：高度（默认 47px）",
     "type": "dropdown",

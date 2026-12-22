@@ -1,5 +1,5 @@
 #!/bin/sh
-# Arc Sidebar Match -- Direct GitHub Installer & Updater for Zen Browser
+# Arc Match -- Direct GitHub Installer & Updater for Zen Browser
 # Zero-dependency macOS & Linux updater (uses stock Perl 5 JSON::PP; no Xcode CLT required).
 # Bypasses ZenMods.mjs hardcoded zen-browser.github.io/theme-store lookup for
 # self-hosted GitHub mods, syncing <profile>/zen-themes.json, chrome/zen-themes,
@@ -102,15 +102,21 @@ perl -MJSON::PP -MFile::Path=make_path -MFile::Copy=copy -e '
       if ($profile_enabled) {
         my $zt_css = "$prof/chrome/zen-themes.css";
         my $nl = chr(10);
-        my $start_marker = "/* Name: Arc Sidebar Match */" . $nl;
+        my $start_marker = "/* Name: $theme_meta->{name} */" . $nl;
+        my $legacy_marker = "/* Name: Arc Sidebar Match */" . $nl;
         my $mod_header = $start_marker
           . "/* Description: $theme_meta->{description} */" . $nl
           . "/* Author: \@$theme_meta->{author} */" . $nl;
         if (-f $zt_css) {
           my $old = read_file($zt_css);
           my $i0 = index($old, $start_marker);
+          my $matched_len = length($start_marker);
+          if ($i0 == -1) {
+            $i0 = index($old, $legacy_marker);
+            $matched_len = length($legacy_marker);
+          }
           if ($i0 != -1) {
-            my $after = $i0 + length($start_marker);
+            my $after = $i0 + $matched_len;
             my $p_name = index($old, "/* Name: ", $after);
             my $p_end  = index($old, "/* End of Zen Mods */", $after);
             my $i1 = -1;

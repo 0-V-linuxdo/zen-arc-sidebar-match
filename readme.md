@@ -1,6 +1,6 @@
-# Arc Sidebar Match (`v1.0.182`)
+# Arc Match (`v1.0.183`)
 
-Pixel-aligned Arc Browser (`1.169.0+`) sidebar experience for **Zen Browser (`1.27b+`)** in expanded single-toolbar layout (`272px`).
+Pixel-aligned 1:1 Arc Browser (`1.178.2+`) sidebar & Command Bar (`Cmd+T` / `Cmd+L`) experience for **Zen Browser (`1.27b+`)** in expanded single-toolbar layout (`272px`).
 
 - **Homepage**: <https://github.com/0-V-linuxdo/zen-arc-sidebar-match>
 - **Mod ID**: `a94f327c-60d0-4a24-b070-2cfcad693f43`
@@ -9,6 +9,7 @@ Pixel-aligned Arc Browser (`1.169.0+`) sidebar experience for **Zen Browser (`1.
 ## Highlights
 
 - **Idle Sidebar Search Pill (`36px` / `12px`)**: Centered `14x14` Arc `icomoon U+E9CC` magnifier, `"Search or Enter URL..."` placeholder, mode-aware hover tint, and dynamic `:has()` right-edge fade for `1..5` hover-revealed tools/extensions.
+- **1:1 Arc `1.178.2` Floating Command Bar (`v1.0.183`)**: `764px` centered neutral card (`#191A1A` Dark / `#FFFFFF` Light, `0.22` crisp `1px` border), `63px` input header with collinear `cx = 31px` magnifier & `24x24` row icon slots, `48px` input start (`19px` Medium), `6px/9px` list padding with exact `5` visible `46px` rows (`50px` pitch, `324px` total height), `#4149D7` / `#3139FB` selection fill, and two-part `"Switch to Tab"` + separate `24x24` arrow keycap badge.
 - **Persistent Sidebar Slot on `Cmd+T`**: Keeps `zen.urlbar.replace-newtab = true` (`764px` centered command bar with independent `12px` card radius) while holding the sidebar Search slot steady.
 - **Aligned `4x3` Essentials Grid (`47px` / `12px`, `8px` gap)**: Full-clarity unloaded/closed Essential icon guard and symmetric monochrome SVG contrast in Dark & Light modes.
 - **Zero-Drift Tab & Folder State Rail (`0.0px`)**: Eliminates horizontal/vertical icon & title jumps across `[zen-pinned-changed="true"]` URL navigation and reset-button hover, `[soundplaying]`/`[muted]` trailing audio badges, camera/mic/PiP icon overlays, `24x24` Glance mini-tabs, inline tab/folder renaming, and `12px` recursive nested `zen-folder` trees.
@@ -24,13 +25,14 @@ Because Zen Browser's built-in `Check for Updates` button (`ZenMods.mjs`) querie
 curl -fsSL https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/main/install.sh | sh
 ```
 
-## Native Zen Mod Settings (`Settings -> Zen Mods -> Arc Sidebar Match`)
+## Native Zen Mod Settings (`Settings -> Zen Mods -> Arc Match`)
 
 `preferences.json` ships in idiomatic English (matching Zen `en-US` and Zen Mod Store conventions). To switch the Settings dialog labels to Simplified Chinese locally, copy `preferences.zh-CN.json` over `preferences.json` in your profile's `chrome/zen-themes/a94f327c-60d0-4a24-b070-2cfcad693f43/` folder (all 18 `property` keys and `value` tokens are 100% identical).
 
-## Recommended Companion Pref
+## Recommended Companion Prefs
 
-Set `browser.urlbar.formatting.enabled` to `false` in `about:config` for uniform Arc-style domain brightness across subdomains and apex domains in the sidebar pill.
+- Set `zen.urlbar.behavior` to `"float"` in `about:config` if you want `Cmd+L` (and clicking the sidebar URL pill) to always open the centered `764px` Arc Command Bar like `Cmd+T`.
+- Set `browser.urlbar.formatting.enabled` to `false` in `about:config` for uniform Arc-style domain brightness across subdomains and apex domains in the sidebar pill.
 - **Little Arc (`zen-little-window`) Parity**: Fixes Dark Mode `color-scheme` specificity inversion (`light-dark()` token desync), restores high-contrast top-left profile/container (`Default`) chip & tinted container pills, aligns URL bar & `Open in Space` controls with `ARC_LittleBrowser` tokens, and isolates `Opt+Cmd+N` mini command-bar windows from `272px` sidebar Search rules.
 - **Cross-Surface Isolation (`v1.0.160`)**: Fixes Light Mode `#zen-toast` dark-on-purple contrast, locks Private Browsing dark polarity in Light Mode, isolates OAuth `[popup-window]` shells & `#sidebar-box` auxiliary sidebars / `#mainPopupSet` panel inputs from sidebar tile tokens, restores single-column Favorites in collapsed icon-only sidebars, activates floating `#urlbar` `color-scheme` sync (`:root#main-window`), and resolves `hover_reveal_tools` / `visual.contrast_polish` preference specificity.
 - **Deep Arc `1.178.2` Micro-State & Viewport Parity (`v1.0.160`)**: Lands 12 Tier-A micro-state alignments (Favorites corner audio badge, `BrandBlue` `#3139FB` tab drop indicator, full-clarity active Space footer icon, `12px` Space header hover alignment, `13px` `400/500` tab weight hierarchy, `ARC_CommandBar` `1px` divider & `Switch to Tab` hint pill, Little Arc download tray hover & `2px` progress bar, Zen Glance `FloatingScrimBorder` Peek styling, horizontal `28x3.5px` split grabber, `FindInPageError` `#C93333` border & separator, `8px` arrow-panel menu radius, reduced-motion dialog exit guard) plus 3 default-on Arc-aligned refinements (`TabCellBackgroundCurrent` selected Essential elevation & `18px` icon, `1px` web viewport contour, and `0.68` unfocused sidebar foreground dimming) with bilingual preference toggles.
@@ -51,3 +53,4 @@ Set `browser.urlbar.formatting.enabled` to `false` in `about:config` for uniform
 - **v1.0.161**: Decluttered the top window-controls bar to match native Arc 1.178.2 1:1 (eliminated forced `display: inline-flex` un-hiding of the `#unified-extensions-button` puzzle icon and simultaneous idle `#stop-button` `x` beside `#reload-button`, plus suppressed redundant AI / Smart-Group / Firefox-View / overflow / footer-stash toolbar widgets outside Customize Toolbar); anchored idle sidebar URL-bar hover actions directly to `#urlbar-container` as a fixed-position containing block (`right: 10..140px`, `top: calc(50% - 12px)`) for zero-drift tracking across user-resized sidebar widths, Compact Mode slide-in/resting states, macOS Fullscreen, right-docked sidebars, and `32/36/40px` search heights; aligned WebRTC/permission leading inset (`13px`), isolated collapsed `48px` rail & multi-toolbar layouts, themed `<zen-download-animation>` Shadow DOM flying indicator to Arc `#3139FB`, and aligned all 32 Light/Dark polarity queries with 3-way `zen.view.window.scheme` (`Auto` / `Light` / `Dark`).
 
 - **v1.0.176 -- Sidebar Tab Favicon & Sibling Icon Luminance Parity**: Preserves 100% full-color tab/Essential favicon and 3D folder luminance in unfocused windows (`:-moz-window-inactive` now softens only labels and chrome controls, matching native Arc `1.178.2`), neutralizes upstream `zen-tabs.css` `fill-opacity: 0.5` dimming across all non-Essential sidebar tab icons with lifted `0.94` Dark / `0.88` Light `context-fill` ink, replaces empty `blank.svg` missing/broken favicon voids with crisp `defaultFavicon.svg`, locks unloaded `[pending]`/`[discarded]` and unfocused Split-View tab favicons at `opacity: 1`, calibrates Gecko WebRender `16x16` favicon downsampling luminance to match Chromium/Skia Arc, and restores full icon clarity across `#sidebar-box` / `#places` trees, `Cmd+T` `.urlbarView-favicon`, `#identity-box`, `#PersonalToolbar`, and `#ctrlTab-panel`.
+- **v1.0.183 -- Rebrand to Arc Match & Full 1:1 Arc `1.178.2` Command Bar Parity**: Rebrands `Arc Sidebar Match` to **Arc Match** (preserving Mod ID & pref keys) and aligns the floating Command Bar 1:1 with native Arc `1.178.2` (`#191A1A` neutral dark card + `0.22` border, `63px` header, collinear `cx = 31px` magnifier & `24x24` row icon tiles, `48px`/`51px` text axis, `46px`/`50px` 5-row `324px` card rhythm, `#4149D7` selection, and unbordered `Switch to Tab` + separate `24x24` arrow keycap).

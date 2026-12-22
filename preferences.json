@@ -54,6 +54,12 @@
     "defaultValue": true
   },
   {
+    "property": "mod.arc-sidebar-match.cmdbar.arc_geometry",
+    "label": "Command bar (Cmd+T / floating): 1:1 Arc 764px geometry, 46px 5-row rhythm & Switch-to-Tab keycap",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
     "property": "mod.arc-sidebar-match.essentials.height",
     "label": "Essentials grid: Tile height (default 47px)",
     "type": "dropdown",
