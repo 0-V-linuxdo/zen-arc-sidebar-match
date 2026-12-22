@@ -1,253 +1,253 @@
 [
   {
     "property": "mod.arc-sidebar-match.search.height",
-    "label": "\u641c\u7d22\u680f\uff1a\u80f6\u56ca\u9ad8\u5ea6\uff08\u9ed8\u8ba4 36px\uff09",
+    "label": "搜索栏：胶囊高度（默认 36px）",
     "type": "dropdown",
-    "placeholder": "\u9009\u62e9\u9ad8\u5ea6",
+    "placeholder": "选择高度",
     "defaultValue": "36px",
     "options": [
       {
-        "label": "\u7d27\u51d1 (32px)",
+        "label": "紧凑 (32px)",
         "value": "32px"
       },
       {
-        "label": "Arc \u9ed8\u8ba4 (36px)",
+        "label": "Arc 默认 (36px)",
         "value": "36px"
       },
       {
-        "label": "\u5bbd\u677e (40px)",
+        "label": "宽松 (40px)",
         "value": "40px"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.search.radius",
-    "label": "\u641c\u7d22\u680f\uff1a\u5706\u89d2\u534a\u5f84\uff08\u9ed8\u8ba4 12px\uff09",
+    "label": "搜索栏：圆角半径（默认 12px）",
     "type": "dropdown",
-    "placeholder": "\u9009\u62e9\u5706\u89d2",
+    "placeholder": "选择圆角",
     "defaultValue": "12px",
     "options": [
       {
-        "label": "\u5fae\u5706\u89d2 (8px)",
+        "label": "微圆角 (8px)",
         "value": "8px"
       },
       {
-        "label": "Arc \u9ed8\u8ba4 (12px)",
+        "label": "Arc 默认 (12px)",
         "value": "12px"
       },
       {
-        "label": "\u5168\u80f6\u56ca (18px)",
+        "label": "全胶囊 (18px)",
         "value": "18px"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.search.hover_reveal_tools",
-    "label": "\u641c\u7d22\u680f\uff1a\u60ac\u505c\u663e\u793a\u53f3\u4fa7\u7ad9\u70b9\u63a7\u5236\u4e0e\u56fa\u5b9a\u6269\u5c55\u56fe\u6807",
+    "label": "搜索栏：悬停显示右侧站点控制与固定扩展图标",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.cmdbar.keep_sidebar_pill",
-    "label": "Cmd+T \u547d\u4ee4\u680f\uff1a\u5f39\u51fa\u5c45\u4e2d\u547d\u4ee4\u680f\u65f6\u4fdd\u7559\u4fa7\u8fb9\u680f\u641c\u7d22\u6846\u5360\u4f4d",
+    "label": "Cmd+T 命令栏：弹出居中命令栏时保留侧边栏搜索框占位",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.essentials.height",
-    "label": "\u9876\u90e8\u5e38\u7528\u78c1\u8d34 (Essentials)\uff1a\u9ad8\u5ea6\uff08\u9ed8\u8ba4 47px\uff09",
+    "label": "顶部常用磁贴 (Essentials)：高度（默认 47px）",
     "type": "dropdown",
-    "placeholder": "\u9009\u62e9\u78c1\u8d34\u9ad8\u5ea6",
+    "placeholder": "选择磁贴高度",
     "defaultValue": "47px",
     "options": [
       {
-        "label": "\u7d27\u51d1 (40px)",
+        "label": "紧凑 (40px)",
         "value": "40px"
       },
       {
-        "label": "Arc \u9ed8\u8ba4 (47px)",
+        "label": "Arc 默认 (47px)",
         "value": "47px"
       },
       {
-        "label": "\u9ad8\u78c1\u8d34 (52px)",
+        "label": "高磁贴 (52px)",
         "value": "52px"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.essentials.radius",
-    "label": "\u9876\u90e8\u5e38\u7528\u78c1\u8d34 (Essentials)\uff1a\u5706\u89d2\uff08\u9ed8\u8ba4 12px\uff09",
+    "label": "顶部常用磁贴 (Essentials)：圆角（默认 12px）",
     "type": "dropdown",
-    "placeholder": "\u9009\u62e9\u78c1\u8d34\u5706\u89d2",
+    "placeholder": "选择磁贴圆角",
     "defaultValue": "12px",
     "options": [
       {
-        "label": "\u7d27\u51d1 (8px)",
+        "label": "紧凑 (8px)",
         "value": "8px"
       },
       {
-        "label": "Arc \u9ed8\u8ba4 (12px)",
+        "label": "Arc 默认 (12px)",
         "value": "12px"
       },
       {
-        "label": "\u5927\u5706\u89d2 (16px)",
+        "label": "大圆角 (16px)",
         "value": "16px"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.essentials.unloaded_icon_guard",
-    "label": "\u9876\u90e8\u5e38\u7528\u78c1\u8d34\uff1a\u4f11\u7720\u6216\u5173\u95ed\u540e\u4fdd\u6301 100% \u6e05\u6670\u56fe\u6807\uff08\u5173\u95ed\u5219\u534a\u900f\u660e\uff09",
+    "label": "顶部常用磁贴：休眠或关闭后保持 100% 清晰图标（关闭则半透明）",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.folder.icon_preset",
-    "label": "\u6587\u4ef6\u5939\uff1a\u9ed8\u8ba4 3D \u56fe\u6807\u914d\u8272\u9884\u8bbe\uff08\u4fdd\u7559\u81ea\u5b9a\u4e49\u56fe\u6807\uff09",
+    "label": "文件夹：默认 3D 图标配色预设（保留自定义图标）",
     "type": "dropdown",
-    "placeholder": "\u9009\u62e9\u914d\u8272",
+    "placeholder": "选择配色",
     "defaultValue": "arc",
     "options": [
       {
-        "label": "Arc \u7535\u5149\u84dd\uff08\u9ed8\u8ba4\uff09",
+        "label": "Arc 电光蓝（默认）",
         "value": "arc"
       },
       {
-        "label": "\u77f3\u677f\u7070 (Slate)",
+        "label": "石板灰 (Slate)",
         "value": "slate"
       },
       {
-        "label": "\u7425\u73c0\u91d1 (Amber)",
+        "label": "琥珀金 (Amber)",
         "value": "amber"
       },
       {
-        "label": "\u7956\u6bcd\u7eff (Emerald)",
+        "label": "祖母绿 (Emerald)",
         "value": "emerald"
       },
       {
-        "label": "\u7d2b\u7f57\u5170 (Violet)",
+        "label": "紫罗兰 (Violet)",
         "value": "violet"
       },
       {
-        "label": "\u8ddf\u968f\u5de5\u4f5c\u533a\u539f\u751f\u8272",
+        "label": "跟随工作区原生色",
         "value": "native"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.folder.tree_indent",
-    "label": "\u6587\u4ef6\u5939\u4e0e\u5b50\u6807\u7b7e\uff1a\u6bcf\u5c42\u9012\u5f52\u7f29\u8fdb\u5bbd\u5ea6\uff08\u9ed8\u8ba4 12px\uff09",
+    "label": "文件夹与子标签：每层递归缩进宽度（默认 12px）",
     "type": "dropdown",
-    "placeholder": "\u9009\u62e9\u7f29\u8fdb",
+    "placeholder": "选择缩进",
     "defaultValue": "12px",
     "options": [
       {
-        "label": "\u7d27\u51d1 (8px)",
+        "label": "紧凑 (8px)",
         "value": "8px"
       },
       {
-        "label": "Arc \u9ed8\u8ba4 (12px)",
+        "label": "Arc 默认 (12px)",
         "value": "12px"
       },
       {
-        "label": "\u9002\u4e2d (16px)",
+        "label": "适中 (16px)",
         "value": "16px"
       },
       {
-        "label": "\u5bbd\u7f29\u8fdb (20px)",
+        "label": "宽缩进 (20px)",
         "value": "20px"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.tabs.pill_radius",
-    "label": "\u6807\u7b7e\u4e0e\u6587\u4ef6\u5939\u884c\uff1a\u60ac\u505c\u4e0e\u9009\u4e2d\u80f6\u56ca\u5706\u89d2\uff08\u9ed8\u8ba4 12px\uff09",
+    "label": "标签与文件夹行：悬停与选中胶囊圆角（默认 12px）",
     "type": "dropdown",
-    "placeholder": "\u9009\u62e9\u5706\u89d2",
+    "placeholder": "选择圆角",
     "defaultValue": "12px",
     "options": [
       {
-        "label": "\u7d27\u51d1\u76f4\u89d2 (6px)",
+        "label": "紧凑直角 (6px)",
         "value": "6px"
       },
       {
-        "label": "\u5fae\u5706\u89d2 (8px)",
+        "label": "微圆角 (8px)",
         "value": "8px"
       },
       {
-        "label": "\u9002\u4e2d\u5706\u89d2 (10px)",
+        "label": "适中圆角 (10px)",
         "value": "10px"
       },
       {
-        "label": "Arc \u9ed8\u8ba4 (12px)",
+        "label": "Arc 默认 (12px)",
         "value": "12px"
       },
       {
-        "label": "\u67d4\u548c\u5706\u89d2 (14px)",
+        "label": "柔和圆角 (14px)",
         "value": "14px"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.splitview.unified_pill",
-    "label": "\u5206\u5c4f\u6807\u7b7e\u7ec4 (Split View)\uff1a\u5408\u5e76\u4e3a 36px \u53cc\u680f\u4e00\u4f53\u80f6\u56ca",
+    "label": "分屏标签组 (Split View)：合并为 36px 双栏一体胶囊",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.footer.height",
-    "label": "\u5e95\u90e8\u7a7a\u95f4\u5207\u6362\u680f\uff1a\u680f\u9ad8\uff08\u9ed8\u8ba4 32px\uff09",
+    "label": "底部空间切换栏：栏高（默认 32px）",
     "type": "dropdown",
-    "placeholder": "\u9009\u62e9\u9ad8\u5ea6",
+    "placeholder": "选择高度",
     "defaultValue": "32px",
     "options": [
       {
-        "label": "\u7d27\u51d1 (28px)",
+        "label": "紧凑 (28px)",
         "value": "28px"
       },
       {
-        "label": "Arc \u9ed8\u8ba4 (32px)",
+        "label": "Arc 默认 (32px)",
         "value": "32px"
       },
       {
-        "label": "\u5bbd\u677e (36px)",
+        "label": "宽松 (36px)",
         "value": "36px"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.footer.compact_spacing",
-    "label": "\u5e95\u90e8\u7a7a\u95f4\u5207\u6362\u680f\uff1aArc \u7d27\u51d1\u7a7a\u95f4\u56fe\u6807\u95f4\u8ddd\u4e0e\u9996\u5c3e 8px \u5185\u6536",
+    "label": "底部空间切换栏：Arc 紧凑空间图标间距与首尾 8px 内收",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.visual.contrast_polish",
-    "label": "\u89c6\u89c9\u7cbe\u4fee\uff1a\u6d45\u8272\u6a21\u5f0f\u9009\u4e2d\u5361\u7247\u6d6e\u8d77\u9634\u5f71\u4e0e\u6df1\u6d45\u53cc\u8272\u5355\u8272\u56fe\u6807\u589e\u5f3a",
+    "label": "视觉精修：浅色模式选中卡片浮起阴影与深浅双色单色图标增强",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.shell.follow_space_theme",
-    "label": "\u7a97\u53e3\u5916\u58f3\uff1a\u5c06 Zen \u5de5\u4f5c\u533a\u81ea\u5b9a\u4e49\u4e3b\u9898\u8272\u6df7\u5165\u534a\u900f\u660e\u6bdb\u73bb\u7483",
+    "label": "窗口外壳：将 Zen 工作区自定义主题色混入半透明毛玻璃",
     "type": "checkbox",
     "defaultValue": false
   },
   {
     "property": "mod.arc-sidebar-match.essentials.arc_active_elevation",
-    "label": "\u9876\u90e8\u6536\u85cf\u7f51\u683c\uff1aArc \u6fc0\u6d3b\u7816\u5757\u9ad8\u4eae\u6d6e\u8d77\u4e0e 18px \u9971\u6ee1\u56fe\u6807",
+    "label": "顶部收藏网格：Arc 激活砖块高亮浮起与 18px 饱满图标",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.shell.viewport_card_border",
-    "label": "\u7f51\u9875\u89c6\u53e3\u5361\u7247\uff1aArc 1px \u7ec6\u817b\u63cf\u8fb9\u4e0e\u5fae\u6295\u5f71\u5c42\u6b21",
+    "label": "网页视口卡片：Arc 1px 细腻描边与微投影层次",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.shell.inactive_dim_foreground",
-    "label": "\u5931\u7126\u7a97\u53e3\uff1a\u4fa7\u8fb9\u680f\u6587\u5b57\u4e0e\u56fe\u6807\u67d4\u548c\u964d\u6697\uff08\u5bf9\u9f50 Arc \u53cc\u5c4f\u5c42\u6b21\uff09",
+    "label": "失焦窗口：侧边栏文字与控件柔和降暗（保留网站图标原亮，对齐 Arc）",
     "type": "checkbox",
     "defaultValue": true
   }

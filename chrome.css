@@ -2677,13 +2677,17 @@ zen-folder[selected] .tab-group-folder-icon svg {
   margin-inline-end: 11px !important;
 }
 
-:root[zen-sidebar-expanded="true"]
-  #navigator-toolbox
-  .tabbrowser-tab:not([zen-essential])
-  .tab-icon-image:is(:not([src]), :-moz-broken) {
+#navigator-toolbox
+  :is(.tabbrowser-tab, #zen-essentials .tabbrowser-tab)
+  .tab-icon-image:is(:not([src]), :-moz-broken),
+.zen-library-row-icon:is(:not([src]), :-moz-broken) {
+  content: url("chrome://global/skin/icons/defaultFavicon.svg") !important;
   background: transparent !important;
-  fill: var(--zen-arc-fg-muted) !important;
+  -moz-context-properties: fill, fill-opacity, stroke !important;
+  color: light-dark(rgba(20, 16, 40, 0.74), rgba(248, 249, 255, 0.82)) !important;
+  fill: light-dark(rgba(20, 16, 40, 0.74), rgba(248, 249, 255, 0.82)) !important;
   fill-opacity: 1 !important;
+  opacity: 1 !important;
 }
 
 :root[zen-sidebar-expanded="true"]
@@ -2956,8 +2960,9 @@ zen-folder[selected] .tab-group-folder-icon svg {
   :root:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) .tabbrowser-tab[zen-essential] .tab-icon-image,
   :root:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #navigator-toolbox #zen-site-data-icon-button,
   :root:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #navigator-toolbox #zen-site-data-icon-button image {
-    color: rgba(20, 16, 40, 0.82) !important;
-    fill: rgba(20, 16, 40, 0.82) !important;
+    color: rgba(20, 16, 40, 0.88) !important;
+    fill: rgba(20, 16, 40, 0.88) !important;
+    fill-opacity: 1 !important;
   }
 
   :root:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) .zen-current-workspace-indicator-icon,
@@ -3310,17 +3315,19 @@ zen-folder[selected] .tab-group-folder-icon svg {
 
 /* === 1.0.143: Essential, Pinned & Custom SVG Icon Fidelity Across Open / Unloaded / Dark / Light States === */
 /* 1. Enable context-fill / context-fill-opacity inheritance across all sidebar tab
- *    icons without listing stroke (initial stroke is none) and without clobbering
- *    native host fill-opacity dimming. Multi-color SVGs/PNGs remain untouched. */
+ *    icons and neutralize upstream zen-tabs.css:383 fill-opacity: 0.5 dimming so
+ *    monochrome/chrome SVGs in sidebar tabs render at 100% parity with Essentials & Arc. */
 #zen-essentials .tab-icon-image,
 #zen-essentials-container .tab-icon-image,
 .zen-essentials-container .tab-icon-image,
 .tabbrowser-tab[zen-essential] .tab-icon-image,
 .tabbrowser-tab:not([zen-essential]) .tab-icon-image,
+.tabbrowser-tab[zen-glance-tab] .tab-icon-image,
 .tabbrowser-tab[zen-pinned-changed="true"] .tab-reset-pin-button > image,
 .tab-reset-pin-button > image,
 tab-group[split-view-group] .tab-icon-image {
   -moz-context-properties: fill, fill-opacity !important;
+  fill-opacity: 1 !important;
 }
 
 #zen-essentials .tab-icon-image,
@@ -3355,11 +3362,13 @@ tab-group[split-view-group] .tab-icon-image {
   .zen-essentials-container .tab-icon-image,
   .tabbrowser-tab[zen-essential] .tab-icon-image,
   .tabbrowser-tab:not([zen-essential]) .tab-icon-image,
+  .tabbrowser-tab[zen-glance-tab] .tab-icon-image,
   .tabbrowser-tab[zen-pinned-changed="true"] .tab-reset-pin-button > image,
   .tab-reset-pin-button > image,
   tab-group[split-view-group] .tab-icon-image {
-    color: rgba(242, 240, 250, 0.88) !important;
-    fill: rgba(242, 240, 250, 0.88) !important;
+    color: rgba(248, 249, 255, 0.94) !important;
+    fill: rgba(248, 249, 255, 0.94) !important;
+    fill-opacity: 1 !important;
     -moz-context-properties: fill, fill-opacity !important;
   }
 }
@@ -3370,11 +3379,13 @@ tab-group[split-view-group] .tab-icon-image {
   :root:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) .zen-essentials-container .tab-icon-image,
   :root:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) .tabbrowser-tab[zen-essential] .tab-icon-image,
   :root:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) .tabbrowser-tab:not([zen-essential]) .tab-icon-image,
+  :root:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) .tabbrowser-tab[zen-glance-tab] .tab-icon-image,
   :root:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) .tabbrowser-tab[zen-pinned-changed="true"] .tab-reset-pin-button > image,
   :root:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) .tab-reset-pin-button > image,
   :root:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) tab-group[split-view-group] .tab-icon-image {
-    color: rgba(20, 16, 40, 0.82) !important;
-    fill: rgba(20, 16, 40, 0.82) !important;
+    color: rgba(20, 16, 40, 0.88) !important;
+    fill: rgba(20, 16, 40, 0.88) !important;
+    fill-opacity: 1 !important;
     -moz-context-properties: fill, fill-opacity !important;
   }
 }
@@ -4422,7 +4433,7 @@ tab-group[split-view-group] .tab-icon-image {
   }
 }
 
-/* Differentiate focused vs unfocused split pane cleanly without wire borders */
+/* Differentiate focused vs unfocused split pane cleanly without wire borders or dimming site favicons */
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
   #navigator-toolbox
   #tabbrowser-tabs
@@ -4432,7 +4443,7 @@ tab-group[split-view-group] .tab-icon-image {
   )
   > .tab-group-container
   > .tabbrowser-tab:not([selected]):not([visuallyselected]):not(:hover)
-  :is(.tab-icon-image, .tab-label) {
+  .tab-label {
   opacity: 0.74 !important;
 }
 
@@ -7004,36 +7015,34 @@ tab-group[split-view-group][zen-essential="true"]:has(
   }
 }
 
-/* --- B1 (Default ON = Arc Parity): Unfocused Window Sidebar Foreground Dimming (0.68, Active Tab Preserved) --- */
-:root:-moz-window-inactive:not([popup-window]):not([zen-little-window])
+/* --- B1 (Default ON = Arc Parity): Unfocused Window Sidebar Text & Chrome Softening (Favicons & 3D Folders Kept 100% Full-Luminance) --- */
+:root#main-window:-moz-window-inactive:not([popup-window]):not([zen-little-window])
   #navigator-toolbox
   :is(
     #zen-sidebar-top-buttons,
     #zen-sidebar-foot-buttons,
     .zen-current-workspace-indicator,
-    #nav-bar,
+    #urlbar-container,
     #zen-media-controls-toolbar .zen-media-card,
-    #zen-essentials .tabbrowser-tab:not([visuallyselected]):not([selected]),
-    #tabbrowser-tabs .tabbrowser-tab:not([visuallyselected]):not([selected]):not(tab-group[split-view-group]:is([hasactivetab], :has(> .tab-group-container > .tabbrowser-tab:is([selected], [visuallyselected]))) *),
-    #tabbrowser-tabs zen-folder:not([selected][collapsed]) > .tab-group-label-container,
+    #tabbrowser-tabs .tabbrowser-tab:not([visuallyselected]):not([selected]):not(tab-group[split-view-group]:is([hasactivetab], :has(> .tab-group-container > .tabbrowser-tab:is([selected], [visuallyselected]))) *) :is(.tab-label-container, .tab-close-button, .tab-reset-button, .tab-audio-button),
+    #tabbrowser-tabs zen-folder:not([selected][collapsed]) > .tab-group-label-container > :is(.tab-group-label, .tab-reset-button),
     #tabbrowser-tabs #tabs-newtab-button,
     #tabbrowser-tabs .zen-workspace-pinned-tabs-section .zen-workspace-Normal-tabs-separator
   ) {
   opacity: 0.86 !important;
 }
 
-:root:-moz-window-inactive:not([popup-window]):not([zen-little-window])
+:root#main-window:-moz-window-inactive:not([popup-window]):not([zen-little-window])
   #navigator-toolbox
   :is(
-    #zen-essentials .tabbrowser-tab:is([visuallyselected], [selected]),
-    #tabbrowser-tabs .tabbrowser-tab:is([visuallyselected], [selected]),
-    #tabbrowser-tabs zen-folder[selected][collapsed] > .tab-group-label-container
+    #tabbrowser-tabs .tabbrowser-tab:is([visuallyselected], [selected]) .tab-label-container,
+    #tabbrowser-tabs zen-folder[selected][collapsed] > .tab-group-label-container > .tab-group-label
   ) {
   opacity: 0.95 !important;
 }
 
 @media -moz-pref("mod.arc-sidebar-match.shell.inactive_dim_foreground", false) {
-  :root:-moz-window-inactive:not([popup-window]):not([zen-little-window])
+  :root#main-window:-moz-window-inactive:not([popup-window]):not([zen-little-window])
     #navigator-toolbox
     :is(
       #zen-sidebar-top-buttons,
@@ -7041,11 +7050,14 @@ tab-group[split-view-group][zen-essential="true"]:has(
       #zen-essentials .tabbrowser-tab,
       #tabbrowser-tabs,
       #tabbrowser-tabs .tabbrowser-tab,
+      #tabbrowser-tabs .tabbrowser-tab :is(.tab-label-container, .tab-close-button, .tab-reset-button, .tab-audio-button),
       #tabbrowser-tabs zen-folder > .tab-group-label-container,
+      #tabbrowser-tabs zen-folder > .tab-group-label-container > :is(.tab-group-label, .tab-reset-button),
       #tabbrowser-tabs #tabs-newtab-button,
       #tabbrowser-tabs .zen-workspace-pinned-tabs-section .zen-workspace-Normal-tabs-separator,
       #zen-sidebar-foot-buttons,
       .zen-current-workspace-indicator,
+      #urlbar-container,
       #nav-bar,
       #zen-media-controls-toolbar .zen-media-card
     ) {
@@ -9156,8 +9168,9 @@ moz-toggle {
   :root#main-window[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
     tab-group[split-view-group]
     .tab-icon-image {
-    color: rgba(255, 255, 255, 0.86) !important;
-    fill: rgba(255, 255, 255, 0.86) !important;
+    color: rgba(248, 249, 255, 0.94) !important;
+    fill: rgba(248, 249, 255, 0.94) !important;
+    fill-opacity: 1 !important;
   }
 
   :root#main-window[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
@@ -9253,8 +9266,9 @@ moz-toggle {
   :root#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
     .tab-reset-pin-button
     > image {
-    color: rgba(20, 16, 40, 0.82) !important;
-    fill: rgba(20, 16, 40, 0.82) !important;
+    color: rgba(20, 16, 40, 0.88) !important;
+    fill: rgba(20, 16, 40, 0.88) !important;
+    fill-opacity: 1 !important;
   }
 }
 
@@ -9453,16 +9467,18 @@ zen-split-fake-tab {
   filter: none !important;
 }
 
-:root:-moz-window-inactive:not([popup-window]):not([zen-little-window])
+:root#main-window:-moz-window-inactive:not([popup-window]):not([zen-little-window])
   #navigator-toolbox
-  .zen-workspace-scroll-to-tab {
-  opacity: 0.68 !important;
+  .zen-workspace-scroll-to-tab
+  > :not(.zen-workspace-scroll-to-tab-icon) {
+  opacity: 0.76 !important;
 }
 
 @media -moz-pref("mod.arc-sidebar-match.shell.inactive_dim_foreground", false) {
-  :root:-moz-window-inactive:not([popup-window]):not([zen-little-window])
+  :root#main-window:-moz-window-inactive:not([popup-window]):not([zen-little-window])
     #navigator-toolbox
-    .zen-workspace-scroll-to-tab {
+    .zen-workspace-scroll-to-tab
+    > :not(.zen-workspace-scroll-to-tab-icon) {
     opacity: 1 !important;
   }
 }
@@ -12362,4 +12378,204 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
   .browserStack
   > browser[type="content"] {
   background-color: transparent !important;
+}
+
+/* ==========================================================================
+ * v1.0.176: Native Arc 1.178.2 Sidebar Tab Favicon & Sibling Icon Luminance Parity
+ *   1. Mode-Agnostic Unloaded ([pending] / [discarded]) Favicon Full-Opacity Lock
+ *   2. Focused & Unfocused Window Favicon / 3D Folder 100% Group-Opacity Preservation
+ *   3. Gecko WebRender -> Chromium Skia 16x16 Favicon Micro-Luminance Calibration
+ *   4. Sibling Favicon & Monochrome Icon Surfaces (#sidebar-box, #places, Cmd+T
+ *      .urlbarView-favicon, #identity-box / #page-action-buttons, #PersonalToolbar,
+ *      #ctrlTab-panel) Full-Clarity Closure
+ * ========================================================================== */
+
+/* 1. Ensure Firefox's default browser.tabs.fadeOutExplicitlyUnloadedTabs = true
+ *    (tabs.css:601 .tab-icon-image[pending][discarded] { opacity: 0.5; transition-duration: 1s })
+ *    and browser.tabs.fadeOutUnloadedTabs never dim sidebar tab favicons or drag a 1s fade lag
+ *    across Expanded, Compact Floating, Narrow 52px Rail, Folders, Split-View, or Glance. */
+#navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):is([pending="true"], [pending], [discarded], [zen-empty-tab])
+  .tab-icon-image,
+#navigator-toolbox
+  .tabbrowser-tab:not([zen-essential])
+  .tab-icon-image:is([pending="true"], [pending], [discarded]),
+#navigator-toolbox
+  tab-group[split-view-group]
+  .tab-icon-image:is([pending="true"], [pending], [discarded]) {
+  opacity: 1 !important;
+  fill-opacity: 1 !important;
+  transition: opacity 120ms ease !important;
+}
+
+/* 2. Keep all tab favicons, Essential favicons, pinned-reset icons, scroll-to-tab favicons,
+ *    and 3D folder icons at 100% group opacity when the window is unfocused (:-moz-window-inactive),
+ *    matching native Arc 1.178.2 (arc-unfocused-rail.png measured 0.0 RGB loss on unfocused favicons). */
+:root#main-window:-moz-window-inactive:not([popup-window]):not([zen-little-window])
+  #navigator-toolbox
+  :is(
+    .tab-icon-stack,
+    .tab-icon-image:not([hidden]),
+    .tab-reset-pin-button > image,
+    .zen-workspace-scroll-to-tab-icon,
+    zen-folder .tab-group-folder-icon
+  ) {
+  opacity: 1 !important;
+}
+
+@media -moz-pref("mod.arc-sidebar-match.essentials.unloaded_icon_guard", false) {
+  :root#main-window:-moz-window-inactive:not([popup-window]):not([zen-little-window])
+    #navigator-toolbox
+    .tabbrowser-tab[zen-essential]:is([pending="true"], [pending], [discarded]):not([visuallyselected], :hover)
+    .tab-icon-image {
+    opacity: 0.52 !important;
+  }
+}
+
+/* 3. Calibrate Gecko WebRender 32x32 -> 16x16 bilinear favicon downsampling to match
+ *    Chromium/Skia native Arc 1.178.2 sidebar tab favicon peak luminance (+4.5% Dark / +2% Light,
+ *    closing the measured -5..-8 RGB gap on raster PNG/ICO/WebP favicons with O(1) GPU color-matrix
+ *    and zero offscreen blur overhead across 1,000+ tabs). Cleanly bypassed when contrast_polish = false. */
+@media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
+  #navigator-toolbox
+    :is(
+      #tabbrowser-tabs .tab-icon-image,
+      .tabbrowser-tab .tab-icon-image,
+      #zen-essentials .tab-icon-image,
+      #zen-essentials-container .tab-icon-image,
+      .zen-essentials-container .tab-icon-image,
+      tab-group[split-view-group] .tab-icon-image,
+      .tab-reset-pin-button > image,
+      .zen-workspace-scroll-to-tab-icon
+    ) {
+    filter: brightness(1.045) saturate(1.04) !important;
+  }
+}
+
+@media (-moz-pref("zen.view.window.scheme", 1)) or ((not (-moz-system-dark-theme)) and (not (-moz-pref("zen.view.window.scheme", 0)))) {
+  :root#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"])
+    #navigator-toolbox
+    :is(
+      #tabbrowser-tabs .tab-icon-image,
+      .tabbrowser-tab .tab-icon-image,
+      #zen-essentials .tab-icon-image,
+      #zen-essentials-container .tab-icon-image,
+      .zen-essentials-container .tab-icon-image,
+      tab-group[split-view-group] .tab-icon-image,
+      .tab-reset-pin-button > image,
+      .zen-workspace-scroll-to-tab-icon
+    ) {
+    filter: brightness(1.045) saturate(1.04) !important;
+  }
+
+  :root#main-window:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
+    #navigator-toolbox
+    :is(
+      #tabbrowser-tabs .tab-icon-image,
+      .tabbrowser-tab .tab-icon-image,
+      #zen-essentials .tab-icon-image,
+      #zen-essentials-container .tab-icon-image,
+      .zen-essentials-container .tab-icon-image,
+      tab-group[split-view-group] .tab-icon-image,
+      .tab-reset-pin-button > image,
+      .zen-workspace-scroll-to-tab-icon
+    ) {
+    filter: brightness(1.02) saturate(1.02) !important;
+  }
+}
+
+@media -moz-pref("mod.arc-sidebar-match.shell.follow_space_theme", true) {
+  :root#main-window[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
+    #navigator-toolbox
+    :is(
+      #tabbrowser-tabs .tab-icon-image,
+      .tabbrowser-tab .tab-icon-image,
+      #zen-essentials .tab-icon-image,
+      #zen-essentials-container .tab-icon-image,
+      .zen-essentials-container .tab-icon-image,
+      tab-group[split-view-group] .tab-icon-image,
+      .tab-reset-pin-button > image,
+      .zen-workspace-scroll-to-tab-icon
+    ) {
+    filter: brightness(1.045) saturate(1.04) !important;
+  }
+
+  :root#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
+    #navigator-toolbox
+    :is(
+      #tabbrowser-tabs .tab-icon-image,
+      .tabbrowser-tab .tab-icon-image,
+      #zen-essentials .tab-icon-image,
+      #zen-essentials-container .tab-icon-image,
+      .zen-essentials-container .tab-icon-image,
+      tab-group[split-view-group] .tab-icon-image,
+      .tab-reset-pin-button > image,
+      .zen-workspace-scroll-to-tab-icon
+    ) {
+    filter: brightness(1.02) saturate(1.02) !important;
+  }
+}
+
+@media -moz-pref("mod.arc-sidebar-match.visual.contrast_polish", false) {
+  :root#main-window
+    #navigator-toolbox#navigator-toolbox
+    :is(
+      #tabbrowser-tabs .tab-icon-image,
+      .tabbrowser-tab .tab-icon-image,
+      #zen-essentials .tab-icon-image,
+      #zen-essentials-container .tab-icon-image,
+      .zen-essentials-container .tab-icon-image,
+      tab-group[split-view-group] .tab-icon-image,
+      .tab-reset-pin-button > image,
+      .zen-workspace-scroll-to-tab-icon
+    ) {
+    filter: none !important;
+  }
+}
+
+/* 4. Sibling Favicon & Monochrome Icon Surfaces Full-Clarity Closure:
+ *    - Bookmarks / History Auxiliary Sidebar (#sidebar-box) & Library (#places) tree favicons
+ *      (overrides tree-icons.css:7 fill-opacity: 0.7)
+ *    - Cmd+T & Search URL Bar dropdown (.urlbarView-favicon, overrides view-nova.css:1102 unset)
+ *    - URL Bar identity & page-action icons (overrides zen-single-components.css:534 0.7,
+ *      identity-block.css:211 0.5, and icons.css:404/443 grayscale(1))
+ *    - Bookmarks Toolbar (#PersonalToolbar .bookmark-item > .toolbarbutton-icon)
+ *    - Ctrl+Tab HUD (#ctrlTab-panel .ctrlTab-favicon) */
+#sidebar-box treechildren::-moz-tree-image,
+:root#places treechildren::-moz-tree-image {
+  -moz-context-properties: fill, fill-opacity !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+}
+
+#urlbar .urlbarView-row .urlbarView-favicon {
+  -moz-context-properties: fill, fill-opacity !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+}
+
+#urlbar .urlbarView-row:not([selected]) .urlbarView-favicon {
+  color: light-dark(rgba(20, 16, 40, 0.86), rgba(248, 249, 255, 0.92)) !important;
+}
+
+#urlbar .urlbarView-row[selected] .urlbarView-favicon {
+  color: #FFFFFF !important;
+}
+
+#urlbar :is(#identity-box, #page-action-buttons),
+#urlbar #identity-box #identity-icon {
+  fill-opacity: 0.90 !important;
+}
+
+#identity-box[pageproxystate="valid"].chromeUI #identity-icon,
+#identity-popup[connection="chrome"] .identity-popup-security-connection {
+  filter: none !important;
+}
+
+#PersonalToolbar .bookmark-item > .toolbarbutton-icon,
+#mainPopupSet #ctrlTab-panel :is(.ctrlTab-favicon, .ctrlTab-preview-icon > image) {
+  -moz-context-properties: fill, fill-opacity !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
 }

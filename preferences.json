@@ -247,7 +247,7 @@
   },
   {
     "property": "mod.arc-sidebar-match.shell.inactive_dim_foreground",
-    "label": "Unfocused window: Dim sidebar text & icons (Arc macOS parity)",
+    "label": "Unfocused window: Dim sidebar text & controls (keep favicons crisp, Arc parity)",
     "type": "checkbox",
     "defaultValue": true
   }
