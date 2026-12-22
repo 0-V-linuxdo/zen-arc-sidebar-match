@@ -9828,14 +9828,14 @@ zen-library #zen-library-side {
   background-color: var(--zen-arc-popover-bg) !important;
 }
 
-#mainPopupSet panel:not(#feature-callout):not(#zen-split-view-actions):not(#confirmation-hint) :is(panelmultiview, panelview),
+#mainPopupSet panel:not(#feature-callout):not(#zen-split-view-actions):not(#confirmation-hint):not(#ctrlTab-panel) :is(panelmultiview, panelview),
 #customization-uidensity-menu :is(panelmultiview, panelview) {
   background: transparent !important;
   background-color: transparent !important;
   color: var(--zen-arc-popover-title-fg) !important;
 }
 
-#mainPopupSet panel:not(#feature-callout):not(#zen-split-view-actions):not(#confirmation-hint) panelmultiview[transitioning] panelview[visible],
+#mainPopupSet panel:not(#feature-callout):not(#zen-split-view-actions):not(#confirmation-hint):not(#ctrlTab-panel) panelmultiview[transitioning] panelview[visible],
 #customization-uidensity-menu panelmultiview[transitioning] panelview[visible] {
   background: var(--zen-arc-popover-subview-bg) !important;
   background-color: var(--zen-arc-popover-subview-bg) !important;
@@ -12155,4 +12155,174 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
   padding: 0 !important;
   background-color: light-dark(rgba(20, 16, 40, 0.14), rgba(255, 255, 255, 0.16)) !important;
   border: none !important;
+}
+/* ==========================================================================
+ * v1.0.174: Fourth-Round Multi-Window, HUD & Residual De-Purpling/De-Graying Closure
+ *   1. Secondary Standalone Chrome Windows Isolation (Cmd+I Browser:page-info,
+ *      Cmd+Shift+O #places Library Organizer, & Zen 1.27 #zen-settings-window)
+ *   2. Ctrl+Tab Visual Recent-Tab Switcher HUD (#ctrlTab-panel) Arc Frosted Glass Parity
+ *   3. Remaining omni.ja Purple Leaks (#zen-integrations-panel, .zen-share-overlay, #zen-welcome)
+ *   4. Floating WebRTC Screen/Mic/Camera Indicator (:root#webrtcIndicator) Arc #3139FB Alignment
+ *   5. Space Drag-Reorder ([reorder-mode="true"]) & Inactive Badge Grayscale Elimination
+ * ========================================================================== */
+
+/* 1. Isolate Secondary Standalone Chrome Windows (:root#main-window[windowtype="Browser:page-info"],
+ *    :root#places, :root#zen-settings-window) from Main-Browser Translucent Sidebar Tile Overrides */
+:root#main-window[windowtype="Browser:page-info"],
+:root#places,
+:root#zen-settings-window {
+  --zen-navigator-toolbox-background: light-dark(#f5f5f8, #1e1e24) !important;
+  --zen-main-browser-background: light-dark(#ffffff, #18181d) !important;
+  --zen-main-browser-background-toolbar: light-dark(#f5f5f8, #1e1e24) !important;
+  --zen-background-opacity: 1 !important;
+  --zen-urlbar-background: light-dark(#f4f4f6, #25252d) !important;
+  --zen-urlbar-background-base: light-dark(#f4f4f6, #25252d) !important;
+  --urlbar-background-color: light-dark(#f4f4f6, #25252d) !important;
+  --urlbar-background-color-focus: light-dark(#ffffff, #2c2c36) !important;
+  --input-background-color: light-dark(#ffffff, #25252d) !important;
+  --toolbar-field-background-color: light-dark(#f4f4f6, #25252d) !important;
+  --zen-colors-input-bg: light-dark(#f4f4f6, #25252d) !important;
+  --zen-toolbar-element-bg: light-dark(rgba(0, 0, 0, 0.055), rgba(255, 255, 255, 0.085)) !important;
+  --zen-toolbar-element-bg-hover: light-dark(rgba(0, 0, 0, 0.095), rgba(255, 255, 255, 0.145)) !important;
+  --toolbox-textcolor: light-dark(#141028, rgba(255, 255, 255, 0.92)) !important;
+  --toolbar-color: light-dark(#141028, rgba(255, 255, 255, 0.92)) !important;
+  --toolbar-field-color: light-dark(#141028, rgba(255, 255, 255, 0.92)) !important;
+  --zen-primary-color: #3139FB !important;
+  --zen-colors-primary: #3139FB !important;
+  --focus-outline-color: #458AFF !important;
+}
+
+:root#main-window[windowtype="Browser:page-info"],
+:root#places {
+  background-color: light-dark(#ffffff, #18181d) !important;
+  color: light-dark(#141028, rgba(255, 255, 255, 0.92)) !important;
+}
+
+:root#zen-settings-window {
+  --zen-settings-drop-before-shadow: inset 0 2px 0 #3139FB !important;
+  --zen-settings-drop-after-shadow: inset 0 -2px 0 #3139FB !important;
+}
+
+/* 2. Ctrl+Tab Visual Recent-Tab Switcher HUD (#ctrlTab-panel) Arc Frosted Dark HUD Parity:
+ *    Shields #ctrlTab-panel from Light-Mode #mainPopupSet color-scheme: light & raw hsla(0,0%,40%,.85). */
+#mainPopupSet #ctrlTab-panel {
+  color-scheme: dark !important;
+  --panel-background: rgba(28, 27, 40, 0.90) !important;
+  --panel-background-color: rgba(28, 27, 40, 0.90) !important;
+  --panel-text-color: rgba(255, 255, 255, 0.92) !important;
+  --panel-color: rgba(255, 255, 255, 0.92) !important;
+  --panel-border-color: rgba(255, 255, 255, 0.14) !important;
+  --panel-border-radius: 16px !important;
+  --panel-padding: 20px 14px 14px !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+#mainPopupSet #ctrlTab-panel::part(content) {
+  background: rgba(28, 27, 40, 0.90) !important;
+  background-color: rgba(28, 27, 40, 0.90) !important;
+  backdrop-filter: blur(36px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.56),
+    0 6px 18px rgba(0, 0, 0, 0.28) !important;
+}
+
+#mainPopupSet #ctrlTab-panel :is(.ctrlTab-preview, #ctrlTab-showAll) {
+  color: rgba(255, 255, 255, 0.90) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+
+#mainPopupSet #ctrlTab-panel :is(.ctrlTab-preview-inner, #ctrlTab-showAll) {
+  border-radius: 10px !important;
+  corner-shape: round !important;
+  transition: background-color 120ms ease, border-color 120ms ease !important;
+}
+
+#mainPopupSet #ctrlTab-panel .ctrlTab-canvas {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34) !important;
+}
+
+#mainPopupSet #ctrlTab-panel .ctrlTab-favicon[src] {
+  background-color: rgba(38, 39, 56, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 8px !important;
+}
+
+#mainPopupSet #ctrlTab-panel #ctrlTab-showAll {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+#mainPopupSet #ctrlTab-panel #ctrlTab-showAll:hover:not(:focus) {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+#mainPopupSet #ctrlTab-panel .ctrlTab-preview:focus > .ctrlTab-preview-inner,
+#mainPopupSet #ctrlTab-panel #ctrlTab-showAll:focus {
+  background-color: rgba(49, 57, 251, 0.26) !important;
+  border-color: #458AFF !important;
+  color: #FFFFFF !important;
+  text-shadow: none !important;
+}
+
+/* 3. Remaining omni.ja Purple (#6B5BAA) Leaks Closure:
+ *    #zen-integrations-panel, .zen-share-overlay (including Private polarity), & #zen-welcome */
+#zen-integrations-panel {
+  --zen-primary-color: #3139FB !important;
+  --zen-integrations-event-color: light-dark(#3139FB, #7B9BFF) !important;
+  --zen-integrations-now-color: light-dark(#2C33E2, #93AEFF) !important;
+}
+
+.zen-share-overlay {
+  --zen-primary-color: #3139FB !important;
+  --zen-colors-primary: #3139FB !important;
+  --zen-accent-button-color: light-dark(#3139FB, #7B9BFF) !important;
+  --zen-accent-button-background: #3139FB !important;
+}
+
+:root#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) .zen-share-overlay {
+  color-scheme: dark !important;
+}
+
+#zen-welcome {
+  --zen-primary-color: #3139FB !important;
+  --zen-welcome-accent: light-dark(#3139FB, #7B9BFF) !important;
+}
+
+/* 4. Floating WebRTC Screen/Mic/Camera Indicator (:root#webrtcIndicator) Arc #3139FB Pill Alignment */
+:root#webrtcIndicator {
+  --indicator-stop-button-background-color: #3139FB !important;
+  --indicator-stop-button-hover-background-color: #2C33E2 !important;
+  --indicator-stop-button-color: #FFFFFF !important;
+  --indicator-border-color: light-dark(rgba(20, 16, 40, 0.16), rgba(255, 255, 255, 0.18)) !important;
+  --indicator-item-separator: 1px solid light-dark(rgba(20, 16, 40, 0.12), rgba(255, 255, 255, 0.14)) !important;
+}
+
+:root#webrtcIndicator body {
+  border-radius: 10px !important;
+}
+
+/* 5. Space Switcher Drag-Reorder ([reorder-mode="true"]) & Inactive AppMenu Badge De-Graying:
+ *    Preserves full emoji color while softly dimming non-dragged Space icons during drag-reorder. */
+:root#main-window
+  #zen-workspaces-button[reorder-mode="true"]
+  toolbarbutton {
+  filter: none !important;
+}
+
+:root#main-window
+  #zen-workspaces-button[reorder-mode="true"]
+  toolbarbutton:not([dragged="true"]) {
+  filter: none !important;
+  opacity: 0.28 !important;
+}
+
+:root#main-window:-moz-window-inactive
+  #PanelUI-menu-button[badge-status]
+  > .toolbarbutton-badge-stack
+  > .toolbarbutton-badge {
+  filter: none !important;
+  opacity: 0.72 !important;
 }
