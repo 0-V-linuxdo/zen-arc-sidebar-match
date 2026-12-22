@@ -3794,6 +3794,10 @@ tab-group[split-view-group] .tab-icon-image {
   zen-folder .tab-group-folder-icon svg {
     filter: none !important;
   }
+  zen-folder .tab-group-folder-icon svg image {
+    fill: light-dark(#FFFFFF, #181824) !important;
+    fill-opacity: 1 !important;
+  }
 }
 
 /* 9. Folders & Child Tabs: Per-Level Recursive Tree Indent (8px / 12px default / 16px / 20px) */
@@ -7015,21 +7019,29 @@ tab-group[split-view-group][zen-essential="true"]:has(
   }
 }
 
-/* --- B1 (Default ON = Arc Parity): Unfocused Window Sidebar Text & Chrome Softening (Favicons & 3D Folders Kept 100% Full-Luminance) --- */
+/* --- B1 (Default ON = Arc Parity): Single-Stage Unfocused Window Text & Monochrome Control Softening
+ *     (Preserves 100% Full-Color Favicons, 3D Folders, Space Emojis, Pinned WebExtensions & Media Favicons) --- */
 :root#main-window:-moz-window-inactive:not([popup-window]):not([zen-little-window])
   #navigator-toolbox
   :is(
-    #zen-sidebar-top-buttons,
-    #zen-sidebar-foot-buttons,
-    .zen-current-workspace-indicator,
-    #urlbar-container,
-    #zen-media-controls-toolbar .zen-media-card,
+    .zen-current-workspace-indicator .zen-current-workspace-indicator-name,
+    .zen-current-workspace-indicator .zen-current-workspace-indicator-chevron,
+    #urlbar:not([open]):not([breakout-extend]) :is(#identity-box, .urlbar-input-box, #zen-site-data-icon-button),
+    #zen-media-controls-toolbar .zen-media-card :is(.zen-media-info-vbox, .zen-media-buttons-hbox, .zen-media-progress-hbox),
     #tabbrowser-tabs .tabbrowser-tab:not([visuallyselected]):not([selected]):not(tab-group[split-view-group]:is([hasactivetab], :has(> .tab-group-container > .tabbrowser-tab:is([selected], [visuallyselected]))) *) :is(.tab-label-container, .tab-close-button, .tab-reset-button, .tab-audio-button),
     #tabbrowser-tabs zen-folder:not([selected][collapsed]) > .tab-group-label-container > :is(.tab-group-label, .tab-reset-button),
     #tabbrowser-tabs #tabs-newtab-button,
     #tabbrowser-tabs .zen-workspace-pinned-tabs-section .zen-workspace-Normal-tabs-separator
   ) {
   opacity: 0.86 !important;
+}
+
+:root#main-window:-moz-window-inactive:not([popup-window]):not([zen-little-window])
+  #navigator-toolbox
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target
+  .toolbarbutton-1:not(.webextension-browser-action):not(#unified-extensions-button):not(#add-ons-button):not([disabled]):not([disabled="true"]) {
+  opacity: 0.64 !important;
 }
 
 :root#main-window:-moz-window-inactive:not([popup-window]):not([zen-little-window])
@@ -7057,11 +7069,23 @@ tab-group[split-view-group][zen-essential="true"]:has(
       #tabbrowser-tabs .zen-workspace-pinned-tabs-section .zen-workspace-Normal-tabs-separator,
       #zen-sidebar-foot-buttons,
       .zen-current-workspace-indicator,
+      .zen-current-workspace-indicator .zen-current-workspace-indicator-name,
+      .zen-current-workspace-indicator .zen-current-workspace-indicator-chevron,
       #urlbar-container,
+      #urlbar:not([open]):not([breakout-extend]) :is(#identity-box, .urlbar-input-box, #zen-site-data-icon-button),
       #nav-bar,
-      #zen-media-controls-toolbar .zen-media-card
+      #zen-media-controls-toolbar .zen-media-card,
+      #zen-media-controls-toolbar .zen-media-card :is(.zen-media-info-vbox, .zen-media-buttons-hbox, .zen-media-progress-hbox)
     ) {
     opacity: 1 !important;
+  }
+
+  :root#main-window:-moz-window-inactive:not([popup-window]):not([zen-little-window])
+    #navigator-toolbox
+    #zen-sidebar-top-buttons
+    #zen-sidebar-top-buttons-customization-target
+    .toolbarbutton-1:not(.webextension-browser-action):not(#unified-extensions-button):not(#add-ons-button):not([disabled]):not([disabled="true"]) {
+    opacity: 0.76 !important;
   }
 }
 
@@ -7342,8 +7366,15 @@ checkbox[checked="true"] > .checkbox-check,
 }
 
 #navigator-toolbox .tabbrowser-tab[busy] .tab-throbber {
+  --tab-icon-fill-loading: light-dark(#0C50FF, #2AB6F6) !important;
   --tab-loading-fill: light-dark(#0C50FF, #2AB6F6) !important;
+  color: light-dark(#0C50FF, #2AB6F6) !important;
   fill: light-dark(#0C50FF, #2AB6F6) !important;
+  opacity: 0.92 !important;
+}
+
+#navigator-toolbox .tabbrowser-tab[busy] .tab-throbber[progress] {
+  opacity: 1 !important;
 }
 
 /* --- A5: Sidebar Resize Splitter (#zen-sidebar-splitter) 0.15 Alpha SidebarSeparator Cue --- */
@@ -7773,11 +7804,14 @@ zen-workspace-creation .zen-workspace-creation-edit-theme-button:focus-visible {
 }
 
 /* --- A8: Media Mini-Player Broken Artwork Fallback & Space Switcher Overflow Dots --- */
-#zen-media-controls-toolbar .zen-media-focus-button image:-moz-broken {
-  background: light-dark(
-    rgba(20, 16, 40, 0.12),
-    rgba(255, 255, 255, 0.14)
-  ) !important;
+#zen-media-controls-toolbar .zen-media-focus-button image:is(:not([src]), :-moz-broken) {
+  content: url("chrome://global/skin/icons/defaultFavicon.svg") !important;
+  background: transparent !important;
+  -moz-context-properties: fill, fill-opacity, stroke !important;
+  color: light-dark(rgba(20, 16, 40, 0.76), rgba(248, 249, 255, 0.86)) !important;
+  fill: light-dark(rgba(20, 16, 40, 0.76), rgba(248, 249, 255, 0.86)) !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
 }
 
 #zen-workspaces-button[icons-overflow] toolbarbutton:not([active="true"])::after,
@@ -9828,6 +9862,7 @@ zen-library #zen-library-side {
 
 #mainPopupSet panel[type="arrow"]:not(#feature-callout):not(#zen-split-view-actions):not(#confirmation-hint),
 #mainPopupSet panel[nonnative]:not(#feature-callout):not(#zen-split-view-actions):not(#confirmation-hint),
+#mainPopupSet panel[type="autocomplete-richlistbox"],
 #customization-uidensity-menu {
   --panel-background: var(--zen-arc-popover-bg) !important;
   --panel-background-color: var(--zen-arc-popover-bg) !important;
@@ -9838,6 +9873,7 @@ zen-library #zen-library-side {
 
 #mainPopupSet panel[type="arrow"]:not(#feature-callout):not(#zen-split-view-actions):not(#confirmation-hint)::part(content),
 #mainPopupSet panel[nonnative]:not(#feature-callout):not(#zen-split-view-actions):not(#confirmation-hint)::part(content),
+#mainPopupSet panel[type="autocomplete-richlistbox"]::part(content),
 #customization-uidensity-menu::part(content) {
   background: var(--zen-arc-popover-bg) !important;
   background-color: var(--zen-arc-popover-bg) !important;
@@ -12416,11 +12452,21 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
   :is(
     .tab-icon-stack,
     .tab-icon-image:not([hidden]),
-    .tab-reset-pin-button > image,
+    .tab-reset-pin-button:hover > image,
     .zen-workspace-scroll-to-tab-icon,
+    #zen-media-controls-toolbar .zen-media-focus-button > image,
     zen-folder .tab-group-folder-icon
   ) {
   opacity: 1 !important;
+}
+
+:root#main-window:-moz-window-inactive:not([popup-window]):not([zen-little-window])
+  #navigator-toolbox
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential])
+  .tab-reset-pin-button:hover
+  ~ .tab-icon-stack
+  .tab-icon-image {
+  opacity: 0 !important;
 }
 
 @media -moz-pref("mod.arc-sidebar-match.essentials.unloaded_icon_guard", false) {
@@ -12578,4 +12624,179 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
   -moz-context-properties: fill, fill-opacity !important;
   fill-opacity: 1 !important;
   opacity: 1 !important;
+}
+
+/* ==========================================================================
+ * v1.0.177: Deep Icon, Popup & Inactive-Cascade Blind-Spot Closure
+ *   1. Collapsed Folder Tabs Popup (#zen-folder-tabs-popup) Arc Row & Favicon Parity
+ *   2. Sidebar Media Mini-Player Favicon & Cmd+D Bookmark Preview Favicon Calibration
+ *   3. WebExtension SVG Page-Action Color Preservation & More-Menu Light-Mode Boost Icon
+ *   4. All-Tabs Menu, Subview/Context Bookmark Favicons, Unified Extensions,
+ *      Downloads Panel & Auxiliary Sidebar Header Icon Full-Clarity Closure
+ * ========================================================================== */
+
+/* 1. Collapsed Folder Tabs Popup (#zen-folder-tabs-popup, zen-folders.css:221-348):
+ *    Fixes overflowing label widths, raw black/white text, washed-out selected highlight,
+ *    missing fill-opacity inheritance, broken-image fallback, and raster favicon luminance. */
+#mainPopupSet #zen-folder-tabs-popup .tabs-list-header {
+  border-bottom: 1px solid var(--zen-arc-popover-border) !important;
+  align-items: center !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup .zen-folder-tabs-list-search-icon {
+  -moz-context-properties: fill, fill-opacity !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  opacity: 0.82 !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup #zen-folder-tabs-list-search {
+  color: var(--zen-arc-popover-title-fg) !important;
+  font-size: 13px !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item-content {
+  box-sizing: border-box !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding-inline: 8px !important;
+  margin-block: 2px !important;
+  border-radius: 8px !important;
+  color: var(--zen-arc-popover-title-fg) !important;
+  transition: background-color 100ms ease !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item:hover:not([selected]) .folders-tabs-list-item-content {
+  background-color: var(--zen-arc-popover-tile-hover) !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item[selected] .folders-tabs-list-item-content {
+  background-color: #3139FB !important;
+  color: #FFFFFF !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup :is(.folders-tabs-list-item-label, .tab-list-item-secondary-label) {
+  width: auto !important;
+  max-width: 100% !important;
+  color: inherit !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item[selected] .tab-list-item-secondary-label {
+  opacity: 0.80 !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item-icon {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  border-radius: 4px !important;
+  object-fit: contain !important;
+  -moz-context-properties: fill, fill-opacity !important;
+  color: inherit !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item-icon:is(:not([src]), :-moz-broken) {
+  content: url("chrome://global/skin/icons/defaultFavicon.svg") !important;
+  background: transparent !important;
+}
+
+/* 2. Sidebar Media Mini-Player site favicon (.zen-media-focus-button > image) &
+ *    Cmd+D Edit Bookmark favicon (#zenEditBookmarkPanelFavicon) clarity & calibration. */
+#zen-media-controls-toolbar .zen-media-focus-button > image,
+#editBookmarkPanel #zenEditBookmarkPanelFavicon {
+  -moz-context-properties: fill, fill-opacity !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+}
+
+@media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
+  #zen-media-controls-toolbar .zen-media-focus-button > image,
+  #mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item-icon,
+  #mainPopupSet #editBookmarkPanel #zenEditBookmarkPanelFavicon {
+    filter: brightness(1.045) saturate(1.04) !important;
+  }
+}
+
+@media (-moz-pref("zen.view.window.scheme", 1)) or ((not (-moz-system-dark-theme)) and (not (-moz-pref("zen.view.window.scheme", 0)))) {
+  :root#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"])
+    :is(
+      #zen-media-controls-toolbar .zen-media-focus-button > image,
+      #mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item-icon,
+      #mainPopupSet #editBookmarkPanel #zenEditBookmarkPanelFavicon
+    ) {
+    filter: brightness(1.045) saturate(1.04) !important;
+  }
+
+  :root#main-window:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
+    :is(
+      #zen-media-controls-toolbar .zen-media-focus-button > image,
+      #mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item-icon,
+      #mainPopupSet #editBookmarkPanel #zenEditBookmarkPanelFavicon
+    ) {
+    filter: brightness(1.02) saturate(1.02) !important;
+  }
+}
+
+@media -moz-pref("mod.arc-sidebar-match.visual.contrast_polish", false) {
+  :root#main-window
+    :is(
+      #zen-media-controls-toolbar .zen-media-focus-button > image,
+      #mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item-icon,
+      #mainPopupSet #editBookmarkPanel #zenEditBookmarkPanelFavicon
+    ) {
+    filter: none !important;
+  }
+}
+
+/* 3. Preserve full WebExtension SVG page-action brand colors (neutralizing urlbar.css:860/866
+ *    grayscale(100%) brightness(20%) invert()) and fix Light-Mode white-on-white Boost edit icon
+ *    (zen-single-components.css:427 fill: white) inside #zen-unified-site-data-panel. */
+#urlbar .urlbar-addon-page-action[style*=".svg"] > .urlbar-icon {
+  filter: none !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+}
+
+#zen-unified-site-data-panel .zen-permission-popup-boost-editor-button {
+  -moz-context-properties: fill, fill-opacity !important;
+  color: var(--zen-arc-popover-title-fg) !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+}
+
+#zen-unified-site-data-panel .zen-permission-popup-boost-editor-button > image {
+  opacity: 0.78 !important;
+}
+
+#zen-unified-site-data-panel .zen-permission-popup-boost-editor-button:hover > image {
+  opacity: 1 !important;
+}
+
+/* 4. All-Tabs Menu (.all-tabs-item), Bookmarks/History/Synced-Tabs Subviews & Context Menus,
+ *    Unified Extensions, Downloads Panel & Auxiliary Sidebar Header Icon Full-Clarity Closure
+ *    (preserves [cutting] 0.5 cut feedback and [disabled] states). */
+.all-tabs-item > toolbarbutton:not([disabled]) > .toolbarbutton-icon,
+.all-tabs-secondary-button:not([disabled]) > .toolbarbutton-icon,
+#mainPopupSet .subviewbutton-iconic:not([disabled]):not([cutting]) > .toolbarbutton-icon,
+#mainPopupSet .subviewbutton.bookmark-item:not([disabled]):not([cutting]) > .toolbarbutton-icon,
+menupopup :is(menu.bookmark-item, menuitem.bookmark-item):not([disabled]):not([cutting]) > .menu-iconic-left > .menu-iconic-icon,
+#unified-extensions-view .unified-extensions-item-icon,
+#zen-site-data-section-addons .toolbarbutton-1:not([disabled]) .toolbarbutton-icon,
+#widget-overflow-mainView .toolbarbutton-1:not([disabled]) > .toolbarbutton-icon,
+#downloadsPanel .downloadTypeIcon,
+#downloadsPanel .downloadButton:not([disabled]) > .button-box > .button-icon {
+  -moz-context-properties: fill, fill-opacity !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+}
+
+#sidebar-box #sidebar-header #sidebar-switcher-target > #sidebar-icon {
+  -moz-context-properties: fill, fill-opacity !important;
+  fill-opacity: 1 !important;
+  opacity: 0.92 !important;
 }
