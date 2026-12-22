@@ -433,7 +433,8 @@ findbar,
 /*    (half-height would be 18px). Use 12px. Unscoped radius also rounded the  */
 /*    command bar; native breakout uses --zen-border-radius-15 (15px).         */
 /* -------------------------------------------------------------------------- */
-:root {
+:root,
+:root#main-window {
   --zen-arc-idle-search-radius: 12px;
   /* Live 2.0x Fun/To Do, 272px sidebar: Arc Search fill is 72 device
    * px = 36 CSS. Native padding:1px + .urlbar-background margin:1px
@@ -585,7 +586,8 @@ findbar,
   height: var(--zen-arc-search-icon-size, 16px) !important;
 }
 
-:root {
+:root,
+:root#main-window {
   --zen-arc-cmdbar-text-inset: 3px;
 }
 
@@ -1458,7 +1460,8 @@ zen-folder[selected] .tab-group-folder-icon svg {
 /*    Kill native --zen-big-shadow (black ring). Do not un-round the page.     */
 /*    Empty inner card stays lavender glass on browser[type=content] only.     */
 /* -------------------------------------------------------------------------- */
-:root {
+:root,
+:root#main-window {
   --zen-sidebar-background: transparent;
   --zen-appcontent-border: none;
   --zen-arc-canvas-fill: var(--zen-arc-canvas-start, rgba(52, 30, 78, 0.52));
@@ -1619,12 +1622,14 @@ zen-folder[selected] .tab-group-folder-icon svg {
     background-image: none !important;
   }
 }
-:root {
+:root,
+:root#main-window {
   --zen-arc-sidebar-inactive: rgb(229, 230, 254);
   --zen-arc-canvas-inactive: rgb(244, 238, 246);
 }
 @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
-  :root {
+  :root,
+  :root#main-window {
     --zen-arc-sidebar-inactive: rgb(30, 34, 52);
     --zen-arc-canvas-inactive: rgb(37, 35, 52);
   }
@@ -2001,14 +2006,16 @@ zen-folder[selected] .tab-group-folder-icon svg {
  * search state (pageproxystate="invalid"), so lock icons / favicons on
  * normal pages are untouched. Command-bar height/width/centering unchanged.
  * zen.urlbar.replace-newtab stays true. */
-:root {
+:root,
+:root#main-window {
   --zen-arc-search-glyph-size: 14px;
   --zen-arc-search-glyph-start: 11px;
   --zen-arc-search-icon-color: rgba(0, 0, 0, 0.4);
   --zen-arc-cmdbar-search-icon-color: #000000;
 }
 @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
-  :root {
+  :root,
+  :root#main-window {
     --zen-arc-search-icon-color: rgba(255, 255, 255, 0.4);
     --zen-arc-cmdbar-search-icon-color: #ffffff;
   }
@@ -2216,11 +2223,13 @@ zen-folder[selected] .tab-group-folder-icon svg {
  *      1.0.114 unscoped .webextension-browser-action diagnostic rules.
  *   6. No change to command-bar height, width (764px), centering, or
  *      zen.urlbar.replace-newtab (stays true). */
-:root {
+:root,
+:root#main-window {
   --zen-arc-pill-hover: var(--zen-arc-tile-hover);
 }
 @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
-  :root {
+  :root,
+  :root#main-window {
     --zen-arc-pill-hover: var(--zen-arc-tile-hover);
   }
 }
@@ -2549,7 +2558,8 @@ zen-folder[selected] .tab-group-folder-icon svg {
 }
 
 /* === 1.0.138: Folder 12px Tree Indent, Split-View Pill & Light-Mode 5-Space Parity === */
-:root {
+:root,
+:root#main-window {
   --zen-arc-folder-step: 12px;
   --zen-arc-footer-hover-bg: rgba(20, 16, 40, 0.08);
   --zen-arc-folder-hover-bg: rgba(20, 16, 40, 0.06);
@@ -2565,7 +2575,8 @@ zen-folder[selected] .tab-group-folder-icon svg {
 }
 
 @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
-  :root {
+  :root,
+  :root#main-window {
     --zen-arc-footer-hover-bg: rgba(255, 255, 255, 0.14);
     --zen-arc-folder-hover-bg: rgba(255, 255, 255, 0.075);
     --zen-arc-split-bg: rgba(255, 255, 255, 0.075);
@@ -4079,13 +4090,15 @@ tab-group[split-view-group] .tab-icon-image {
  *      Zen's trimmed domain (#urlbar-input, e.g. support.mozilla.org) at 13px left inset,
  *      uniform Arc muted contrast, zero idle caret/selection box, and dynamic 1..5 icon
  *      right-edge hover gradient fade. */
-:root {
+:root,
+:root#main-window {
   --zen-arc-domain-fg: rgba(20, 16, 40, 0.62);
   --zen-arc-domain-fg-hover: rgba(20, 16, 40, 0.84);
   --zen-arc-split-divider-idle: rgba(20, 16, 40, 0.14);
 }
 @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
-  :root {
+  :root,
+  :root#main-window {
     --zen-arc-domain-fg: rgba(255, 255, 255, 0.64);
     --zen-arc-domain-fg-hover: rgba(255, 255, 255, 0.86);
     --zen-arc-split-divider-idle: rgba(255, 255, 255, 0.15);
@@ -4505,12 +4518,14 @@ tab-group[split-view-group] .tab-icon-image {
 
 /* === 1.0.149: Arc Unified Whole-Row Split-View Hover, Single Trailing 'x' & Sidebar Whole-Item Hover Parity === */
 /* 1. Unify row hover luminance across normal/pinned tabs, folders, and split-view rows */
-:root {
+:root,
+:root#main-window {
   --zen-arc-tab-hover: rgba(20, 16, 40, 0.06);
   --zen-arc-folder-hover-bg: rgba(20, 16, 40, 0.06);
 }
 @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
-  :root {
+  :root,
+  :root#main-window {
     --zen-arc-tab-hover: rgba(255, 255, 255, 0.075);
     --zen-arc-folder-hover-bg: rgba(255, 255, 255, 0.075);
   }
@@ -6152,7 +6167,8 @@ tab-group[split-view-group][zen-essential="true"]:has(
     ) !important;
   }
 
-  :root:-moz-window-inactive {
+  :root:-moz-window-inactive,
+  :root#main-window:-moz-window-inactive {
     --zen-arc-sidebar-inactive: light-dark(
       color-mix(
         in srgb,
@@ -6181,7 +6197,8 @@ tab-group[split-view-group][zen-essential="true"]:has(
  *    Dark rgba(250,251,255,0.10->0.15)) and shields [zen-little-window-urlbar-only] (Opt+Cmd+N)
  *    plus centered Little Arc domain from all 272px sidebar Search slot rules. */
 
-:root[zen-little-window] {
+:root[zen-little-window],
+:root#main-window[zen-little-window] {
   color-scheme: light !important;
 
   /* Native Arc 1.178.2 ARC_LittleBrowser.bundle Assets.car tokens */
@@ -6233,7 +6250,8 @@ tab-group[split-view-group][zen-essential="true"]:has(
 }
 
 @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
-  :root[zen-little-window] {
+  :root[zen-little-window],
+  :root#main-window[zen-little-window] {
     color-scheme: dark !important;
 
     /* Native Arc 1.178.2 ARC_LittleBrowser.bundle Assets.car tokens (Dark) */
@@ -6449,7 +6467,8 @@ tab-group[split-view-group][zen-essential="true"]:has(
 }
 
 /* 2. Private Browsing dark polarity lock (even when macOS system appearance is Light Mode) */
-:root:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) {
+:root:is([privatebrowsingmode="temporary"], [zen-private-window="true"]),
+:root#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) {
   color-scheme: dark !important;
   --zen-arc-sidebar-top: rgba(35, 46, 78, 0.56);
   --zen-arc-sidebar: rgba(23, 35, 69, 0.56);
@@ -8641,7 +8660,8 @@ zen-download-animation {
 }
 
 /* --- 6. A-10: Private / Incognito Window Dark Polarity Guard Under Forced-Light Scheme --- */
-:root:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) {
+:root:is([privatebrowsingmode="temporary"], [zen-private-window="true"]),
+:root#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) {
   color-scheme: dark !important;
   --zen-arc-glass-alpha: 0.56;
   --zen-arc-tile-alpha: 0.09;
@@ -8812,7 +8832,8 @@ zen-download-animation {
 
 /* --- 6. A-07: Per-Space Luminance Polarity Sync When shell.follow_space_theme = true --- */
 @media -moz-pref("mod.arc-sidebar-match.shell.follow_space_theme", true) {
-  :root[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) {
+  :root[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]),
+  :root#main-window[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) {
     color-scheme: dark !important;
     --toolbar-color-scheme: dark !important;
     --zen-arc-tile: rgba(250, 251, 255, 0.09);
@@ -8831,7 +8852,8 @@ zen-download-animation {
     --zen-arc-domain-fg-hover: rgba(255, 255, 255, 0.86);
   }
 
-  :root[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) {
+  :root[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]),
+  :root#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) {
     color-scheme: light !important;
     --toolbar-color-scheme: light !important;
     --zen-arc-tile: rgba(14, 15, 24, 0.055);
@@ -9634,7 +9656,8 @@ zen-split-fake-tab {
 }
 
 /* --- 4. Private Little Arc Dark Token Lock & Zen Glance / Media Mini-Player Polish --- */
-:root[zen-little-window]:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) {
+:root[zen-little-window]:is([privatebrowsingmode="temporary"], [zen-private-window="true"]),
+:root#main-window[zen-little-window]:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) {
   color-scheme: dark !important;
   --zen-arc-little-bar-bg: rgba(250, 251, 255, 0.10);
   --zen-arc-little-bar-bg-hover: rgba(250, 251, 255, 0.15);
@@ -9761,7 +9784,8 @@ zen-library #zen-library-side {
    #FAFBFF (Light) and deep indigo-slate #1C1B28 (Dark). Keep border & box-shadow untouched on ::part(content)
    so macOS Tahoe's native NSPopover window rim, arrow, and drop shadow render with zero double borders.
    Explicitly excludes native AppKit <menupopup> menus, #zen-split-view-actions, and #feature-callout. */
-:root {
+:root,
+:root#main-window {
   --zen-arc-popover-bg: light-dark(rgba(250, 251, 255, 0.98), rgba(28, 27, 40, 0.98));
   --zen-arc-popover-subview-bg: light-dark(#FAFBFF, #1C1B28);
   --zen-arc-popover-border: light-dark(rgba(21, 28, 50, 0.09), rgba(211, 206, 237, 0.13));
@@ -10736,7 +10760,8 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
 }
 
 /* --- 4. Complete 34-Block Cross-Polarity Matrix (Private Window on Light OS + follow_space_theme) --- */
-:root:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) {
+:root:is([privatebrowsingmode="temporary"], [zen-private-window="true"]),
+:root#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) {
   --zen-arc-search-icon-color: rgba(255, 255, 255, 0.4);
   --zen-arc-cmdbar-search-icon-color: #ffffff;
   --zen-arc-pill-hover: var(--zen-arc-tile-hover);
@@ -11772,4 +11797,151 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
 :root:not([popup-window]) .zen-glance-sidebar-container {
   border: none !important;
   outline: none !important;
+}
+
+/* ==========================================================================
+   v1.0.172 -- Cascade Specificity Monotonicity (Private Window on Light OS &
+               follow_space_theme), Toolbar-Agnostic Cmd+T Magnifier Polarity,
+               52px Narrow-Rail Audio Corner Badges & Bookmarks Bar Arc Pills
+   ========================================================================== */
+
+/* 1. Toolbar-Agnostic Cmd+T & Clicked-Search Arc 14pt Magnifier Polarity
+ *    Keeps crisp #000000 (Light) / #ffffff (Dark & Private) magnifier glyph even
+ *    when [zen-single-toolbar="true"] drops in 52px Narrow Collapsed Rail. */
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"])
+  #identity-box[pageproxystate="invalid"]
+  #identity-icon {
+  list-style-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-73.143 -73.143 1170.286 1170.286%22%3E%3Cg transform=%22translate(0,960) scale(1,-1)%22%3E%3Cpath fill=%22%23000000%22 d=%22M684 262Q683 261 682.0 260.0Q681 259 680 258Q679 257 678.0 256.0Q677 255 676 254Q636 215 583.0 193.0Q530 171 469 171Q407 171 353.0 194.5Q299 218 258 258Q218 299 194.5 353.0Q171 407 171 469Q171 531 194.5 585.5Q218 640 258 681Q299 721 353.0 744.5Q407 768 469 768Q531 768 585.5 744.5Q640 721 681 681Q721 640 744.5 585.5Q768 531 768 469Q768 409 745.5 355.5Q723 302 684 262ZM926 73 769 230Q809 279 831.0 340.0Q853 401 853 469Q853 549 823.0 619.0Q793 689 741 741Q689 793 619.0 823.0Q549 853 469 853Q390 853 320.0 823.0Q250 793 198 741Q146 689 115.5 619.0Q85 549 85 469Q85 390 115.5 320.0Q146 250 198 198Q250 146 320.0 115.5Q390 85 469 85Q537 85 598.5 107.5Q660 130 709 169L866 13Q878 0 896.0 0.0Q914 0 926 13Q939 25 939.0 42.5Q939 60 926 73Z%22/%3E%3C/g%3E%3C/svg%3E") !important;
+  opacity: 1 !important;
+  fill-opacity: 1 !important;
+}
+
+@media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
+  :root#main-window:not([zen-little-window]):not([popup-window])
+    #urlbar:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"])
+    #identity-box[pageproxystate="invalid"]
+    #identity-icon {
+    list-style-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-73.143 -73.143 1170.286 1170.286%22%3E%3Cg transform=%22translate(0,960) scale(1,-1)%22%3E%3Cpath fill=%22%23ffffff%22 d=%22M684 262Q683 261 682.0 260.0Q681 259 680 258Q679 257 678.0 256.0Q677 255 676 254Q636 215 583.0 193.0Q530 171 469 171Q407 171 353.0 194.5Q299 218 258 258Q218 299 194.5 353.0Q171 407 171 469Q171 531 194.5 585.5Q218 640 258 681Q299 721 353.0 744.5Q407 768 469 768Q531 768 585.5 744.5Q640 721 681 681Q721 640 744.5 585.5Q768 531 768 469Q768 409 745.5 355.5Q723 302 684 262ZM926 73 769 230Q809 279 831.0 340.0Q853 401 853 469Q853 549 823.0 619.0Q793 689 741 741Q689 793 619.0 823.0Q549 853 469 853Q390 853 320.0 823.0Q250 793 198 741Q146 689 115.5 619.0Q85 549 85 469Q85 390 115.5 320.0Q146 250 198 198Q250 146 320.0 115.5Q390 85 469 85Q537 85 598.5 107.5Q660 130 709 169L866 13Q878 0 896.0 0.0Q914 0 926 13Q939 25 939.0 42.5Q939 60 926 73Z%22/%3E%3C/g%3E%3C/svg%3E") !important;
+  }
+}
+
+:root#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]):not([zen-little-window]):not([popup-window])
+  #urlbar:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"])
+  #identity-box[pageproxystate="invalid"]
+  #identity-icon {
+  list-style-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-73.143 -73.143 1170.286 1170.286%22%3E%3Cg transform=%22translate(0,960) scale(1,-1)%22%3E%3Cpath fill=%22%23ffffff%22 d=%22M684 262Q683 261 682.0 260.0Q681 259 680 258Q679 257 678.0 256.0Q677 255 676 254Q636 215 583.0 193.0Q530 171 469 171Q407 171 353.0 194.5Q299 218 258 258Q218 299 194.5 353.0Q171 407 171 469Q171 531 194.5 585.5Q218 640 258 681Q299 721 353.0 744.5Q407 768 469 768Q531 768 585.5 744.5Q640 721 681 681Q721 640 744.5 585.5Q768 531 768 469Q768 409 745.5 355.5Q723 302 684 262ZM926 73 769 230Q809 279 831.0 340.0Q853 401 853 469Q853 549 823.0 619.0Q793 689 741 741Q689 793 619.0 823.0Q549 853 469 853Q390 853 320.0 823.0Q250 793 198 741Q146 689 115.5 619.0Q85 549 85 469Q85 390 115.5 320.0Q146 250 198 198Q250 146 320.0 115.5Q390 85 469 85Q537 85 598.5 107.5Q660 130 709 169L866 13Q878 0 896.0 0.0Q914 0 926 13Q939 25 939.0 42.5Q939 60 926 73Z%22/%3E%3C/g%3E%3C/svg%3E") !important;
+}
+
+@media -moz-pref("mod.arc-sidebar-match.shell.follow_space_theme", true) {
+  :root#main-window[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([zen-little-window]):not([popup-window])
+    #urlbar:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"])
+    #identity-box[pageproxystate="invalid"]
+    #identity-icon {
+    list-style-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-73.143 -73.143 1170.286 1170.286%22%3E%3Cg transform=%22translate(0,960) scale(1,-1)%22%3E%3Cpath fill=%22%23ffffff%22 d=%22M684 262Q683 261 682.0 260.0Q681 259 680 258Q679 257 678.0 256.0Q677 255 676 254Q636 215 583.0 193.0Q530 171 469 171Q407 171 353.0 194.5Q299 218 258 258Q218 299 194.5 353.0Q171 407 171 469Q171 531 194.5 585.5Q218 640 258 681Q299 721 353.0 744.5Q407 768 469 768Q531 768 585.5 744.5Q640 721 681 681Q721 640 744.5 585.5Q768 531 768 469Q768 409 745.5 355.5Q723 302 684 262ZM926 73 769 230Q809 279 831.0 340.0Q853 401 853 469Q853 549 823.0 619.0Q793 689 741 741Q689 793 619.0 823.0Q549 853 469 853Q390 853 320.0 823.0Q250 793 198 741Q146 689 115.5 619.0Q85 549 85 469Q85 390 115.5 320.0Q146 250 198 198Q250 146 320.0 115.5Q390 85 469 85Q537 85 598.5 107.5Q660 130 709 169L866 13Q878 0 896.0 0.0Q914 0 926 13Q939 25 939.0 42.5Q939 60 926 73Z%22/%3E%3C/g%3E%3C/svg%3E") !important;
+  }
+
+  :root#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([zen-little-window]):not([popup-window])
+    #urlbar:is([breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"])
+    #identity-box[pageproxystate="invalid"]
+    #identity-icon {
+    list-style-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-73.143 -73.143 1170.286 1170.286%22%3E%3Cg transform=%22translate(0,960) scale(1,-1)%22%3E%3Cpath fill=%22%23000000%22 d=%22M684 262Q683 261 682.0 260.0Q681 259 680 258Q679 257 678.0 256.0Q677 255 676 254Q636 215 583.0 193.0Q530 171 469 171Q407 171 353.0 194.5Q299 218 258 258Q218 299 194.5 353.0Q171 407 171 469Q171 531 194.5 585.5Q218 640 258 681Q299 721 353.0 744.5Q407 768 469 768Q531 768 585.5 744.5Q640 721 681 681Q721 640 744.5 585.5Q768 531 768 469Q768 409 745.5 355.5Q723 302 684 262ZM926 73 769 230Q809 279 831.0 340.0Q853 401 853 469Q853 549 823.0 619.0Q793 689 741 741Q689 793 619.0 823.0Q549 853 469 853Q390 853 320.0 823.0Q250 793 198 741Q146 689 115.5 619.0Q85 549 85 469Q85 390 115.5 320.0Q146 250 198 198Q250 146 320.0 115.5Q390 85 469 85Q537 85 598.5 107.5Q660 130 709 169L866 13Q878 0 896.0 0.0Q914 0 926 13Q939 25 939.0 42.5Q939 60 926 73Z%22/%3E%3C/g%3E%3C/svg%3E") !important;
+  }
+}
+
+/* 2. 52px Narrow Collapsed Icon-Strip Rail (:not([zen-sidebar-expanded="true"]))
+ *    Top-Right 15x15 Solid Corner Audio/Mute Badge (.tab-icon-overlay) Across All 36x36 Tiles */
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  .tabbrowser-tab
+  > .tab-stack
+  > .tab-content
+  > .tab-icon-stack {
+  position: relative !important;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+}
+
+:root#main-window:not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  .tabbrowser-tab
+  > .tab-stack
+  > .tab-content
+  > .tab-icon-stack
+  > .tab-icon-overlay:is([soundplaying], [muted], [activemedia-blocked]) {
+  position: absolute !important;
+  top: -6px !important;
+  inset-inline-end: -8px !important;
+  margin: 0 !important;
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  min-height: 15px !important;
+  padding: 2px !important;
+  border-radius: 999px !important;
+  background-color: var(--zen-arc-badge-solid) !important;
+  color: var(--zen-arc-fg) !important;
+  outline: 1px solid light-dark(rgba(20, 16, 40, 0.14), rgba(255, 255, 255, 0.22)) !important;
+  outline-offset: -1px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.20) !important;
+  z-index: 3 !important;
+}
+
+/* 3. Bookmarks Toolbar (Cmd+Shift+B / #PersonalToolbar) Arc 26px/8px Pill Geometry
+ *    & Compact Mode Top-Edge Hover Frosted Backdrop */
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #PersonalToolbar:not([collapsed]) {
+  padding-inline: 6px !important;
+  color: var(--zen-arc-fg) !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #PersonalToolbar
+  #PlacesToolbarItems
+  > toolbarbutton.bookmark-item {
+  min-height: 26px !important;
+  height: 26px !important;
+  padding: 0 8px !important;
+  margin-inline: 1px !important;
+  border-radius: 8px !important;
+  corner-shape: round !important;
+  font-size: 12.5px !important;
+  color: var(--zen-arc-fg) !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: background-color 120ms ease !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #PersonalToolbar
+  #PlacesToolbarItems
+  > toolbarbutton.bookmark-item:hover {
+  background-color: var(--zen-arc-tab-hover) !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #PersonalToolbar
+  #PlacesToolbarItems
+  > toolbarbutton.bookmark-item:is(:active, [open="true"], [open]) {
+  background-color: var(--zen-arc-tab-selected) !important;
+}
+
+:root#main-window:not([zen-little-window]):not([popup-window])
+  #PersonalToolbar
+  #PlacesToolbarItems
+  > toolbarbutton.bookmark-item
+  > .toolbarbutton-icon {
+  width: 14px !important;
+  height: 14px !important;
+  margin-inline-end: 5px !important;
+}
+
+:root#main-window[zen-compact-mode="true"][zen-has-bookmarks]:not([customizing]):not([inDOMFullscreen="true"]):not([zen-little-window]):not([popup-window])
+  #zen-appcontent-navbar-wrapper:is([zen-has-hover], [zen-has-hover="true"], [has-popup-menu], [zen-compact-mode-active]) {
+  background: light-dark(rgba(242, 243, 254, 0.88), rgba(30, 39, 68, 0.86)) !important;
+  backdrop-filter: blur(32px) saturate(155%) !important;
+  border-bottom: 1px solid light-dark(rgba(20, 16, 40, 0.08), rgba(255, 255, 255, 0.10)) !important;
 }
