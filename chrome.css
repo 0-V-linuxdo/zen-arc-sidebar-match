@@ -18,14 +18,14 @@
 /* Default = Arc Fun Light Mode tokens; @media (-moz-system-dark-theme) resolves Dark Mode. */
 :root,
 :root#main-window {
-  --zen-arc-glass-alpha: 0.34;
+  --zen-arc-glass-alpha: 0.48;
   --zen-arc-tile-alpha: 0.88;
   --zen-arc-canvas-alpha: 0.56;
-  --zen-arc-sidebar-top: rgba(229, 230, 254, 0.34);
-  --zen-arc-sidebar: rgba(236, 234, 253, 0.34);
-  --zen-arc-toolbar: rgba(231, 231, 254, 0.34);
-  --zen-arc-tile: rgba(14, 15, 24, 0.055);
-  --zen-arc-tile-hover: rgba(14, 15, 24, 0.085);
+  --zen-arc-sidebar-top: rgba(238, 239, 254, 0.48);
+  --zen-arc-sidebar: rgba(244, 240, 252, 0.48);
+  --zen-arc-toolbar: rgba(249, 243, 250, 0.48);
+  --zen-arc-tile: rgba(24, 22, 56, 0.048);
+  --zen-arc-tile-hover: rgba(24, 22, 56, 0.078);
   --zen-arc-surface-solid: rgba(250, 251, 255, 0.96);
   --zen-arc-badge-solid: rgba(240, 241, 252, 0.96);
   --zen-arc-row-hover: rgba(0, 0, 0, 0.06);
@@ -54,31 +54,31 @@
   --zen-arc-footer: transparent;
   --zen-arc-footer-edge: transparent;
   --zen-arc-scroll: #A8A6B8;
-  --zen-arc-fg: rgba(20, 16, 40, 0.86);
-  --zen-arc-fg-muted: rgba(20, 16, 40, 0.55);
-  --zen-arc-sidebar-inactive: rgb(229, 230, 254);
-  --zen-arc-canvas-inactive: rgb(244, 238, 246);
+  --zen-arc-fg: rgba(20, 16, 40, 0.90);
+  --zen-arc-fg-muted: rgba(20, 16, 40, 0.60);
+  --zen-arc-sidebar-inactive: rgb(238, 239, 252);
+  --zen-arc-canvas-inactive: rgb(246, 243, 250);
   --zen-compact-mode-toolbar-acrylic-background: transparent !important;
-  --zen-navigator-toolbox-background: rgba(229, 230, 254, 0.32) !important;
+  --zen-navigator-toolbox-background: linear-gradient(180deg, rgba(238, 239, 254, 0.48) 0%, rgba(244, 240, 252, 0.48) 52%, rgba(249, 243, 250, 0.48) 100%) !important;
 }
 
 @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
   :root,
   :root#main-window {
-    --zen-arc-glass-alpha: 0.36;
+    --zen-arc-glass-alpha: 0.40;
     --zen-arc-tile-alpha: 0.88;
     --zen-arc-canvas-alpha: 0.44;
-    --zen-arc-sidebar-top: rgba(35, 46, 78, 0.56);
-    --zen-arc-sidebar: rgba(23, 35, 69, 0.56);
-    --zen-arc-toolbar: rgba(21, 23, 49, 0.56);
-    --zen-arc-tile: rgba(250, 251, 255, 0.09);
-    --zen-arc-tile-hover: rgba(250, 251, 255, 0.13);
-    --zen-arc-surface-solid: rgba(28, 27, 40, 0.96);
-    --zen-arc-badge-solid: rgba(44, 50, 72, 0.95);
-    --zen-arc-row-hover: rgba(255, 255, 255, 0.07);
-    --zen-arc-tab-hover: rgba(255, 255, 255, 0.075);
-    --zen-arc-tab-selected: rgba(255, 255, 255, 0.16);
-    --zen-arc-tab-selected-hover: rgba(255, 255, 255, 0.20);
+    --zen-arc-sidebar-top: rgba(46, 48, 78, 0.40);
+    --zen-arc-sidebar: rgba(51, 49, 78, 0.40);
+    --zen-arc-toolbar: rgba(57, 49, 77, 0.40);
+    --zen-arc-tile: rgba(252, 253, 255, 0.125);
+    --zen-arc-tile-hover: rgba(252, 253, 255, 0.165);
+    --zen-arc-surface-solid: rgba(34, 34, 50, 0.96);
+    --zen-arc-badge-solid: rgba(54, 56, 78, 0.96);
+    --zen-arc-row-hover: rgba(255, 255, 255, 0.095);
+    --zen-arc-tab-hover: rgba(255, 255, 255, 0.095);
+    --zen-arc-tab-selected: rgba(255, 255, 255, 0.185);
+    --zen-arc-tab-selected-hover: rgba(255, 255, 255, 0.22);
     --zen-arc-tab-selected-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.16);
     --zen-arc-tab-selected-fg: #FFFFFF;
     --zen-arc-essential-ring: rgba(255, 255, 255, 0.24);
@@ -92,15 +92,15 @@
       rgba(50, 32, 52, 0.70) 100%
     );
     --zen-arc-scroll: #87858D;
-    --zen-arc-fg: rgba(255, 255, 255, 0.88);
-    --zen-arc-fg-muted: rgba(255, 255, 255, 0.55);
-    --zen-arc-sidebar-inactive: rgb(30, 34, 52);
-    --zen-arc-canvas-inactive: rgb(37, 35, 52);
+    --zen-arc-fg: rgba(255, 255, 255, 0.93);
+    --zen-arc-fg-muted: rgba(255, 255, 255, 0.62);
+    --zen-arc-sidebar-inactive: rgb(41, 42, 61);
+    --zen-arc-canvas-inactive: rgb(46, 44, 62);
     --zen-navigator-toolbox-background: linear-gradient(
       180deg,
-      rgba(35, 46, 78, 0.56) 0%,
-      rgba(23, 35, 69, 0.56) 52%,
-      rgba(21, 23, 49, 0.56) 100%
+      rgba(46, 48, 78, 0.40) 0%,
+      rgba(51, 49, 78, 0.40) 52%,
+      rgba(57, 49, 77, 0.40) 100%
     ) !important;
   }
 }
@@ -205,16 +205,16 @@ zen-workspace {
 }
 
 .zen-current-workspace-indicator-name {
-  color: rgba(20, 16, 40, 0.58) !important;
+  color: rgba(20, 16, 40, 0.66) !important;
   opacity: 1 !important;
-  -webkit-text-fill-color: rgba(20, 16, 40, 0.58) !important;
+  -webkit-text-fill-color: rgba(20, 16, 40, 0.66) !important;
 }
 
 @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
   .zen-current-workspace-indicator-name {
-    color: rgba(255, 255, 255, 0.58) !important;
+    color: rgba(255, 255, 255, 0.68) !important;
     opacity: 1 !important;
-    -webkit-text-fill-color: rgba(255, 255, 255, 0.58) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.68) !important;
   }
 }
 
@@ -776,8 +776,8 @@ hbox.zen-essentials-container {
   letter-spacing: normal !important;
   height: auto !important;
   box-sizing: border-box !important;
-  background: var(--zen-arc-tile, light-dark(rgba(14, 15, 24, 0.055), rgba(250, 251, 255, 0.09))) !important;
-  background-color: var(--zen-arc-tile, light-dark(rgba(14, 15, 24, 0.055), rgba(250, 251, 255, 0.09))) !important;
+  background: var(--zen-arc-tile, light-dark(rgba(24, 22, 56, 0.048), rgba(252, 253, 255, 0.125))) !important;
+  background-color: var(--zen-arc-tile, light-dark(rgba(24, 22, 56, 0.048), rgba(252, 253, 255, 0.125))) !important;
   border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
   color: var(
     --zen-arc-fg-muted,
@@ -839,8 +839,8 @@ hbox.zen-essentials-container {
 :root[zen-single-toolbar="true"] #urlbar-container:hover:has(#urlbar[open])::after,
 :root[zen-single-toolbar="true"] #urlbar-container:-moz-window-inactive::after,
 :root[zen-single-toolbar="true"] #urlbar-container:-moz-window-inactive::after {
-  background: var(--zen-arc-tile, light-dark(rgba(14, 15, 24, 0.055), rgba(250, 251, 255, 0.09))) !important;
-  background-color: var(--zen-arc-tile, light-dark(rgba(14, 15, 24, 0.055), rgba(250, 251, 255, 0.09))) !important;
+  background: var(--zen-arc-tile, light-dark(rgba(24, 22, 56, 0.048), rgba(252, 253, 255, 0.125))) !important;
+  background-color: var(--zen-arc-tile, light-dark(rgba(24, 22, 56, 0.048), rgba(252, 253, 255, 0.125))) !important;
   box-shadow: none !important;
   outline: none !important;
   filter: none !important;
@@ -1560,16 +1560,16 @@ zen-folder[selected] .tab-group-folder-icon svg {
   --zen-compact-mode-toolbar-acrylic-background: transparent !important;
   --zen-main-browser-background: transparent !important;
   --zen-main-browser-background-toolbar: transparent !important;
-  --zen-navigator-toolbox-background: rgba(229, 230, 254, 0.32) !important;
+  --zen-navigator-toolbox-background: linear-gradient(180deg, rgba(238, 239, 254, 0.48) 0%, rgba(244, 240, 252, 0.48) 52%, rgba(249, 243, 250, 0.48) 100%) !important;
 }
 @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
   :root,
   :root#main-window {
     --zen-navigator-toolbox-background: linear-gradient(
       180deg,
-      rgba(35, 46, 78, 0.56) 0%,
-      rgba(23, 35, 69, 0.56) 52%,
-      rgba(21, 23, 49, 0.56) 100%
+      rgba(46, 48, 78, 0.40) 0%,
+      rgba(51, 49, 78, 0.40) 52%,
+      rgba(57, 49, 77, 0.40) 100%
     ) !important;
   }
 }
@@ -1624,19 +1624,19 @@ zen-folder[selected] .tab-group-folder-icon svg {
 }
 :root,
 :root#main-window {
-  --zen-arc-sidebar-inactive: rgb(229, 230, 254);
-  --zen-arc-canvas-inactive: rgb(244, 238, 246);
+  --zen-arc-sidebar-inactive: rgb(238, 239, 252);
+  --zen-arc-canvas-inactive: rgb(246, 243, 250);
 }
 @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
   :root,
   :root#main-window {
-    --zen-arc-sidebar-inactive: rgb(30, 34, 52);
-    --zen-arc-canvas-inactive: rgb(37, 35, 52);
+    --zen-arc-sidebar-inactive: rgb(41, 42, 61);
+    --zen-arc-canvas-inactive: rgb(46, 44, 62);
   }
 }
 
 :root:-moz-window-inactive,
-:root:-moz-window-inactive {
+:root#main-window:-moz-window-inactive {
   --zen-navigator-toolbox-background: var(--zen-arc-sidebar-inactive) !important;
   --zen-themed-toolbar-bg-transparent: var(--zen-arc-sidebar-inactive) !important;
   --zen-themed-toolbar-bg: var(--zen-arc-sidebar-inactive) !important;
@@ -2963,8 +2963,8 @@ zen-folder[selected] .tab-group-folder-icon svg {
   :root:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) .zen-current-workspace-indicator-icon,
   :root:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) .zen-current-workspace-indicator-icon image,
   :root:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) .zen-current-workspace-indicator-icon svg {
-    color: rgba(20, 16, 40, 0.58) !important;
-    fill: rgba(20, 16, 40, 0.58) !important;
+    color: rgba(20, 16, 40, 0.66) !important;
+    fill: rgba(20, 16, 40, 0.66) !important;
     fill-opacity: 1 !important;
   }
 
@@ -4092,15 +4092,15 @@ tab-group[split-view-group] .tab-icon-image {
  *      right-edge hover gradient fade. */
 :root,
 :root#main-window {
-  --zen-arc-domain-fg: rgba(20, 16, 40, 0.62);
-  --zen-arc-domain-fg-hover: rgba(20, 16, 40, 0.84);
+  --zen-arc-domain-fg: rgba(20, 16, 40, 0.68);
+  --zen-arc-domain-fg-hover: rgba(20, 16, 40, 0.90);
   --zen-arc-split-divider-idle: rgba(20, 16, 40, 0.14);
 }
 @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
   :root,
   :root#main-window {
-    --zen-arc-domain-fg: rgba(255, 255, 255, 0.64);
-    --zen-arc-domain-fg-hover: rgba(255, 255, 255, 0.86);
+    --zen-arc-domain-fg: rgba(255, 255, 255, 0.72);
+    --zen-arc-domain-fg-hover: rgba(255, 255, 255, 0.92);
     --zen-arc-split-divider-idle: rgba(255, 255, 255, 0.15);
   }
 }
@@ -4109,8 +4109,8 @@ tab-group[split-view-group] .tab-icon-image {
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
   #navigator-toolbox
   #urlbar-container {
-  background: var(--zen-arc-tile, light-dark(rgba(14, 15, 24, 0.055), rgba(250, 251, 255, 0.09))) !important;
-  background-color: var(--zen-arc-tile, light-dark(rgba(14, 15, 24, 0.055), rgba(250, 251, 255, 0.09))) !important;
+  background: var(--zen-arc-tile, light-dark(rgba(24, 22, 56, 0.048), rgba(252, 253, 255, 0.125))) !important;
+  background-color: var(--zen-arc-tile, light-dark(rgba(24, 22, 56, 0.048), rgba(252, 253, 255, 0.125))) !important;
   border-radius: var(--zen-arc-idle-search-radius, 12px) !important;
 }
 
@@ -4526,7 +4526,7 @@ tab-group[split-view-group] .tab-icon-image {
 @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
   :root,
   :root#main-window {
-    --zen-arc-tab-hover: rgba(255, 255, 255, 0.075);
+    --zen-arc-tab-hover: rgba(255, 255, 255, 0.095);
     --zen-arc-folder-hover-bg: rgba(255, 255, 255, 0.075);
   }
 }
@@ -5047,6 +5047,7 @@ hbox.zen-essentials-container,
  *    space gradient on ::after behind #navigator-toolbox and #zen-appcontent-wrapper.
  *    Also avoid invalid WebKit :-moz-window-inactive in plain comma lists so Gecko never drops rules. */
 :root:not(:-moz-window-inactive),
+:root#main-window:not([popup-window]):not([windowtype="Browser:page-info"]):not(:-moz-window-inactive),
 #main-window[windowtype="navigator:browser"]:not([popup-window]):not(:-moz-window-inactive),
 :root:not(:-moz-window-inactive) #zen-main-app-wrapper,
 :root:not(:-moz-window-inactive) #browser,
@@ -5097,7 +5098,8 @@ hbox.zen-essentials-container,
 }
 
 /* Valid Gecko-only :-moz-window-inactive solid Arc inactive shell (no invalid :-moz-window-inactive comma drop) */
-:root:-moz-window-inactive {
+:root:-moz-window-inactive,
+:root#main-window:-moz-window-inactive {
   --zen-navigator-toolbox-background: var(--zen-arc-sidebar-inactive) !important;
   --zen-themed-toolbar-bg-transparent: var(--zen-arc-sidebar-inactive) !important;
   --zen-themed-toolbar-bg: var(--zen-arc-sidebar-inactive) !important;
@@ -5198,8 +5200,8 @@ hbox.zen-essentials-container,
 
 .tabbrowser-tab[zen-essential] > .tab-stack > .tab-background,
 .tabbrowser-tab[zen-essential]:not([visuallyselected], [selected]) > .tab-stack > .tab-background {
-  background: var(--zen-arc-tile, light-dark(rgba(14, 15, 24, 0.055), rgba(250, 251, 255, 0.09))) !important;
-  background-color: var(--zen-arc-tile, light-dark(rgba(14, 15, 24, 0.055), rgba(250, 251, 255, 0.09))) !important;
+  background: var(--zen-arc-tile, light-dark(rgba(24, 22, 56, 0.048), rgba(252, 253, 255, 0.125))) !important;
+  background-color: var(--zen-arc-tile, light-dark(rgba(24, 22, 56, 0.048), rgba(252, 253, 255, 0.125))) !important;
   background-image: none !important;
   border: none !important;
   outline: none !important;
@@ -5211,22 +5213,22 @@ hbox.zen-essentials-container,
 }
 
 .tabbrowser-tab[zen-essential]:hover > .tab-stack > .tab-background {
-  background: var(--zen-arc-tile-hover, light-dark(rgba(14, 15, 24, 0.085), rgba(250, 251, 255, 0.13))) !important;
-  background-color: var(--zen-arc-tile-hover, light-dark(rgba(14, 15, 24, 0.085), rgba(250, 251, 255, 0.13))) !important;
+  background: var(--zen-arc-tile-hover, light-dark(rgba(24, 22, 56, 0.078), rgba(252, 253, 255, 0.165))) !important;
+  background-color: var(--zen-arc-tile-hover, light-dark(rgba(24, 22, 56, 0.078), rgba(252, 253, 255, 0.165))) !important;
   outline: none !important;
   box-shadow: none !important;
 }
 
 .tabbrowser-tab[zen-essential]:is([visuallyselected], [selected]) > .tab-stack > .tab-background {
-  background: var(--zen-arc-tile, light-dark(rgba(14, 15, 24, 0.055), rgba(250, 251, 255, 0.09))) !important;
-  background-color: var(--zen-arc-tile, light-dark(rgba(14, 15, 24, 0.055), rgba(250, 251, 255, 0.09))) !important;
+  background: var(--zen-arc-tile, light-dark(rgba(24, 22, 56, 0.048), rgba(252, 253, 255, 0.125))) !important;
+  background-color: var(--zen-arc-tile, light-dark(rgba(24, 22, 56, 0.048), rgba(252, 253, 255, 0.125))) !important;
   outline: none !important;
   box-shadow: inset 0 0 0 1px var(--zen-arc-essential-ring, light-dark(rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.22))) !important;
 }
 
 .tabbrowser-tab[zen-essential]:is([visuallyselected], [selected]):hover > .tab-stack > .tab-background {
-  background: var(--zen-arc-tile-hover, light-dark(rgba(14, 15, 24, 0.085), rgba(250, 251, 255, 0.13))) !important;
-  background-color: var(--zen-arc-tile-hover, light-dark(rgba(14, 15, 24, 0.085), rgba(250, 251, 255, 0.13))) !important;
+  background: var(--zen-arc-tile-hover, light-dark(rgba(24, 22, 56, 0.078), rgba(252, 253, 255, 0.165))) !important;
+  background-color: var(--zen-arc-tile-hover, light-dark(rgba(24, 22, 56, 0.078), rgba(252, 253, 255, 0.165))) !important;
   outline: none !important;
   box-shadow: inset 0 0 0 1px var(--zen-arc-essential-ring, light-dark(rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.22))) !important;
 }
@@ -5690,7 +5692,7 @@ hbox.zen-essentials-container,
   corner-shape: round !important;
   background-color: var(
     --zen-arc-tile,
-    light-dark(rgba(14, 15, 24, 0.055), rgba(250, 251, 255, 0.09))
+    light-dark(rgba(24, 22, 56, 0.048), rgba(252, 253, 255, 0.125))
   ) !important;
   outline: none !important;
   box-shadow:
@@ -5999,7 +6001,7 @@ tab-group[split-view-group][zen-essential="true"] > .tab-group-container {
   min-height: var(--zen-arc-essential-height, 47px) !important;
   background-color: var(
     --zen-arc-tile,
-    light-dark(rgba(14, 15, 24, 0.055), rgba(250, 251, 255, 0.09))
+    light-dark(rgba(24, 22, 56, 0.048), rgba(252, 253, 255, 0.125))
   ) !important;
   border-radius: var(--zen-arc-essential-radius, 12px) !important;
   corner-shape: round !important;
@@ -6010,7 +6012,7 @@ tab-group[split-view-group][zen-essential="true"] > .tab-group-container {
 tab-group[split-view-group][zen-essential="true"]:hover > .tab-group-container {
   background-color: var(
     --zen-arc-tile-hover,
-    light-dark(rgba(14, 15, 24, 0.085), rgba(250, 251, 255, 0.13))
+    light-dark(rgba(24, 22, 56, 0.078), rgba(252, 253, 255, 0.165))
   ) !important;
 }
 
@@ -6152,7 +6154,8 @@ tab-group[split-view-group][zen-essential="true"]:has(
 /* --- 3. 15th Mod Preference (Opt-In, default false): Follow Zen Space Theme Color ---
  * Keeps default Fun indigo macOS vibrancy untouched unless explicitly enabled. */
 @media -moz-pref("mod.arc-sidebar-match.shell.follow_space_theme", true) {
-  :root:not(:-moz-window-inactive) {
+  :root:not(:-moz-window-inactive),
+  :root#main-window:not(:-moz-window-inactive) {
     --zen-navigator-toolbox-background: light-dark(
       color-mix(
         in srgb,
@@ -6161,8 +6164,8 @@ tab-group[split-view-group][zen-essential="true"]:has(
       ),
       color-mix(
         in srgb,
-        var(--zen-primary-color, rgb(35, 46, 78)) 22%,
-        rgba(25, 36, 70, 0.56)
+        var(--zen-primary-color, rgb(48, 49, 78)) 20%,
+        rgba(48, 49, 78, 0.42)
       )
     ) !important;
   }
@@ -6177,8 +6180,8 @@ tab-group[split-view-group][zen-essential="true"]:has(
       ),
       color-mix(
         in srgb,
-        var(--zen-primary-color, rgb(30, 34, 52)) 20%,
-        rgb(30, 34, 52)
+        var(--zen-primary-color, rgb(41, 42, 61)) 20%,
+        rgb(41, 42, 61)
       )
     ) !important;
     --zen-navigator-toolbox-background: var(--zen-arc-sidebar-inactive) !important;
@@ -6262,7 +6265,7 @@ tab-group[split-view-group][zen-essential="true"]:has(
     --zen-arc-little-fg-muted: rgba(255, 255, 255, 0.58);
 
     /* Top-left Profile / Container ("Default") pill tokens (Dark) */
-    --zen-arc-little-chip-bg: rgba(250, 251, 255, 0.13);
+    --zen-arc-little-chip-bg: rgba(252, 253, 255, 0.165);
     --zen-arc-little-chip-bg-hover: rgba(250, 251, 255, 0.19);
     --zen-arc-little-chip-fg: rgba(255, 255, 255, 0.90);
 
@@ -6470,30 +6473,30 @@ tab-group[split-view-group][zen-essential="true"]:has(
 :root:is([privatebrowsingmode="temporary"], [zen-private-window="true"]),
 :root#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) {
   color-scheme: dark !important;
-  --zen-arc-sidebar-top: rgba(35, 46, 78, 0.56);
-  --zen-arc-sidebar: rgba(23, 35, 69, 0.56);
-  --zen-arc-toolbar: rgba(21, 23, 49, 0.56);
-  --zen-arc-tile: rgba(250, 251, 255, 0.09);
-  --zen-arc-tile-hover: rgba(250, 251, 255, 0.13);
-  --zen-arc-surface-solid: rgba(28, 27, 40, 0.96);
-  --zen-arc-badge-solid: rgba(44, 50, 72, 0.95);
-  --zen-arc-row-hover: rgba(255, 255, 255, 0.075);
-  --zen-arc-tab-hover: rgba(255, 255, 255, 0.075);
-  --zen-arc-tab-selected: rgba(255, 255, 255, 0.16);
-  --zen-arc-tab-selected-hover: rgba(255, 255, 255, 0.20);
+  --zen-arc-sidebar-top: rgba(46, 48, 78, 0.40);
+  --zen-arc-sidebar: rgba(51, 49, 78, 0.40);
+  --zen-arc-toolbar: rgba(57, 49, 77, 0.40);
+  --zen-arc-tile: rgba(252, 253, 255, 0.125);
+  --zen-arc-tile-hover: rgba(252, 253, 255, 0.165);
+  --zen-arc-surface-solid: rgba(34, 34, 50, 0.96);
+  --zen-arc-badge-solid: rgba(54, 56, 78, 0.96);
+  --zen-arc-row-hover: rgba(255, 255, 255, 0.095);
+  --zen-arc-tab-hover: rgba(255, 255, 255, 0.095);
+  --zen-arc-tab-selected: rgba(255, 255, 255, 0.185);
+  --zen-arc-tab-selected-hover: rgba(255, 255, 255, 0.22);
   --zen-arc-tab-selected-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.16);
   --zen-arc-tab-selected-fg: #FFFFFF;
-  --zen-arc-fg: rgba(255, 255, 255, 0.88);
-  --zen-arc-fg-muted: rgba(255, 255, 255, 0.55);
-  --zen-arc-domain-fg: rgba(255, 255, 255, 0.64);
-  --zen-arc-domain-fg-hover: rgba(255, 255, 255, 0.86);
-  --zen-arc-sidebar-inactive: rgb(30, 34, 52);
-  --zen-arc-canvas-inactive: rgb(37, 35, 52);
+  --zen-arc-fg: rgba(255, 255, 255, 0.93);
+  --zen-arc-fg-muted: rgba(255, 255, 255, 0.62);
+  --zen-arc-domain-fg: rgba(255, 255, 255, 0.72);
+  --zen-arc-domain-fg-hover: rgba(255, 255, 255, 0.92);
+  --zen-arc-sidebar-inactive: rgb(41, 42, 61);
+  --zen-arc-canvas-inactive: rgb(46, 44, 62);
   --zen-navigator-toolbox-background: linear-gradient(
     180deg,
-    rgba(35, 46, 78, 0.56) 0%,
-    rgba(23, 35, 69, 0.56) 52%,
-    rgba(21, 23, 49, 0.56) 100%
+    rgba(46, 48, 78, 0.40) 0%,
+    rgba(51, 49, 78, 0.40) 52%,
+    rgba(57, 49, 77, 0.40) 100%
   ) !important;
 }
 
@@ -6509,7 +6512,8 @@ tab-group[split-view-group][zen-essential="true"]:has(
 }
 
 /* 3. OAuth / Popup Browser Windows (:root[popup-window]) complete shell & field isolation */
-:root[popup-window] {
+:root[popup-window],
+:root#main-window[popup-window] {
   --zen-navigator-toolbox-background: transparent !important;
   --zen-urlbar-background: light-dark(#f4f4f6, #1e1e24) !important;
   --zen-urlbar-background-base: light-dark(#f4f4f6, #1e1e24) !important;
@@ -7015,7 +7019,7 @@ tab-group[split-view-group][zen-essential="true"]:has(
     #tabbrowser-tabs #tabs-newtab-button,
     #tabbrowser-tabs .zen-workspace-pinned-tabs-section .zen-workspace-Normal-tabs-separator
   ) {
-  opacity: 0.80 !important;
+  opacity: 0.86 !important;
 }
 
 :root:-moz-window-inactive:not([popup-window]):not([zen-little-window])
@@ -8663,34 +8667,34 @@ zen-download-animation {
 :root:is([privatebrowsingmode="temporary"], [zen-private-window="true"]),
 :root#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) {
   color-scheme: dark !important;
-  --zen-arc-glass-alpha: 0.56;
+  --zen-arc-glass-alpha: 0.40;
   --zen-arc-tile-alpha: 0.09;
   --zen-arc-canvas-alpha: 0.44;
-  --zen-arc-sidebar-top: rgba(35, 46, 78, 0.56);
-  --zen-arc-sidebar: rgba(23, 35, 69, 0.56);
-  --zen-arc-toolbar: rgba(21, 23, 49, 0.56);
-  --zen-arc-tile: rgba(250, 251, 255, 0.09);
-  --zen-arc-tile-hover: rgba(250, 251, 255, 0.13);
-  --zen-arc-surface-solid: rgba(28, 27, 40, 0.96);
-  --zen-arc-badge-solid: rgba(44, 50, 72, 0.95);
-  --zen-arc-row-hover: rgba(255, 255, 255, 0.07);
-  --zen-arc-tab-hover: rgba(255, 255, 255, 0.075);
-  --zen-arc-tab-selected: rgba(255, 255, 255, 0.16);
-  --zen-arc-tab-selected-hover: rgba(255, 255, 255, 0.20);
+  --zen-arc-sidebar-top: rgba(46, 48, 78, 0.40);
+  --zen-arc-sidebar: rgba(51, 49, 78, 0.40);
+  --zen-arc-toolbar: rgba(57, 49, 77, 0.40);
+  --zen-arc-tile: rgba(252, 253, 255, 0.125);
+  --zen-arc-tile-hover: rgba(252, 253, 255, 0.165);
+  --zen-arc-surface-solid: rgba(34, 34, 50, 0.96);
+  --zen-arc-badge-solid: rgba(54, 56, 78, 0.96);
+  --zen-arc-row-hover: rgba(255, 255, 255, 0.095);
+  --zen-arc-tab-hover: rgba(255, 255, 255, 0.095);
+  --zen-arc-tab-selected: rgba(255, 255, 255, 0.185);
+  --zen-arc-tab-selected-hover: rgba(255, 255, 255, 0.22);
   --zen-arc-tab-selected-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.16);
   --zen-arc-tab-selected-fg: #FFFFFF;
   --zen-arc-essential-ring: rgba(255, 255, 255, 0.24);
-  --zen-arc-fg: rgba(255, 255, 255, 0.88);
-  --zen-arc-fg-muted: rgba(255, 255, 255, 0.55);
-  --zen-arc-domain-fg: rgba(255, 255, 255, 0.64);
-  --zen-arc-domain-fg-hover: rgba(255, 255, 255, 0.86);
-  --zen-arc-sidebar-inactive: rgb(30, 34, 52);
-  --zen-arc-canvas-inactive: rgb(37, 35, 52);
+  --zen-arc-fg: rgba(255, 255, 255, 0.93);
+  --zen-arc-fg-muted: rgba(255, 255, 255, 0.62);
+  --zen-arc-domain-fg: rgba(255, 255, 255, 0.72);
+  --zen-arc-domain-fg-hover: rgba(255, 255, 255, 0.92);
+  --zen-arc-sidebar-inactive: rgb(41, 42, 61);
+  --zen-arc-canvas-inactive: rgb(46, 44, 62);
   --zen-navigator-toolbox-background: linear-gradient(
     180deg,
-    rgba(35, 46, 78, 0.56) 0%,
-    rgba(23, 35, 69, 0.56) 52%,
-    rgba(21, 23, 49, 0.56) 100%
+    rgba(46, 48, 78, 0.40) 0%,
+    rgba(51, 49, 78, 0.40) 52%,
+    rgba(57, 49, 77, 0.40) 100%
   ) !important;
 }
 
@@ -8836,28 +8840,28 @@ zen-download-animation {
   :root#main-window[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) {
     color-scheme: dark !important;
     --toolbar-color-scheme: dark !important;
-    --zen-arc-tile: rgba(250, 251, 255, 0.09);
-    --zen-arc-tile-hover: rgba(250, 251, 255, 0.13);
-    --zen-arc-surface-solid: rgba(28, 27, 40, 0.96);
-    --zen-arc-badge-solid: rgba(44, 50, 72, 0.95);
-    --zen-arc-row-hover: rgba(255, 255, 255, 0.07);
-    --zen-arc-tab-hover: rgba(255, 255, 255, 0.075);
-    --zen-arc-tab-selected: rgba(255, 255, 255, 0.16);
-    --zen-arc-tab-selected-hover: rgba(255, 255, 255, 0.20);
+    --zen-arc-tile: rgba(252, 253, 255, 0.125);
+    --zen-arc-tile-hover: rgba(252, 253, 255, 0.165);
+    --zen-arc-surface-solid: rgba(34, 34, 50, 0.96);
+    --zen-arc-badge-solid: rgba(54, 56, 78, 0.96);
+    --zen-arc-row-hover: rgba(255, 255, 255, 0.095);
+    --zen-arc-tab-hover: rgba(255, 255, 255, 0.095);
+    --zen-arc-tab-selected: rgba(255, 255, 255, 0.185);
+    --zen-arc-tab-selected-hover: rgba(255, 255, 255, 0.22);
     --zen-arc-tab-selected-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.16);
     --zen-arc-tab-selected-fg: #FFFFFF;
-    --zen-arc-fg: rgba(255, 255, 255, 0.88);
-    --zen-arc-fg-muted: rgba(255, 255, 255, 0.55);
-    --zen-arc-domain-fg: rgba(255, 255, 255, 0.64);
-    --zen-arc-domain-fg-hover: rgba(255, 255, 255, 0.86);
+    --zen-arc-fg: rgba(255, 255, 255, 0.93);
+    --zen-arc-fg-muted: rgba(255, 255, 255, 0.62);
+    --zen-arc-domain-fg: rgba(255, 255, 255, 0.72);
+    --zen-arc-domain-fg-hover: rgba(255, 255, 255, 0.92);
   }
 
   :root[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]),
   :root#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) {
     color-scheme: light !important;
     --toolbar-color-scheme: light !important;
-    --zen-arc-tile: rgba(14, 15, 24, 0.055);
-    --zen-arc-tile-hover: rgba(14, 15, 24, 0.085);
+    --zen-arc-tile: rgba(24, 22, 56, 0.048);
+    --zen-arc-tile-hover: rgba(24, 22, 56, 0.078);
     --zen-arc-surface-solid: rgba(250, 251, 255, 0.96);
     --zen-arc-badge-solid: rgba(240, 241, 252, 0.96);
     --zen-arc-row-hover: rgba(0, 0, 0, 0.06);
@@ -8866,10 +8870,10 @@ zen-download-animation {
     --zen-arc-tab-selected-hover: rgba(255, 255, 255, 0.88);
     --zen-arc-tab-selected-shadow: var(--zen-arc-light-card-shadow);
     --zen-arc-tab-selected-fg: #141028;
-    --zen-arc-fg: rgba(20, 16, 40, 0.86);
-    --zen-arc-fg-muted: rgba(20, 16, 40, 0.55);
-    --zen-arc-domain-fg: rgba(20, 16, 40, 0.62);
-    --zen-arc-domain-fg-hover: rgba(20, 16, 40, 0.84);
+    --zen-arc-fg: rgba(20, 16, 40, 0.90);
+    --zen-arc-fg-muted: rgba(20, 16, 40, 0.60);
+    --zen-arc-domain-fg: rgba(20, 16, 40, 0.68);
+    --zen-arc-domain-fg-hover: rgba(20, 16, 40, 0.90);
   }
 }
 
@@ -9560,8 +9564,8 @@ zen-split-fake-tab {
     #navigator-toolbox
     :is(#zen-toolbar-background, .zen-toolbar-background) {
     backdrop-filter: none !important;
-    background: light-dark(rgb(238, 239, 254), rgb(30, 36, 57)) !important;
-    background-color: light-dark(rgb(238, 239, 254), rgb(30, 36, 57)) !important;
+    background: light-dark(rgb(241, 242, 254), rgb(46, 48, 72)) !important;
+    background-color: light-dark(rgb(241, 242, 254), rgb(46, 48, 72)) !important;
   }
 }
 
@@ -9571,9 +9575,9 @@ zen-split-fake-tab {
     :is(#zen-toolbar-background, .zen-toolbar-background) {
     --zen-compact-mode-toolbar-acrylic-background: linear-gradient(
       180deg,
-      rgba(35, 46, 78, 0.88) 0%,
-      rgba(23, 35, 69, 0.88) 52%,
-      rgba(21, 23, 49, 0.88) 100%
+      rgba(46, 48, 78, 0.84) 0%,
+      rgba(51, 49, 78, 0.85) 52%,
+      rgba(57, 49, 77, 0.86) 100%
     ) !important;
     background: var(--zen-compact-mode-toolbar-acrylic-background) !important;
   }
@@ -9664,7 +9668,7 @@ zen-split-fake-tab {
   --zen-arc-little-bar-border: rgba(250, 251, 255, 0.08);
   --zen-arc-little-fg: rgba(255, 255, 255, 0.90);
   --zen-arc-little-fg-muted: rgba(255, 255, 255, 0.58);
-  --zen-arc-little-chip-bg: rgba(250, 251, 255, 0.13);
+  --zen-arc-little-chip-bg: rgba(252, 253, 255, 0.165);
   --zen-arc-little-chip-bg-hover: rgba(250, 251, 255, 0.19);
   --zen-arc-little-chip-fg: rgba(255, 255, 255, 0.90);
   --zen-arc-little-open-bg: rgba(250, 251, 255, 0.10);
@@ -10062,8 +10066,8 @@ zen-library #zen-library-side {
   #tabbrowser-tabs
   .tabbrowser-tab:not([zen-essential]):not(tab-group[split-view-group] *)[multiselected="true"]:not([visuallyselected]):not([selected])
   .tab-background {
-  background: light-dark(rgba(255, 255, 255, 0.52), rgba(250, 251, 255, 0.095)) !important;
-  background-color: light-dark(rgba(255, 255, 255, 0.52), rgba(250, 251, 255, 0.095)) !important;
+  background: light-dark(rgba(255, 255, 255, 0.52), rgba(252, 253, 255, 0.12)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.52), rgba(252, 253, 255, 0.12)) !important;
   box-shadow: none !important;
 }
 
@@ -10779,8 +10783,8 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
 }
 
 :root:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) .zen-current-workspace-indicator-name {
-  color: rgba(255, 255, 255, 0.58) !important;
-  -webkit-text-fill-color: rgba(255, 255, 255, 0.58) !important;
+  color: rgba(255, 255, 255, 0.68) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.68) !important;
 }
 
 :root:is([privatebrowsingmode="temporary"], [zen-private-window="true"])[zen-single-toolbar="true"]
@@ -10802,18 +10806,18 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
   :root#main-window[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not(:-moz-window-inactive) {
     --zen-navigator-toolbox-background: color-mix(
       in srgb,
-      var(--zen-primary-color, rgb(35, 46, 78)) 22%,
-      rgba(25, 36, 70, 0.56)
+      var(--zen-primary-color, rgb(48, 49, 78)) 20%,
+      rgba(48, 49, 78, 0.42)
     ) !important;
   }
 
   :root#main-window[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) {
     --zen-arc-sidebar-inactive: color-mix(
       in srgb,
-      var(--zen-primary-color, rgb(30, 34, 52)) 20%,
-      rgb(30, 34, 52)
+      var(--zen-primary-color, rgb(41, 42, 61)) 20%,
+      rgb(41, 42, 61)
     );
-    --zen-arc-canvas-inactive: rgb(37, 35, 52);
+    --zen-arc-canvas-inactive: rgb(46, 44, 62);
     --zen-arc-search-icon-color: rgba(255, 255, 255, 0.4);
     --zen-arc-cmdbar-search-icon-color: #ffffff;
     --zen-arc-pill-hover: var(--zen-arc-tile-hover);
@@ -10838,8 +10842,8 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
 
   :root#main-window[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
     .zen-current-workspace-indicator-name {
-    color: rgba(255, 255, 255, 0.58) !important;
-    -webkit-text-fill-color: rgba(255, 255, 255, 0.58) !important;
+    color: rgba(255, 255, 255, 0.68) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.68) !important;
   }
 
   :root#main-window[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
@@ -10899,7 +10903,7 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
       var(--zen-primary-color, rgb(229, 230, 254)) 16%,
       rgb(234, 235, 250)
     );
-    --zen-arc-canvas-inactive: rgb(244, 238, 246);
+    --zen-arc-canvas-inactive: rgb(246, 243, 250);
     --zen-arc-search-icon-color: rgba(0, 0, 0, 0.4);
     --zen-arc-cmdbar-search-icon-color: #000000;
     --zen-arc-pill-hover: var(--zen-arc-tile-hover);
@@ -10924,8 +10928,8 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
 
   :root#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
     .zen-current-workspace-indicator-name {
-    color: rgba(20, 16, 40, 0.58) !important;
-    -webkit-text-fill-color: rgba(20, 16, 40, 0.58) !important;
+    color: rgba(20, 16, 40, 0.66) !important;
+    -webkit-text-fill-color: rgba(20, 16, 40, 0.66) !important;
   }
 
   :root#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
@@ -11213,9 +11217,9 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
     :is(#zen-toolbar-background, .zen-toolbar-background) {
     --zen-compact-mode-toolbar-acrylic-background: linear-gradient(
       180deg,
-      rgba(36, 47, 79, 0.82) 0%,
-      rgba(24, 36, 70, 0.84) 52%,
-      rgba(21, 24, 50, 0.86) 100%
+      rgba(46, 48, 78, 0.80) 0%,
+      rgba(51, 49, 78, 0.82) 52%,
+      rgba(57, 49, 77, 0.84) 100%
     ) !important;
     background: var(--zen-compact-mode-toolbar-acrylic-background) !important;
     background-color: transparent !important;
@@ -11232,9 +11236,9 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
   :is(#zen-toolbar-background, .zen-toolbar-background) {
   --zen-compact-mode-toolbar-acrylic-background: linear-gradient(
     180deg,
-    rgba(36, 47, 79, 0.84) 0%,
-    rgba(24, 36, 70, 0.86) 52%,
-    rgba(21, 24, 50, 0.88) 100%
+    rgba(46, 48, 78, 0.82) 0%,
+    rgba(51, 49, 78, 0.84) 52%,
+    rgba(57, 49, 77, 0.86) 100%
   ) !important;
   background: var(--zen-compact-mode-toolbar-acrylic-background) !important;
   background-color: transparent !important;
@@ -11251,9 +11255,9 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
     :is(#zen-toolbar-background, .zen-toolbar-background) {
     --zen-compact-mode-toolbar-acrylic-background: linear-gradient(
       180deg,
-      rgba(36, 47, 79, 0.82) 0%,
-      rgba(24, 36, 70, 0.84) 52%,
-      rgba(21, 24, 50, 0.86) 100%
+      rgba(46, 48, 78, 0.80) 0%,
+      rgba(51, 49, 78, 0.82) 52%,
+      rgba(57, 49, 77, 0.84) 100%
     ) !important;
     background: var(--zen-compact-mode-toolbar-acrylic-background) !important;
     background-color: transparent !important;
@@ -11286,8 +11290,8 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
     #navigator-toolbox
     :is(#zen-toolbar-background, .zen-toolbar-background) {
     backdrop-filter: none !important;
-    background: light-dark(rgb(238, 239, 254), rgb(30, 36, 57)) !important;
-    background-color: light-dark(rgb(238, 239, 254), rgb(30, 36, 57)) !important;
+    background: light-dark(rgb(241, 242, 254), rgb(46, 48, 72)) !important;
+    background-color: light-dark(rgb(241, 242, 254), rgb(46, 48, 72)) !important;
   }
 }
 
@@ -11487,19 +11491,19 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
 :root#main-window:not([customizing])
   #zen-workspaces-button:not([reorder-mode="true"])
   toolbarbutton:not(:hover):not([active="true"]):not([active]):not([selected]) {
-  opacity: 0.56 !important;
+  opacity: 0.68 !important;
 }
 
 :root#main-window:not([customizing])
   #zen-workspaces-button:not([reorder-mode="true"])
   toolbarbutton:hover:not([active="true"]):not([active]):not([selected]) {
-  opacity: 0.78 !important;
+  opacity: 0.86 !important;
 }
 
 :root#main-window:not([customizing])
   #zen-workspaces-button:not([reorder-mode="true"])
   toolbarbutton:is([active="true"], [active], [selected]) {
-  opacity: 0.92 !important;
+  opacity: 0.96 !important;
 }
 
 /* 4. URL Bar & Identity Popup Chrome Branding Icon Color Preservation (icons.css:404, 443) */
@@ -12325,4 +12329,37 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
   > .toolbarbutton-badge {
   filter: none !important;
   opacity: 0.72 !important;
+}
+/* ==========================================================================
+ * v1.0.175: Native Arc 1.178.2 Sidebar & Sibling-Surface Luminance Parity
+ *   1. Top Header Toolbar Icons Crisp Idle/Hover Luminance (Eliminates Double-Dimming)
+ *   2. Co-Installed Transparent Zen Empty-Tab 10%-Black Overlay Guard
+ *   3. Secondary Chrome Windows Guard Against Focused :root#main-window Transparency
+ * ========================================================================== */
+
+/* 1. Match Native Arc Focused TopHeader icon brightness (~rgb(181, 181, 188) over rgb(50, 50, 72)):
+ *    Avoids multiplicative double-dimming while preserving crisp disabled (0.36) and hover (0.98) states. */
+:root#main-window:not([customizing]):not([zen-little-window]):not([popup-window])
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target
+  .toolbarbutton-1:not(#unified-extensions-button):not(#add-ons-button):not([disabled]):not([disabled="true"]):not(:hover):not([open]):not([open="true"]):not([checked="true"]) {
+  color: var(--zen-arc-fg) !important;
+  opacity: 0.76 !important;
+}
+
+:root#main-window:not([customizing]):not([zen-little-window]):not([popup-window])
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target
+  .toolbarbutton-1:not(#unified-extensions-button):not(#add-ons-button):not([disabled]):not([disabled="true"]):is(:hover, [open], [open="true"], [checked="true"]) {
+  color: var(--zen-arc-tab-selected-fg) !important;
+  opacity: 0.98 !important;
+}
+
+/* 2. Prevent Co-Installed Transparent Zen's mod-sameerasw_zen_light_tint="1" from painting
+ *    rgba(0, 0, 0, 0.1) black veil over empty/new-tab canvas cards in Dark/Private Mode. */
+:root#main-window[zen-has-empty-tab="true"]:has([mod-sameerasw_zen_light_tint="1"])
+  #tabbrowser-tabpanels
+  .browserStack
+  > browser[type="content"] {
+  background-color: transparent !important;
 }
