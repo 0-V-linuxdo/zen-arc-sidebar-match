@@ -14667,7 +14667,7 @@ zen-library
   background-color: var(--zen-arc-tab-hover) !important;
 }
 /* ========================================================================== */
-/* v1.0.184: Arc Match -- 1:1 Native Arc 1.178.2 Floating Command Bar         */
+/* v1.0.185: Arc Match -- 1:1 Native Arc 1.178.2 Floating Command Bar         */
 /*   - Card: 764px window-centered, 12px radius, neutral #191A1A / #FFFFFF    */
 /*     zero-Space-tint surface, crisp 1px stroke (0.22 dark / 0.14 light).    */
 /*   - Plumb Line: 63px header with cx = 31.0px magnifier (23..39px), 0.0px   */
@@ -14735,13 +14735,21 @@ zen-library
     align-items: center !important;
   }
 
-  :root#main-window:not([zen-little-window]):not([popup-window])
+  :root#main-window#main-window:not([zen-little-window]):not([popup-window])
     #urlbar#urlbar[open]:is([zen-floating-urlbar="true"], [zen-floating-urlbar]:not([zen-floating-urlbar="false"])):not([searchmode])
     .searchmode-switcher:not([open]),
-  :root#main-window:not([zen-little-window]):not([popup-window])
+  :root#main-window#main-window:not([zen-little-window]):not([popup-window])
     #urlbar#urlbar[open]:is([zen-floating-urlbar="true"], [zen-floating-urlbar]:not([zen-floating-urlbar="false"]))
-    :is(#zen-site-data-icon-button:not([open]):not([showing]), #tracking-protection-icon-container, #trust-icon-container) {
+    #zen-site-data-icon-button#zen-site-data-icon-button:not([open]):not([showing]),
+  :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+    #urlbar#urlbar[open]:is([zen-floating-urlbar="true"], [zen-floating-urlbar]:not([zen-floating-urlbar="false"]))
+    :is(#tracking-protection-icon-container#tracking-protection-icon-container, #trust-icon-container#trust-icon-container, #remote-control-box) {
     display: none !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
   :root#main-window:not([zen-little-window]):not([popup-window])
