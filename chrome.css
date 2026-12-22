@@ -3099,18 +3099,16 @@ zen-folder[selected] .tab-group-folder-icon svg {
   fill-opacity: 1 !important;
   background-color: var(--zen-arc-badge-solid) !important;
   background-image: none !important;
-  color: var(--zen-arc-fg, #141028) !important;
-  outline: 1px solid rgba(20, 16, 40, 0.14) !important;
+  color: var(--zen-arc-fg, light-dark(#141028, rgba(255, 255, 255, 0.93))) !important;
+  outline: 1px solid light-dark(rgba(20, 16, 40, 0.14), rgba(255, 255, 255, 0.18)) !important;
   outline-offset: -1px !important;
 }
 
-@media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
-  #navigator-toolbox
-    .tabbrowser-tab
-    .tab-icon-overlay:is([soundplaying], [muted], [activemedia-blocked]) {
-    color: var(--zen-arc-fg, rgba(255, 255, 255, 0.92)) !important;
-    outline-color: rgba(255, 255, 255, 0.18) !important;
-  }
+#navigator-toolbox
+  .tabbrowser-tab
+  :is(.tab-sharing-icon-overlay, .tab-note-icon, .tab-note-icon-overlay) {
+  -moz-context-properties: fill, fill-opacity !important;
+  fill-opacity: 1 !important;
 }
 
 /* 3b. Reserve right-edge space on hovered closeable split-view panes so the
@@ -7693,20 +7691,16 @@ zen-workspace-creation .zen-workspace-creation-edit-theme-button:focus-visible {
 }
 
 /* --- A4: Cmd+T Selected Row Favicon Backing Parity Across Site Row Types --- */
-:root[zen-single-toolbar="true"]
-  #urlbar[open]:is([zen-floating-urlbar], [zen-floating-urlbar="true"], [breakout-extend]) {
-  --zen-urlbar-selected-favicon-background: light-dark(
-    #FFFFFF,
-    rgba(255, 255, 255, 0.92)
-  ) !important;
+#urlbar {
+  --zen-urlbar-selected-favicon-background: transparent !important;
 }
 
-:root[zen-single-toolbar="true"]
-  #urlbar[open]:is([zen-floating-urlbar], [zen-floating-urlbar="true"], [breakout-extend])
-  .urlbarView-row[selected]:is([type="remote_tab"], [type="tabtosearch"])
-  .urlbarView-favicon {
-  background-color: var(--zen-urlbar-selected-favicon-background) !important;
-  border-radius: 4px !important;
+#urlbar
+  .urlbarView-row:is([selected], :hover)
+  .urlbarView-favicon,
+#urlbar
+  .urlbarView-action-favicon {
+  background-color: transparent !important;
 }
 
 /* --- A5: Web Split-View Active Outline, Frosted Floating Actions Pill & Drag Preview Border --- */
@@ -12609,7 +12603,7 @@ splitter.devtools-horizontal-splitter:is(:hover, :active),
   color: #FFFFFF !important;
 }
 
-#urlbar :is(#identity-box, #page-action-buttons),
+#urlbar :is(#identity-box, #trust-icon-container, #tracking-protection-icon-container, #page-action-buttons),
 #urlbar #identity-box #identity-icon {
   fill-opacity: 0.90 !important;
 }
@@ -12799,4 +12793,193 @@ menupopup :is(menu.bookmark-item, menuitem.bookmark-item):not([disabled]):not([c
   -moz-context-properties: fill, fill-opacity !important;
   fill-opacity: 1 !important;
   opacity: 0.92 !important;
+}
+
+/* ==========================================================================
+ * v1.0.178: Third-Wave Deep Blind-Spot Closure (Cmd+T Selected Favicons,
+ *           Essential Split-View Tiles, Glance Controls & Co-Installed Shields)
+ *   1. Cmd+T Selected Row Favicon White-Box Removal & Raster Luminance Calibration
+ *   2. Essential Split-View Tiles (tab-group[split-view-group][zen-essential]):
+ *      Neutralize essentials-favicon-bg 30%-White Wash / 20px Blur Bleed, Apply
+ *      Active Elevation Card & Proportional 13px / 10px Multi-Pane Icon Sizing
+ *   3. Glance Floating Action Bar Icons (zen-glance.css:63 0.50 Opacity Fix)
+ *   4. URL Bar Notification, Credential Picker, Space-Creation SVG Preview,
+ *      Browser Capture Toolbar & Transparent-Zen #sidebar-box Shield
+ * ========================================================================== */
+
+/* 1. Ensure #urlbar .urlbarView-row[selected] .urlbarView-favicon never inherits
+ *    zen-omnibox.css:721 --zen-urlbar-selected-favicon-background (rgba(255,255,255,0.90)),
+ *    preventing white-on-white monochrome SVGs and un-Arc white sticker boxes on #3139FB rows,
+ *    and calibrate raster suggestion favicons consistently with sidebar tabs. */
+#urlbar .urlbarView-row[selected] .urlbarView-favicon {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+  stroke: transparent !important;
+}
+
+@media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
+  #urlbar .urlbarView-row:not([selected]) .urlbarView-favicon {
+    filter: brightness(1.045) saturate(1.04) !important;
+  }
+}
+
+@media (-moz-pref("zen.view.window.scheme", 1)) or ((not (-moz-system-dark-theme)) and (not (-moz-pref("zen.view.window.scheme", 0)))) {
+  :root#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"])
+    #urlbar .urlbarView-row:not([selected]) .urlbarView-favicon {
+    filter: brightness(1.045) saturate(1.04) !important;
+  }
+
+  :root#main-window:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
+    #urlbar .urlbarView-row:not([selected]) .urlbarView-favicon {
+    filter: brightness(1.02) saturate(1.02) !important;
+  }
+}
+
+@media -moz-pref("mod.arc-sidebar-match.visual.contrast_polish", false) {
+  :root#main-window #urlbar .urlbarView-row .urlbarView-favicon {
+    filter: none !important;
+  }
+}
+
+/* 2. Essential Split-View Tiles (tab-group[split-view-group][zen-essential]):
+ *    - Neutralizes zen-split-view.css:405-440 ::after 20px blur bleed & child 30%-white wash
+ *    - Restores proportional 13px expanded / 10px narrow-rail multi-pane icons (preventing 2x18px overflow)
+ *    - Applies crisp Arc active tile elevation (respecting essentials.arc_active_elevation = false
+ *      and visual.contrast_polish = false). */
+#navigator-toolbox
+  tab-group[split-view-group][zen-essential]
+  > .tab-group-container::before,
+#navigator-toolbox
+  tab-group[split-view-group][zen-essential]
+  > .tab-group-container::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+  filter: none !important;
+}
+
+#navigator-toolbox
+  tab-group[split-view-group][zen-essential]
+  > .tab-group-container
+  > .tabbrowser-tab,
+#navigator-toolbox
+  tab-group[split-view-group][zen-essential]
+  > .tab-group-container
+  > .tabbrowser-tab
+  > .tab-stack
+  > .tab-background {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:root[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group][zen-essential]
+  :is(.tab-icon-stack, .tab-icon-image) {
+  width: 13px !important;
+  height: 13px !important;
+  min-width: 13px !important;
+  min-height: 13px !important;
+}
+
+:root:not([zen-sidebar-expanded="true"])
+  #navigator-toolbox
+  tab-group[split-view-group][zen-essential]
+  :is(.tab-icon-stack, .tab-icon-image) {
+  width: 10px !important;
+  height: 10px !important;
+  min-width: 10px !important;
+  min-height: 10px !important;
+}
+
+#navigator-toolbox
+  tab-group[split-view-group][zen-essential]:is(
+    [hasactivetab],
+    :has(.tabbrowser-tab:is([visuallyselected], [selected]))
+  )
+  > .tab-group-container {
+  background: light-dark(
+    rgba(255, 255, 255, 0.85),
+    rgba(56, 54, 78, 0.94)
+  ) !important;
+  background-color: light-dark(
+    rgba(255, 255, 255, 0.85),
+    rgba(56, 54, 78, 0.94)
+  ) !important;
+  box-shadow:
+    light-dark(
+      0 2px 5px rgba(20, 16, 40, 0.10),
+      0 2px 6px rgba(0, 0, 0, 0.30)
+    ),
+    inset 0 0 0 1px
+      light-dark(rgba(20, 16, 40, 0.14), rgba(255, 255, 255, 0.24)) !important;
+}
+
+@media -moz-pref("mod.arc-sidebar-match.essentials.arc_active_elevation", false) {
+  #navigator-toolbox
+    tab-group[split-view-group][zen-essential]:is(
+      [hasactivetab],
+      :has(.tabbrowser-tab:is([visuallyselected], [selected]))
+    )
+    > .tab-group-container {
+    background: var(--zen-arc-tile) !important;
+    background-color: var(--zen-arc-tile) !important;
+    box-shadow: inset 0 0 0 1px var(--zen-arc-essential-ring) !important;
+  }
+}
+
+@media -moz-pref("mod.arc-sidebar-match.visual.contrast_polish", false) {
+  @media (-moz-pref("zen.view.window.scheme", 1)) or ((not (-moz-system-dark-theme)) and (not (-moz-pref("zen.view.window.scheme", 0)))) {
+    :root#main-window:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
+      #navigator-toolbox
+      tab-group[split-view-group][zen-essential]:is(
+        [hasactivetab],
+        :has(.tabbrowser-tab:is([visuallyselected], [selected]))
+      )
+      > .tab-group-container {
+      box-shadow: none !important;
+    }
+  }
+}
+
+/* 3. Glance Floating Action Buttons (overrides zen-glance.css:63 image { opacity: 0.50 }). */
+.zen-glance-sidebar-container toolbarbutton image {
+  -moz-context-properties: fill, fill-opacity !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  opacity: 0.92 !important;
+}
+
+.zen-glance-sidebar-container toolbarbutton:is(:hover, [waitconfirmation]) image {
+  opacity: 1 !important;
+}
+
+/* 4. URL Bar Notification Info Icon, Credential Picker, Classic Searchbar Type Icon,
+ *    Space-Creation Custom SVG Preview, Browser Capture Toolbar & Transparent-Zen #sidebar-box Shield. */
+#zen-urlbar-notification-icon,
+.identity-credential-list-item-icon,
+.search-panel-tree > .autocomplete-richlistitem > .ac-type-icon,
+zen-workspace-creation .zen-workspace-creation-icon-label,
+zen-workspace-creation .zen-workspace-creation-icon-label > image,
+.zen-browser-toolbar toolbarbutton:not([disabled]) > .toolbarbutton-icon {
+  -moz-context-properties: fill, fill-opacity !important;
+  fill-opacity: 1 !important;
+  opacity: 0.92 !important;
+}
+
+zen-workspace-creation .zen-workspace-creation-icon-label:hover,
+zen-workspace-creation .zen-workspace-creation-icon-label:hover > image,
+.zen-browser-toolbar toolbarbutton:not([disabled]):hover > .toolbarbutton-icon {
+  opacity: 1 !important;
+}
+
+/* Beats Co-Installed Transparent Zen (#sidebar-box { background-color: transparent !important })
+ * when mod.sameerasw.zen_transparent_sidebar_enabled = true so Cmd+B / Cmd+Shift+H stays legible. */
+:root#main-window:not([popup-window]) #sidebar-box {
+  background-color: light-dark(#F6F7FB, #1E1E2A) !important;
+  color: light-dark(#181B1F, rgba(248, 249, 255, 0.93)) !important;
 }
