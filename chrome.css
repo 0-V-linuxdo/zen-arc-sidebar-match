@@ -19413,56 +19413,6 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 }
 
 /* -------------------------------------------------------------------------- */
-/* SB11-07: Space-Tinted Two-Tone Frosted 3D Folder Icon Hierarchy            */
-/* -------------------------------------------------------------------------- */
-@media not -moz-pref("mod.arc-sidebar-match.folder.icon_preset", "slate") {
-  @media not -moz-pref("mod.arc-sidebar-match.folder.icon_preset", "amber") {
-    @media not -moz-pref("mod.arc-sidebar-match.folder.icon_preset", "emerald") {
-      @media not -moz-pref("mod.arc-sidebar-match.folder.icon_preset", "violet") {
-        @media not -moz-pref("mod.arc-sidebar-match.folder.icon_preset", "native") {
-          :root#main-window
-            #navigator-toolbox
-            zen-folder {
-            --zen-folder-behind-bgcolor: light-dark(
-              color-mix(in srgb, var(--zen-primary-color, #5C66E8) 44%, rgba(66, 62, 98, 0.74)),
-              color-mix(in srgb, var(--zen-primary-color, #8490FF) 42%, rgba(162, 168, 204, 0.72))
-            ) !important;
-            --zen-folder-front-bgcolor: light-dark(
-              color-mix(in srgb, var(--zen-primary-color, #6B75F2) 34%, rgba(124, 122, 160, 0.88)),
-              color-mix(in srgb, var(--zen-primary-color, #949FFF) 26%, rgba(236, 239, 255, 0.94))
-            ) !important;
-            --zen-folder-stroke: light-dark(
-              color-mix(in srgb, var(--zen-primary-color, #5660DF) 32%, rgba(84, 80, 120, 0.94)),
-              color-mix(in srgb, var(--zen-primary-color, #A4AEFF) 20%, rgba(248, 250, 255, 0.96))
-            ) !important;
-          }
-
-          :root#main-window
-            #navigator-toolbox
-            zen-folder
-            .tab-group-folder-icon
-            svg
-            .back {
-            fill: var(--zen-folder-behind-bgcolor) !important;
-            opacity: 0.82 !important;
-          }
-
-          :root#main-window
-            #navigator-toolbox
-            zen-folder
-            .tab-group-folder-icon
-            svg
-            rect.front {
-            fill: var(--zen-folder-front-bgcolor) !important;
-            stroke: var(--zen-folder-stroke) !important;
-          }
-        }
-      }
-    }
-  }
-}
-
-/* -------------------------------------------------------------------------- */
 /* SB11-08: + New Tab CBTextSecondaryColor & 0.5px/0.09 Hairline Separator    */
 /* -------------------------------------------------------------------------- */
 :root#main-window[zen-sidebar-expanded="true"]
@@ -19669,112 +19619,168 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 }
 
 /* -------------------------------------------------------------------------- */
-/* SB11-10: Compact 33px Arc Scroll-To-Tab Pill & Unfocused Footer Dimming    */
+/* SB11-10 & SB12: Scroll-To-Tab Dynamic Viewport Anchor, Folder Tabs Popup   */
+/*                 Full-Width Scrollbox Stretch & Containing-Block Guards     */
 /* -------------------------------------------------------------------------- */
+
+/* 1. Containing-block guards so absolute ::before / ::after hairlines and
+ *    docked search pseudo-elements never escape to <zen-workspace> / #titlebar. */
+:root#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container,
 :root#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
-  .zen-workspace-scroll-to-tab[hidden] {
+  zen-workspace
+  > arrowscrollbox,
+:root#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-workspace
+  .zen-workspace-normal-tabs-section {
+  position: relative !important;
+}
+
+/* 2. Floating "Scroll to tab" capsule (.zen-workspace-scroll-to-tab):
+ *    - MUST honor Zen #anchorScrollToTab() --zen-scroll-to-tab-top and
+ *      --zen-scroll-to-tab-bottom (measured from this.scrollbox inside
+ *      <zen-workspace>, which starts at Essentials y=86pt).
+ *    - Compact centered capsule at rest; omit !important on label width/opacity/
+ *      scale/margin-inline-start and button transform/opacity so Gecko WAAPI
+ *      spring entrance/exit and 400ms hover-expand animate natively. */
+:root#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-workspace
+  > .zen-workspace-scroll-to-tab[hidden],
+:root#main-window[zen-compact-mode="true"]
+  #navigator-toolbox
+  zen-workspace
+  > .zen-workspace-scroll-to-tab[hidden] {
   display: none !important;
   visibility: collapse !important;
 }
 
 :root#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
-  .zen-workspace-scroll-to-tab:not([hidden]) {
+  zen-workspace
+  > .zen-workspace-scroll-to-tab:not([hidden]),
+:root#main-window[zen-compact-mode="true"]
+  #navigator-toolbox
+  zen-workspace
+  > .zen-workspace-scroll-to-tab:not([hidden]) {
   display: flex !important;
+  visibility: visible !important;
   flex-direction: row !important;
   align-items: center !important;
-  justify-content: flex-start !important;
+  justify-content: center !important;
   position: absolute !important;
-  inset-inline: 8px !important;
-  width: calc(100% - 16px) !important;
+  inset-inline: 0 !important;
+  margin-inline: auto !important;
+  width: fit-content !important;
   min-width: 0 !important;
-  max-width: calc(100% - 16px) !important;
-  height: 33px !important;
-  min-height: 33px !important;
-  max-height: 33px !important;
+  max-width: calc(100% - 24px) !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
   padding: 0 10px !important;
-  margin: 0 !important;
-  gap: 10px !important;
+  gap: 6px !important;
   box-sizing: border-box !important;
-  border-radius: var(--zen-arc-row-pill-radius, 9.5px) !important;
+  border-radius: 999px !important;
   corner-shape: round !important;
+  cursor: pointer !important;
+  -moz-window-dragging: no-drag !important;
+  z-index: 30 !important;
+  isolation: isolate !important;
   background-color: light-dark(
-    rgba(255, 255, 255, 0.94),
-    rgba(72, 70, 90, 0.94)
+    rgba(250, 250, 254, 0.96),
+    rgba(44, 45, 58, 0.96)
   ) !important;
   background-image: none !important;
-  backdrop-filter: blur(16px) saturate(140%) !important;
-  border: 1px solid light-dark(rgba(20, 16, 40, 0.10), rgba(255, 255, 255, 0.13)) !important;
-  box-shadow: 0 4px 12px light-dark(rgba(15, 14, 28, 0.14), rgba(0, 0, 0, 0.38)) !important;
+  backdrop-filter: blur(16px) saturate(145%) !important;
+  border: 1px solid light-dark(rgba(20, 16, 40, 0.12), rgba(255, 255, 255, 0.16)) !important;
+  box-shadow: 0 4px 14px light-dark(rgba(15, 14, 28, 0.16), rgba(0, 0, 0, 0.44)) !important;
 }
 
 :root#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
-  .zen-workspace-scroll-to-tab:not([hidden])[direction="down"] {
-  top: auto !important;
-  bottom: 6px !important;
-}
-
-:root#main-window[zen-sidebar-expanded="true"]
+  zen-workspace
+  > .zen-workspace-scroll-to-tab:not([hidden])[direction="up"],
+:root#main-window[zen-compact-mode="true"]
   #navigator-toolbox
-  .zen-workspace-scroll-to-tab:not([hidden])[direction="up"] {
+  zen-workspace
+  > .zen-workspace-scroll-to-tab:not([hidden])[direction="up"] {
+  top: calc(var(--zen-scroll-to-tab-top, 0px) + 8px) !important;
   bottom: auto !important;
-  top: 6px !important;
+  transform-origin: center top !important;
 }
 
 :root#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
-  .zen-workspace-scroll-to-tab:not([hidden])
+  zen-workspace
+  > .zen-workspace-scroll-to-tab:not([hidden])[direction="down"],
+:root#main-window[zen-compact-mode="true"]
+  #navigator-toolbox
+  zen-workspace
+  > .zen-workspace-scroll-to-tab:not([hidden])[direction="down"] {
+  bottom: calc(var(--zen-scroll-to-tab-bottom, 0px) + 8px) !important;
+  top: auto !important;
+  transform-origin: center bottom !important;
+}
+
+:root#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-workspace
+  > .zen-workspace-scroll-to-tab:not([hidden])
+  .zen-workspace-scroll-to-tab-icon,
+:root#main-window[zen-compact-mode="true"]
+  #navigator-toolbox
+  zen-workspace
+  > .zen-workspace-scroll-to-tab:not([hidden])
   .zen-workspace-scroll-to-tab-icon {
-  width: 16px !important;
-  height: 16px !important;
-  min-width: 16px !important;
-  min-height: 16px !important;
-  flex: 0 0 16px !important;
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  min-height: 15px !important;
+  flex: 0 0 15px !important;
+  border-radius: 3.5px !important;
   margin: 0 !important;
 }
 
 :root#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
-  .zen-workspace-scroll-to-tab:not([hidden])
+  zen-workspace
+  > .zen-workspace-scroll-to-tab:not([hidden])
+  .zen-workspace-scroll-to-tab-label,
+:root#main-window[zen-compact-mode="true"]
+  #navigator-toolbox
+  zen-workspace
+  > .zen-workspace-scroll-to-tab:not([hidden])
   .zen-workspace-scroll-to-tab-label {
-  display: block !important;
-  flex: 1 1 auto !important;
-  width: auto !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  opacity: 1 !important;
-  scale: 1 !important;
-  font-size: 13px !important;
+  font-size: 12px !important;
   font-weight: 500 !important;
-  line-height: 1.25 !important;
+  line-height: 1.2 !important;
   color: light-dark(rgba(20, 16, 40, 0.90), rgba(255, 255, 255, 0.93)) !important;
-  overflow: hidden !important;
-  white-space: nowrap !important;
-  text-overflow: clip !important;
-  mask-image: linear-gradient(
-    to right,
-    #000000 0%,
-    #000000 calc(100% - 18px),
-    transparent 100%
-  ) !important;
+  max-width: 168px !important;
+  text-overflow: ellipsis !important;
 }
 
 :root#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
-  .zen-workspace-scroll-to-tab:not([hidden])
+  zen-workspace
+  > .zen-workspace-scroll-to-tab:not([hidden])
+  .zen-workspace-scroll-to-tab-arrow,
+:root#main-window[zen-compact-mode="true"]
+  #navigator-toolbox
+  zen-workspace
+  > .zen-workspace-scroll-to-tab:not([hidden])
   .zen-workspace-scroll-to-tab-arrow {
   width: 13px !important;
   height: 13px !important;
   min-width: 13px !important;
   min-height: 13px !important;
   flex: 0 0 13px !important;
-  opacity: 0.56 !important;
+  opacity: 0.72 !important;
 }
 
+/* 3. Unfocused window footer & media toolbar Arc dimming (~RGB 88). */
 @media not -moz-pref("mod.arc-sidebar-match.shell.inactive_dim_foreground", false) {
   :root#main-window:-moz-window-inactive:not([popup-window]):not([zen-little-window])
     #navigator-toolbox
@@ -19783,21 +19789,109 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   }
 }
 
+/* 4. Sidebar Notification host width guard (prevents 100% + 16px overflow). */
 :root#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
   zen-sidebar-notification:not([hidden]) {
+  width: calc(100% - 16px) !important;
+  max-width: calc(100% - 16px) !important;
   margin-inline: 8px !important;
   margin-block: 4px !important;
+  box-sizing: border-box !important;
   border-radius: var(--zen-arc-row-pill-radius, 9.5px) !important;
   corner-shape: round !important;
   overflow: hidden !important;
 }
 
-:root#main-window[zen-sidebar-expanded="true"]
-  #navigator-toolbox
-  zen-sidebar-notification
-  .zen-sidebar-notification-header {
-  min-height: 34px !important;
-  padding: 7px 28px 7px 12px !important;
-  border-bottom: none !important;
+/* 5. Collapsed Folder Tabs Preview Popup (#zen-folder-tabs-popup) & Sibling
+ *    Scrollable Popovers:
+ *    Upstream browser.xhtml omits orient="vertical" on <scrollbox class=
+ *    "zen-folder-tabs-list-scrollbox"> (and omni.ja typos .tabs-list-scrollbox),
+ *    so width:auto on item labels shrink-wrapped #zen-folder-tabs-list to ~70%
+ *    width and left a raw scrollbar floating in mid-air. Stretch the full column
+ *    chain to 100% width and apply subtle edge-flush thin scrollbars. */
+#mainPopupSet #zen-folder-tabs-popup {
+  --zen-folder-tabs-popup-width: 268px !important;
+  width: var(--zen-folder-tabs-popup-width, 268px) !important;
+  min-width: var(--zen-folder-tabs-popup-width, 268px) !important;
+  max-width: var(--zen-folder-tabs-popup-width, 268px) !important;
+  box-sizing: border-box !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup .tabs-list-header {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+  box-sizing: border-box !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup .zen-folder-tabs-list-scrollbox {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  flex: 1 1 auto !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+  box-sizing: border-box !important;
+}
+
+#mainPopupSet
+  #zen-folder-tabs-popup
+  :is(#zen-folder-tabs-list, #zen-folder-tabs-search-no-results) {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  flex: 1 1 auto !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup #zen-folder-tabs-list {
+  padding: 4px 6px 6px !important;
+  overflow-y: auto !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: light-dark(rgba(20, 16, 40, 0.20), rgba(255, 255, 255, 0.20))
+    transparent !important;
+}
+
+#mainPopupSet
+  #zen-folder-tabs-popup
+  :is(.folders-tabs-list-item, .folders-tabs-list-item-content) {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item-labels {
+  flex: 1 1 0% !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+#mainPopupSet
+  #zen-folder-tabs-popup
+  :is(.folders-tabs-list-item-label, .tab-list-item-secondary-label) {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+#mainPopupSet
+  #PanelUI-zen-emojis-picker
+  :is(#PanelUI-zen-emojis-picker-list, #PanelUI-zen-emojis-picker-svgs),
+#mainPopupSet #editBookmarkPanel #editBMPanel_workspaceList {
+  scrollbar-width: thin !important;
+  scrollbar-color: light-dark(rgba(20, 16, 40, 0.20), rgba(255, 255, 255, 0.20))
+    transparent !important;
 }
