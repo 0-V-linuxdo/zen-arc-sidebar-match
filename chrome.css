@@ -18890,65 +18890,29 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 /* -------------------------------------------------------------------------- */
 /* SB10-09: 19.0pt Open-Folder 3D Flap Slot & 41.0pt List Row Pitch / 44.5pt  */
 /* -------------------------------------------------------------------------- */
-:is(#navigator-toolbox, .zen-library-space-body)
+:root#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
   zen-folder
-  > .tab-group-label-container
-  > .tab-group-folder-icon,
-:is(#navigator-toolbox, .zen-library-space-body)
-  zen-folder
-  > .tab-group-label-container
-  > .tab-group-folder-icon
-  svg {
-  overflow: visible !important;
+  .tab-group-folder-icon
+  svg[state="open"]
+  .back {
+  transform: translate(0px, 0.5px) scale(0.94) !important;
 }
 
-@media not -moz-pref("mod.arc-sidebar-match.folder.icon_preset", "native") {
-  :root#main-window:not([zen-sidebar-expanded="true"])
-    #navigator-toolbox
-    zen-folder
-    > .tab-group-label-container
-    > .tab-group-folder-icon
-    svg[state="open"] {
-    transform: translate(-1px, -1px) !important;
-  }
-
-  :is(#navigator-toolbox, .zen-library-space-body)
-    zen-folder
-    > .tab-group-label-container
-    > .tab-group-folder-icon
-    svg[state="open"]
-    .back {
-    transform-box: view-box !important;
-    transform-origin: 14px 22.375px !important;
-    transform: none !important;
-  }
-
-  :is(#navigator-toolbox, .zen-library-space-body)
-    zen-folder
-    > .tab-group-label-container
-    > .tab-group-folder-icon
-    svg[state="open"]
-    :is(.front, .dots, .icon) {
-    transform-box: view-box !important;
-    transform-origin: 14px 22.375px !important;
-    transform: skewX(-10deg) scaleY(0.76) !important;
-  }
-
-  :is(#navigator-toolbox, .zen-library-space-body)
-    zen-folder
-    > .tab-group-label-container
-    > .tab-group-folder-icon
-    svg[state="open"]
-    rect.front {
-    vector-effect: non-scaling-stroke !important;
-  }
+:root#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  .tab-group-folder-icon
+  svg[state="open"]
+  :is(.front, .dots, .icon) {
+  transform: skewX(-9deg) translate(3.2px, 2.2px) scale(0.88) !important;
 }
 
 :root#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
   zen-workspace
   :is(
-    .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]),
+    .tabbrowser-tab:not([zen-essential]),
     #tabs-newtab-button,
     zen-folder,
     .tab-group-label-container
@@ -18959,7 +18923,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 
 :root#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
-  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not([hidden]):not([zen-empty-tab]):not([zen-empty-tab="true"]) {
+  .tabbrowser-tab:not([zen-essential]):not([hidden]):not([zen-empty-tab]):not([zen-empty-tab="true"]) {
   margin-block: 2.5px !important;
   min-height: 36px !important;
   height: 36px !important;
@@ -19103,7 +19067,6 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   #zen-sidebar-top-buttons-customization-target
   :is(#zen-toggle-compact-mode .toolbarbutton-1, #zen-expand-sidebar-button)
   .toolbarbutton-icon {
-  transform-origin: center !important;
   transform: scaleX(-1) !important;
 }
 
@@ -19365,9 +19328,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 
 :root#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
-  .tabbrowser-tab[zen-essential]:not([zen-glance-tab]):not([selected]):not([visuallyselected]):not(
-    :has(.tabbrowser-tab[zen-glance-tab]:is([selected], [visuallyselected]))
-  )
+  .tabbrowser-tab[zen-essential]:not([selected]):not([visuallyselected])
   > .tab-stack
   > .tab-background {
   box-shadow: inset 0 0.5px 0 0
@@ -19377,11 +19338,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 @media not -moz-pref("mod.arc-sidebar-match.essentials.arc_active_elevation", false) {
   :root#main-window[zen-sidebar-expanded="true"]
     #navigator-toolbox
-    .tabbrowser-tab[zen-essential]:not([zen-glance-tab]):is(
-      [selected],
-      [visuallyselected],
-      :has(.tabbrowser-tab[zen-glance-tab]:is([selected], [visuallyselected]))
-    )
+    .tabbrowser-tab[zen-essential]:is([selected], [visuallyselected])
     > .tab-stack
     > .tab-background {
     background: light-dark(
@@ -19576,7 +19533,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 :root#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
   :is(
-    #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *) > .tab-stack > .tab-background,
+    #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]):not(tab-group[split-view-group] *) .tab-background,
     tab-group[split-view-group]:not([zen-essential]) > .tab-group-container,
     zen-folder > .tab-group-label-container::before,
     #tabs-newtab-button
@@ -19592,9 +19549,8 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
     #tabbrowser-tabs
     tab-group[split-view-group]:not([zen-essential])
     > .tab-group-container
-    > .tabbrowser-tab:not([zen-glance-tab])
-    > .tab-stack
-    > .tab-background {
+    > .tabbrowser-tab
+    .tab-background {
     --tab-border-radius: var(--zen-arc-row-pill-radius, 9.5px) !important;
     border-radius: var(--zen-arc-row-pill-radius, 9.5px) !important;
     corner-shape: round !important;
@@ -19603,11 +19559,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 
 :root#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
-  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *):is(
-    [selected],
-    [visuallyselected],
-    :has(> .tab-stack > .tab-content > .tabbrowser-tab[zen-glance-tab]:is([selected], [visuallyselected]))
-  )
+  .tabbrowser-tab:not([zen-essential]):not(tab-group[split-view-group] *):is([selected], [visuallyselected])
   > .tab-stack
   > .tab-background {
   background-color: light-dark(
@@ -19623,11 +19575,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   @media (-moz-pref("zen.view.window.scheme", 1)) or ((not (-moz-system-dark-theme)) and (not (-moz-pref("zen.view.window.scheme", 0)))) {
     :root#main-window:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])[zen-sidebar-expanded="true"]
       #navigator-toolbox
-      .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):is(
-        [selected],
-        [visuallyselected],
-        :has(> .tab-stack > .tab-content > .tabbrowser-tab[zen-glance-tab]:is([selected], [visuallyselected]))
-      )
+      .tabbrowser-tab:not([zen-essential]):is([selected], [visuallyselected])
       > .tab-stack
       > .tab-background {
       box-shadow: none !important;
@@ -19637,21 +19585,14 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 
 :root#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
-  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not([zen-renaming-tab]):is(
-    :hover,
-    [selected],
-    [visuallyselected],
-    :has(> .tab-stack > .tab-content > .tabbrowser-tab[zen-glance-tab]:is([selected], [visuallyselected]))
-  ):has(> .tab-stack > .tab-content > .tab-close-button:not([hidden]))
-  > .tab-stack
-  > .tab-content
-  > .tab-label-container:not(.tab-label-container-editing),
+  .tabbrowser-tab:not([zen-essential]):not([zen-renaming-tab]):is(:hover, [selected], [visuallyselected]):has(
+    .tab-close-button:not([hidden])
+  )
+  .tab-label-container:not(.tab-label-container-editing),
 :root#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
-  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not([zen-renaming-tab]):hover
-  > .tab-stack
-  > .tab-content
-  > .tab-label-container:not(.tab-label-container-editing) {
+  .tabbrowser-tab:not([zen-essential]):not([zen-renaming-tab]):hover
+  .tab-label-container:not(.tab-label-container-editing) {
   mask-image: linear-gradient(
     to right,
     #000000 0%,
@@ -19664,18 +19605,11 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
  * pull fade mask back an extra 22px so titles never collide with either icon. */
 :root#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
-  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not([zen-renaming-tab]):is(
-    :hover,
-    [selected],
-    [visuallyselected],
-    :has(> .tab-stack > .tab-content > .tabbrowser-tab[zen-glance-tab]:is([selected], [visuallyselected]))
-  ):is(
-    :has(> .tab-stack > .tab-content > .tab-audio-button:is([soundplaying], [muted], [activemedia-blocked])),
+  .tabbrowser-tab:not([zen-essential]):not([zen-renaming-tab]):is(:hover, [selected], [visuallyselected]):is(
+    :has(.tab-audio-button:is([soundplaying], [muted], [activemedia-blocked])),
     [pinned][zen-pinned-changed="true"]
   )
-  > .tab-stack
-  > .tab-content
-  > .tab-label-container:not(.tab-label-container-editing) {
+  .tab-label-container:not(.tab-label-container-editing) {
   mask-image: linear-gradient(
     to right,
     #000000 0%,
@@ -20164,72 +20098,4 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   scrollbar-width: thin !important;
   scrollbar-color: light-dark(rgba(20, 16, 40, 0.20), rgba(255, 255, 255, 0.20))
     transparent !important;
-}
-
-/* -------------------------------------------------------------------------- */
-/* SB14: 1:1 Native Arc 1.178.2 Peek (Zen Glance) Sidebar Row & Tile Parity   */
-/* -------------------------------------------------------------------------- */
-/* Native macOS Arc 1.178.2 renders Peek as a floating preview sheet over the
- * active parent tab / Favorite tile without injecting a second nested favicon
- * capsule inside the sidebar row or a 34x16 corner badge on Favorites.
- * Collapse nested .tabbrowser-tab[zen-glance-tab] to a 0x0 non-visual slot
- * (keeping display:flex so gBrowser / ZenGlanceManager tab frames stay live)
- * and promote active selected styling onto the hosting parent tab / tile. */
-:root#main-window
-  #navigator-toolbox
-  .tabbrowser-tab
-  .tabbrowser-tab[zen-glance-tab] {
-  position: absolute !important;
-  flex: 0 0 0px !important;
-  width: 0 !important;
-  min-width: 0 !important;
-  max-width: 0 !important;
-  height: 0 !important;
-  min-height: 0 !important;
-  max-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  opacity: 0 !important;
-  overflow: hidden !important;
-  pointer-events: none !important;
-}
-
-:root#main-window
-  #navigator-toolbox
-  .tabbrowser-tab
-  .tabbrowser-tab[zen-glance-tab]
-  > .tab-stack
-  > .tab-background {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  outline: none !important;
-}
-
-:root#main-window[zen-sidebar-expanded="true"]
-  #navigator-toolbox
-  #tabbrowser-tabs
-  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):has(
-    > .tab-stack > .tab-content > .tabbrowser-tab[zen-glance-tab]:is([selected], [visuallyselected])
-  )
-  > .tab-stack
-  > .tab-content
-  > .tab-label-container
-  .tab-label {
-  color: light-dark(#141028, #FFFFFF) !important;
-  font-weight: 500 !important;
-}
-
-:root#main-window[zen-sidebar-expanded="true"]
-  #navigator-toolbox
-  zen-workspace
-  > .zen-workspace-scroll-to-tab:not([hidden])
-  .zen-workspace-scroll-to-tab-arrow,
-:root#main-window[zen-compact-mode="true"]
-  #navigator-toolbox
-  zen-workspace
-  > .zen-workspace-scroll-to-tab:not([hidden])
-  .zen-workspace-scroll-to-tab-arrow {
-  transform-origin: center !important;
 }
