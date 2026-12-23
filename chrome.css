@@ -2175,7 +2175,7 @@ zen-folder[selected] .tab-group-folder-icon svg {
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
   #navigator-toolbox
   #urlbar-container#urlbar-container:has(
-    .unified-extensions-item:is([open], :has([open]))
+    :is(.unified-extensions-item[open], .unified-extensions-item [open])
   )::after {
   background: transparent !important;
   background-color: transparent !important;
@@ -2186,7 +2186,7 @@ zen-folder[selected] .tab-group-folder-icon svg {
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
   #navigator-toolbox
   #urlbar-container
-  #urlbar#urlbar:has(.unified-extensions-item:is([open], :has([open])))
+  #urlbar#urlbar:has(:is(.unified-extensions-item[open], .unified-extensions-item [open]))
   .unified-extensions-item,
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
   #navigator-toolbox
@@ -2238,7 +2238,7 @@ zen-folder[selected] .tab-group-folder-icon svg {
   #navigator-toolbox
   #urlbar-container#urlbar-container:is(
     :hover,
-    :has(.unified-extensions-item:is([open], :has([open]))),
+    :has(:is(.unified-extensions-item[open], .unified-extensions-item [open])),
     :has(#zen-site-data-icon-button:is([open], [showing])),
     :has(#urlbar[has-popup-open="true"])
   ):not(:has(#urlbar[breakout-extend])):not(:has(#urlbar[zen-floating-urlbar])) {
@@ -2485,7 +2485,7 @@ zen-folder[selected] .tab-group-folder-icon svg {
   #navigator-toolbox
   #urlbar-container#urlbar-container:is(
     :hover,
-    :has(.unified-extensions-item:is([open], :has([open]))),
+    :has(:is(.unified-extensions-item[open], .unified-extensions-item [open])),
     :has(#zen-site-data-icon-button:is([open], [showing])),
     :has(#urlbar[has-popup-open="true"])
   ):not(:has(#urlbar:is([breakout-extend], [zen-floating-urlbar], [open], :popover-open)))::after {
@@ -2511,7 +2511,7 @@ zen-folder[selected] .tab-group-folder-icon svg {
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
   #navigator-toolbox
   #urlbar-container
-  #urlbar#urlbar:has(.unified-extensions-item:is([open], :has([open])))
+  #urlbar#urlbar:has(:is(.unified-extensions-item[open], .unified-extensions-item [open]))
   #zen-site-data-icon-button,
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-has-empty-tab="true"])
   #navigator-toolbox
@@ -4193,7 +4193,7 @@ tab-group[split-view-group] .tab-icon-image {
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
   #navigator-toolbox
   #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
-  #notification-popup-box:is([open], :has([showing]), :has(#webrtc-sharing-icon[sharing])) {
+  :is(#notification-popup-box[open], #notification-popup-box [showing], #notification-popup-box #webrtc-sharing-icon[sharing]) {
   display: flex !important;
   align-items: center !important;
   opacity: 1 !important;
@@ -4267,7 +4267,7 @@ tab-group[split-view-group] .tab-icon-image {
   #navigator-toolbox
   #urlbar-container:is(
     :hover,
-    :has(.unified-extensions-item:is([open], :has([open]))),
+    :has(:is(.unified-extensions-item[open], .unified-extensions-item [open])),
     :has(#zen-site-data-icon-button:is([open], [showing])),
     :has(#urlbar[has-popup-open="true"])
   )
@@ -4284,7 +4284,7 @@ tab-group[split-view-group] .tab-icon-image {
   #navigator-toolbox
   #urlbar-container#urlbar-container:is(
     :hover,
-    :has(.unified-extensions-item:is([open], :has([open]))),
+    :has(:is(.unified-extensions-item[open], .unified-extensions-item [open])),
     :has(#zen-site-data-icon-button:is([open], [showing])),
     :has(#urlbar[has-popup-open="true"])
   ):not(:has(#urlbar:is([breakout-extend], [zen-floating-urlbar], [open], :popover-open)))
@@ -4302,7 +4302,7 @@ tab-group[split-view-group] .tab-icon-image {
   #navigator-toolbox
   #urlbar-container#urlbar-container:is(
     :hover,
-    :has(.unified-extensions-item:is([open], :has([open]))),
+    :has(:is(.unified-extensions-item[open], .unified-extensions-item [open])),
     :has(#zen-site-data-icon-button:is([open], [showing])),
     :has(#urlbar[has-popup-open="true"])
   ):not(:has(#urlbar:is([breakout-extend], [zen-floating-urlbar], [open], :popover-open)))
@@ -8056,7 +8056,7 @@ panel .panel-info-button:focus-visible,
   #navigator-toolbox
   #urlbar-container
   #urlbar#urlbar:not([breakout-extend]):not([zen-floating-urlbar]):has(
-    .unified-extensions-item:is([open], :has([open]))
+    :is(.unified-extensions-item[open], .unified-extensions-item [open])
   )
   #zen-copy-url-button:not([disabled]):not([hidden]):not([hidden="true"]),
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([zen-has-empty-tab="true"])
@@ -8588,7 +8588,7 @@ panel .panel-info-button:focus-visible,
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window])
   #navigator-toolbox
   #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
-  #notification-popup-box:is([open], :has([showing]), :has(#webrtc-sharing-icon[sharing])) {
+  :is(#notification-popup-box[open], #notification-popup-box [showing], #notification-popup-box #webrtc-sharing-icon[sharing]) {
   flex: 0 0 auto !important;
   position: relative !important;
   z-index: 5 !important;
@@ -8599,7 +8599,7 @@ panel .panel-info-button:focus-visible,
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window])
   #navigator-toolbox
   #urlbar:not([breakout-extend]):not([zen-floating-urlbar]):has(#urlbar-input:not(:placeholder-shown))
-  #notification-popup-box:is([open], :has([showing]), :has(#webrtc-sharing-icon[sharing])) {
+  :is(#notification-popup-box[open], #notification-popup-box [showing], #notification-popup-box #webrtc-sharing-icon[sharing]) {
   padding-inline: 0 6px !important;
 }
 
@@ -8608,7 +8608,7 @@ panel .panel-info-button:focus-visible,
   #navigator-toolbox
   #urlbar-container#urlbar-container:has(
     #urlbar:not([breakout-extend]):not([zen-floating-urlbar])
-      #notification-popup-box:is([open], :has([showing]), :has(#webrtc-sharing-icon[sharing]))
+      :is(#notification-popup-box[open], #notification-popup-box [showing], #notification-popup-box #webrtc-sharing-icon[sharing])
   )::before {
   opacity: 0 !important;
 }
@@ -18633,7 +18633,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   #urlbar-container#urlbar-container:not(:hover):not(
     :has(#urlbar:is([open], [breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"], [has-popup-open="true"]))
   ):not(
-    :has(.unified-extensions-item:is([open], :has([open])))
+    :has(:is(.unified-extensions-item[open], .unified-extensions-item [open]))
   ):not(
     :has(#zen-site-data-icon-button:is([open], [showing]))
   )
@@ -19280,7 +19280,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
     #urlbar-container#urlbar-container:is(
       :hover,
       :has(#zen-site-data-icon-button:is([open], [showing])),
-      :has(.unified-extensions-item:is([open], :has([open]))),
+      :has(:is(.unified-extensions-item[open], .unified-extensions-item [open])),
       :has(#urlbar[has-popup-open="true"])
     ):not(:has(#urlbar:is([open], [usertyping], [breakout-extend], [zen-floating-urlbar], [zen-floating-urlbar="true"])))
     #urlbar:not([breakout-extend]):not([zen-floating-urlbar]):has(#urlbar-input:not(:placeholder-shown))
@@ -20218,30 +20218,71 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 }
 
 /* -------------------------------------------------------------------------- */
-/* SB14-02: Decompiled Native Arc 1.178.2 ModalV2SidebarBadgeView.swift &     */
-/*          AppTrayItemBadgeView_AppKit.swift 1:1 Peek (Zen Glance) Parity    */
+/* SB14-02: Decompiled Native Arc 1.178.2 ModalV2SidebarBadgeView.swift,      */
+/*          AppTrayItemBadgeView_AppKit.swift & TabCellState.modalIcon        */
+/*          1:1 Peek (Zen Glance) t=0ms Immediate Lifecycle Parity            */
 /*                                                                            */
-/*   Binary-verified tokens from /Applications/Arc.app 1.178.2 (Build 93916): */
-/*   1. ModalV2SidebarBadgeView.swift (@0x2f6160..0x2f631c, TabCell @0x386034)*/
-/*      - Outer badge: 24.0 x 24.0pt (@0x2b7da8c), cornerRadius: 6.0pt        */
-/*        (@0x2f61d0), ZERO border, ZERO box-shadow.                          */
-/*      - Fill: ARCUI Assets.car "GrayA4" = light-dark(rgba(0, 0, 0, 0.071),  */
-/*        rgba(255, 255, 255, 0.077)).                                        */
-/*      - Inner imageView: 16.0 x 16.0pt (@0x2b7daa4, exact 1:1 optical       */
-/*        weight with left 16x16 tab favicon), cornerRadius: 4.0pt            */
-/*        (@0x2b7e018), centered with 4.0pt padding; right badge inset 6.0pt  */
-/*        so right favicon edge sits at 6 + 4 = 10.0pt (matching left 10.0pt).*/
-/*   2. AppTrayItemBadgeView_AppKit.swift (@0x1da6f74..0x1da71cc, 4x3 Tiles)  */
-/*      - Outer badge: 20.0 x 20.0pt, cornerRadius: 6.0pt (@0x1da7074),       */
-/*        ZERO border, shadow: 0 1.5px 4px rgba(0, 0, 0, 0.25) (@0x1da7160..  */
-/*        0x1da71b4), solid elevated card surface.                            */
-/*      - Inner imageView: 16.0 x 16.0pt (@0x1da6fd4), cornerRadius: 4.0pt.   */
-/*   3. Pre-load placeholder (cra#1767): neutral rounded square (#222222 dark */
-/*      / rgba(0,0,0,0.10) light) instead of generic globe icon until [src].  */
+/*   Binary-verified ground truth from /Applications/Arc.app 1.178.2 (93916): */
+/*   1. TabCellState.modalIcon (@0x1002d2150..0x1002d2478, struct @0x103e5279c*/
+/*      Field[26] offset +0x100 -> TabCellView sink @0x100381278):            */
+/*      - Returns nil ONLY when NO Peek (ModalV2) is open on that tab (or     */
+/*        when ModalV2 state == 4 / dismissed at @0x1002d2338).               */
+/*      - At t = 0ms when Peek opens, NEVER returns nil: evaluates            */
+/*        `modalWebContent.favicon ?? Self.emptyFavicon` (@0x1002d2408..      */
+/*        0x1002d2434), returning cached domain favicon immediately if known, */
+/*        otherwise returning static `EmptyFavicon` (@0x1002d0920 ->          */
+/*        0x100c1891c) while the webpage loads, then emitting the real site   */
+/*        favicon as soon as `<link rel="icon">` resolves.                    */
+/*   2. EmptyFavicon.svg (ARCClients_BaseAssets.bundle Assets.car ID 12704):  */
+/*      - 14x14pt continuous-curvature squircle (`isTemplate = true`),        */
+/*        rendered by AppKit NSImageView with adaptive template alpha:        */
+/*        Light Mode `rgba(0, 0, 0, 0.141)`, Dark Mode `rgba(255,255,255,0.153)`*/
+/*        (soft frosted translucent white on GrayA4 sidebar rows -- NEVER     */
+/*        opaque #222222 black; and automatically composites over #000000     */
+/*        FullOpacityBackgroundPrimary on 4x3 Essentials tiles to ~#272727).  */
+/*   3. ModalV2SidebarBadgeView.swift (@0x1002f6048..0x1002f631c, TabCellView */
+/*      hStackView trailing slot @0x10038601c):                               */
+/*      - 24.0 x 24.0pt, cornerRadius: 6.0pt, ZERO border, ZERO shadow,       */
+/*        fill: ARCUI Assets.car "GrayA4" = light-dark(rgba(0, 0, 0, 0.071),  */
+/*        rgba(255, 255, 255, 0.077)), inner 16.0 x 16.0pt (radius 4.0pt).    */
+/*      - Placed at trailing `order: 4` so row hover `x`/`-` (`order: 3`)     */
+/*        appears BEFORE the Peek badge without replacing or shifting it.     */
+/*   4. AppTrayItemBadgeView_AppKit.swift (@0x101da6e64..0x101da71e0, 4x3):   */
+/*      - 20.0 x 20.0pt corner badge, cornerRadius: 6.0pt, ZERO border,       */
+/*        fill: "FullOpacityBackgroundPrimary" = light-dark(#FFFFFF, #000000) */
+/*        (@0x100c216d4), shadow: 0 1.5px 4px rgba(0, 0, 0, 0.25), inner      */
+/*        16.0 x 16.0pt (radius 4.0pt), 350ms center-to-corner spring entry   */
+/*        (@0x101dabbc4).                                                     */
+/*   5. Gecko 162 / Firefox tabs.css:628 Decoupling:                          */
+/*      - Override stock `.tab-icon-image[busy] { display: none }` so cached  */
+/*        or `<head>` (`DOMLinkAdded` / `DOMHeadElementParsed`) favicons      */
+/*        appear immediately (~0-150ms) without waiting for `window.onload`.  */
 /* -------------------------------------------------------------------------- */
 
+@keyframes zen-arc-peek-row-badge-in {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zen-arc-peek-tile-badge-in {
+  from {
+    opacity: 0;
+    transform: translate(-14px, -10px) scale(0.1);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
 /* 1. Animated close / hidden guard: prevent 36px flash during removeTab() */
-:root#main-window#main-window#main-window#main-window
+:root#main-window#main-window#main-window#main-window#main-window#main-window
   #navigator-toolbox
   .tabbrowser-tab
   :is(
@@ -20262,8 +20303,8 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   pointer-events: none !important;
 }
 
-/* 2. Common Glance favicon isolation & non-icon chrome suppression */
-:root#main-window#main-window#main-window#main-window
+/* 2. Common Glance t=0ms immediate visibility & non-icon chrome suppression */
+:root#main-window#main-window#main-window#main-window#main-window#main-window
   #navigator-toolbox
   .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing]) {
   --zen-essential-tab-icon: none !important;
@@ -20274,7 +20315,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   visibility: visible !important;
 }
 
-:root#main-window#main-window#main-window#main-window
+:root#main-window#main-window#main-window#main-window#main-window#main-window
   #navigator-toolbox
   .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
   :is(
@@ -20295,7 +20336,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   display: none !important;
 }
 
-:root#main-window#main-window#main-window#main-window
+:root#main-window#main-window#main-window#main-window#main-window#main-window
   #navigator-toolbox
   .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
   > .tab-stack {
@@ -20311,7 +20352,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   padding: 0 !important;
 }
 
-:root#main-window#main-window#main-window#main-window
+:root#main-window#main-window#main-window#main-window#main-window#main-window
   #navigator-toolbox
   .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
   > .tab-stack
@@ -20333,7 +20374,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   visibility: visible !important;
 }
 
-:root#main-window#main-window#main-window#main-window
+:root#main-window#main-window#main-window#main-window#main-window#main-window
   #navigator-toolbox
   .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
   .tab-icon-stack {
@@ -20349,70 +20390,76 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   visibility: visible !important;
 }
 
-:root#main-window#main-window#main-window#main-window
+/* Override stock Firefox tabs.css:628 `.tab-icon-image[busy] { display: none }`
+ * and tabs.css:586 `&[pending] { opacity: 0.5 }` so Glance icons display
+ * continuously from t = 0ms through DOMHeadElementParsed and STATE_STOP. */
+:root#main-window#main-window#main-window#main-window#main-window#main-window
   #navigator-toolbox
   .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
-  .tab-icon-image {
+  :is(.tab-icon-image, .tab-icon-image[busy], .tab-icon-image[pending]) {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
+  transition: none !important;
   filter: none !important;
   margin: 0 !important;
   padding: 0 !important;
   object-fit: contain !important;
-  mask-image: none !important;
-  background: transparent !important;
-  background-color: transparent !important;
   box-shadow: none !important;
 }
 
-:root#main-window#main-window#main-window#main-window
+/* Real site favicon resolved (cached at t=0ms or Link:SetIcon at </head> ~100ms,
+ * EVEN while [busy] is still active): show immediately with zero delay. */
+:root#main-window#main-window#main-window#main-window#main-window#main-window
   #navigator-toolbox
   .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
   .tab-icon-image[src]:not([src=""]):not(:-moz-broken):not([src*="defaultFavicon"]):not([src*="blank.svg"]) {
   content: normal !important;
-}
-
-/* Decompiled Arc 1.178.2 TabCellView (@0x100381298..0x100381410):
- * When peekFavicon == nil (cbz x20 -> setHidden(true)) while Peek is opening/loading,
- * _modalBadgeView stays hidden rather than flashing a black square or wireframe globe;
- * if a page finishes loading (:not([busy]):not([pending])) with genuinely no site icon,
- * render a clean transparent monochrome globe with zero black fill or border-radius clip. */
-:root#main-window#main-window#main-window#main-window#main-window
-  #navigator-toolbox
-  .tabbrowser-tab[zen-glance-tab]:is(
-    [busy],
-    [pending],
-    :has(.tab-icon-image:is(:not([src]), [src=""], [src*="blank.svg"]))
-  ):not(
-    :has(
-      .tab-icon-image[src]:not([src=""]):not(:-moz-broken):not([src*="defaultFavicon"]):not([src*="blank.svg"])
-    )
-  ) {
-  display: none !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
-:root#main-window#main-window#main-window#main-window#main-window
-  #navigator-toolbox
-  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing]):not([busy]):not([pending])
-  .tab-icon-image:is(:-moz-broken, [src*="defaultFavicon"]) {
-  content: url("chrome://global/skin/icons/defaultFavicon.svg") !important;
+  mask-image: none !important;
   background: transparent !important;
   background-color: transparent !important;
-  box-shadow: none !important;
+}
+
+/* Keep chrome:// & resource:// outline SVGs opened inside Glance unclipped */
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  .tab-icon-image:is([src^="chrome://"], [src^="resource://"]):not([src*="defaultFavicon"]):not([src*="blank.svg"]) {
   border-radius: 0 !important;
-  -moz-context-properties: fill, fill-opacity !important;
-  color: light-dark(rgba(20, 16, 40, 0.62), rgba(255, 255, 255, 0.72)) !important;
-  fill: currentColor !important;
-  fill-opacity: 1 !important;
+}
+
+/* Pre-load / no-favicon state (`modalWebContent.favicon ?? Self.emptyFavicon`
+ * @0x1002d2408..0x1002d2478 -> ARCClients_BaseAssets `EmptyFavicon.svg`):
+ * Exact 14x14 continuous-curvature squircle mask tinted with AppKit template
+ * alpha `light-dark(rgba(0, 0, 0, 0.141), rgba(255, 255, 255, 0.153))`. */
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  .tab-icon-image:is(
+    :not([src]),
+    [src=""],
+    :-moz-broken,
+    [src*="defaultFavicon"],
+    [src*="blank.svg"]
+  ) {
+  content: url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7") !important;
+  background: none !important;
+  background-color: light-dark(
+    rgba(0, 0, 0, 0.141),
+    rgba(255, 255, 255, 0.153)
+  ) !important;
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2214%22%20height%3D%2214%22%20viewBox%3D%220%200%2014%2014%22%3E%3Cpath%20fill%3D%22black%22%20d%3D%22M0%206C0%203.17157%200%201.75736%200.87868%200.87868C1.75736%200%203.17157%200%206%200H8C10.8284%200%2012.2426%200%2013.1213%200.87868C14%201.75736%2014%203.17157%2014%206V8C14%2010.8284%2014%2012.2426%2013.1213%2013.1213C12.2426%2014%2010.8284%2014%208%2014H6C3.17157%2014%201.75736%2014%200.87868%2013.1213C0%2012.2426%200%2010.8284%200%208V6Z%22/%3E%3C/svg%3E") !important;
+  mask-mode: alpha !important;
+  mask-repeat: no-repeat !important;
+  mask-position: center !important;
+  mask-size: 14px 14px !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 /* 3. Expanded Sidebar Row (ModalV2SidebarBadgeView.swift):
  *    24x24pt, cornerRadius 6pt, GrayA4 fill, ZERO border, 16x16pt favicon (radius 4pt) */
-:root#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
   .tabbrowser-tab:not([zen-essential]):not(tab-group[split-view-group] *)
   .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing]) {
@@ -20429,7 +20476,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   min-height: 24px !important;
   max-height: 24px !important;
   flex: 0 0 24px !important;
-  order: 2 !important;
+  order: 4 !important;
   margin-block: 0 !important;
   margin-inline: 4px 0 !important;
   padding: 0 !important;
@@ -20439,11 +20486,12 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   overflow: hidden !important;
   background: transparent !important;
   box-shadow: none !important;
+  animation: zen-arc-peek-row-badge-in 160ms cubic-bezier(0.2, 0.9, 0.3, 1) both !important;
   --tab-min-height: 24px !important;
   --tab-min-width: 24px !important;
 }
 
-:root#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
   .tabbrowser-tab:not([zen-essential]):not(tab-group[split-view-group] *)
   .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
@@ -20474,7 +20522,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   visibility: visible !important;
 }
 
-:root#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
   .tabbrowser-tab:not([zen-essential]):not(tab-group[split-view-group] *)
   .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
@@ -20490,7 +20538,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 }
 
 /* 4. Split-View Pane Host: 22x22 GrayA4 Borderless Badge with 15x15 Favicon */
-:root#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
   tab-group[split-view-group]
   .tabbrowser-tab:not([zen-essential])
@@ -20506,7 +20554,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   min-height: 22px !important;
   max-height: 22px !important;
   flex: 0 0 22px !important;
-  order: 2 !important;
+  order: 4 !important;
   margin-block: 0 !important;
   margin-inline: 4px 0 !important;
   padding: 0 !important;
@@ -20515,11 +20563,12 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   corner-shape: round !important;
   overflow: hidden !important;
   box-shadow: none !important;
+  animation: zen-arc-peek-row-badge-in 160ms cubic-bezier(0.2, 0.9, 0.3, 1) both !important;
   --tab-min-height: 22px !important;
   --tab-min-width: 22px !important;
 }
 
-:root#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
   tab-group[split-view-group]
   .tabbrowser-tab:not([zen-essential])
@@ -20547,9 +20596,11 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
     rgba(255, 255, 255, 0.077)
   ) !important;
   box-shadow: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
-:root#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
   tab-group[split-view-group]
   .tabbrowser-tab:not([zen-essential])
@@ -20565,17 +20616,34 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   corner-shape: round !important;
 }
 
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group]
+  .tabbrowser-tab:not([zen-essential])
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  .tab-icon-image:is(
+    :not([src]),
+    [src=""],
+    :-moz-broken,
+    [src*="defaultFavicon"],
+    [src*="blank.svg"]
+  ) {
+  mask-size: 13px 13px !important;
+  border-radius: 0 !important;
+}
+
 /* 5. 4x3 Essentials / Favorites Tile (AppTrayItemBadgeView_AppKit.swift):
- *    20x20pt corner badge, cornerRadius 6pt, shadow 0 1.5px 4px rgba(0,0,0,0.25),
- *    ZERO border, centered 16x16pt favicon (cornerRadius 4pt) */
-:root#main-window#main-window#main-window#main-window
+ *    20x20pt corner badge, cornerRadius 6pt, FullOpacityBackgroundPrimary
+ *    light-dark(#FFFFFF, #000000), shadow 0 1.5px 4px rgba(0,0,0,0.25),
+ *    ZERO border, centered 16x16pt favicon (cornerRadius 4pt), 350ms spring */
+:root#main-window#main-window#main-window#main-window#main-window#main-window
   #navigator-toolbox
   .tabbrowser-tab[zen-essential]:has(.tabbrowser-tab[zen-glance-tab]) {
   position: relative !important;
   overflow: visible !important;
 }
 
-:root#main-window#main-window#main-window#main-window
+:root#main-window#main-window#main-window#main-window#main-window#main-window
   #navigator-toolbox
   .tabbrowser-tab[zen-essential]
   .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing]) {
@@ -20601,11 +20669,13 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   overflow: visible !important;
   background: transparent !important;
   box-shadow: none !important;
+  transform-origin: center center !important;
+  animation: zen-arc-peek-tile-badge-in 350ms cubic-bezier(0.22, 1.28, 0.36, 1) both !important;
   --tab-min-height: 20px !important;
   --tab-min-width: 20px !important;
 }
 
-:root#main-window#main-window#main-window#main-window
+:root#main-window#main-window#main-window#main-window#main-window#main-window
   #navigator-toolbox
   .tabbrowser-tab[zen-essential]
   .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
@@ -20623,14 +20693,14 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   outline: none !important;
   border-radius: 6px !important;
   corner-shape: round !important;
-  background: light-dark(#FFFFFF, #141418) !important;
-  background-color: light-dark(#FFFFFF, #141418) !important;
+  background: light-dark(#FFFFFF, #000000) !important;
+  background-color: light-dark(#FFFFFF, #000000) !important;
   box-shadow: 0 1.5px 4px rgba(0, 0, 0, 0.25) !important;
   opacity: 1 !important;
   visibility: visible !important;
 }
 
-:root#main-window#main-window#main-window#main-window
+:root#main-window#main-window#main-window#main-window#main-window#main-window
   #navigator-toolbox
   .tabbrowser-tab[zen-essential]
   .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
@@ -20645,8 +20715,22 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   corner-shape: round !important;
 }
 
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab:not(tab-group[split-view-group] *)
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  .tab-icon-image:is(
+    :not([src]),
+    [src=""],
+    :-moz-broken,
+    [src*="defaultFavicon"],
+    [src*="blank.svg"]
+  ) {
+  border-radius: 0 !important;
+}
+
 /* 6. Collapsed 52px Icon-Only Sidebar: 16x16 Borderless Corner Badge (12x12 Favicon) */
-:root#main-window#main-window#main-window#main-window:not([zen-sidebar-expanded="true"])
+:root#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-sidebar-expanded="true"])
   #navigator-toolbox
   .tabbrowser-tab:not([zen-essential])
   .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing]) {
@@ -20666,11 +20750,12 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   border-radius: 5px !important;
   corner-shape: round !important;
   overflow: visible !important;
+  animation: zen-arc-peek-row-badge-in 160ms cubic-bezier(0.2, 0.9, 0.3, 1) both !important;
   --tab-min-height: 16px !important;
   --tab-min-width: 16px !important;
 }
 
-:root#main-window#main-window#main-window#main-window:not([zen-sidebar-expanded="true"])
+:root#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-sidebar-expanded="true"])
   #navigator-toolbox
   .tabbrowser-tab:not([zen-essential])
   .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
@@ -20686,12 +20771,12 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   padding: 0 !important;
   border: 0 !important;
   border-radius: 5px !important;
-  background: light-dark(#FFFFFF, #141418) !important;
-  background-color: light-dark(#FFFFFF, #141418) !important;
+  background: light-dark(#FFFFFF, #000000) !important;
+  background-color: light-dark(#FFFFFF, #000000) !important;
   box-shadow: 0 1.5px 4px rgba(0, 0, 0, 0.25) !important;
 }
 
-:root#main-window#main-window#main-window#main-window:not([zen-sidebar-expanded="true"])
+:root#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-sidebar-expanded="true"])
   #navigator-toolbox
   .tabbrowser-tab:not([zen-essential])
   .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
@@ -20705,8 +20790,23 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   border-radius: 3px !important;
 }
 
+:root#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-sidebar-expanded="true"])
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential])
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  .tab-icon-image:is(
+    :not([src]),
+    [src=""],
+    :-moz-broken,
+    [src*="defaultFavicon"],
+    [src*="blank.svg"]
+  ) {
+  mask-size: 10px 10px !important;
+  border-radius: 0 !important;
+}
+
 /* 7. Keep originating host row / Essential tile active-elevated during Peek */
-:root#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
   .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not(.tabbrowser-tab .tabbrowser-tab):not(tab-group[split-view-group] *):is(
     [glance-id],
@@ -20725,7 +20825,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 }
 
 @media -moz-pref("mod.arc-sidebar-match.essentials.arc_active_elevation", true) {
-  :root#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  :root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
     #navigator-toolbox
     .tabbrowser-tab[zen-essential]:not([zen-glance-tab]):is(
       [glance-id],
@@ -21245,8 +21345,8 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   .tab-icon-image:is([src^="chrome://"], [src^="resource://"]),
 :root#main-window#main-window#main-window#main-window
   #navigator-toolbox
-  .tabbrowser-tab:not([zen-essential])
-  .tab-icon-image:is([src^="chrome://"], [src^="resource://"]),
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab])
+  .tab-icon-image:is([src^="chrome://"], [src^="resource://"]):not([src*="defaultFavicon"]):not([src*="blank.svg"]),
 :root#main-window#main-window#main-window#main-window
   #urlbar
   .urlbarView-favicon:is([src^="chrome://"], [src^="resource://"]) {
