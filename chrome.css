@@ -17605,18 +17605,60 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
     caret-color: light-dark(#3139FB, rgba(255, 255, 255, 0.92)) !important;
   }
 
+  /* v1.0.192 hotfix: keep native #urlbar-input::placeholder ("Search...") 100%
+     hidden outside [searchmode] so it never overlaps .urlbar-input-box::after
+     ("Search or Enter URL..."); style ::after in normal mode and ::placeholder
+     only in [searchmode] (Tab site-search). */
   :root#main-window#main-window:not([zen-little-window]):not([popup-window])
-    #urlbar#urlbar:is([open], [focused], [breakout-extend]):is(
+    #urlbar#urlbar:not([searchmode]):is([open], [focused], [breakout-extend]):is(
       [zen-floating-urlbar="true"],
       [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
     )
-    :is(#urlbar-input, .urlbar-input)::placeholder,
+    :is(
+      #urlbar-input::placeholder,
+      #urlbar-input::-moz-placeholder,
+      .urlbar-input::placeholder,
+      .urlbar-input::-moz-placeholder
+    ) {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    opacity: 0 !important;
+  }
+
   :root#main-window#main-window:not([zen-little-window]):not([popup-window])
-    #urlbar#urlbar:is([open], [focused], [breakout-extend]):is(
+    #urlbar#urlbar:not([searchmode]):is([open], [focused], [breakout-extend]):is(
       [zen-floating-urlbar="true"],
       [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
     )
-    .urlbar-input-box::before {
+    .urlbar-input-box:has(#urlbar-input:placeholder-shown)::after {
+    font-size: 18.5px !important;
+    font-weight: 450 !important;
+    letter-spacing: -0.01em !important;
+    color: light-dark(rgba(20, 16, 40, 0.44), rgba(255, 255, 255, 0.48)) !important;
+    opacity: 1 !important;
+  }
+
+  :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+    #urlbar#urlbar[searchmode]:is([open], [focused], [breakout-extend]):is(
+      [zen-floating-urlbar="true"],
+      [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+    )
+    .urlbar-input-box::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+    #urlbar#urlbar[searchmode]:is([open], [focused], [breakout-extend]):is(
+      [zen-floating-urlbar="true"],
+      [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+    )
+    :is(
+      #urlbar-input::placeholder,
+      #urlbar-input::-moz-placeholder,
+      .urlbar-input::placeholder,
+      .urlbar-input::-moz-placeholder
+    ) {
     font-size: 18.5px !important;
     font-weight: 450 !important;
     letter-spacing: -0.01em !important;
