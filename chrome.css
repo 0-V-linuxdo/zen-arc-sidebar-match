@@ -17425,7 +17425,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
     ):not([noresults])
     > .urlbarView {
     margin: 0 !important;
-    padding: 0 8.5px 6px 8.5px !important;
+    padding: 0 8.5px 8.5px 8.5px !important;
     width: 100% !important;
     max-width: 100% !important;
     flex-direction: column !important;
@@ -17444,7 +17444,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
     ):not([noresults])
     > .urlbarView {
     margin: 0 !important;
-    padding: 0 8px 6px 8px !important;
+    padding: 0 8px 8px 8px !important;
     width: 100% !important;
     max-width: 100% !important;
     flex-direction: column !important;
@@ -17639,7 +17639,12 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 
   :is(
       :root#main-window#main-window:not([zen-little-window]):not([popup-window])
-        #urlbar#urlbar:not([searchmode]):is([open], [focused], [breakout-extend]),
+        #urlbar#urlbar:not([searchmode]):is([open], [focused], [breakout-extend]):is(
+          [zen-floating-urlbar="true"],
+          [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+        ),
+      :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+        #urlbar#urlbar:not([searchmode]):is([open], [breakout-extend]),
       :root[zen-little-window] #urlbar#urlbar:not([searchmode]):is([open], [focused], [breakout-extend])
     )
     :is(
@@ -17694,11 +17699,14 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
     margin-inline: 22.5px 0 !important;
   }
 
-  :root#main-window#main-window:not([zen-little-window]):not([popup-window])
-    #urlbar#urlbar:not([searchmode]):is([open], [breakout-extend]):is(
-      [zen-floating-urlbar="true"],
-      [zen-floating-urlbar]:not([zen-floating-urlbar="false"]),
-      [breakout-extend]
+  :is(
+      :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+        #urlbar#urlbar:not([searchmode]):is([open], [focused], [breakout-extend]):is(
+          [zen-floating-urlbar="true"],
+          [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+        ),
+      :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+        #urlbar#urlbar:not([searchmode]):is([open], [breakout-extend])
     )
     .urlbar-input-box:has(#urlbar-input:placeholder-shown)::after {
     content: "Search or Enter URL\2026" !important;
@@ -18385,5 +18393,83 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
       border-top: none !important;
       border-top-width: 0 !important;
     }
+  }
+}
+
+/* ========================================================================== */
+/* v1.0.196 CB12: State-Transition & Gecko 162 DOM-Attribute Hardening        */
+/*   - CB12-01: 1-to-1 placeholder partition across Floating / Docked /       */
+/*     Little Arc (including Esc-dismissed [focused]:not([open]) state).      */
+/*   - CB12-02: Collapse #urlbar-scheme during :is([open], [focused],         */
+/*     [breakout-extend]) so async UrlbarValueFormatter.update() clearing     */
+/*     never triggers a -10px #urlbar-input start-padding shift on Cmd+L.     */
+/*   - CB12-03: Native [has-url] + :not(:empty) guards on accessory badges,   */
+/*     #zen-site-search-hint, and 72%/28% flex truncation budget.             */
+/* ========================================================================== */
+@media not (-moz-pref("mod.arc-sidebar-match.disable-command-bar", true)) {
+  /* CB12-02: Eliminate #urlbar-scheme:not([hidden]):valid async -10px shift */
+  :is(
+      :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+        #urlbar#urlbar:is([open], [focused], [breakout-extend]):is(
+          [zen-floating-urlbar="true"],
+          [zen-floating-urlbar]:not([zen-floating-urlbar="false"]),
+          [breakout-extend]
+        ),
+      :root[zen-little-window] #urlbar#urlbar:is([open], [focused], [breakout-extend]),
+      :root[popup-window] #urlbar#urlbar:is([open], [focused], [breakout-extend])
+    )
+    #urlbar-scheme {
+    display: none !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  :is(
+      :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+        #urlbar#urlbar:not([searchmode]):is([open], [focused], [breakout-extend]):is(
+          [zen-floating-urlbar="true"],
+          [zen-floating-urlbar]:not([zen-floating-urlbar="false"]),
+          [breakout-extend]
+        ),
+      :root[zen-little-window] #urlbar#urlbar:not([searchmode]):is([open], [focused], [breakout-extend])
+    )
+    #urlbar-input {
+    padding-inline-start: 10px !important;
+  }
+
+  /* CB12-03a: Suppress empty CSS-hidden accessory pills & site-search hints */
+  #urlbar#urlbar #zen-site-search-hint:empty,
+  #urlbar#urlbar .urlbarView-prettyName:empty,
+  #urlbar#urlbar .urlbarView-tabGroup:empty,
+  #urlbar#urlbar .urlbarView-tab-group-container:empty,
+  #urlbar#urlbar .action-contextualidentity:empty {
+    display: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* CB12-03b: Restore full flex width on non-URL search rows & rows without [has-url] */
+  :is(
+      :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+        #urlbar#urlbar[open]:is(
+          [zen-floating-urlbar="true"],
+          [zen-floating-urlbar]:not([zen-floating-urlbar="false"]),
+          [breakout-extend]
+        ),
+      :root[zen-little-window] #urlbar#urlbar[open],
+      :root[popup-window] #urlbar#urlbar[open]
+    )
+    .urlbarView-row:is(
+      :not([has-url]),
+      [type="search"],
+      [type="rich-search"],
+      [restyled-search]
+    )
+    > .urlbarView-row-inner
+    > .urlbarView-no-wrap {
+    max-width: 100% !important;
   }
 }
