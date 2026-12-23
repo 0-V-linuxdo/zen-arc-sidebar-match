@@ -19803,27 +19803,125 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   overflow: hidden !important;
 }
 
-/* 5. Collapsed Folder Tabs Preview Popup (#zen-folder-tabs-popup) & Sibling
- *    Scrollable Popovers:
- *    Upstream browser.xhtml omits orient="vertical" on <scrollbox class=
- *    "zen-folder-tabs-list-scrollbox"> (and omni.ja typos .tabs-list-scrollbox),
- *    so width:auto on item labels shrink-wrapped #zen-folder-tabs-list to ~70%
- *    width and left a raw scrollbar floating in mid-air. Stretch the full column
- *    chain to 100% width and apply subtle edge-flush thin scrollbars. */
+/* 5. Collapsed Folder Tabs Preview Popup (#zen-folder-tabs-popup, SB13 1:1 Arc 1.178.2):
+ *    - Detach 7px outside the 272px sidebar edge (mirroring under [zen-right-side="true"])
+ *      without touching ::part(content) outer border so macOS Tahoe NSPopover rim stays single-layer.
+ *    - Card surface: #FAFBFF (Light MenuBackground) / #191A1A (Dark Arc Popover), 284px wide.
+ *    - Plumb-line lock: Header search glass cx = 24.0px == Row favicon cx = 24.0px;
+ *      Header input text x = 42.0px == Row title & subtitle x = 42.0px.
+ *    - Inset 0.5px CBHairlineDividerColor (0.10) below 44px search header (zero wall-to-wall cut).
+ *    - 44px 2-line row height (46px stride x 6 rows + 12px pad = 288px exact max-height -> zero
+ *      half-chopped 7th icon at bottom), ARC_ArcMenu.bundle MenuText (#EBEBEC) & MenuSubtitle
+ *      (#797881), 8.5px circular hover/selected pill, and hidden scrollbar (scrollbar-width: none). */
+:root:not([zen-right-side="true"]) #mainPopupSet #zen-folder-tabs-popup {
+  margin-left: 13px !important;
+  margin-right: 0 !important;
+}
+
+:root[zen-right-side="true"] #mainPopupSet #zen-folder-tabs-popup {
+  margin-right: 13px !important;
+  margin-left: 0 !important;
+}
+
 #mainPopupSet #zen-folder-tabs-popup {
-  --zen-folder-tabs-popup-width: 268px !important;
-  width: var(--zen-folder-tabs-popup-width, 268px) !important;
-  min-width: var(--zen-folder-tabs-popup-width, 268px) !important;
-  max-width: var(--zen-folder-tabs-popup-width, 268px) !important;
+  --zen-folder-tabs-popup-width: 284px !important;
+  --zen-folder-tabs-list-max-height: 288px !important;
+  --panel-padding: 0px !important;
+  --panel-border-radius: 12px !important;
+  --arrowpanel-border-radius: 12px !important;
+  --panel-background: light-dark(#FAFBFF, #191A1A) !important;
+  --panel-background-color: light-dark(#FAFBFF, #191A1A) !important;
+  --arrowpanel-background: light-dark(#FAFBFF, #191A1A) !important;
+  --zen-panel-translucent-background: light-dark(#FAFBFF, #191A1A) !important;
+  background-color: light-dark(#FAFBFF, #191A1A) !important;
+  width: var(--zen-folder-tabs-popup-width, 284px) !important;
+  min-width: var(--zen-folder-tabs-popup-width, 284px) !important;
+  max-width: var(--zen-folder-tabs-popup-width, 284px) !important;
   box-sizing: border-box !important;
 }
 
+#mainPopupSet #zen-folder-tabs-popup::part(content) {
+  background: light-dark(#FAFBFF, #191A1A) !important;
+  background-color: light-dark(#FAFBFF, #191A1A) !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  corner-shape: round !important;
+  overflow: clip !important;
+  box-sizing: border-box !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup::part(arrowbox),
+#mainPopupSet #zen-folder-tabs-popup::part(arrow) {
+  display: none !important;
+}
+
 #mainPopupSet #zen-folder-tabs-popup .tabs-list-header {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
   width: 100% !important;
   min-width: 0 !important;
   max-width: 100% !important;
-  flex: 0 0 auto !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  flex: 0 0 44px !important;
+  padding: 0 14px 0 16px !important;
+  margin: 0 !important;
+  gap: 10px !important;
+  border-bottom: none !important;
   box-sizing: border-box !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup .tabs-list-header::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: 0 !important;
+  height: 1px !important;
+  transform: scaleY(0.5) !important;
+  background-color: light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.10)) !important;
+  pointer-events: none !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup .zen-folder-tabs-list-search-icon {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  flex: 0 0 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  -moz-context-properties: fill, fill-opacity !important;
+  color: light-dark(rgba(0, 0, 0, 0.50), rgba(255, 255, 255, 0.66)) !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup #zen-folder-tabs-list-search {
+  appearance: none !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
+  letter-spacing: -0.005em !important;
+  color: light-dark(#151515, #FFFFFF) !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup #zen-folder-tabs-list-search::placeholder {
+  color: light-dark(rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.34)) !important;
+  opacity: 1 !important;
+  font-weight: 450 !important;
 }
 
 #mainPopupSet #zen-folder-tabs-popup .zen-folder-tabs-list-scrollbox {
@@ -19836,6 +19934,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   flex: 1 1 auto !important;
   overflow-x: hidden !important;
   overflow-y: hidden !important;
+  scrollbar-width: none !important;
   box-sizing: border-box !important;
 }
 
@@ -19851,23 +19950,81 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 }
 
 #mainPopupSet #zen-folder-tabs-popup #zen-folder-tabs-list {
-  padding: 4px 6px 6px !important;
+  padding: 6px !important;
+  margin: 0 !important;
+  max-height: var(--zen-folder-tabs-list-max-height, 288px) !important;
   overflow-y: auto !important;
-  scrollbar-width: thin !important;
-  scrollbar-color: light-dark(rgba(20, 16, 40, 0.20), rgba(255, 255, 255, 0.20))
-    transparent !important;
+  scrollbar-width: none !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup #zen-folder-tabs-search-no-results:not([hidden]) {
+  padding: 22px 16px !important;
+  font-size: 12.5px !important;
+  font-weight: 450 !important;
+  color: light-dark(rgba(0, 0, 0, 0.38), rgba(255, 255, 255, 0.38)) !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item-content,
+#mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item-content:first-child,
+#mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item-content:last-child {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  padding: 0 12px 0 10px !important;
+  margin: 1px 0 !important;
+  border-radius: 8.5px !important;
+  corner-shape: round !important;
+  box-sizing: border-box !important;
+  transition: background-color 90ms ease !important;
 }
 
 #mainPopupSet
   #zen-folder-tabs-popup
-  :is(.folders-tabs-list-item, .folders-tabs-list-item-content) {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
+  .folders-tabs-list-item:hover:not([selected])
+  .folders-tabs-list-item-content {
+  background-color: light-dark(rgba(0, 0, 0, 0.055), rgba(255, 255, 255, 0.065)) !important;
+}
+
+#mainPopupSet
+  #zen-folder-tabs-popup
+  .folders-tabs-list-item[selected]
+  .folders-tabs-list-item-content {
+  background-color: light-dark(#444CE7, #3E47E6) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item-icon {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  flex: 0 0 16px !important;
+  margin: 0 10px 0 0 !important;
+  border-radius: 4px !important;
 }
 
 #mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item-labels {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 1.5px !important;
   flex: 1 1 0% !important;
   width: 0 !important;
   min-width: 0 !important;
@@ -19875,16 +20032,63 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   overflow: hidden !important;
 }
 
-#mainPopupSet
-  #zen-folder-tabs-popup
-  :is(.folders-tabs-list-item-label, .tab-list-item-secondary-label) {
+#mainPopupSet #zen-folder-tabs-popup .folders-tabs-list-item-label {
   display: block !important;
   width: 100% !important;
   min-width: 0 !important;
   max-width: 100% !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 16.5px !important;
+  letter-spacing: -0.005em !important;
+  color: light-dark(#262628, #EBEBEC) !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
+}
+
+#mainPopupSet
+  #zen-folder-tabs-popup
+  .folders-tabs-list-item:is(:hover, [selected])
+  .folders-tabs-list-item-label {
+  color: light-dark(#151515, #FFFFFF) !important;
+}
+
+#mainPopupSet
+  #zen-folder-tabs-popup
+  .folders-tabs-list-item[selected]
+  .folders-tabs-list-item-label {
+  color: #FFFFFF !important;
+}
+
+#mainPopupSet #zen-folder-tabs-popup .tab-list-item-secondary-label {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  font-size: 11.5px !important;
+  font-weight: 450 !important;
+  line-height: 14.5px !important;
+  color: light-dark(#8A8A90, #797881) !important;
+  opacity: 1 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+#mainPopupSet
+  #zen-folder-tabs-popup
+  .folders-tabs-list-item:hover:not([selected])
+  .tab-list-item-secondary-label {
+  color: light-dark(#6C6C72, #9A99A4) !important;
+}
+
+#mainPopupSet
+  #zen-folder-tabs-popup
+  .folders-tabs-list-item[selected]
+  .tab-list-item-secondary-label {
+  color: rgba(255, 255, 255, 0.78) !important;
+  opacity: 1 !important;
 }
 
 #mainPopupSet
