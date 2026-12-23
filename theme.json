@@ -1,13 +1,13 @@
 {
   "id": "a94f327c-60d0-4a24-b070-2cfcad693f43",
   "name": "Arc Match",
-  "description": "1:1 Arc Browser sidebar & Command Bar (Cmd+T/Cmd+L) for Zen: 764px Spotlight card, 31px plumb line, 4x3 Essentials, folders & Space footer.",
+  "description": "1:1 Arc 1.178.2 visual parity for Zen: 256pt sidebar rail, 764px Cmd+T, folders, Peek & Ctrl+Tab.",
   "homepage": "https://github.com/0-V-linuxdo/zen-arc-sidebar-match",
   "style": "https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/main/chrome.css",
   "readme": "https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/main/readme.md",
   "preferences": "https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/main/preferences.json",
   "author": "0-V-linuxdo",
-  "version": "1.0.211",
+  "version": "1.0.212",
   "tags": [
     "arc",
     "sidebar",
@@ -17,5 +17,6 @@
     "folders"
   ],
   "createdAt": "2026-12-09",
-  "updatedAt": "2026-12-23"
+  "updatedAt": "2026-12-23",
+  "image": "https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/main/image.png"
 }

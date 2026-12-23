@@ -22409,3 +22409,141 @@ zen-workspace > arrowscrollbox::part(items-wrapper),
   box-shadow:
     inset 0 0 0 1.5px light-dark(rgba(65, 73, 215, 0.48), rgba(255, 255, 255, 0.34)) !important;
 }
+
+/* ========================================================================== */
+/* v1.0.212: SB19 -- Gecko 162 USER_SHEET Shadow-Part Bypass for Classic      */
+/*                   Scrollbar Gutter & Ctrl+Tab (#ctrlTab-panel) HUD Frame   */
+/*   - SB19-01: Stylo USER_SHEET (Bugzilla 1595491) does not match ::part()   */
+/*     inside Shadow DOM, so zen-workspaces.css:529-531 still applied         */
+/*     scrollbar-width: auto + currentColor thumb inside arrowscrollbox.      */
+/*     Bypass 100% in light DOM: set color: transparent on arrowscrollbox     */
+/*     (making scrollbar-color transparent -> 0% thumb alpha, while restoring */
+/*     var(--toolbox-textcolor) on slotted light-DOM children) and widen      */
+/*     arrowscrollbox[overflowing] by +env(scrollbar-inline-size) with        */
+/*     matching negative margin-inline-end under not (-moz-overlay-scrollbars)*/
+/*     clipped by zen-workspace overflow-x: clip, locking every overflowing   */
+/*     tab & folder pill to exact x = 8.00..264.00pt (width = 256.00pt).      */
+/*   - SB19-02: Drive popup.css:65-90 ::part(content) directly via host       */
+/*     --panel-width / --panel-padding / --panel-background-color /           */
+/*     --panel-border-color / --panel-border-radius / --panel-box-shadow      */
+/*     custom properties on panel#ctrlTab-panel, and preserve exact           */
+/*     --ctrlTab-previews-per-row CSS Grid column count with auto tracks.     */
+/* ========================================================================== */
+
+/* -------------------------------------------------------------------------- */
+/* SB19-01: Light-DOM Bypass of arrowscrollbox Shadow Scrollbar Gutter/Thumb  */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  zen-workspace {
+  overflow: hidden !important;
+  overflow-x: clip !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  zen-workspace
+  > arrowscrollbox {
+  color: transparent !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  zen-workspace
+  > arrowscrollbox
+  > *,
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .zen-workspace-tabs-section,
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  #tabbrowser-arrowscrollbox-periphery {
+  color: var(--toolbox-textcolor) !important;
+}
+
+@media not (-moz-overlay-scrollbars) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    zen-workspace
+    > arrowscrollbox[overflowing] {
+    --zen-arc-classic-sb-gutter: 15px;
+    width: calc(100% + var(--zen-arc-classic-sb-gutter, 12px)) !important;
+    min-width: calc(100% + var(--zen-arc-classic-sb-gutter, 12px)) !important;
+    max-width: calc(100% + var(--zen-arc-classic-sb-gutter, 12px)) !important;
+    margin-inline-start: 0 !important;
+    margin-inline-end: calc(-1 * var(--zen-arc-classic-sb-gutter, 12px)) !important;
+    box-sizing: border-box !important;
+  }
+
+  @media (-moz-platform: macos) {
+    :root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+      #navigator-toolbox
+      zen-workspace
+      > arrowscrollbox[overflowing] {
+      --zen-arc-classic-sb-gutter: 12px;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB19-02: Host --panel-* Token Bridge for #ctrlTab-panel Frosted Arc HUD    */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  panel#ctrlTab-panel {
+  appearance: none !important;
+  color-scheme: light dark !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  --panel-width: fit-content !important;
+  --panel-padding: 12px !important;
+  --panel-border-radius: 20px !important;
+  --panel-background: light-dark(
+    rgba(246, 247, 252, 0.94),
+    rgba(28, 28, 40, 0.92)
+  ) !important;
+  --panel-background-color: light-dark(
+    rgba(246, 247, 252, 0.94),
+    rgba(28, 28, 40, 0.92)
+  ) !important;
+  --panel-border-color: light-dark(
+    rgba(20, 16, 40, 0.12),
+    rgba(255, 255, 255, 0.15)
+  ) !important;
+  --panel-box-shadow-margin: 20px !important;
+  --panel-shadow-margin: 20px !important;
+  --panel-box-shadow:
+    0 12px 32px light-dark(rgba(20, 16, 40, 0.18), rgba(0, 0, 0, 0.52)),
+    inset 0 0.5px 0 0 light-dark(rgba(255, 255, 255, 0.80), rgba(255, 255, 255, 0.12)) !important;
+  --panel-text-color: light-dark(#141028, rgba(255, 255, 255, 0.94)) !important;
+  --panel-color: light-dark(#141028, rgba(255, 255, 255, 0.94)) !important;
+  -moz-window-shadow: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: light-dark(#141028, rgba(255, 255, 255, 0.94)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  #ctrlTab-previews {
+  display: grid !important;
+  grid-template-columns: repeat(var(--ctrlTab-previews-per-row, 4), auto) !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  :is(.ctrlTab-preview[hidden], #ctrlTab-showAll[hidden]) {
+  display: none !important;
+}
