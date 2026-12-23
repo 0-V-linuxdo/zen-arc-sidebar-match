@@ -21941,3 +21941,471 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
     opacity: 0.22 !important;
   }
 }
+/* ========================================================================== */
+/* v1.0.211: SB18 -- 256.0pt (x=8.0..264.0pt) Tab/Folder Horizontal Plumb     */
+/*                   Rail, Zero Classic Scrollbar Gutter & 1:1 Arc Ctrl+Tab   */
+/*   - SB18-01: Eliminate 11-12.5pt classic scrollbar layout gutter across    */
+/*     Shadow DOM arrowscrollbox::part(scrollbox) & ::part(items-wrapper)     */
+/*     (scrollbar-width is non-inherited; keeps 256pt rail under external     */
+/*     mouse / macOS "Show scroll bars: Always" without Zen #2751 nesting).   */
+/*   - SB18-02: Restore zen-folder > .tab-group-label-container::before       */
+/*     inset-inline to 2px inside 6px .zen-workspace-tabs-section (6+2 =      */
+/*     8.0pt left, 272-6-2 = 264.0pt right -> exact 256.0pt width matching    */
+/*     URL Pill, 4x3 Essentials, Tabs, Split-View & + New Tab, fixing the     */
+/*     14.0..245.5pt = 232.0pt squeeze & 2.5pt folder-icon cramping).         */
+/*   - SB18-03: Redesign #ctrlTab-panel to match Native Arc 1.178.2           */
+/*     LinearTabSwitcher: strip 1.25x bloated outer panel dead space while    */
+/*     keeping openPopupAtScreen screen-centering, replace blurry 54x54px     */
+/*     upscaled corner favicon box with crisp native 16x16 inline favicon +   */
+/*     left-aligned title row below rounded thumbnail, and add Light/Dark     */
+/*     frosted glass HUD & luminous selection card ring.                      */
+/* ========================================================================== */
+
+/* -------------------------------------------------------------------------- */
+/* SB18-01: Zero Classic Scrollbar Gutter on All Sidebar Scroll Containers    */
+/*          (Flat ::part(scrollbox) selectors -- 0 post-::part() combinators) */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  :is(
+    #zen-tabs-wrapper,
+    zen-workspace > arrowscrollbox,
+    #tabbrowser-arrowscrollbox,
+    .zen-workspace-pinned-tabs-section,
+    .zen-workspace-normal-tabs-section,
+    #vertical-pinned-tabs-container
+  ) {
+  scrollbar-width: none !important;
+  scrollbar-gutter: auto !important;
+}
+
+#navigator-toolbox zen-workspace > arrowscrollbox::part(scrollbox),
+#navigator-toolbox zen-workspace > arrowscrollbox[overflowing]::part(scrollbox),
+#navigator-toolbox #tabbrowser-arrowscrollbox::part(scrollbox),
+#navigator-toolbox #tabbrowser-arrowscrollbox[overflowing]::part(scrollbox),
+zen-workspace > arrowscrollbox::part(scrollbox),
+zen-workspace > arrowscrollbox[overflowing]::part(scrollbox),
+#tabbrowser-arrowscrollbox::part(scrollbox),
+#tabbrowser-arrowscrollbox[overflowing]::part(scrollbox) {
+  scrollbar-width: none !important;
+  scrollbar-gutter: auto !important;
+  padding-inline: 0 !important;
+}
+
+#navigator-toolbox zen-workspace > arrowscrollbox::part(items-wrapper),
+#navigator-toolbox #tabbrowser-arrowscrollbox::part(items-wrapper),
+#navigator-toolbox #vertical-pinned-tabs-container::part(items-wrapper),
+zen-workspace > arrowscrollbox::part(items-wrapper),
+#tabbrowser-arrowscrollbox::part(items-wrapper) {
+  padding-inline: 0 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB18-02: Unified 256.0pt (x = 8.0..264.0pt) Horizontal Plumb Rail          */
+/*          (6px section padding + 2px pill inset = 8.0pt left / 264.0pt end) */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .zen-workspace-tabs-section:not(.zen-current-workspace-indicator):not(.zen-essentials-container) {
+  padding-inline: 6px !important;
+  margin-inline: 0 !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder:not(zen-folder zen-folder) {
+  margin-inline: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container::before {
+  inset-inline: 2px !important;
+  inset-block: 2.5px !important;
+  border-radius: var(--zen-arc-row-pill-radius, 9.5px) !important;
+  corner-shape: round !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *) {
+  --tab-margin-inline-inner: 2px !important;
+  --tab-margin-inline-pinned-expanded: 2px !important;
+  --tab-collapsed-scrollbar-extra: 0px !important;
+  padding-inline: 0 !important;
+  margin-inline-end: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *):not(zen-folder *) {
+  margin-inline-start: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *)
+  > .tab-stack
+  > .tab-background {
+  margin-inline: 2px !important;
+  width: -moz-available !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group]:not([zen-essential]):not(zen-folder *) {
+  margin-inline: 2px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-arrowscrollbox-periphery {
+  margin-inline: 2px !important;
+  padding-inline: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabs-newtab-button {
+  margin-inline: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB18-03: Ctrl+Tab Visual Switcher (#ctrlTab-panel) -> 1:1 Arc 1.178.2      */
+/*          LinearTabSwitcher Frosted Glass HUD, Crisp 16x16 Inline Favicon   */
+/*          + Title Row, Tight Fit-Content Framing & Luminous Selection Ring  */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  panel#ctrlTab-panel {
+  appearance: none !important;
+  color-scheme: light dark !important;
+  --panel-background: transparent !important;
+  --panel-background-color: transparent !important;
+  --panel-border-color: transparent !important;
+  --panel-border-radius: 20px !important;
+  --panel-padding: 0 !important;
+  --panel-shadow-margin: 0 !important;
+  --panel-text-color: light-dark(#141028, rgba(255, 255, 255, 0.94)) !important;
+  --panel-color: light-dark(#141028, rgba(255, 255, 255, 0.94)) !important;
+  -moz-window-shadow: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 10px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: light-dark(#141028, rgba(255, 255, 255, 0.94)) !important;
+}
+
+#mainPopupSet panel#ctrlTab-panel::part(content) {
+  width: fit-content !important;
+  max-width: calc(100% - 12px) !important;
+  margin-inline: auto !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
+  border-radius: 20px !important;
+  corner-shape: round !important;
+  background: light-dark(
+    rgba(246, 247, 252, 0.90),
+    rgba(28, 28, 40, 0.88)
+  ) !important;
+  background-color: light-dark(
+    rgba(246, 247, 252, 0.90),
+    rgba(28, 28, 40, 0.88)
+  ) !important;
+  backdrop-filter: blur(38px) saturate(170%) !important;
+  border: 1px solid light-dark(
+    rgba(20, 16, 40, 0.10),
+    rgba(255, 255, 255, 0.14)
+  ) !important;
+  box-shadow:
+    0 12px 32px light-dark(rgba(20, 16, 40, 0.16), rgba(0, 0, 0, 0.46)),
+    inset 0 0.5px 0 0 light-dark(rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.12)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  #ctrlTab-previews {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  .ctrlTab-preview {
+  appearance: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  opacity: 0.78 !important;
+  transition: opacity 120ms ease !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  .ctrlTab-preview:hover:not(:focus):not(:focus-visible):not([selected="true"]):not([selected]) {
+  opacity: 0.94 !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  .ctrlTab-preview:is(:focus, :focus-visible, [selected="true"], [selected]) {
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  .ctrlTab-preview
+  > .ctrlTab-preview-inner {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  grid-template-rows: auto 20px !important;
+  align-items: center !important;
+  column-gap: 7px !important;
+  row-gap: 8px !important;
+  margin: 0 !important;
+  padding: 8px 8px 7px !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  corner-shape: round !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  transition: background-color 120ms ease, box-shadow 120ms ease !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  .ctrlTab-preview:hover:not(:focus):not(:focus-visible):not([selected="true"]):not([selected])
+  > .ctrlTab-preview-inner {
+  background-color: light-dark(
+    rgba(20, 16, 40, 0.055),
+    rgba(255, 255, 255, 0.075)
+  ) !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  .ctrlTab-preview:is(:focus, :focus-visible, [selected="true"], [selected])
+  > .ctrlTab-preview-inner {
+  background-color: light-dark(
+    rgba(255, 255, 255, 0.94),
+    rgba(255, 255, 255, 0.145)
+  ) !important;
+  border-color: transparent !important;
+  box-shadow:
+    inset 0 0 0 1.5px light-dark(rgba(65, 73, 215, 0.48), rgba(255, 255, 255, 0.34)),
+    0 4px 14px light-dark(rgba(20, 16, 40, 0.10), rgba(0, 0, 0, 0.28)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  .ctrlTab-canvas {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  corner-shape: round !important;
+  overflow: hidden !important;
+  box-shadow: 0 1px 4px light-dark(rgba(20, 16, 40, 0.08), rgba(0, 0, 0, 0.26)) !important;
+  outline: 1px solid light-dark(rgba(20, 16, 40, 0.08), rgba(255, 255, 255, 0.10)) !important;
+  outline-offset: -1px !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  .ctrlTab-canvas
+  > :is(img, canvas) {
+  display: block !important;
+  border-radius: 9px !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  .ctrlTab-favicon-container {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  position: static !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 16px !important;
+  min-width: 16px !important;
+  max-width: 16px !important;
+  height: 16px !important;
+  min-height: 16px !important;
+  max-height: 16px !important;
+  margin: 0 0 0 2px !important;
+  padding: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  .ctrlTab-favicon-container:not(:has(.ctrlTab-favicon[src])) {
+  display: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  .ctrlTab-favicon,
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  .ctrlTab-favicon[src] {
+  width: 16px !important;
+  min-width: 16px !important;
+  max-width: 16px !important;
+  height: 16px !important;
+  min-height: 16px !important;
+  max-height: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 3.5px !important;
+  corner-shape: round !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  object-fit: contain !important;
+  filter: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  .ctrlTab-label {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  contain: inline-size !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 2px 0 0 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 16px !important;
+  text-align: start !important;
+  text-shadow: none !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  color: light-dark(rgba(20, 16, 40, 0.76), rgba(255, 255, 255, 0.78)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  .ctrlTab-preview-inner:not(:has(.ctrlTab-favicon[src]))
+  > .ctrlTab-label {
+  grid-column: 1 / -1 !important;
+  padding-inline-start: 2px !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  .ctrlTab-preview:is(:focus, :focus-visible, [selected="true"], [selected])
+  .ctrlTab-label {
+  font-weight: 600 !important;
+  color: light-dark(rgba(20, 16, 40, 0.96), #FFFFFF) !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  #ctrlTab-showAll-container {
+  margin: 8px 0 0 !important;
+  padding: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  #ctrlTab-showAll-container:not(:has(#ctrlTab-showAll:not([hidden]))) {
+  display: none !important;
+  margin: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  #ctrlTab-showAll {
+  appearance: none !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  border: 0 !important;
+  outline: none !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+  color: light-dark(rgba(20, 16, 40, 0.76), rgba(255, 255, 255, 0.78)) !important;
+  background-color: light-dark(
+    rgba(20, 16, 40, 0.06),
+    rgba(255, 255, 255, 0.09)
+  ) !important;
+  box-shadow: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  #ctrlTab-showAll:hover:not(:focus) {
+  color: light-dark(rgba(20, 16, 40, 0.92), rgba(255, 255, 255, 0.94)) !important;
+  background-color: light-dark(
+    rgba(20, 16, 40, 0.10),
+    rgba(255, 255, 255, 0.14)
+  ) !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #ctrlTab-panel
+  #ctrlTab-showAll:is(:focus, :focus-visible, [selected="true"]) {
+  color: light-dark(rgba(20, 16, 40, 0.96), #FFFFFF) !important;
+  background-color: light-dark(
+    rgba(255, 255, 255, 0.94),
+    rgba(255, 255, 255, 0.18)
+  ) !important;
+  box-shadow:
+    inset 0 0 0 1.5px light-dark(rgba(65, 73, 215, 0.48), rgba(255, 255, 255, 0.34)) !important;
+}
