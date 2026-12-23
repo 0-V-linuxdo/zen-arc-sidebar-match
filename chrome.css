@@ -17656,7 +17656,6 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   :is(
       :root#main-window#main-window #urlbar#urlbar[searchmode],
       :root#main-window#main-window #urlbar#urlbar:has(moz-button.searchmode-switcher[open]),
-      :root#main-window#main-window #urlbar#urlbar:has(#urlbar-search-mode-indicator:not([hidden])),
       :root[zen-little-window] #urlbar#urlbar[searchmode]
     )
     .urlbar-input-box::after,
@@ -17691,13 +17690,34 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
       [zen-floating-urlbar="true"],
       [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
     )
+    #identity-icon-box {
+    margin-inline: 22.5px 0 !important;
+  }
+
+  :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+    #urlbar#urlbar:not([searchmode]):is([open], [breakout-extend]):is(
+      [zen-floating-urlbar="true"],
+      [zen-floating-urlbar]:not([zen-floating-urlbar="false"]),
+      [breakout-extend]
+    )
     .urlbar-input-box:has(#urlbar-input:placeholder-shown)::after {
+    content: "Search or Enter URL\2026" !important;
+    position: absolute !important;
+    inset-inline: 10px auto !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    white-space: nowrap !important;
     font-size: 18.5px !important;
     font-weight: 500 !important;
     line-height: 22px !important;
     letter-spacing: -0.01em !important;
     color: light-dark(rgba(20, 16, 40, 0.44), rgba(255, 255, 255, 0.48)) !important;
     opacity: 1 !important;
+    visibility: visible !important;
   }
 
   :root#main-window#main-window:not([zen-little-window]):not([popup-window])
