@@ -18072,3 +18072,298 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
     -webkit-mask-image: none !important;
   }
 }
+/* ========================================================================== */
+/* v1.0.194: Eleventh-Order Full-Repository Duplicate / Overlap Sweep (CB11)  */
+/*   Eliminates all 6 sibling pseudo-element & dual-widget overlap vectors:   */
+/*   - CB11-SIB-01: Dual-engine [searchmode] single-capsule lock via          */
+/*     :has(*-title:not(:empty)) -- renders strictly the populated capsule    */
+/*     (moz-button.searchmode-switcher with --button-*-muted + ::part(button) */
+/*     OR legacy #urlbar-search-mode-indicator), hides the empty sibling      */
+/*     capsule, and hides #identity-icon-box only when a capsule is populated.*/
+/*   - CB11-SIB-02: Little Arc (:root[zen-little-window]) symmetric           */
+/*     "Search or Enter URL..." ::after placeholder (fixing blank input box   */
+/*     after ::placeholder was hidden in v1.0.193).                           */
+/*   - CB11-SIB-03: Mutual exclusion between idle 272px sidebar               */
+/*     #urlbar-container::after (13px) and Command Bar .urlbar-input-box      */
+/*     ::after (18.5px) during intermediate in-slot focus transitions.        */
+/*   - CB11-SIB-04: Suppress duplicate > .urlbarView-row-inner::after [->]    */
+/*     keycap across Floating, Docked, Little Arc & Popup rows that already   */
+/*     carry right-hand pills/controls (calculator "Copy", quickactions,      */
+/*     weather/realtime cards, tabtosearch, and shortcutContent keycaps).     */
+/*   - CB11-SIB-05: Hide Firefox 162 .urlbarView-button-menu (3-dot button)   */
+/*     alongside .urlbarView-button-result-menu so two 24x24 trailing boxes   */
+/*     never render side-by-side on selected/hovered rows.                    */
+/*   - CB11-SIB-06: Reinforce border-top: none on all .urlbarView descendants */
+/*     under @2x Retina so > .urlbarView::before is the sole hairline.        */
+/* ========================================================================== */
+
+@media not -moz-pref("mod.arc-sidebar-match.cmdbar.arc_geometry", false) {
+  /* ------------------------------------------------------------------------ */
+  /* CB11-SIB-01: Dual-Architecture [searchmode] Single-Capsule Mutual Guard  */
+  /* ------------------------------------------------------------------------ */
+  :is(
+      :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+        #urlbar#urlbar[searchmode]:is(
+          [open],
+          [focused],
+          [breakout-extend],
+          [zen-floating-urlbar="true"],
+          [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+        ),
+      :root[zen-little-window] #urlbar#urlbar[searchmode]
+    )
+    moz-button.searchmode-switcher:has(.searchmode-switcher-title:not(:empty)) {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    align-self: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+    margin-block: 0 !important;
+    margin-inline: 18px 4px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    flex-shrink: 0 !important;
+    --button-background-color: light-dark(rgba(65, 73, 215, 0.12), rgba(104, 112, 240, 0.22)) !important;
+    --button-background-color-muted: light-dark(rgba(65, 73, 215, 0.12), rgba(104, 112, 240, 0.22)) !important;
+    --button-background-color-muted-hover: light-dark(rgba(65, 73, 215, 0.18), rgba(104, 112, 240, 0.30)) !important;
+    --button-background-color-muted-active: light-dark(rgba(65, 73, 215, 0.22), rgba(104, 112, 240, 0.36)) !important;
+    --button-text-color: light-dark(#4149D7, #A8B0FF) !important;
+    --button-text-color-muted: light-dark(#4149D7, #A8B0FF) !important;
+    --button-border-radius: 8px !important;
+  }
+
+  :is(
+      :root#main-window#main-window #urlbar#urlbar[searchmode],
+      :root[zen-little-window] #urlbar#urlbar[searchmode]
+    )
+    moz-button.searchmode-switcher:has(.searchmode-switcher-title:not(:empty))::part(button) {
+    height: 28px !important;
+    min-height: 28px !important;
+    padding-block: 0 !important;
+    padding-inline: 10px 6px !important;
+    border-radius: 8px !important;
+    border: 0 !important;
+    outline: none !important;
+  }
+
+  /* Hide empty switcher or empty legacy indicator so two capsules never coexist */
+  :is(
+      :root#main-window#main-window #urlbar#urlbar,
+      :root[zen-little-window] #urlbar#urlbar
+    )
+    moz-button.searchmode-switcher:not([open]):not(:has(.searchmode-switcher-title:not(:empty))),
+  :is(
+      :root#main-window#main-window #urlbar#urlbar[searchmode],
+      :root[zen-little-window] #urlbar#urlbar[searchmode]
+    )
+    #urlbar-search-mode-indicator:not(:has(#urlbar-search-mode-indicator-title:not(:empty))),
+  :is(
+      :root#main-window#main-window #urlbar#urlbar[searchmode]:has(.searchmode-switcher-title:not(:empty)),
+      :root[zen-little-window] #urlbar#urlbar[searchmode]:has(.searchmode-switcher-title:not(:empty))
+    )
+    #urlbar-search-mode-indicator {
+    display: none !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Hide left header magnifying glass ONLY when a populated searchmode capsule is shown */
+  :is(
+      :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+        #urlbar#urlbar[searchmode]:is(
+          [open],
+          [focused],
+          [breakout-extend],
+          [zen-floating-urlbar="true"],
+          [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+        ),
+      :root[zen-little-window] #urlbar#urlbar[searchmode]
+    ):has(
+      :is(
+        .searchmode-switcher-title:not(:empty),
+        #urlbar-search-mode-indicator-title:not(:empty)
+      )
+    )
+    :is(#identity-box, #identity-icon-box) {
+    display: none !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Ensure legacy non-empty #urlbar-search-mode-indicator gets clean left inset when #identity-icon-box hides */
+  :is(
+      :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+        #urlbar#urlbar[searchmode]:is(
+          [open],
+          [focused],
+          [breakout-extend],
+          [zen-floating-urlbar="true"],
+          [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+        ),
+      :root[zen-little-window] #urlbar#urlbar[searchmode]
+    ):not(:has(.searchmode-switcher-title:not(:empty)))
+    #urlbar-search-mode-indicator:has(#urlbar-search-mode-indicator-title:not(:empty)) {
+    margin-inline: 18px 8px !important;
+  }
+
+  /* ------------------------------------------------------------------------ */
+  /* CB11-SIB-02: Little Arc (:root[zen-little-window]) Symmetric Placeholder */
+  /* ------------------------------------------------------------------------ */
+  :root[zen-little-window] #urlbar#urlbar:not([searchmode]) .urlbar-input-box {
+    position: relative !important;
+  }
+
+  :root[zen-little-window] #urlbar#urlbar:not([searchmode]) #urlbar-input {
+    padding-inline-start: 10px !important;
+  }
+
+  :root[zen-little-window]
+    #urlbar#urlbar:not([searchmode]):is([open], [focused], [breakout-extend])
+    .urlbar-input-box:has(#urlbar-input:placeholder-shown)::after {
+    content: "Search or Enter URL\2026" !important;
+    position: absolute !important;
+    inset-inline: 10px auto !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    white-space: nowrap !important;
+    font-size: inherit !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em !important;
+    color: light-dark(rgba(20, 16, 40, 0.44), rgba(255, 255, 255, 0.48)) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* ------------------------------------------------------------------------ */
+  /* CB11-SIB-03: Idle Sidebar Pill vs Command Bar Placeholder Mutual Guard   */
+  /* ------------------------------------------------------------------------ */
+  :root#main-window:not([zen-little-window]):not([popup-window])
+    #navigator-toolbox
+    #urlbar#urlbar:not([open]):not([breakout-extend]):not([zen-floating-urlbar="true"]):not([zen-floating-urlbar])
+    .urlbar-input-box::after {
+    content: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+
+  :root#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    #urlbar-container#urlbar-container:has(
+      #urlbar:is([focused], [open], [breakout-extend]):not([zen-floating-urlbar="true"]):not([zen-floating-urlbar])
+    )::before,
+  :root#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    #urlbar-container#urlbar-container:has(
+      #urlbar:is([focused], [open], [breakout-extend]):not([zen-floating-urlbar="true"]):not([zen-floating-urlbar])
+    )::after {
+    content: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+
+  /* ------------------------------------------------------------------------ */
+  /* CB11-SIB-04: Suppress Duplicate Trailing [->] Keycap on Rich/Badge Rows  */
+  /* ------------------------------------------------------------------------ */
+  :is(
+      :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+        #urlbar#urlbar[open]:is(
+          [zen-floating-urlbar="true"],
+          [zen-floating-urlbar]:not([zen-floating-urlbar="false"]),
+          [breakout-extend]
+        ),
+      :root[zen-little-window] #urlbar#urlbar[open],
+      :root[popup-window] #urlbar#urlbar[open]
+    )
+    .urlbarView-row[selected]:is(
+      [dynamicType="actions"],
+      [dynamicType="quickactions"],
+      [dynamicType="weather"],
+      [dynamicType^="realtime"],
+      [dynamicType="calculator"],
+      [dynamicType="unitConversion"],
+      [type="tabtosearch"],
+      :has(.urlbarView-shortcutContent:not(:empty))
+    )
+    > .urlbarView-row-inner::after {
+    content: none !important;
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* ------------------------------------------------------------------------ */
+  /* CB11-SIB-05: Hide Firefox 162 .urlbarView-button-menu (3-Dot Button)     */
+  /* ------------------------------------------------------------------------ */
+  :is(
+      :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+        #urlbar#urlbar[open]:is(
+          [zen-floating-urlbar="true"],
+          [zen-floating-urlbar]:not([zen-floating-urlbar="false"]),
+          [breakout-extend]
+        ),
+      :root[zen-little-window] #urlbar#urlbar[open],
+      :root[popup-window] #urlbar#urlbar[open]
+    )
+    :is(.urlbarView-button-result-menu, .urlbarView-button-menu):not([open]):not([aria-expanded="true"]) {
+    display: none !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  :is(
+      :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+        #urlbar#urlbar[open]:is(
+          [zen-floating-urlbar="true"],
+          [zen-floating-urlbar]:not([zen-floating-urlbar="false"]),
+          [breakout-extend]
+        ),
+      :root[zen-little-window] #urlbar#urlbar[open],
+      :root[popup-window] #urlbar#urlbar[open]
+    )
+    .urlbarView-row-buttons:not(:has(> :not(.urlbarView-button-result-menu):not(.urlbarView-button-menu))) {
+    display: none !important;
+    width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* ------------------------------------------------------------------------ */
+  /* CB11-SIB-06: @2x Retina Single-Divider Guard (Zero Residual Border-Top)  */
+  /* ------------------------------------------------------------------------ */
+  @media (min-resolution: 2dppx) {
+    :is(
+        :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+          #urlbar#urlbar[open]:is(
+            [zen-floating-urlbar="true"],
+            [zen-floating-urlbar]:not([zen-floating-urlbar="false"]),
+            [breakout-extend]
+          ),
+        :root[zen-little-window] #urlbar#urlbar[open],
+        :root[popup-window] #urlbar#urlbar[open]
+      )
+      :is(.urlbarView, .urlbarView-body-outer, .urlbarView-body-inner, #urlbar-results, .urlbarView-results) {
+      border-top: none !important;
+      border-top-width: 0 !important;
+    }
+  }
+}
