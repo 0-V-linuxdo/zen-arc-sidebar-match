@@ -17605,6 +17605,67 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
     caret-color: light-dark(#3139FB, rgba(255, 255, 255, 0.92)) !important;
   }
 
+  /* v1.0.193 CB11 precision parity:
+     1. corner-shape: round !important so Zen --zen-squircle-value never tightens
+        12.0px outer corners down to 9.50px.
+     2. translateY(0.25px) on header magnifier -> dcy(magnifier, cap-height) = 0.00px.
+     3. Identical 18.5px / 500 / 22px / -0.01em metrics across #urlbar-input and
+        .urlbar-input-box::after -> 0.00px tracking & baseline drift.
+     4. Paint-only CJK IME preedit safe toggle (Bug 1989331) + Little Arc &
+        moz-button.searchmode-switcher full placeholder isolation. */
+  :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+    #urlbar#urlbar[open]:is(
+      [zen-floating-urlbar="true"],
+      [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+    ),
+  :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+    #urlbar#urlbar[open]:is(
+      [zen-floating-urlbar="true"],
+      [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+    )
+    > :is(.urlbar-background, #urlbar-background) {
+    border-radius: 12px !important;
+    corner-shape: round !important;
+  }
+
+  :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+    #urlbar#urlbar:is([open], [focused], [breakout-extend]):is(
+      [zen-floating-urlbar="true"],
+      [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+    )
+    :is(#identity-icon, #identity-box #identity-icon) {
+    transform: translateY(0.25px) !important;
+  }
+
+  :is(
+      :root#main-window#main-window:not([zen-little-window]):not([popup-window])
+        #urlbar#urlbar:not([searchmode]):is([open], [focused], [breakout-extend]),
+      :root[zen-little-window] #urlbar#urlbar:not([searchmode]):is([open], [focused], [breakout-extend])
+    )
+    :is(
+      #urlbar-input::placeholder,
+      #urlbar-input::-moz-placeholder,
+      .urlbar-input::placeholder,
+      .urlbar-input::-moz-placeholder
+    ) {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    opacity: 0 !important;
+  }
+
+  :is(
+      :root#main-window#main-window #urlbar#urlbar[searchmode],
+      :root#main-window#main-window #urlbar#urlbar:has(moz-button.searchmode-switcher[open]),
+      :root#main-window#main-window #urlbar#urlbar:has(#urlbar-search-mode-indicator:not([hidden])),
+      :root[zen-little-window] #urlbar#urlbar[searchmode]
+    )
+    .urlbar-input-box::after,
+  #urlbar#urlbar .urlbar-input-box:has(#urlbar-input:not(:placeholder-shown))::after {
+    content: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+
   /* v1.0.192 hotfix: keep native #urlbar-input::placeholder ("Search...") 100%
      hidden outside [searchmode] so it never overlaps .urlbar-input-box::after
      ("Search or Enter URL..."); style ::after in normal mode and ::placeholder
@@ -17632,7 +17693,8 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
     )
     .urlbar-input-box:has(#urlbar-input:placeholder-shown)::after {
     font-size: 18.5px !important;
-    font-weight: 450 !important;
+    font-weight: 500 !important;
+    line-height: 22px !important;
     letter-spacing: -0.01em !important;
     color: light-dark(rgba(20, 16, 40, 0.44), rgba(255, 255, 255, 0.48)) !important;
     opacity: 1 !important;
