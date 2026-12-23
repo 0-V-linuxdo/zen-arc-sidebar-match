@@ -18889,23 +18889,32 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 
 /* -------------------------------------------------------------------------- */
 /* SB10-09: 19.0pt Open-Folder 3D Flap Slot & 41.0pt List Row Pitch / 44.5pt  */
+/* (Open-folder SVG co-axial hinge superseded & governed by SB14-01 below)    */
 /* -------------------------------------------------------------------------- */
-:root#main-window[zen-sidebar-expanded="true"]
-  #navigator-toolbox
-  zen-folder
-  .tab-group-folder-icon
-  svg[state="open"]
-  .back {
-  transform: translate(0px, 0.5px) scale(0.94) !important;
-}
+@media not -moz-pref("mod.arc-sidebar-match.folder.icon_preset", "native") {
+  :root#main-window[zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    zen-folder
+    .tab-group-folder-icon
+    svg[state="open"]
+    .back {
+    transform-box: view-box !important;
+    transform-origin: 5.625px 22.375px !important;
+    vector-effect: non-scaling-stroke !important;
+    transform: matrix(0.84805, 0, 0.24878, 0.88295, 1.7, 0) !important;
+  }
 
-:root#main-window[zen-sidebar-expanded="true"]
-  #navigator-toolbox
-  zen-folder
-  .tab-group-folder-icon
-  svg[state="open"]
-  :is(.front, .dots, .icon) {
-  transform: skewX(-9deg) translate(3.2px, 2.2px) scale(0.88) !important;
+  :root#main-window[zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    zen-folder
+    .tab-group-folder-icon
+    svg[state="open"]
+    :is(.front, .dots, .icon) {
+    transform-box: view-box !important;
+    transform-origin: 5.625px 22.375px !important;
+    vector-effect: non-scaling-stroke !important;
+    transform: matrix(0.84805, 0, -0.26496, 0.86603, 1.7, 0) !important;
+  }
 }
 
 :root#main-window[zen-sidebar-expanded="true"]
@@ -18923,7 +18932,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 
 :root#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
-  .tabbrowser-tab:not([zen-essential]):not([hidden]):not([zen-empty-tab]):not([zen-empty-tab="true"]) {
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not(.tabbrowser-tab .tabbrowser-tab):not([hidden]):not([zen-empty-tab]):not([zen-empty-tab="true"]) {
   margin-block: 2.5px !important;
   min-height: 36px !important;
   height: 36px !important;
@@ -20098,4 +20107,304 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   scrollbar-width: thin !important;
   scrollbar-color: light-dark(rgba(20, 16, 40, 0.20), rgba(255, 255, 255, 0.20))
     transparent !important;
+}
+
+
+/* ========================================================================== */
+/* v1.0.202: SB14 -- Co-Axial Arc 1.178.2 Open-Folder Hinge, Zero-Capsule     */
+/*           Peek (Zen Glance) Sidebar Parity & Unclipped Input Caret         */
+/*                                                                            */
+/*   Root-cause guarantee for hot-reload over frozen startup userChrome.css:  */
+/*   Both userChrome.css and zen-themes.css run in Gecko USER_SHEET origin;   */
+/*   SB14 uses 5-ID specificity (#main-window x4 + #navigator-toolbox /       */
+/*   #mainPopupSet x2 + #zen-folder-tabs-popup + #zen-folder-tabs-list-search)*/
+/*   so live Mods rebuild strictly dominates all v1.0.197..200 rules without  */
+/*   requiring a Zen Browser restart.                                         */
+/* ========================================================================== */
+
+/* -------------------------------------------------------------------------- */
+/* SB14-01: Decompiled Native Arc 1.178.2 FolderIconView (@0x1016647f4)       */
+/*          Co-Axial Bottom-Left Hinge (5.625px, 22.375px in 27x27 viewBox)   */
+/*          - Eliminates transform-origin: 0 0 bottom-edge shear that ripped  */
+/*            rect.front leftwards and exposed a 2.58px pale .back strip.     */
+/*          - .back (rotateY 32deg * rotateX +28deg) and .front/.dots/.icon   */
+/*            (rotateY 32deg * rotateX -30deg) share identical bottom vector  */
+/*            a = cos(32deg) = 0.84805, b = 0, tx = 1.7px -> 0.000px spine    */
+/*            drift and 100% containment inside [2.41..25.66] of 0..27 box.   */
+/* -------------------------------------------------------------------------- */
+@media not -moz-pref("mod.arc-sidebar-match.folder.icon_preset", "native") {
+  :root#main-window#main-window#main-window#main-window
+    #navigator-toolbox
+    zen-folder
+    .tab-group-folder-icon,
+  :root#main-window#main-window#main-window#main-window
+    #navigator-toolbox
+    zen-folder
+    .tab-group-folder-icon
+    svg,
+  :root#main-window#main-window#main-window#main-window
+    .zen-library-space-body
+    zen-folder
+    .tab-group-folder-icon,
+  :root#main-window#main-window#main-window#main-window
+    .zen-library-space-body
+    zen-folder
+    .tab-group-folder-icon
+    svg {
+    overflow: visible !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window
+    #navigator-toolbox
+    zen-folder
+    .tab-group-folder-icon
+    svg[state="open"]
+    :is(.back, .front),
+  :root#main-window#main-window#main-window#main-window
+    .zen-library-space-body
+    zen-folder
+    .tab-group-folder-icon
+    svg[state="open"]
+    :is(.back, .front) {
+    vector-effect: non-scaling-stroke !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window
+    #navigator-toolbox
+    zen-folder
+    .tab-group-folder-icon
+    svg[state="open"]
+    .back,
+  :root#main-window#main-window#main-window#main-window
+    .zen-library-space-body
+    zen-folder
+    .tab-group-folder-icon
+    svg[state="open"]
+    .back {
+    transform-box: view-box !important;
+    transform-origin: 5.625px 22.375px !important;
+    transform: matrix(0.84805, 0, 0.24878, 0.88295, 1.7, 0) !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window
+    #navigator-toolbox
+    zen-folder
+    .tab-group-folder-icon
+    svg[state="open"]
+    :is(.front, .dots, .icon),
+  :root#main-window#main-window#main-window#main-window
+    .zen-library-space-body
+    zen-folder
+    .tab-group-folder-icon
+    svg[state="open"]
+    :is(.front, .dots, .icon) {
+    transform-box: view-box !important;
+    transform-origin: 5.625px 22.375px !important;
+    transform: matrix(0.84805, 0, -0.26496, 0.86603, 1.7, 0) !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB14-02: Peek / Zen Glance ([zen-glance-tab] & nested .tabbrowser-tab)     */
+/*          1:1 Native Arc 1.178.2 Sidebar Parity                             */
+/*          - Collapses nested Glance tab (both while [zen-glance-tab] is     */
+/*            present AND during ZenGlanceManager.mjs:1478 animated close     */
+/*            after attribute removal) to 0x0 zero-footprint absolute node    */
+/*            while keeping display:flex so Gecko XBL/MozTabbrowserTab lives. */
+/*          - Overrides v1.0.197 L3523 (24px mini-tab), L18924 (36px height), */
+/*            and SB11-09 (stacked active frosted .tab-background).           */
+/*          - Keeps originating host row / Split-View / 4x3 Essential tile    */
+/*            cleanly highlighted as the active sidebar item during Peek.     */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  :is(
+    .tabbrowser-tab[zen-glance-tab],
+    .tabbrowser-tab .tabbrowser-tab
+  ) {
+  display: flex !important;
+  position: absolute !important;
+  inset: 0 auto auto 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  flex: 0 0 0px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  --tab-min-height: 0px !important;
+  --tab-min-width: 0px !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  :is(
+    .tabbrowser-tab[zen-glance-tab],
+    .tabbrowser-tab .tabbrowser-tab
+  )
+  :is(
+    .tab-stack,
+    .tab-background,
+    .tab-content,
+    .tab-icon-stack,
+    .tab-icon-image,
+    .tab-icon-pending,
+    .tab-throbber
+  ) {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not(.tabbrowser-tab .tabbrowser-tab):not(tab-group[split-view-group] *):is(
+    [glance-id],
+    :has(.tabbrowser-tab[zen-glance-tab])
+  )
+  > .tab-stack
+  > .tab-background {
+  background-color: light-dark(
+    rgba(255, 255, 255, 0.88),
+    rgba(255, 255, 255, 0.215)
+  ) !important;
+  box-shadow: 0 1px 2.5px light-dark(
+    rgba(20, 16, 40, 0.08),
+    rgba(0, 0, 0, 0.16)
+  ) !important;
+}
+
+@media -moz-pref("mod.arc-sidebar-match.essentials.arc_active_elevation", true) {
+  :root#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    .tabbrowser-tab[zen-essential]:not([zen-glance-tab]):is(
+      [glance-id],
+      :has(.tabbrowser-tab[zen-glance-tab])
+    )
+    > .tab-stack
+    > .tab-background {
+    background-color: light-dark(
+      rgba(255, 255, 255, 0.92),
+      rgba(255, 255, 255, 0.22)
+    ) !important;
+    box-shadow:
+      inset 0 1px 0 light-dark(transparent, rgba(255, 255, 255, 0.22)),
+      0 2px 6px light-dark(rgba(20, 16, 40, 0.10), rgba(0, 0, 0, 0.22)) !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB14-03: Unclipped Straight Focus Caret in #zen-folder-tabs-popup Search   */
+/*          & Global Chromeless <input> Sibling Audit                         */
+/*          - Gecko UA forms.css sets overflow:clip on html|input; inheriting */
+/*            Firefox common-shared.css border-radius on a 20px-tall input    */
+/*            with padding-inline-start:0 clipped the index-0 vertical '|'    */
+/*            caret against the rounded left corner into a '(' crescent.      */
+/*          - Lock border-radius:0, overflow-clip-margin:4px, and 2px/-2px    */
+/*            optical caret gutter (preserving exact x=42px plumb line) on    */
+/*            #zen-folder-tabs-list-search and all sibling chromeless inputs. */
+/* -------------------------------------------------------------------------- */
+:root#main-window
+  #mainPopupSet#mainPopupSet
+  #zen-folder-tabs-popup
+  #zen-folder-tabs-list-search#zen-folder-tabs-list-search,
+:root#main-window
+  #mainPopupSet#mainPopupSet
+  #zen-folder-tabs-popup
+  #zen-folder-tabs-list-search#zen-folder-tabs-list-search:is(:focus, :focus-visible, :-moz-focusring) {
+  appearance: none !important;
+  -moz-appearance: none !important;
+  border-radius: 0 !important;
+  overflow-clip-margin: 4px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  line-height: 20px !important;
+  padding-block: 2px !important;
+  padding-inline: 2px 0 !important;
+  margin-block: 0 !important;
+  margin-inline: -2px 0 !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  caret-color: light-dark(#3139FB, #FFFFFF) !important;
+}
+
+/* Global sibling chromeless <input> caret-clip & focus-ring guard:
+ * 1. #urlbar-input (docked [usertyping] & floating Cmd+T / [searchmode])
+ * 2. #tab-label-input (inline sidebar tab & folder rename)
+ * 3. #PanelUI-zen-emojis-picker search input */
+:root#main-window#main-window
+  #urlbar
+  #urlbar-input#urlbar-input,
+:root#main-window#main-window
+  #urlbar
+  #urlbar-input#urlbar-input:is(:focus, :focus-visible, :-moz-focusring) {
+  border-radius: 0 !important;
+  overflow-clip-margin: 4px !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+:root#main-window#main-window
+  #navigator-toolbox
+  :is(.tabbrowser-tab, zen-folder)
+  #tab-label-input#tab-label-input,
+:root#main-window#main-window
+  #navigator-toolbox
+  :is(.tabbrowser-tab, zen-folder)
+  #tab-label-input#tab-label-input:is(:focus, :focus-visible, :-moz-focusring) {
+  border-radius: 0 !important;
+  overflow-clip-margin: 4px !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+:root#main-window
+  #mainPopupSet#mainPopupSet
+  #PanelUI-zen-emojis-picker
+  input:is([type="search"], [type="text"], #PanelUI-zen-emojis-picker-search):is(
+    input,
+    :focus,
+    :focus-visible,
+    :-moz-focusring
+  ) {
+  overflow-clip-margin: 4px !important;
+  outline: none !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB14-04: Explicit Center Transform-Origin on Sibling Icon Flips & Arrows   */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window[zen-right-side="true"]
+  #navigator-toolbox
+  #zen-sidebar-top-buttons-customization-target
+  :is(#zen-toggle-compact-mode .toolbarbutton-1, #zen-expand-sidebar-button)
+  .toolbarbutton-icon,
+:root#main-window#main-window
+  #navigator-toolbox
+  .zen-workspace-scroll-to-tab-arrow {
+  transform-origin: center !important;
 }
