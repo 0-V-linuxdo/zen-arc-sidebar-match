@@ -20111,7 +20111,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 
 
 /* ========================================================================== */
-/* v1.0.202: SB14 -- Co-Axial Arc 1.178.2 Open-Folder Hinge, Zero-Capsule     */
+/* v1.0.203: SB14 -- Co-Axial Arc 1.178.2 Open-Folder Hinge, Concentric 24x24     */
 /*           Peek (Zen Glance) Sidebar Parity & Unclipped Input Caret         */
 /*                                                                            */
 /*   Root-cause guarantee for hot-reload over frozen startup userChrome.css:  */
@@ -20205,26 +20205,33 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 }
 
 /* -------------------------------------------------------------------------- */
-/* SB14-02: Peek / Zen Glance ([zen-glance-tab] & nested .tabbrowser-tab)     */
-/*          1:1 Native Arc 1.178.2 Sidebar Parity                             */
-/*          - Collapses nested Glance tab (both while [zen-glance-tab] is     */
-/*            present AND during ZenGlanceManager.mjs:1478 animated close     */
-/*            after attribute removal) to 0x0 zero-footprint absolute node    */
-/*            while keeping display:flex so Gecko XBL/MozTabbrowserTab lives. */
-/*          - Overrides v1.0.197 L3523 (24px mini-tab), L18924 (36px height), */
-/*            and SB11-09 (stacked active frosted .tab-background).           */
-/*          - Keeps originating host row / Split-View / 4x3 Essential tile    */
-/*            cleanly highlighted as the active sidebar item during Peek.     */
+/* SB14-02: Peek / Zen Glance ([zen-glance-tab]) 1:1 Native Arc 1.178.2       */
+/*          Concentric Right-Side Favicon Chip & Essential Corner Badge       */
+/*          - Expanded rows (Pinned, [zen-pinned-changed], Regular, Folder):  */
+/*            24x24 concentric rounded-square chip (6px top/bottom/right      */
+/*            inset inside 36px pill, radius = pill_radius - 5.5px = 6.5px)   */
+/*            with centered 14x14 full-color peeked-site favicon.             */
+/*          - Split-View panes: compact 20x20 chip with 12x12 favicon.        */
+/*          - 4x3 Essentials tiles: 18x18 floating bottom-right corner badge  */
+/*            (right:3px, bottom:3px, radius:5.5px -> 10.45px < 12px outer    */
+/*            corner arc, zero overflow clip) with 12x12 peeked-site favicon. */
+/*          - Collapsed 52px icon rail: 15x15 bottom-right badge (10x10 icon).*/
+/*          - Animated close guard: immediately hides nested tab once         */
+/*            [glance-closing], [hidden], or L1478 attribute removal fires.   */
+/*          - Isolates <html:img class="tab-icon-image"> from parent custom   */
+/*            icon variables / SVG masks so the peeked site's real [src]      */
+/*            favicon (or crisp globe while connecting) always renders.       */
 /* -------------------------------------------------------------------------- */
+
+/* 1. Animated close / hidden guard: prevent 36px flash during removeTab() */
 :root#main-window#main-window#main-window#main-window
   #navigator-toolbox
+  .tabbrowser-tab
   :is(
-    .tabbrowser-tab[zen-glance-tab],
-    .tabbrowser-tab .tabbrowser-tab
+    .tabbrowser-tab[zen-glance-tab]:is([hidden], [glance-closing]),
+    .tabbrowser-tab:not([zen-glance-tab])
   ) {
-  display: flex !important;
-  position: absolute !important;
-  inset: 0 auto auto 0 !important;
+  display: none !important;
   width: 0 !important;
   min-width: 0 !important;
   max-width: 0 !important;
@@ -20233,51 +20240,450 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   max-height: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
-  border: 0 !important;
-  flex: 0 0 0px !important;
-  overflow: hidden !important;
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  --tab-min-height: 0px !important;
-  --tab-min-width: 0px !important;
+}
+
+/* 2. Common Glance favicon isolation & non-icon chrome suppression */
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing]) {
+  --zen-essential-tab-icon: none !important;
+  --zen-original-tab-icon: none !important;
+  --toolbarbutton-padding-inner: 0px !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
 :root#main-window#main-window#main-window#main-window
   #navigator-toolbox
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
   :is(
-    .tabbrowser-tab[zen-glance-tab],
-    .tabbrowser-tab .tabbrowser-tab
-  )
-  :is(
-    .tab-stack,
-    .tab-background,
-    .tab-content,
-    .tab-icon-stack,
-    .tab-icon-image,
+    label,
+    .tab-label-container,
+    .tab-close-button,
+    .tab-reset-button,
+    .tab-reset-pin-button,
+    .tab-audio-button,
+    .tab-throbber,
     .tab-icon-pending,
-    .tab-throbber
+    .tab-icon-overlay,
+    .tab-sharing-icon-overlay,
+    .tab-note-icon,
+    .tab-note-icon-overlay,
+    .zen-media-notes
   ) {
-  width: 0 !important;
-  min-width: 0 !important;
-  max-width: 0 !important;
-  height: 0 !important;
-  min-height: 0 !important;
-  max-height: 0 !important;
+  display: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  > .tab-stack {
+  display: grid !important;
+  place-items: center !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  > .tab-stack
+  > .tab-content {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  background: transparent !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  .tab-icon-stack {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  .tab-icon-image {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  filter: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  mask-image: none !important;
   background: transparent !important;
   background-color: transparent !important;
-  box-shadow: none !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
 }
 
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  .tab-icon-image[src]:not([src=""]):not(:-moz-broken):not([src*="defaultFavicon"]) {
+  content: normal !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  .tab-icon-image:is(:not([src]), [src=""], :-moz-broken, [src*="defaultFavicon"]) {
+  content: url("chrome://global/skin/icons/defaultFavicon.svg") !important;
+  -moz-context-properties: fill, fill-opacity, stroke !important;
+  color: light-dark(rgba(20, 16, 40, 0.64), rgba(255, 255, 255, 0.80)) !important;
+  fill: light-dark(rgba(20, 16, 40, 0.64), rgba(255, 255, 255, 0.80)) !important;
+  fill-opacity: 1 !important;
+}
+
+/* 3. Expanded Sidebar Pinned / Regular / Folder-Child Row: 24x24 Concentric Chip */
+:root#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not(tab-group[split-view-group] *)
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing]) {
+  display: flex !important;
+  position: relative !important;
+  inset: auto !important;
+  align-self: center !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 24px !important;
+  min-width: 24px !important;
+  max-width: 24px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  flex: 0 0 24px !important;
+  order: 2 !important;
+  margin-block: 0 !important;
+  margin-inline: 6px 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: clamp(
+    5px,
+    calc(var(--zen-arc-row-pill-radius, 12px) - 5.5px),
+    8px
+  ) !important;
+  corner-shape: round !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  --tab-min-height: 24px !important;
+  --tab-min-width: 24px !important;
+}
+
+:root#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not(tab-group[split-view-group] *)
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  > .tab-stack
+  > .tab-background {
+  width: 24px !important;
+  min-width: 24px !important;
+  max-width: 24px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: none !important;
+  border-radius: inherit !important;
+  corner-shape: round !important;
+  background: light-dark(
+    rgba(20, 16, 40, 0.068),
+    rgba(255, 255, 255, 0.135)
+  ) !important;
+  background-color: light-dark(
+    rgba(20, 16, 40, 0.068),
+    rgba(255, 255, 255, 0.135)
+  ) !important;
+  box-shadow: inset 0 0 0 0.5px light-dark(
+    rgba(20, 16, 40, 0.11),
+    rgba(255, 255, 255, 0.19)
+  ) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+:root#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not(tab-group[split-view-group] *)
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  :is(.tab-icon-stack, .tab-icon-image) {
+  width: 14px !important;
+  min-width: 14px !important;
+  max-width: 14px !important;
+  height: 14px !important;
+  min-height: 14px !important;
+  max-height: 14px !important;
+  border-radius: 3px !important;
+}
+
+/* 4. Split-View Pane Host: Compact 20x20 Right-Side Chip (12x12 Favicon) */
+:root#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group]
+  .tabbrowser-tab:not([zen-essential])
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing]) {
+  display: flex !important;
+  position: relative !important;
+  inset: auto !important;
+  align-self: center !important;
+  width: 20px !important;
+  min-width: 20px !important;
+  max-width: 20px !important;
+  height: 20px !important;
+  min-height: 20px !important;
+  max-height: 20px !important;
+  flex: 0 0 20px !important;
+  order: 2 !important;
+  margin-block: 0 !important;
+  margin-inline: 4px 0 !important;
+  padding: 0 !important;
+  border-radius: 5.5px !important;
+  corner-shape: round !important;
+  overflow: hidden !important;
+  --tab-min-height: 20px !important;
+  --tab-min-width: 20px !important;
+}
+
+:root#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group]
+  .tabbrowser-tab:not([zen-essential])
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  > .tab-stack
+  > .tab-background {
+  width: 20px !important;
+  min-width: 20px !important;
+  max-width: 20px !important;
+  height: 20px !important;
+  min-height: 20px !important;
+  max-height: 20px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: none !important;
+  border-radius: 5.5px !important;
+  corner-shape: round !important;
+  background: light-dark(
+    rgba(20, 16, 40, 0.068),
+    rgba(255, 255, 255, 0.135)
+  ) !important;
+  background-color: light-dark(
+    rgba(20, 16, 40, 0.068),
+    rgba(255, 255, 255, 0.135)
+  ) !important;
+  box-shadow: inset 0 0 0 0.5px light-dark(
+    rgba(20, 16, 40, 0.11),
+    rgba(255, 255, 255, 0.19)
+  ) !important;
+}
+
+:root#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group]
+  .tabbrowser-tab:not([zen-essential])
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  :is(.tab-icon-stack, .tab-icon-image) {
+  width: 12px !important;
+  min-width: 12px !important;
+  max-width: 12px !important;
+  height: 12px !important;
+  min-height: 12px !important;
+  max-height: 12px !important;
+  border-radius: 2.5px !important;
+}
+
+/* 5. 4x3 Essentials / Favorites Tile Host: 18x18 Floating Corner Badge (12x12 Favicon) */
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential]:has(.tabbrowser-tab[zen-glance-tab]) {
+  position: relative !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential]
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing]) {
+  display: flex !important;
+  position: absolute !important;
+  inset: auto 3px 3px auto !important;
+  top: auto !important;
+  right: 3px !important;
+  bottom: 3px !important;
+  left: auto !important;
+  z-index: 4 !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  max-width: 18px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  max-height: 18px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 5.5px !important;
+  corner-shape: round !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  --tab-min-height: 18px !important;
+  --tab-min-width: 18px !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential]
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  > .tab-stack
+  > .tab-background {
+  width: 18px !important;
+  min-width: 18px !important;
+  max-width: 18px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  max-height: 18px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: none !important;
+  border-radius: 5.5px !important;
+  corner-shape: round !important;
+  background: light-dark(
+    rgba(246, 247, 252, 0.96),
+    rgba(30, 31, 46, 0.94)
+  ) !important;
+  background-color: light-dark(
+    rgba(246, 247, 252, 0.96),
+    rgba(30, 31, 46, 0.94)
+  ) !important;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 0.75px light-dark(
+      rgba(20, 16, 40, 0.14),
+      rgba(255, 255, 255, 0.24)
+    ) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential]
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  :is(.tab-icon-stack, .tab-icon-image) {
+  width: 12px !important;
+  min-width: 12px !important;
+  max-width: 12px !important;
+  height: 12px !important;
+  min-height: 12px !important;
+  max-height: 12px !important;
+  border-radius: 2.5px !important;
+}
+
+/* 6. Collapsed 52px Icon-Only Sidebar: 15x15 Bottom-Right Badge (10x10 Favicon) */
+:root#main-window#main-window#main-window#main-window:not([zen-sidebar-expanded="true"])
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential])
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing]) {
+  display: flex !important;
+  position: absolute !important;
+  inset: auto 2px 2px auto !important;
+  z-index: 4 !important;
+  width: 15px !important;
+  min-width: 15px !important;
+  max-width: 15px !important;
+  height: 15px !important;
+  min-height: 15px !important;
+  max-height: 15px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 4.5px !important;
+  corner-shape: round !important;
+  overflow: hidden !important;
+  --tab-min-height: 15px !important;
+  --tab-min-width: 15px !important;
+}
+
+:root#main-window#main-window#main-window#main-window:not([zen-sidebar-expanded="true"])
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential])
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  > .tab-stack
+  > .tab-background {
+  width: 15px !important;
+  min-width: 15px !important;
+  max-width: 15px !important;
+  height: 15px !important;
+  min-height: 15px !important;
+  max-height: 15px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 4.5px !important;
+  background: light-dark(
+    rgba(246, 247, 252, 0.96),
+    rgba(30, 31, 46, 0.94)
+  ) !important;
+  background-color: light-dark(
+    rgba(246, 247, 252, 0.96),
+    rgba(30, 31, 46, 0.94)
+  ) !important;
+  box-shadow:
+    0 1px 2.5px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 0.5px light-dark(
+      rgba(20, 16, 40, 0.14),
+      rgba(255, 255, 255, 0.24)
+    ) !important;
+}
+
+:root#main-window#main-window#main-window#main-window:not([zen-sidebar-expanded="true"])
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential])
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
+  :is(.tab-icon-stack, .tab-icon-image) {
+  width: 10px !important;
+  min-width: 10px !important;
+  max-width: 10px !important;
+  height: 10px !important;
+  min-height: 10px !important;
+  max-height: 10px !important;
+  border-radius: 2px !important;
+}
+
+/* 7. Keep originating host row / Essential tile active-elevated during Peek */
 :root#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
   .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not(.tabbrowser-tab .tabbrowser-tab):not(tab-group[split-view-group] *):is(
