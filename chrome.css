@@ -21896,3 +21896,48 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   label.zen-workspace-icon {
   opacity: 1 !important;
 }
+/* ========================================================================== */
+/* v1.0.210: SB17 -- URL Pill Right-Half Mask Erasure Fix & Unfocused Header  */
+/*   - SB17-01: Override legacy L2484 5-ID mask-image on docked               */
+/*     #urlbar-container::after at 10-ID specificity (when WebExtensions are  */
+/*     installed, L2484 masked ::after to transparent across the right half   */
+/*     x=140..264pt, erasing the single-layer hover/resting capsule surface). */
+/*   - SB17-02: Elevate unfocused :-moz-window-inactive Top Header dimming    */
+/*     to 7x #main-window specificity so it cleanly overrides SB15-03's       */
+/*     focused 0.70 / 0.34 rules.                                             */
+/* ========================================================================== */
+
+/* -------------------------------------------------------------------------- */
+/* SB17-01: Keep Docked #urlbar-container::after Capsule Unmasked (8..264pt)  */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:not(
+    :has(#urlbar:is([open], [breakout-extend], [zen-floating-urlbar="true"]))
+  )::after {
+  mask-image: none !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB17-02: Unfocused Window (:-moz-window-inactive) Top Header Dimming       */
+/* -------------------------------------------------------------------------- */
+@media not -moz-pref("mod.arc-sidebar-match.shell.inactive_dim_foreground", false) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window:-moz-window-inactive:not([customizing]):not([zen-little-window]):not([popup-window])
+    #navigator-toolbox
+    #zen-sidebar-top-buttons
+    #zen-sidebar-top-buttons-customization-target
+    .toolbarbutton-1:not(.webextension-browser-action):not(#unified-extensions-button):not(#add-ons-button):not([disabled]):not([disabled="true"]) {
+    opacity: 0.40 !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window:-moz-window-inactive:not([customizing]):not([zen-little-window]):not([popup-window])
+    #navigator-toolbox
+    #zen-sidebar-top-buttons
+    #zen-sidebar-top-buttons-customization-target
+    .toolbarbutton-1:not(.webextension-browser-action):not(#unified-extensions-button):not(#add-ons-button):is([disabled="true"], [disabled]) {
+    opacity: 0.22 !important;
+  }
+}
