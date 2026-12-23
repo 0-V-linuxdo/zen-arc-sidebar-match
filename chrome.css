@@ -8757,12 +8757,12 @@ zen-download-animation {
   --zen-media-progress-bar-background: transparent !important;
 }
 
-/* --- 5. A-06: Inline Sidebar URL Editing (#urlbar[focused] without [breakout-extend]) Unobstructed Text --- */
+/* --- 5. A-06: Inline Sidebar URL Editing (#urlbar[focused][usertyping] without [breakout-extend]) Unobstructed Text --- */
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window])
   #navigator-toolbox
   #urlbar-container#urlbar-container
-  #urlbar#urlbar#urlbar[focused]:not([breakout-extend]):not([zen-floating-urlbar]):not([has-popup-open="true"]):not(
-    :has(.unified-extensions-item:is([open], :has([open])))
+  #urlbar#urlbar#urlbar[focused][usertyping]:not([breakout-extend]):not([zen-floating-urlbar]):not([has-popup-open="true"]):not(
+    :has(.unified-extensions-item[open], .unified-extensions-item [open])
   ):not(:has(#zen-site-data-icon-button:is([open], [showing])))
   :is(#zen-copy-url-button, #zen-site-data-icon-button, .unified-extensions-item) {
   display: none !important;
@@ -8774,9 +8774,9 @@ zen-download-animation {
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window])
   #navigator-toolbox
   #urlbar-container#urlbar-container:has(
-    #urlbar[focused]:not([breakout-extend]):not([zen-floating-urlbar]):not([has-popup-open="true"]):not(
-      :has(.unified-extensions-item:is([open], :has([open])))
-    ):not(:has(#zen-site-data-icon-button:is([open], [showing])))
+    #urlbar[focused][usertyping]:not([breakout-extend]):not([zen-floating-urlbar]):not([has-popup-open="true"])
+  ):not(:has(.unified-extensions-item[open], .unified-extensions-item [open])):not(
+    :has(#zen-site-data-icon-button:is([open], [showing]))
   ) {
   --zen-arc-pill-mask-end: 0px !important;
   --zen-arc-pill-mask-start: 0px !important;
@@ -8785,12 +8785,12 @@ zen-download-animation {
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window])
   #navigator-toolbox
   #urlbar-container#urlbar-container:has(
-    #urlbar[focused]:not([breakout-extend]):not([zen-floating-urlbar])
+    #urlbar[focused][usertyping]:not([breakout-extend]):not([zen-floating-urlbar])
   )::before,
 :root[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window])
   #navigator-toolbox
   #urlbar-container#urlbar-container:has(
-    #urlbar[focused]:not([breakout-extend]):not([zen-floating-urlbar])
+    #urlbar[focused][usertyping]:not([breakout-extend]):not([zen-floating-urlbar])
   )::after {
   opacity: 0 !important;
   pointer-events: none !important;
@@ -19157,7 +19157,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   #urlbar#urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar]):not([zen-floating-urlbar="true"]):has(
     #urlbar-input:placeholder-shown
   )
-  :is(#identity-box, .urlbar-input-box, #urlbar-input) {
+  :is(#identity-icon-box, .urlbar-input-box, #urlbar-input) {
   opacity: 0 !important;
   caret-color: transparent !important;
 }
@@ -19209,7 +19209,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
     #urlbar-input:not(:placeholder-shown)
   )
   :is(
-    #identity-box,
+    #identity-box > *:not(#zen-site-data-icon-button),
     #identity-icon-box,
     #identity-permission-box:not([open]):not(:has([showing])),
     #tracking-protection-icon-container,
@@ -20795,4 +20795,305 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   #navigator-toolbox
   .zen-workspace-scroll-to-tab-arrow {
   transform-origin: center !important;
+}
+/* -------------------------------------------------------------------------- */
+/* SB14-05: Restore Sidebar URL Pill Far-Right "More" / Site Controls Entry   */
+/*          (#zen-site-data-icon-button) & Passive-[focused] Hot-Reload Guard */
+/*          - ZenSiteDataPanel.sys.mjs:65 inserts #zen-site-data-icon-button  */
+/*            inside #identity-box (before #identity-icon-box). Setting       */
+/*            display:none / opacity:0 on #identity-box destroyed the Slot-0  */
+/*            button box while leaving its 24x24 right:10px slot empty.       */
+/*          - Keep #identity-box as a 0x0 overflow:visible pass-through host  */
+/*            in docked browsing state and beat frozen USER_SHEET A-06 bare   */
+/*            [focused] rules at 9-10 ID specificity when not [usertyping].   */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container
+  #urlbar#urlbar#urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar]):not([zen-floating-urlbar="true"])
+  #identity-box {
+  display: flex !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: visible !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+}
+
+:root#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container
+  #urlbar#urlbar#urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar]):not([zen-floating-urlbar="true"])
+  #identity-box
+  > *:not(#zen-site-data-icon-button) {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+:root#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container
+  #urlbar#urlbar#urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar]):not([zen-floating-urlbar="true"])
+  #zen-site-data-icon-button
+  > image {
+  display: block !important;
+  visibility: visible !important;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+  list-style-image: url("chrome://browser/skin/zen-icons/permissions.svg") !important;
+  -moz-context-properties: fill, fill-opacity !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container
+  #urlbar#urlbar#urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar]):not([zen-floating-urlbar="true"])
+  #zen-site-data-icon-button:is([starred], [boosting])
+  > image {
+  list-style-image: url("chrome://browser/skin/zen-icons/permissions-fill.svg") !important;
+}
+
+@media not -moz-pref("mod.arc-sidebar-match.search.hover_reveal_tools", false) {
+  :root#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window]):not([customizing]):not([zen-has-empty-tab="true"])
+    #navigator-toolbox
+    #urlbar-container#urlbar-container:is(
+      :hover,
+      :has(#zen-site-data-icon-button:is([open], [showing])),
+      :has(.unified-extensions-item[open], .unified-extensions-item [open]),
+      :has(#urlbar[has-popup-open="true"])
+    )
+    #urlbar#urlbar#urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar]):not([zen-floating-urlbar="true"]):has(
+      #urlbar-input:not(:placeholder-shown)
+    )
+    :is(
+      #zen-site-data-icon-button,
+      #zen-copy-url-button:not([disabled]):not([disabled="true"]):not([hidden]):not([hidden="true"])
+    ) {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 0.78 !important;
+    pointer-events: auto !important;
+  }
+
+  :root#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window]):not([customizing]):not([zen-has-empty-tab="true"])
+    #navigator-toolbox
+    #urlbar-container#urlbar-container:is(
+      :hover,
+      :has(#zen-site-data-icon-button:is([open], [showing])),
+      :has(.unified-extensions-item[open], .unified-extensions-item [open]),
+      :has(#urlbar[has-popup-open="true"])
+    )
+    #urlbar#urlbar#urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar]):not([zen-floating-urlbar="true"]):has(
+      #urlbar-input:not(:placeholder-shown)
+    )
+    :is(
+      #zen-site-data-icon-button:is(:hover, [open], [open="true"], [showing], [showing="true"]),
+      #zen-copy-url-button:not([disabled]):not([disabled="true"]):hover
+    ) {
+    opacity: 1 !important;
+  }
+
+  :root#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window]):not([customizing])
+    #navigator-toolbox
+    #urlbar-container#urlbar-container:is(
+      :hover,
+      :has(#zen-site-data-icon-button:is([open], [showing])),
+      :has(.unified-extensions-item[open], .unified-extensions-item [open]),
+      :has(#urlbar[has-popup-open="true"])
+    )
+    #urlbar#urlbar#urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar]):not([zen-floating-urlbar="true"])
+    .unified-extensions-item {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  :root#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+    #navigator-toolbox
+    #urlbar-container#urlbar-container:has(
+      #urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar]):not([zen-floating-urlbar="true"])
+        #urlbar-input:not(:placeholder-shown)
+    )::after {
+    content: "" !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}
+
+/* Keep trailing pill icons strictly suppressed on empty tabs and in expanded/typing urlbar */
+:root#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])[zen-has-empty-tab="true"]
+  #navigator-toolbox
+  #urlbar-container#urlbar-container
+  #urlbar#urlbar#urlbar
+  #zen-site-data-icon-button:not([open]):not([showing]),
+:root#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container
+  #urlbar#urlbar#urlbar:has(#urlbar-input:placeholder-shown)
+  :is(#zen-copy-url-button, #zen-site-data-icon-button:not([open]):not([showing])),
+:root#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container
+  #urlbar#urlbar#urlbar:is(
+    [open],
+    [usertyping],
+    [breakout-extend],
+    [zen-floating-urlbar],
+    [zen-floating-urlbar="true"],
+    :popover-open
+  )
+  :is(
+    #zen-copy-url-button,
+    #zen-site-data-icon-button:not([open]):not([showing]),
+    .unified-extensions-item
+  ) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB14-06: Eliminate Stuck / Orphaned Sidebar Mini Media Player              */
+/*          (#zen-media-controls-toolbar & .zen-media-card) After Closing,    */
+/*          Unloading (Cmd+W Pinned/Essential), or Switching Video Pages      */
+/*          - Fixes Zen 1.27.1b TabBrowserDiscarded null-linkedBrowser orphan */
+/*            (Tabbrowser.sys.mjs:3753 creates lazy browser before line 3760  */
+/*            dispatches TabBrowserDiscarded, causing ZenMediaController:634  */
+/*            if (!linkedBrowser) return; to leak orphaned .zen-media-card).  */
+/*          - Suppresses non-playing SPA residual cards (YouTube / Bilibili   */
+/*            in-tab video close or route switch) outside active hover, and   */
+/*            collapses #zen-media-controls-toolbar to 0px whenever no live   */
+/*            background media/WebRTC tab exists outside active Split View.   */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  #zen-media-controls-toolbar
+  .zen-media-card:is([hidden], [zen-hiding], [zen-removing], .zen-removing, [stack-overflow]),
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  #zen-media-controls-toolbar:not(:hover):not(:focus-within)
+  .zen-media-card:not(.playing):not([media-sharing]),
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox:not(
+    :has(
+      .tabbrowser-tab:not([selected]):not([visuallyselected]):not([pending]):not([closing]):not(
+        tab-group[split-view-group][hasactivetab] .tabbrowser-tab
+      )[soundplaying]
+    )
+  )
+  #zen-media-controls-toolbar
+  .zen-media-card.playing:not([muted]):not([media-sharing]),
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox:not(
+    :has(
+      .tabbrowser-tab:not([selected]):not([visuallyselected]):not([pending]):not([closing]):not(
+        tab-group[split-view-group][hasactivetab] .tabbrowser-tab
+      )[muted]
+    )
+  )
+  #zen-media-controls-toolbar
+  .zen-media-card[muted]:not([media-sharing]),
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox:not(
+    :has(.tabbrowser-tab:not([pending]):not([closing])[sharing])
+  )
+  #zen-media-controls-toolbar
+  .zen-media-card[media-sharing],
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox:not(
+    :has(
+      .tabbrowser-tab:not([selected]):not([visuallyselected]):not([pending]):not([closing]):not(
+        tab-group[split-view-group][hasactivetab] .tabbrowser-tab
+      )
+    )
+  )
+  #zen-media-controls-toolbar
+  .zen-media-card:not([media-sharing]) {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  #zen-media-controls-toolbar[hidden],
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  #zen-media-controls-toolbar:not(
+    :has(
+      .zen-media-card:not([hidden]):not([zen-hiding]):not([zen-removing]):not(.zen-removing):not([stack-overflow])
+    )
+  ),
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  #zen-media-controls-toolbar:not(:hover):not(:focus-within):not(
+    :has(
+      .zen-media-card:is(.playing, [media-sharing]):not([hidden]):not([zen-hiding]):not([zen-removing]):not(.zen-removing):not([stack-overflow])
+    )
+  ),
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox:not(
+    :has(
+      .tabbrowser-tab:not([selected]):not([visuallyselected]):not([pending]):not([closing]):not(
+        tab-group[split-view-group][hasactivetab] .tabbrowser-tab
+      ):is([soundplaying], [muted])
+    )
+  ):not(:has(.tabbrowser-tab:not([pending]):not([closing])[sharing]))
+  #zen-media-controls-toolbar:not(:hover):not(:focus-within),
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox:not(
+    :has(
+      .tabbrowser-tab:not([selected]):not([visuallyselected]):not([pending]):not([closing]):not(
+        tab-group[split-view-group][hasactivetab] .tabbrowser-tab
+      )[soundplaying]
+    )
+  )
+  #zen-media-controls-toolbar:not(:hover):not(:focus-within):not(
+    :has(
+      .zen-media-card:is([muted], [media-sharing]):not([hidden]):not([zen-hiding]):not([zen-removing]):not(.zen-removing):not([stack-overflow])
+    )
+  ),
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox:not(
+    :has(
+      .tabbrowser-tab:not([selected]):not([visuallyselected]):not([pending]):not([closing]):not(
+        tab-group[split-view-group][hasactivetab] .tabbrowser-tab
+      )
+    )
+  ):not(:has(.tabbrowser-tab:not([pending]):not([closing])[sharing]))
+  #zen-media-controls-toolbar {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
