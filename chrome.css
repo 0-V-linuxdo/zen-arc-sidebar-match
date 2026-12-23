@@ -21387,3 +21387,242 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   border-radius: 0 !important;
   filter: none !important;
 }
+/* ========================================================================== */
+/* v1.0.208: SB15 -- Mac mini Live @2x 8-Zone Pixel Audit Closures            */
+/*                   (Zen 1.27.1b / Gecko 162.0.1 vs Native Arc 1.178.2)      */
+/*   - SB15-01: Lock docked #urlbar-container background transparent at 9-ID  */
+/*     specificity (defeating L2239 6-ID rule on empty tabs where             */
+/*     [zen-floating-urlbar] is absent -> eliminates +42 RGB double hover     */
+/*     glare [74,72,94] -> [83,82,103]) & move popup-open highlight to        */
+/*     single-layer ::after.                                                  */
+/*   - SB15-02: Calibrate expanded Footer end-buttons (Library & Plus:        */
+/*     peakRGB 236 -> 188 via 0.68 white) and Space Switcher icons (active    */
+/*     233 -> ~176 via 0.62 white; inactive 135 -> ~112 via 0.34 x 0.66).     */
+/*   - SB15-03: Calibrate Top Header resting enabled buttons (pk 171 -> 188   */
+/*     via opacity 0.70) and disabled buttons (pk 114 -> 125 via 0.34).       */
+/*   - SB15-04: Suppress non-Arc [zen-title-unread] / [titlechanged] left     */
+/*     gutter 5x5px white dots & Gecko 162.0.1 AI / SmartWindow buttons.      */
+/*   - SB15-05: Calibrate Dark-Mode selected tab pill from 0.215 (+45 RGB +   */
+/*     rim/shadow) to flat frosted 0.162 (+34..35 RGB, zero rim/shadow),      */
+/*     preserving Light-Mode elevated white card & shadow.                    */
+/*   - SB15-06: Eliminate expanded zen-folder[has-active] spurious full-width */
+/*     indigo header box (Zen uses [collapsed], not [open]) & align folder    */
+/*     ::before pill inset-inline to 8px sidebar rail.                        */
+/* ========================================================================== */
+
+/* -------------------------------------------------------------------------- */
+/* SB15-01: Single-Layer Docked URL Pill Hover & Popup-Open Highlight         */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:has(#zen-site-data-icon-button:is([open], [showing])):not(
+    :has(#urlbar:is([open], [breakout-extend], [zen-floating-urlbar="true"]))
+  )::after,
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:has(.unified-extensions-item[open], .unified-extensions-item [open]):not(
+    :has(#urlbar:is([open], [breakout-extend], [zen-floating-urlbar="true"]))
+  )::after,
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:has(#urlbar[has-popup-open="true"]):not(
+    :has(#urlbar:is([open], [breakout-extend], [zen-floating-urlbar="true"]))
+  )::after {
+  background: var(
+    --zen-arc-pill-hover,
+    var(--zen-arc-tile-hover, var(--zen-toolbar-element-bg-hover))
+  ) !important;
+  background-color: var(
+    --zen-arc-pill-hover,
+    var(--zen-arc-tile-hover, var(--zen-toolbar-element-bg-hover))
+  ) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB15-02: Expanded Footer End-Buttons (pk 188) & Space Switcher Contrast    */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]:not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #zen-sidebar-foot-buttons
+  > toolbarbutton:not(#zen-workspaces-button):not(:hover):not(:active):not([open]):not([open="true"]):not([checked="true"]) {
+  color: light-dark(rgba(20, 16, 40, 0.72), rgba(255, 255, 255, 0.68)) !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]:not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #zen-sidebar-foot-buttons
+  > toolbarbutton:not(#zen-workspaces-button):not(:hover):not(:active):not([open]):not([open="true"]):not([checked="true"])
+  :is(.toolbarbutton-icon, image, svg, .zen-library-sprite) {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]:not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #zen-sidebar-foot-buttons
+  > toolbarbutton:not(#zen-workspaces-button):is(:hover, :active, [open], [open="true"], [checked="true"]) {
+  color: light-dark(rgba(20, 16, 40, 0.94), rgba(255, 255, 255, 0.94)) !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]:not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #zen-workspaces-button:not([icons-overflow]):not([reorder-mode="true"])
+  toolbarbutton:not(:hover):not([active="true"]):not([active]):not([selected]) {
+  opacity: 0.34 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]:not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #zen-workspaces-button:not([icons-overflow]):not([reorder-mode="true"])
+  toolbarbutton:not(:hover):not([active="true"]):not([active]):not([selected])
+  .zen-workspace-icon:is(img, image, svg) {
+  color: light-dark(rgba(20, 16, 40, 0.74), rgba(255, 255, 255, 0.66)) !important;
+  fill: light-dark(rgba(20, 16, 40, 0.74), rgba(255, 255, 255, 0.66)) !important;
+  fill-opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]:not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #zen-workspaces-button:not([reorder-mode="true"])
+  toolbarbutton:is([active="true"], [active], [selected]):not(:hover)
+  .zen-workspace-icon:is(img, image, svg) {
+  color: light-dark(rgba(20, 16, 40, 0.76), rgba(255, 255, 255, 0.62)) !important;
+  fill: light-dark(rgba(20, 16, 40, 0.76), rgba(255, 255, 255, 0.62)) !important;
+  fill-opacity: 1 !important;
+  filter: none !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB15-03: Top Window Header Resting Enabled (pk 188) & Disabled (pk 125)    */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window:not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target
+  .toolbarbutton-1:not(.webextension-browser-action):not(#unified-extensions-button):not(#add-ons-button):not([disabled]):not([disabled="true"]):not(:hover):not([open]):not([open="true"]):not([checked="true"]) {
+  opacity: 0.70 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window:not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target
+  .toolbarbutton-1:not(.webextension-browser-action):not(#unified-extensions-button):not(#add-ons-button):is([disabled="true"], [disabled]) {
+  opacity: 0.34 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB15-04: Suppress Non-Arc Unread Dots & Gecko 162 AI / SmartWindow Widgets */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab
+  > .tab-stack,
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab
+  > .tab-stack
+  > .tab-content {
+  background-image: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window:not([customizing])
+  #navigator-toolbox
+  :is(#smartwindow-group-tabs-button, #ai-window-toggle) {
+  display: none !important;
+  visibility: collapse !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB15-05: Dark-Mode Selected Tab Pill Flat Frosted Elevation (0.162 White,  */
+/*          Zero Rim & Zero Drop Shadow; Light-Mode Crisp White Card Kept)    */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *):is([selected], [visuallyselected])
+  > .tab-stack
+  > .tab-background {
+  background: none !important;
+  background-image: none !important;
+  background-color: light-dark(
+    rgba(255, 255, 255, 0.88),
+    rgba(255, 255, 255, 0.162)
+  ) !important;
+  box-shadow:
+    inset 0 0.5px 0 0 light-dark(rgba(255, 255, 255, 0.65), transparent),
+    0 1px 3px light-dark(rgba(20, 16, 40, 0.08), transparent) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *):is([selected], [visuallyselected]):hover
+  > .tab-stack
+  > .tab-background {
+  background: none !important;
+  background-image: none !important;
+  background-color: light-dark(
+    rgba(255, 255, 255, 0.93),
+    rgba(255, 255, 255, 0.185)
+  ) !important;
+  box-shadow:
+    inset 0 0.5px 0 0 light-dark(rgba(255, 255, 255, 0.65), transparent),
+    0 1px 3px light-dark(rgba(20, 16, 40, 0.08), transparent) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB15-06: Eliminate Expanded zen-folder[has-active] Full-Width Indigo Box   */
+/*          & Align Collapsed Folder Pill ::before to 8px Sidebar Rail        */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container::before {
+  inset-inline: 8px !important;
+  inset-block: 2.5px !important;
+  border-radius: var(--zen-arc-row-pill-radius, 9.5px) !important;
+  corner-shape: round !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder[collapsed]:is([selected], [has-active], [active="true"]):not(:hover)
+  > .tab-group-label-container::before,
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder[collapsed]:has(.tabbrowser-tab:is([selected], [visuallyselected])):not(:hover)
+  > .tab-group-label-container::before {
+  background: none !important;
+  background-image: none !important;
+  background-color: light-dark(
+    rgba(255, 255, 255, 0.80),
+    rgba(255, 255, 255, 0.145)
+  ) !important;
+  box-shadow:
+    inset 0 0.5px 0 0 light-dark(rgba(255, 255, 255, 0.65), transparent),
+    0 1px 3px light-dark(rgba(20, 16, 40, 0.08), transparent) !important;
+}
