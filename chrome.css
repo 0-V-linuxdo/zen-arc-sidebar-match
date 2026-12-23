@@ -16522,11 +16522,12 @@ tab-group[split-view-group] :is(.tabbrowser-tab, .tab-label-container) {
 :root#main-window[zen-compact-mode="true"] #navigator-toolbox #titlebar {
   isolation: isolate !important;
   border-radius: 12px !important;
-  background-color: light-dark(#F4F4F6, #1B1C20) !important;
-  border: 1px solid light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.12)) !important;
-  box-shadow:
-    0 2px 8px light-dark(rgba(15, 14, 28, 0.10), rgba(0, 0, 0, 0.28)),
-    0 18px 42px light-dark(rgba(15, 14, 28, 0.20), rgba(0, 0, 0, 0.52)) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 :root#main-window[zen-compact-mode="true"] #navigator-toolbox:not([zen-has-hover="true"]):not(:has(#urlbar[open])) #titlebar {
@@ -19376,8 +19377,20 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
     min-height: 16px !important;
     max-width: 16px !important;
     max-height: 16px !important;
+    mask-size: contain !important;
     border-radius: 3.5px !important;
     corner-shape: round !important;
+  }
+
+  :root#main-window[zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    .tabbrowser-tab[zen-essential]:is([image^="chrome://"], [image^="resource://"])
+    .tab-icon-image,
+  :root#main-window[zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    .tabbrowser-tab[zen-essential]
+    .tab-icon-image:is([src^="chrome://"], [src^="resource://"]) {
+    border-radius: 0 !important;
   }
 }
 
@@ -19385,7 +19398,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
 /* SB11-05: Multi-Space Dark Atmosphere Tint & Top-to-Bottom +10 R Gradient   */
 /* -------------------------------------------------------------------------- */
 @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
-  :root#main-window:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([popup-window]):not(:-moz-window-inactive)
+  :root#main-window:not([zen-compact-mode="true"]):not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([popup-window]):not(:-moz-window-inactive)
     #navigator-toolbox,
   :root#main-window:not([zen-compact-mode="true"]):not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([popup-window]):not(:-moz-window-inactive)
     #zen-appcontent-wrapper {
@@ -19397,7 +19410,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
     ) !important;
   }
 
-  :root#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([popup-window]):not(:-moz-window-inactive)
+  :root#main-window[zen-should-be-dark-mode="false"]:not([zen-compact-mode="true"]):not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([popup-window]):not(:-moz-window-inactive)
     #navigator-toolbox,
   :root#main-window[zen-should-be-dark-mode="false"]:not([zen-compact-mode="true"]):not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([popup-window]):not(:-moz-window-inactive)
     #zen-appcontent-wrapper {
@@ -20360,14 +20373,41 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   content: normal !important;
 }
 
-/* Native Arc pre-load placeholder: subtle rounded square (#222222 in Dark Mode) instead of globe */
-:root#main-window#main-window#main-window#main-window
+/* Decompiled Arc 1.178.2 TabCellView (@0x100381298..0x100381410):
+ * When peekFavicon == nil (cbz x20 -> setHidden(true)) while Peek is opening/loading,
+ * _modalBadgeView stays hidden rather than flashing a black square or wireframe globe;
+ * if a page finishes loading (:not([busy]):not([pending])) with genuinely no site icon,
+ * render a clean transparent monochrome globe with zero black fill or border-radius clip. */
+:root#main-window#main-window#main-window#main-window#main-window
   #navigator-toolbox
-  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing])
-  .tab-icon-image:is(:not([src]), [src=""], :-moz-broken, [src*="defaultFavicon"], [src*="blank.svg"]) {
-  content: url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7") !important;
-  background-color: light-dark(rgba(0, 0, 0, 0.10), #222222) !important;
-  box-shadow: inset 0 0 0 0.75px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.65)) !important;
+  .tabbrowser-tab[zen-glance-tab]:is(
+    [busy],
+    [pending],
+    :has(.tab-icon-image:is(:not([src]), [src=""], [src*="blank.svg"]))
+  ):not(
+    :has(
+      .tab-icon-image[src]:not([src=""]):not(:-moz-broken):not([src*="defaultFavicon"]):not([src*="blank.svg"])
+    )
+  ) {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing]):not([busy]):not([pending])
+  .tab-icon-image:is(:-moz-broken, [src*="defaultFavicon"]) {
+  content: url("chrome://global/skin/icons/defaultFavicon.svg") !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  -moz-context-properties: fill, fill-opacity !important;
+  color: light-dark(rgba(20, 16, 40, 0.62), rgba(255, 255, 255, 0.72)) !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
 }
 
 /* 3. Expanded Sidebar Row (ModalV2SidebarBadgeView.swift):
@@ -21096,4 +21136,154 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
+}
+/* -------------------------------------------------------------------------- */
+/* SB14-07: Compact Mode / On-Demand Floating Sidebar Single-Layer Elevation  */
+/*          & Zero Right-Edge 12pt Rectangular Bleed / Double Shadow          */
+/*          - Overrides SB11-05 #navigator-toolbox gradient bleed (which      */
+/*            painted an unrounded 12pt right-padding strip x=539..563px @2x  */
+/*            outside the 12px rounded #titlebar card) and clears duplicate   */
+/*            #titlebar / #titlebar::before background, border & box-shadow   */
+/*            at 5-6 ID hot-reload specificity across active/inactive states. */
+/*          - Assigns single-layer Arc FloatingSidebarBackgroundView shadow   */
+/*            and 1px inner hairline strictly to .zen-toolbar-background.     */
+/* -------------------------------------------------------------------------- */
+@media -moz-pref("zen.view.compact.hide-tabbar") or -moz-pref("zen.view.use-single-toolbar") {
+  :root#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
+    #navigator-toolbox,
+  :root#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]):-moz-window-inactive
+    #navigator-toolbox {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    outline: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+    overflow: visible !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
+    #navigator-toolbox
+    #titlebar,
+  :root#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]):-moz-window-inactive
+    #navigator-toolbox
+    #titlebar,
+  :root#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
+    #navigator-toolbox
+    #titlebar::before,
+  :root#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
+    #navigator-toolbox
+    #titlebar::after {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    outline: none !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
+    #zen-sidebar-splitter {
+    display: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]):not(:-moz-window-inactive)
+    #navigator-toolbox
+    :is(#zen-toolbar-background, .zen-toolbar-background) {
+    border-radius: 12px !important;
+    corner-shape: round !important;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow:
+      0 10px 28px light-dark(rgba(20, 16, 40, 0.14), rgba(0, 0, 0, 0.30)),
+      0 2px 6px light-dark(rgba(20, 16, 40, 0.08), rgba(0, 0, 0, 0.16)),
+      inset 0 0 0 1px light-dark(rgba(20, 16, 40, 0.09), rgba(255, 255, 255, 0.13)) !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]):-moz-window-inactive
+    #navigator-toolbox
+    :is(#zen-toolbar-background, .zen-toolbar-background) {
+    border-radius: 12px !important;
+    corner-shape: round !important;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow:
+      0 6px 18px light-dark(rgba(20, 16, 40, 0.09), rgba(0, 0, 0, 0.22)),
+      inset 0 0 0 1px light-dark(rgba(20, 16, 40, 0.07), rgba(255, 255, 255, 0.08)) !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
+    #navigator-toolbox
+    :is(#zen-toolbar-background, .zen-toolbar-background):is(::before, ::after) {
+    box-shadow: none !important;
+    outline: none !important;
+    border: 0 !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB14-08: Unclipped Extensions Puzzle Icon & Global Chrome/Outline SVG      */
+/*          Icon Geometry Guard (Essentials, Sidebar Tabs & Command Bar)      */
+/*          - Prevents SB11-04 16x16 + border-radius:3.5px from clipping      */
+/*            18x18 mask-size or shaving outer corners off chrome:// and      */
+/*            resource:// outline SVG icons (puzzle knob, gear teeth, globe). */
+/*          - Uses padded viewBox="-0.75 -0.75 17.5 17.5" & mask-size:100%    */
+/*            for the vertical top-knob Extensions puzzle glyph in Essentials.*/
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential]:is([image^="chrome://"], [image^="resource://"])
+  .tab-icon-image,
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential]
+  .tab-icon-image:is([src^="chrome://"], [src^="resource://"]),
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential])
+  .tab-icon-image:is([src^="chrome://"], [src^="resource://"]),
+:root#main-window#main-window#main-window#main-window
+  #urlbar
+  .urlbarView-favicon:is([src^="chrome://"], [src^="resource://"]) {
+  border-radius: 0 !important;
+  mask-size: contain !important;
+}
+
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential]:not([zen-has-static-icon="true"]):is(
+    [label="Extensions"],
+    [label="Add-ons Manager"],
+    [image="chrome://mozapps/skin/extensions/extension.svg"],
+    [image="chrome://browser/skin/zen-icons/extension.svg"]
+  )
+  .tab-icon-image,
+:root#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential]:not([zen-has-static-icon="true"])
+  .tab-icon-image:is(
+    [src="chrome://mozapps/skin/extensions/extension.svg"],
+    [src="chrome://browser/skin/zen-icons/extension.svg"]
+  ) {
+  content: url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7") !important;
+  box-sizing: border-box !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  max-width: 18px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  max-height: 18px !important;
+  padding: 0 !important;
+  background-color: currentColor !important;
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%22-0.75%20-0.75%2017.5%2017.5%22%3E%3Cpath%20fill%3D%22black%22%20d%3D%22m13.375%2016-9.75%200A1.626%201.626%200%200%201%202%2014.375L2%2011.5a.75.75%200%200%201%20.75-.75l1.75%200c.689%200%201.25-.561%201.25-1.25S5.189%208.25%204.5%208.25l-1.75%200A.75.75%200%200%201%202%207.5l0-1.875C2%204.728%202.728%204%203.625%204L6%204l0-1.352C6%201.341%206.938.147%208.238.014A2.502%202.502%200%200%201%2011%202.5L11%204l2.375%200C14.272%204%2015%204.728%2015%205.625l0%208.75c0%20.897-.728%201.625-1.625%201.625zM3.25%2012l0%202.15.6.6%209.3%200%20.6-.6%200-8.3-.6-.6-2.65%200a.75.75%200%200%201-.75-.75l0-2c0-.689-.561-1.25-1.25-1.25s-1.25.561-1.25%201.25l0%202a.75.75%200%200%201-.75.75l-2.75%200-.5.6%200%201.15%201.103%200c1.308%200%202.502.939%202.634%202.24A2.503%202.503%200%200%201%204.5%2012l-1.25%200z%22/%3E%3C/svg%3E") !important;
+  mask-size: 100% 100% !important;
+  mask-repeat: no-repeat !important;
+  mask-position: center !important;
+  border-radius: 0 !important;
+  filter: none !important;
 }
