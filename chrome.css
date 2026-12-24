@@ -24105,7 +24105,7 @@ tooltip .places-tooltip-uri,
   opacity: 1 !important;
 }
 /* ========================================================================== */
-/* v1.0.219: SB27 -- Mac mini @2x Deep-Dive & Ghidra Arc 1.178.2 Closures     */
+/* v1.0.220: SB27 -- Mac mini @2x Deep-Dive & Ghidra Arc 1.178.2 Closures     */
 /*   - SB27-01: Zone 3 4x3 Essentials constant 0 1px 2px rgba(0,0,0,0.10)     */
 /*     drop shadow, zero 0.5px top inset rim, selected 0.80/0.45 white fill   */
 /*     + 2px inner ring (suppressing ::before tint), & scale(0.992) press.    */
@@ -24310,6 +24310,8 @@ tooltip .places-tooltip-uri,
   .zen-workspace-pinned-tabs-section:not([hide-separator])
   .pinned-tabs-container-separator {
   box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 260px !important;
   height: 16px !important;
   min-height: 16px !important;
   padding-inline: 12px !important;
@@ -24396,12 +24398,19 @@ tooltip .places-tooltip-uri,
 /* -------------------------------------------------------------------------- */
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
+  #tabbrowser-arrowscrollbox-periphery {
+  justify-content: flex-start !important;
+  -moz-box-pack: start !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
   #tabs-newtab-button {
   box-sizing: border-box !important;
-  width: calc(100% - 4px) !important;
-  max-width: 256px !important;
+  width: 256px !important;
+  max-width: calc(100% - 4px) !important;
   margin-inline-start: 0 !important;
-  margin-inline-end: 4px !important;
+  margin-inline-end: auto !important;
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]

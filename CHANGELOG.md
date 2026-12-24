@@ -3,6 +3,11 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.220] - 2026-12-24
+
+### Fixed
+- **Zero-Centering Anchor on `#tabbrowser-arrowscrollbox-periphery` & Live Hot-Reload Divider Width Guard (`SB27c`)**: Forced `justify-content: flex-start` and `margin-inline: 0 auto` on `#tabbrowser-arrowscrollbox-periphery > #tabs-newtab-button` so XUL `pack="center"` does not shift the `256pt` `+ New Tab` row `+2pt` to `x = 10..266pt` (locking exact `x = 8.0..264.0pt`, icon `x = 18.0pt`, text `x = 44.0pt`), and pinned `.pinned-tabs-container-separator` `max-width: 260px` (`x = 18.0..254.0pt`) across live stylesheet hot-reloads.
+
 ## [1.0.219] - 2026-12-24
 
 ### Fixed
