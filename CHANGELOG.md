@@ -3,6 +3,31 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.232] - 2026-12-24
+
+### Fixed
+- **Core 8-Zone Sidebar Micro-Parity Pass (`SB36a-01..10`)**:
+  - **Selected Tab `14px Regular` (`font-weight: 400`) Zero-Jitter Parity (`SB36a-01`)**: Aligned `.tabbrowser-tab:is([selected], [visuallyselected]) .tab-label` from `500` to Ghidra-decompiled `TabCellView` (`FUN_1000efc3c L22`) `14px` `font-weight: 400`, eliminating horizontal glyph widening and truncation jump on tab selection while retaining `14px/600` folder headers and `13px/600` Space titles.
+  - **Tab List Scrollbox `14px` Top/Bottom Edge Overflow Fade Mask (`SB36a-02`)**: Added native Arc `14px` vertical edge fade masks on `zen-workspace > arrowscrollbox[overflowing]` and `#tabbrowser-arrowscrollbox[overflowing]` driven by `[scrolledtostart]` and `[scrolledtoend]`, replacing hard pixel clipping at scroll boundaries.
+  - **Essential / Favorite Tile Press Bounce, Selected Rings, `17x17pt` Bottom-Right Audio Pill & `zen-essentials-promo` De-Purpling (`SB36a-03`)**: Enabled `scale(0.992)` `:active` bounce on selected as well as unselected Essential tiles, aligned collapsed Dark-Mode selected fill (`0.45` + `2px` ring + `0 1px 2px` shadow) and Multi-Toolbar Light-Mode selected `2px` ring, moved Essential `.tab-icon-overlay` audio badges to Arc's `17x17pt` bottom-right (`bottom: 3px; right: 3px`) frosted pill (`#2c74eb / #5294ff` on hover), and de-purpled `zen-essentials-promo`.
+  - **Decompiled `20px` Drag-and-Drop Placeholder Radius (`SB36a-04`)**: Updated `[zen-drag-placeholder="true"]` from `12px` to `SidebarCellConstants` `20px` radius.
+  - **Zone 4 Space Header Icon-Less `24x24pt` Slot Retention + `8x8pt` Centered Dot & Zero `:active` Fill (`SB36a-05`)**: Overrode `zen-tabs.css:600` (`display: none`) on `.zen-current-workspace-indicator-icon[no-icon="true"]` so icon-less Spaces keep their `24x24pt` icon slot (`x = 42.0pt` title column) with an `8x8pt` `ForegroundTertiary` dot (`0.30` idle / `0.45` hover) and zero `:active` fill or scale.
+  - **Zone 6 Today `Clear` Button Exported `SF arrow.down Bold` (`10pt`, `7.84x9.35px`) + `3pt` Downward Press Motion (`SB36a-06`)**: Restored Arc's exported `SF arrow.down Bold` glyph (`2px` gap before `"Clear"`) with arrow-only `translateY(3px)` press physics (`175ms`) while `"Clear"` stays stationary.
+  - **Zone 2 Docked URL Pill Empty-Tab Copy-Link Suppression (`SB36a-07`)**: Hid `#zen-copy-url-button` on `:root[zen-has-empty-tab="true"]` across docked `#urlbar:not([open])` modes so hovering `"Search..."` never leaks a Copy-Link button.
+  - **Zone 7 Media Mini-Player Broken Favicon, Typography & `3px` Neutral Progress Bar (`SB36a-08`)**: De-purpled `.zen-media-focus-button image:-moz-broken`, replaced `font-size: math` with `13px/500` + `11.5px/400` track typography, centered `.zen-media-buttons-hbox`, guarded `.tabbrowser-tab[zen-glance-tab] .zen-media-notes`, and styled a clean `3px` neutral progress track with `7px` hover thumb.
+  - **Zone 8 Bottom Space Switcher `2pt` Inset, Forced-Scheme Polarity Fix & Icon-Less / Compact `[icons-overflow]` Dots (`SB36a-09`)**: Applied `padding-inline: 2px` on `#zen-workspaces-button`, replaced raw `prefers-color-scheme: dark` with Zen window-scheme polarity (`0.50` Light / `0.35` Dark), restored `8x8pt` `ForegroundSecondary` dots on icon-less Spaces, and aligned `[icons-overflow]` compact mode to `4x4pt` neutral dots and `12px` icons without purple saturation bleed.
+  - **Mouse-Click `:focus:not(:focus-visible)` Ring Suppression, `2px` `72%` Accent `:focus-visible` Ring & Disabled `GrayA8` (`SB36a-10`)**: Cleared residual mouse-click focus outlines across sidebar rows and buttons while keeping keyboard `:focus-visible` `2px` `72%` accent rings and `opacity: 1` `GrayA8` disabled button ink.
+
+## [1.0.231] - 2026-12-24
+
+### Fixed
+- **Audio/Close In-Flow Title Fade-Mask Width Recovery (`+46pt`) & Hover Preview, Folder Popup, Modal Dialogs, Fullscreen & Multi-Toolbar Deep Closures (`SB35-00..08`)**: Eliminated double-subtracted `.tab-label-container` `mask-image` offsets next to in-flow `.tab-audio-button` / `.tab-close-button`, unified `#tab-preview-panel`, `#tab-note-preview-panel`, `#zen-folder-tabs-popup`, `.dialogBox`, `:root[dialogroot]`, `#editBookmarkPanel`, and `#zen-welcome` onto `Neutral15`, and aligned `[inFullscreen]`, `[inDOMFullscreen="true"]`, `[zen-no-padding="true"]`, and `:not([zen-single-toolbar="true"])` toolbars.
+
+## [1.0.230] - 2026-12-24
+
+### Fixed
+- **Audio `<moz-button>` Zero-Border Centering, Unloaded/Unfocused Tab Full-Brightness Parity & `about:addons` Extension Puzzle Mask Restoration (`SB35a-01..03`)**: Reset `<moz-button class="tab-audio-button">` host padding and internal `--button-*` tokens (`24x24pt/8px` centered `::part(button)`), restored `1.0` full-color favicons and `0.90` title clarity on `[pending]`/`[discarded]` and unfocused-window tab lists, and restored `currentColor` puzzle mask icons on `about:addons` Essential tiles and tab rows.
+
 ## [1.0.229] - 2026-12-24
 
 ### Fixed
