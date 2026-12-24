@@ -29265,3 +29265,283 @@ tooltip .places-tooltip-uri,
   border-inline-start: 0 !important;
   border-inline-end: 0 !important;
 }
+
+/* ========================================================================== */
+/* v1.0.230: SB35a -- Live User Feedback Hotfixes (Audio Pill Geometry &      */
+/*                    moz-button Shadow DOM Border Reset, Native Arc 1.0      */
+/*                    Unloaded/Unfocused Tab Brightness, Extensions Puzzle    */
+/*                    & Mask-Icon Specificity Restoration)                    */
+/*   - SB35a-01: Reset <moz-button class="tab-audio-button"> host padding:0,  */
+/*               margin:0, 11 moz-button custom properties (--button-border:0 */
+/*               etc.), and ::part(button) 24x24pt/8px centered box so the    */
+/*               trailing speaker glyph has zero resting 1px grey outline,    */
+/*               sits dead-center vertically ((36-24)/2 = 6pt), and aligns on */
+/*               the exact 8pt right capsule plumb line (with 2pt hover gap   */
+/*               before .tab-close-button / .tab-reset-button at order: 3).   */
+/*   - SB35a-02: Align unloaded/sleeping ([pending] / [discarded]) tabs and   */
+/*               unfocused-window tab lists with native macOS Arc 1.178.2     */
+/*               full unselected brightness (--zen-arc-sb27-row-fg + 1.0      */
+/*               full-color favicons, removing 0.50/0.62 pending dimming and  */
+/*               0.72/saturate(0.6) unfocused tab-list blanket).              */
+/*   - SB35a-03: Restore 10-ID background-color: currentColor & mask-image    */
+/*               on Extensions (about:addons) Essential tiles, Glance broken- */
+/*               icon mask fallbacks, and static/extension favicons clobbered */
+/*               by SB29-02 9-ID background-color: transparent reset.         */
+/* ========================================================================== */
+
+/* -------------------------------------------------------------------------- */
+/* SB35a-01: Trailing .tab-audio-button (<moz-button>) Zero-Border & 6pt/8pt  */
+/*           Exact Vertical/Right Capsule Plumb-Line Alignment                */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab])
+  .tab-audio-button:is([soundplaying], [muted], [activemedia-blocked]) {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  order: 2 !important;
+  flex: 0 0 24px !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+  corner-shape: round !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--zen-arc-sb28-close-fg, light-dark(rgba(14, 15, 16, 0.56), rgba(255, 255, 255, 0.62))) !important;
+  opacity: 0.88 !important;
+  --button-border: 0px solid transparent !important;
+  --button-border-color: transparent !important;
+  --button-border-color-hover: transparent !important;
+  --button-border-color-active: transparent !important;
+  --button-border-color-selected: transparent !important;
+  --button-background-color: transparent !important;
+  --button-background-color-hover: var(--zen-arc-sb27-row-press, light-dark(rgba(14, 15, 16, 0.065), rgba(250, 251, 255, 0.065))) !important;
+  --button-background-color-active: var(--zen-arc-sb27-row-press, light-dark(rgba(14, 15, 16, 0.11), rgba(250, 251, 255, 0.11))) !important;
+  --button-outer-padding-inline: 0px !important;
+  --button-outer-padding-block: 0px !important;
+  --button-padding: 0px !important;
+  --button-padding-block-small: 0px !important;
+  --button-padding-inline-small: 0px !important;
+  --button-min-height: 24px !important;
+  --button-min-height-small: 24px !important;
+  --button-size-icon: 24px !important;
+  --button-size-icon-small: 24px !important;
+  --button-border-radius: 8px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab])
+  .tab-audio-button:is([soundplaying], [muted], [activemedia-blocked])::part(button) {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+  background-color: transparent !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 14px 14px !important;
+  -moz-context-properties: fill, fill-opacity !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab])
+  .tab-audio-button:is([soundplaying], [muted], [activemedia-blocked]):hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--zen-arc-sb28-close-hover-fg, light-dark(rgba(14, 15, 16, 0.92), rgba(255, 255, 255, 0.95))) !important;
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab])
+  .tab-audio-button:is([soundplaying], [muted], [activemedia-blocked]):hover::part(button) {
+  background-color: var(--zen-arc-sb27-row-press, light-dark(rgba(14, 15, 16, 0.065), rgba(250, 251, 255, 0.065))) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab])
+  .tab-audio-button:is([soundplaying], [muted], [activemedia-blocked]):active::part(button) {
+  background-color: var(--zen-arc-sb27-row-press, light-dark(rgba(14, 15, 16, 0.11), rgba(250, 251, 255, 0.11))) !important;
+  transform: scale(0.95) !important;
+}
+
+/* Keep .tab-reset-button & .tab-close-button strictly after .tab-audio-button (order: 3) with 2pt separation on hover */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab])
+  > .tab-stack
+  > .tab-content
+  > :is(.tab-close-button, .tab-reset-button) {
+  order: 3 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):is([soundplaying], [muted], [activemedia-blocked])
+  > .tab-stack
+  > .tab-content
+  > :is(.tab-close-button, .tab-reset-button) {
+  margin-inline-start: 2px !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB35a-02: Native macOS Arc 1.178.2 Unloaded ([pending]/[discarded]) &      */
+/*           Unfocused-Window Full Tab Brightness Parity                      */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not([selected]):not([visuallyselected]):is([pending="true"], [pending], [discarded])
+  .tab-label {
+  color: var(--zen-arc-sb27-row-fg, light-dark(rgba(14, 15, 16, 0.90), rgba(255, 255, 255, 0.90))) !important;
+  -webkit-text-fill-color: var(--zen-arc-sb27-row-fg, light-dark(rgba(14, 15, 16, 0.90), rgba(255, 255, 255, 0.90))) !important;
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):is([pending="true"], [pending], [discarded]):not([zen-empty-tab]):not([zen-empty-tab="true"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):is([pending="true"], [pending], [discarded]):not([zen-empty-tab]):not([zen-empty-tab="true"])
+  :is(.tab-content, .tab-icon-stack, .tab-icon-image) {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+@media not -moz-pref("mod.arc-sidebar-match.shell.inactive_dim_foreground", false) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:-moz-window-inactive:not([customizing]):not([zen-little-window]):not([popup-window])
+    #navigator-toolbox
+    :is(#zen-essentials-container, #tabbrowser-tabs) {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:-moz-window-inactive:not([customizing]):not([zen-little-window]):not([popup-window])
+    #navigator-toolbox
+    :is(.zen-current-workspace-indicator, #zen-sidebar-foot-buttons) {
+    opacity: 0.85 !important;
+    filter: none !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB35a-03: Restore 10-ID Extensions (about:addons) Puzzle Glyph & Mask-Icon */
+/*           Background-Color / Mask Integrity Over SB29-02 Reset             */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential]:not([zen-has-static-icon="true"]):is(
+    [label="Extensions"],
+    [label="Add-ons Manager"],
+    [image="chrome://mozapps/skin/extensions/extension.svg"],
+    [image="chrome://browser/skin/zen-icons/extension.svg"]
+  )
+  .tab-icon-image,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential]:not([zen-has-static-icon="true"])
+  .tab-icon-image:is(
+    [src="chrome://mozapps/skin/extensions/extension.svg"],
+    [src="chrome://browser/skin/zen-icons/extension.svg"]
+  ) {
+  content: url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7") !important;
+  box-sizing: border-box !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  max-width: 18px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  max-height: 18px !important;
+  padding: 0 !important;
+  background-image: none !important;
+  background-color: currentColor !important;
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%22-0.75%20-0.75%2017.5%2017.5%22%3E%3Cpath%20fill%3D%22black%22%20d%3D%22m13.375%2016-9.75%200A1.626%201.626%200%200%201%202%2014.375L2%2011.5a.75.75%200%200%201%20.75-.75l1.75%200c.689%200%201.25-.561%201.25-1.25S5.189%208.25%204.5%208.25l-1.75%200A.75.75%200%200%201%202%207.5l0-1.875C2%204.728%202.728%204%203.625%204L6%204l0-1.352C6%201.341%206.938.147%208.238.014A2.502%202.502%200%200%201%2011%202.5L11%204l2.375%200C14.272%204%2015%204.728%2015%205.625l0%208.75c0%20.897-.728%201.625-1.625%201.625zM3.25%2012l0%202.15.6.6%209.3%200%20.6-.6%200-8.3-.6-.6-2.65%200a.75.75%200%200%201-.75-.75l0-2c0-.689-.561-1.25-1.25-1.25s-1.25.561-1.25%201.25l0%202a.75.75%200%200%201-.75.75l-2.75%200-.5.6%200%201.15%201.103%200c1.308%200%202.502.939%202.634%202.24A2.503%202.503%200%200%201%204.5%2012l-1.25%200z%22/%3E%3C/svg%3E") !important;
+  mask-size: 100% 100% !important;
+  mask-repeat: no-repeat !important;
+  mask-position: center !important;
+  border-radius: 0 !important;
+  filter: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Also restore 16x16pt Extensions puzzle icon on regular sidebar tab rows (about:addons) */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab])
+  .tab-icon-image:is(
+    [src="chrome://mozapps/skin/extensions/extension.svg"],
+    [src="chrome://browser/skin/zen-icons/extension.svg"]
+  ) {
+  content: url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7") !important;
+  box-sizing: border-box !important;
+  width: 16px !important;
+  min-width: 16px !important;
+  max-width: 16px !important;
+  height: 16px !important;
+  min-height: 16px !important;
+  max-height: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-image: none !important;
+  background-color: currentColor !important;
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%22-0.75%20-0.75%2017.5%2017.5%22%3E%3Cpath%20fill%3D%22black%22%20d%3D%22m13.375%2016-9.75%200A1.626%201.626%200%200%201%202%2014.375L2%2011.5a.75.75%200%200%201%20.75-.75l1.75%200c.689%200%201.25-.561%201.25-1.25S5.189%208.25%204.5%208.25l-1.75%200A.75.75%200%200%201%202%207.5l0-1.875C2%204.728%202.728%204%203.625%204L6%204l0-1.352C6%201.341%206.938.147%208.238.014A2.502%202.502%200%200%201%2011%202.5L11%204l2.375%200C14.272%204%2015%204.728%2015%205.625l0%208.75c0%20.897-.728%201.625-1.625%201.625zM3.25%2012l0%202.15.6.6%209.3%200%20.6-.6%200-8.3-.6-.6-2.65%200a.75.75%200%200%201-.75-.75l0-2c0-.689-.561-1.25-1.25-1.25s-1.25.561-1.25%201.25l0%202a.75.75%200%200%201-.75.75l-2.75%200-.5.6%200%201.15%201.103%200c1.308%200%202.502.939%202.634%202.24A2.503%202.503%200%200%201%204.5%2012l-1.25%200z%22/%3E%3C/svg%3E") !important;
+  mask-size: 100% 100% !important;
+  mask-repeat: no-repeat !important;
+  mask-position: center !important;
+  border-radius: 0 !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Preserve Glance fallback link mask icon background-color over SB29-02 */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-glance-tab]:not([hidden]):not([glance-closing]):not([busy])
+  .tab-icon-image:is(
+    :not([src]),
+    [src=""],
+    :-moz-broken,
+    [src*="defaultFavicon"],
+    [src*="blank.svg"]
+  ) {
+  background-color: light-dark(rgba(20, 20, 28, 0.84), rgba(244, 245, 248, 0.90)) !important;
+  background-image: none !important;
+}
