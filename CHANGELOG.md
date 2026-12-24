@@ -3,6 +3,14 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.216] - 2026-12-24
+
+### Fixed
+- **1:1 Decompiled Native Arc `1.178.2` `ArcTooltip` Geometry, Asymmetric Callout Corners, Neutral `#2B2B2B` / `#FFFFFF` Palette & Spurious `"Group"` Line Suppression (`SB25-01..03`)**:
+  - **Decompiled `ArcTooltip` Bubble Shape, Palette & Single Hairline Rim (`SB25-01`)**: Aligned all chrome `<tooltip>` surfaces 1:1 with Native macOS Arc `1.178.2`'s decompiled `ArcTooltip` specification (`FUN_100de71d8`, `FUN_100ddafa0`, `DAT_1036d3790 = [3, 14, 14, 14]`): asymmetric callout corners (`3px 14px 14px 14px` when opening below cursor, automatically flipping to `14px 14px 14px 3px` on `[side="bottom"]` / `[position^="before"]`), pure solid non-material `#FFFFFF` (light) / `#2B2B2B` neutral charcoal (dark, replacing bluish `#1E1E2A`), `12px` weight-`600` (`16px` line-height) title, `11px` weight-`400` (`14px` line-height) `0.66`-alpha subtitle, `min-height: 28px`, `10px` inline padding, and a single `inset 0 0 0 1px` rim (`transparent` in light mode, `rgba(255, 255, 255, 0.10)` in dark mode) with zero outer `2px @2x` grey border ring and zero stepped top inner bevel.
+  - **Eliminated Spurious `"\nGroup"` / `"\nUnnamed Group"` Second Bold Line on Pinned Tabs (`SB25-02`)**: Suppressed Firefox `Tabbrowser.sys.mjs:10090` `Tabbrowser.#isFirstOrLastInTabGroup()` `"\nGroup"` / container / audio suffix lines inside `#tabbrowser-tab-tooltip` across both light-DOM and Native Anonymous Content (`> .tooltip-label`) paths preserving `nsMenuPopupFrame` flex layout (`white-space: pre`) with a `0px` `::before` width-strut and `position: absolute` opaque `::after` Row-2 surface shield, reducing expanded 2-line renameable tab tooltip height from `56.5pt` (`113px @2x`) to crisp `41.0pt` (`82px @2x`) and locking 1-line Essential/collapsed tab tooltips to exact `28.0pt` (`56px @2x`).
+  - **Unified `#tab-preview-panel` with `ArcTooltip` Variant 1 (`SB25-03`)**: Aligned `#tab-preview-panel` with the same `#FFFFFF` / `#2B2B2B` solid surface, `0.66`-alpha secondary URI ink, and single `1px` `0.10`-alpha inset rim.
+
 ## [1.0.215] - 2026-12-24
 
 ### Fixed

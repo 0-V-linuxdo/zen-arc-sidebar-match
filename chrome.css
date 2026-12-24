@@ -23109,29 +23109,32 @@ zen-workspace > arrowscrollbox::part(items-wrapper),
 }
 
 /* ========================================================================== */
-/* v1.0.214-v1.0.215: SB23 & SB24 -- 1:1 Native Arc 1.178.2 Hover Tooltips,   */
-/*                    SidebarCellTooltipView Subtitle, ZenStyleSheetCache     */
+/* v1.0.214-v1.0.216: SB23, SB24 & SB25 -- 1:1 Decompiled Native Arc 1.178.2  */
+/*                    ArcTooltip (FUN_100de71d8 / FUN_100ddafa0),             */
+/*                    Spurious "\nGroup" Line Suppression, ZenStyleSheetCache */
 /*                    Hot-Reload Fix & Mac mini @2x 8-Zone Plumb Closures     */
-/*   - SB23-01 / SB24-01: Remove @-moz-document wrapper around chrome         */
-/*     <tooltip> rules (ZenStyleSheetCache compiles chrome/zen-themes.css at  */
-/*     Author origin where Gecko Stylo rejects @-moz-document per Bugzilla    */
-/*     1035091, causing live mod reloads to drop @-moz-document blocks).      */
-/*     Style all chrome XUL & document-level anonymous <tooltip> surfaces     */
-/*     (#tabbrowser-tab-tooltip, #dynamic-shortcut-tooltip, #bhTooltip,       */
-/*     #aHTMLTooltip, #back-button-tooltip, #forward-button-tooltip,          */
-/*     #trust-icon-tooltip, #tracking-protection-icon-tooltip, .places-       */
-/*     tooltip & xul.css:53 anonymous tooltips) as 1:1 Arc frosted single-    */
-/*     hairline 8px pills (zero #2B2A33 double-bordered charcoal box).        */
-/*   - SB24-02: Replicate Native Arc 1.178.2 SidebarCellTooltipView           */
-/*     (Arc/TabCellState.swift) 2-line tab hover card on expanded renameable  */
-/*     sidebar tabs (Line 1: Tab Title 12px/550; Line 2: "Double-click to     */
-/*     rename" 11px/400/0.54 muted subtitle matching ZenTabRenamer.mjs),      */
-/*     collapse empty #tabbrowser-tab-tooltip > .places-tooltip-box, and      */
-/*     preserve XUL [value] URI lines on #bhTooltip via :not([hidden]).       */
-/*   - SB23-02: Unify #tab-preview-panel (when hoverPreview.enabled = true)   */
-/*     with the same Arc popover palette, 12px card geometry, per-Space       */
-/*     [zen-should-be-dark-mode] polarity sync, and optional                  */
-/*     mod.arc-sidebar-match.tabs.hide_expanded_tooltip toggle.               */
+/*   - SB23-01 / SB24-01 / SB25-01: Zero @-moz-document rules so              */
+/*     ZenStyleSheetCache Author-sheet hot-reloads apply immediately          */
+/*     (Bugzilla 1035091). Align all XUL & anonymous chrome <tooltip>         */
+/*     surfaces 1:1 with Ghidra-decompiled ArcTooltip (FUN_100de71d8,         */
+/*     FUN_100ddafa0, DAT_1036d3790 = [3, 14, 14, 14]):                       */
+/*       * Asymmetric speech-callout corners: 3px on anchor-nearest corner    */
+/*         (3px 14px 14px 14px below cursor; 14px 14px 14px 3px when flipped  */
+/*         above cursor via [side="bottom"] / [position^="before"]).          */
+/*       * Pure solid non-material fill: #FFFFFF light / #2B2B2B neutral      */
+/*         charcoal dark (replacing bluish #1E1E2A), 12px weight-600 title,   */
+/*         11px weight-400 0.66-alpha subtitle, min-height 28px, 10px inline  */
+/*         padding, and single 1px inset rim (transparent light, white 0.10   */
+/*         dark) with zero outer grey border ring and zero top inner bevel.   */
+/*   - SB24-02 / SB25-02: Eliminate Firefox Tabbrowser.sys.mjs:10090          */
+/*     spurious "\nGroup" / "\nUnnamed Group" / container second line on     */
+/*     Zen's pinned <tab-group> edge tabs via nsMenuPopupFrame flex layout +  */
+/*     white-space: pre + 0px ::before strut + absolute ::after shield, cutting   */
+/*     renameable 2-line tab hover height from 56.5pt to crisp 41.0pt and     */
+/*     1-line Essential/collapsed tab hover height to exact 28.0pt.           */
+/*   - SB23-02 / SB25-03: Unify #tab-preview-panel with decompiled ArcTooltip */
+/*     Variant 1 palette (#FFFFFF / #2B2B2B, single 0.10 rim, 0.66 URI) and   */
+/*     optional mod.arc-sidebar-match.tabs.hide_expanded_tooltip toggle.      */
 /*   - SB23-03..05: Mac mini @2x 8-Zone closures -- Zone 1 right nav buttons  */
 /*     cx = 182.0/216.0/250.0pt (264.0pt right plumb), Zone 2 resting         */
 /*     --zen-arc-domain-fg = 0.64, and Zones 4-6 unified x = 44.5pt left      */
@@ -23139,7 +23142,7 @@ zen-workspace > arrowscrollbox::part(items-wrapper),
 /* ========================================================================== */
 
 /* -------------------------------------------------------------------------- */
-/* SB23-01 & SB24-01: 1:1 Arc Chrome Hover Tooltips (Author + User Sheet Safe)*/
+/* SB23-01, SB24-01 & SB25-01: 1:1 Decompiled ArcTooltip Chrome Hover Bubbles */
 /* -------------------------------------------------------------------------- */
 tooltip,
 #tabbrowser-tab-tooltip,
@@ -23157,42 +23160,72 @@ tooltip,
   #mainPopupSet
   tooltip {
   appearance: none !important;
+  -moz-default-appearance: none !important;
   color-scheme: light !important;
+  box-sizing: border-box !important;
   flex-direction: column !important;
   align-items: flex-start !important;
+  justify-content: center !important;
   gap: 1px !important;
-  --tooltip-border-radius: 8px !important;
+  --tooltip-border-radius: 14px !important;
   --tooltip-background: light-dark(
-    rgba(250, 251, 255, 0.96),
-    rgba(30, 30, 42, 0.96)
+    #ffffff,
+    #2b2b2b
   ) !important;
   --tooltip-color: light-dark(
-    #141028,
-    rgba(255, 255, 255, 0.94)
+    #000000,
+    #ffffff
+  ) !important;
+  --tooltip-sub-color: light-dark(
+    rgba(0, 0, 0, 0.66),
+    rgba(255, 255, 255, 0.66)
   ) !important;
   --tooltip-border-color: light-dark(
-    rgba(20, 16, 40, 0.11),
-    rgba(255, 255, 255, 0.14)
+    transparent,
+    rgba(255, 255, 255, 0.10)
   ) !important;
   background: none !important;
   background-image: none !important;
   background-color: var(--tooltip-background) !important;
   color: var(--tooltip-color) !important;
-  border: 1px solid var(--tooltip-border-color) !important;
+  border: 0 !important;
   outline: none !important;
-  border-radius: 8px !important;
-  box-shadow: inset 0 0.5px 0 0 light-dark(
-    rgba(255, 255, 255, 0.72),
-    rgba(255, 255, 255, 0.07)
-  ) !important;
+  border-radius: 3px 14px 14px 14px !important;
+  border-start-start-radius: 3px !important;
+  border-start-end-radius: 14px !important;
+  border-end-end-radius: 14px !important;
+  border-end-start-radius: 14px !important;
+  corner-shape: round !important;
+  box-shadow: inset 0 0 0 1px var(--tooltip-border-color) !important;
+  min-height: 28px !important;
   padding: 6px 10px !important;
   margin: 0 !important;
-  max-width: 320px !important;
+  max-width: min(500px, calc(100vw - 16px)) !important;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
   font-size: 12px !important;
-  font-weight: 500 !important;
-  line-height: 1.34 !important;
+  font-weight: 600 !important;
+  line-height: 16px !important;
   letter-spacing: -0.006em !important;
+}
+
+tooltip:is([side="bottom"], [position^="before"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  tooltip:is([side="bottom"], [position^="before"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  tooltip:is([side="bottom"], [position^="before"]) {
+  border-radius: 14px 14px 14px 3px !important;
+  border-start-start-radius: 14px !important;
+  border-start-end-radius: 14px !important;
+  border-end-end-radius: 14px !important;
+  border-end-start-radius: 3px !important;
+}
+
+#aHTMLTooltip,
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #aHTMLTooltip {
+  max-width: 360px !important;
+  font-weight: 500 !important;
 }
 
 @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
@@ -23272,7 +23305,7 @@ tooltip .places-tooltip-box,
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
-  gap: 2px !important;
+  gap: 1px !important;
 }
 
 /* Tabbrowser.sys.mjs:10177 sets tooltip.label on #tabbrowser-tab-tooltip,
@@ -23306,17 +23339,67 @@ tooltip .places-tooltip-uri,
   > description + description {
   font-size: 11px !important;
   font-weight: 400 !important;
-  line-height: 1.28 !important;
-  color: light-dark(
-    rgba(20, 16, 40, 0.58),
-    rgba(255, 255, 255, 0.58)
-  ) !important;
+  line-height: 14px !important;
+  color: var(--tooltip-sub-color) !important;
 }
 
 /* -------------------------------------------------------------------------- */
-/* SB24-02: 1:1 Native Arc 1.178.2 SidebarCellTooltipView (TabCellState.swift)*/
-/*          2-Line Renameable Tab Hover Card ("Double-click to rename")       */
+/* SB24-02 & SB25-02: 1:1 Native Arc 1.178.2 Tab Hover Bubble                 */
+/*   - Preserves xul.css:343 position: fixed & nsMenuPopupFrame flex layout.  */
+/*   - Clamps Firefox Tabbrowser.sys.mjs:10090 "\nGroup" / container / audio */
+/*     suffix lines across both light-DOM & Native Anonymous Content paths    */
+/*     using white-space: pre + 0px ::before width-strut + absolute ::after   */
+/*     opaque Row-2 surface shield.                                           */
+/*   - Single-line Essential/collapsed tab hover: exact 28.0pt Arc pill.      */
+/*   - Expanded renameable tab hover: 41.0pt 2-line Arc card (Line 1: Title   */
+/*     12px/600; Line 2: "Double-click to rename" 11px/400/0.66).             */
 /* -------------------------------------------------------------------------- */
+#tabbrowser-tab-tooltip:not([data-l10n-id]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #tabbrowser-tab-tooltip:not([data-l10n-id]) {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  padding: 6px 10px !important;
+  white-space: pre !important;
+  line-height: 16px !important;
+  overflow: clip !important;
+}
+
+#tabbrowser-tab-tooltip:not([data-l10n-id]) > .tooltip-label,
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #tabbrowser-tab-tooltip:not([data-l10n-id])
+  > .tooltip-label {
+  display: block !important;
+  flex: 0 0 16px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: pre !important;
+  line-height: 16px !important;
+  height: 16px !important;
+  max-height: 16px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+#tabbrowser-tab-tooltip:not([data-l10n-id])::after,
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #tabbrowser-tab-tooltip:not([data-l10n-id])::after {
+  content: "";
+  display: block !important;
+  position: absolute !important;
+  top: 22px !important;
+  bottom: 1px !important;
+  inset-inline: 10px !important;
+  z-index: 2 !important;
+  background-color: var(--tooltip-background) !important;
+  pointer-events: none !important;
+}
+
 @media (not -moz-pref("zen.tabs.rename-tabs", false)) and (not -moz-pref("browser.tabs.closeTabByDblclick", true)) {
   :root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]:not([zen-renaming-tab="true"]):has(
       #navigator-toolbox #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]):hover
@@ -23329,7 +23412,38 @@ tooltip .places-tooltip-uri,
       )
     )
     #tabbrowser-tab-tooltip:not([data-l10n-id]) {
-    font-weight: 550 !important;
+    height: 41px !important;
+    min-height: 41px !important;
+    max-height: 41px !important;
+    padding: 5px 10px !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]:not([zen-renaming-tab="true"]):has(
+      #navigator-toolbox #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]):hover
+    ):not(
+      :has(
+        #navigator-toolbox
+          #tabbrowser-tabs
+          .tabbrowser-tab
+          :is(.tab-close-button, .tab-reset-button, .tab-icon-overlay, .tab-audio-button):hover
+      )
+    )
+    #tabbrowser-tab-tooltip:not([data-l10n-id])::before {
+    content: "Double-click to rename";
+    display: block !important;
+    flex: 0 0 0px !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+    pointer-events: none !important;
   }
 
   :root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]:not([zen-renaming-tab="true"]):has(
@@ -23344,17 +23458,32 @@ tooltip .places-tooltip-uri,
     )
     #tabbrowser-tab-tooltip:not([data-l10n-id])::after {
     content: "Double-click to rename";
-    display: block !important;
+    top: 21px !important;
+    bottom: 1px !important;
+    inset-inline: 10px !important;
+    padding-top: 1px !important;
     font-size: 11px !important;
     font-weight: 400 !important;
-    line-height: 1.28 !important;
-    letter-spacing: -0.004em !important;
-    color: light-dark(
-      rgba(20, 16, 40, 0.54),
-      rgba(255, 255, 255, 0.54)
-    ) !important;
+    line-height: 14px !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    color: var(--tooltip-sub-color) !important;
+    background-color: var(--tooltip-background) !important;
   }
 
+  :root#main-window#main-window#main-window#main-window#main-window#main-window:lang(zh)[zen-sidebar-expanded="true"]:not([zen-renaming-tab="true"]):has(
+      #navigator-toolbox #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]):hover
+    ):not(
+      :has(
+        #navigator-toolbox
+          #tabbrowser-tabs
+          .tabbrowser-tab
+          :is(.tab-close-button, .tab-reset-button, .tab-icon-overlay, .tab-audio-button):hover
+      )
+    )
+    #tabbrowser-tab-tooltip:not([data-l10n-id])::before,
   :root#main-window#main-window#main-window#main-window#main-window#main-window:lang(zh)[zen-sidebar-expanded="true"]:not([zen-renaming-tab="true"]):has(
       #navigator-toolbox #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]):hover
     ):not(
@@ -23371,38 +23500,38 @@ tooltip .places-tooltip-uri,
 }
 
 /* -------------------------------------------------------------------------- */
-/* SB23-02: Unified Arc Rich Tab Hover Preview (#tab-preview-panel) &         */
-/*          Optional Expanded-Tab Duplicate Tooltip Suppression Toggle        */
+/* SB23-02 & SB25-03: Unified Arc Rich Tab Hover Preview (#tab-preview-panel) */
+/*                    & Optional Expanded-Tab Tooltip Suppression Toggle      */
 /* -------------------------------------------------------------------------- */
 :root#main-window#main-window#main-window#main-window#main-window#main-window
   #tab-preview-panel {
   --panel-background: light-dark(
-    rgba(250, 251, 255, 0.96),
-    rgba(30, 30, 42, 0.96)
+    #ffffff,
+    #2b2b2b
   ) !important;
   --panel-background-color: light-dark(
-    rgba(250, 251, 255, 0.96),
-    rgba(30, 30, 42, 0.96)
+    #ffffff,
+    #2b2b2b
   ) !important;
   --zen-panel-translucent-background: light-dark(
-    rgba(250, 251, 255, 0.96),
-    rgba(30, 30, 42, 0.96)
+    #ffffff,
+    #2b2b2b
   ) !important;
   --panel-color: light-dark(
-    #141028,
-    rgba(255, 255, 255, 0.94)
+    #000000,
+    #ffffff
   ) !important;
   --panel-text-color: light-dark(
-    #141028,
-    rgba(255, 255, 255, 0.94)
+    #000000,
+    #ffffff
   ) !important;
   --panel-border-color: light-dark(
-    rgba(20, 16, 40, 0.11),
-    rgba(255, 255, 255, 0.14)
+    rgba(0, 0, 0, 0.10),
+    rgba(255, 255, 255, 0.10)
   ) !important;
   --text-color-deemphasized: light-dark(
-    rgba(20, 16, 40, 0.58),
-    rgba(255, 255, 255, 0.58)
+    rgba(0, 0, 0, 0.66),
+    rgba(255, 255, 255, 0.66)
   ) !important;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
 }
@@ -23411,16 +23540,13 @@ tooltip .places-tooltip-uri,
   #tab-preview-panel
   .tab-preview-content-main {
   background-color: light-dark(
-    rgba(250, 251, 255, 0.96),
-    rgba(30, 30, 42, 0.96)
+    #ffffff,
+    #2b2b2b
   ) !important;
-  border: 1px solid light-dark(
-    rgba(20, 16, 40, 0.11),
-    rgba(255, 255, 255, 0.14)
-  ) !important;
-  box-shadow: inset 0 0.5px 0 0 light-dark(
-    rgba(255, 255, 255, 0.72),
-    rgba(255, 255, 255, 0.07)
+  border: 0 !important;
+  box-shadow: inset 0 0 0 1px light-dark(
+    rgba(0, 0, 0, 0.10),
+    rgba(255, 255, 255, 0.10)
   ) !important;
   border-radius: 12px !important;
   overflow: clip !important;
@@ -23430,20 +23556,20 @@ tooltip .places-tooltip-uri,
   #tab-preview-panel
   .tab-preview-text-container {
   background: transparent !important;
-  padding: 9px 12px !important;
-  gap: 2px !important;
+  padding: 8px 10px !important;
+  gap: 1px !important;
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window
   #tab-preview-panel
   .tab-preview-title {
-  font-size: 12.5px !important;
-  font-weight: 560 !important;
-  line-height: 1.32 !important;
-  letter-spacing: -0.008em !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 16px !important;
+  letter-spacing: -0.006em !important;
   color: light-dark(
-    #141028,
-    rgba(255, 255, 255, 0.94)
+    #000000,
+    #ffffff
   ) !important;
 }
 
@@ -23452,10 +23578,10 @@ tooltip .places-tooltip-uri,
   .tab-preview-uri {
   font-size: 11px !important;
   font-weight: 400 !important;
-  line-height: 1.28 !important;
+  line-height: 14px !important;
   color: light-dark(
-    rgba(20, 16, 40, 0.58),
-    rgba(255, 255, 255, 0.58)
+    rgba(0, 0, 0, 0.66),
+    rgba(255, 255, 255, 0.66)
   ) !important;
 }
 
@@ -23472,7 +23598,7 @@ tooltip .places-tooltip-uri,
   > :is(canvas, img) {
   border-radius: 8px !important;
   border: 1px solid light-dark(
-    rgba(20, 16, 40, 0.08),
+    rgba(0, 0, 0, 0.08),
     rgba(255, 255, 255, 0.09)
   ) !important;
 }
