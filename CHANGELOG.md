@@ -3,6 +3,13 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.237] - 2026-12-24
+
+### Fixed (Wave-4B SB38b-01..12 Split-View, Theme Picker & Command Bar Parity)
+- **SB38b-01..04**: Aligned expanded Split-View (`tab-group[split-view-group]`) `x = 8..264pt` track, `36pt/12pt` resting elevated active card (`0.85 / 0.20`), logical `inset-inline-end: 0` divider, collapsed-rail (`:not([zen-sidebar-expanded="true"])`) `36px/10px` stacked capsule (removing harsh `2px` contrast outline and centering `11x1px` horizontal divider logically), unselected Split-View `0.10 / 0.15` container hover, and `.tab-drop-indicator` `x = 8..264pt` `2px` rounded capsule ends.
+- **SB38b-05..08**: De-purpled `#PanelUI-zen-gradient-generator` `:focus-visible` outlines, aligned preset swatch circles (`21x21px`, `scale(1.12)` hover, `68%` active ring), styled `#PanelUI-zen-gradient-slider-wave::before` (`16px / 999px / 9%`) and `#zen-theme-picker-color` (`32px / 8px` recessed input), and locked disabled buttons to `opacity: 1` with `MenuDisabledText` (`#ababab / #797881`).
+- **SB38b-09..12**: Aligned floating Command Bar (`#urlbar[open]`) `SecondaryWindowInputBackground` (`#FAFBFF / #0E0F10`), borderless `22px/6px` `0.05` `Switch to Tab` keycap, pure ellipsis `.urlbarView-title` without `mask-image`, strict `#urlbar[open][searchmode]` blue site-search chip guard with `light-dark(#2c74eb, #3d7be8)` + neutral docked fallback, `0.5px` `x = 18..254pt` Pinned-to-Today divider with hidden-separator zero-bleed and single-divider invariant, and final zero-`#4149d7` focus-ring closure across secondary surfaces.
+
 ## [1.0.236] - 2026-12-24
 
 ### Fixed
