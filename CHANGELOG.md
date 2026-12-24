@@ -3,6 +3,19 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.225] - 2026-12-24
+
+### Fixed
+- **Compact Floating Sidebar, `Ctrl+Tab` Visual Switcher & Full Light Mode (`[zen-should-be-dark-mode="false"]`) Deep Closures (`SB30-01..08`)**:
+  - **Compact / Floating Hover-Reveal Sidebar `5.0pt` Viewport Inset & Symmetric `250ms` Spring (`SB30-01`)**: Locked `--zen-compact-float: 10px` (`x = 5.0pt, y = 5.0pt, h = 100vh - 10.0pt`) and unified both slide-in and slide-out transitions onto Arc's `250ms` (`response 0.18 / z = 0.8`) spring curve with synchronized `0.25s` retract visibility hold.
+  - **Compact / Floating Sidebar Neutral Frosted Acrylic (`#ece9f1 / #1e2020 @ 0.85`) & `HOVER_CARD` Shadow (`SB30-02`)**: Replaced legacy purple compact-drawer acrylic and `42px` over-blur with decompiled `CARD_LOOK` (`#ece9f1 / #1e2020 @ 0.85` + `blur(24px) saturate(1.8)`), `12px` radius across focused/unfocused states, specular `1px` rim, and multi-layer neutral `HOVER_CARD` shadow.
+  - **Compact / Floating Sidebar Zone 1 Top Rail & Zone 7 `26pt` Scroll Pill (`SB30-03`)**: Zeroed `#zen-sidebar-top-buttons-customization-target` start padding inside `[zen-compact-mode="true"]` and aligned compact `.zen-workspace-scroll-to-tab` to `26pt` height + `0.5px` neutral border.
+  - **`Ctrl+Tab` Visual Switcher (`panel#ctrlTab-panel`) `16px` `Neutral15` HUD & `--arc-active` Selected Card (`SB30-04`)**: Updated host `--panel-*` tokens to `16px` radius and `0.88` `#fcfcfe / #242626` frosted surface, aligned card hover to `0.10 / 0.15` (`12px` radius), and aligned selected card & `#ctrlTab-showAll:focus` to `--arc-active` (`0.88` + `0 1px 3px 0.20` + `2px` accent ring Light; `0.20` + `2px` `0.36` ring Dark).
+  - **`Ctrl+Tab` Switcher `EmptyFavicon.svg` `14x14pt` Squircle Fallback (`SB30-05`)**: Kept `.ctrlTab-favicon-container` visible when `aTab.image` is empty and rendered Arc's `14x14pt` two-layer `EmptyFavicon.svg` squircle in place of a collapsed icon slot.
+  - **Full Light Mode (`[zen-should-be-dark-mode="false"]`) Polarity Sync & Dark-OS Light-Space `#ece9f1` Shell Fix (`SB30-06`)**: Enforced `color-scheme: light` and unconditional Light `SB27/SB28` tokens + `+ New Tab` `0.50 / 0.30` split ink on `:root[zen-should-be-dark-mode="false"]`, and eliminated the Dark-OS Light-Space dark charcoal gradient bug (`L19426`) in favor of Arc's Light `#ece9f1` atmosphere.
+  - **Light Mode Docked URL Frosted White Pill & Unselected `4x3` Essentials Glass (`SB30-07`)**: Replaced muddy grey Light `--zen-arc-tile` (`rgba(24, 22, 56, 0.048)`) with luminous frosted white (`rgba(255, 255, 255, 0.36 -> 0.54)` + `0.5px` `0.07` inner border on docked `#urlbar`; `0.28 -> 0.48` hover + constant `0 1px 2px 0.10` shadow on unselected Essentials tiles).
+  - **Light Mode Viewport Card `0.5px` Hairline, `rgb(14 15 16 / 0.15)` Today Divider & `0.50` Empty Space Dot (`SB30-08`)**: Added crisp `0.5px` `0.08` hairline + `0 2px 8px 0.06` shadow separating white web viewports from the `#ece9f1` Light sidebar, calibrated Light `--zen-arc-sb27-sep` to `rgba(14, 15, 16, 0.15)`, and aligned `.zen-workspace-button::after` empty Space dot to `0.50` neutral alpha.
+
 ## [1.0.224] - 2026-12-24
 
 ### Fixed
