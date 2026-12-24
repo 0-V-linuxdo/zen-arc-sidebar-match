@@ -3,6 +3,21 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.213] - 2026-12-23
+
+### Fixed
+- **1:1 Native Arc `1.178.2` Folder Collapse, Expand & `FolderPeek` Animation Parity (`SB21-01..03`)**:
+  - **Unconditional 3D Folder Flap Hinge (`SB21-01`)**: Promoted `transform-box: view-box`, `transform-origin: 5.625px 22.375px`, and `vector-effect: non-scaling-stroke` onto the unconditional base selector `zen-folder .tab-group-folder-icon svg :is(g, rect, path, .back, .front, .dots, .icon)` across both `state="open"` and `state="close"` states with a synchronized `240ms cubic-bezier(0.2, 0, 0, 1)` flap curve and `150ms` dot/glyph cross-fade, eliminating the `t = 0ms` `(0, 0)` origin teleportation jump when closing folders.
+  - **WAAPI Height Unfreezing & Zero-Gap `FolderPeek` Collapse (`SB21-02`)**: Replaced Rank-6 `USER_SHEET` `!important` `height` / `min-height` / `max-height` locks on `.tabbrowser-tab` and `zen-folder > .tab-group-label-container` with custom-property + `.tab-stack` sizing and `min-height: 0` on folder child items so `ZenFolders.mjs` Web Animations API `{ opacity, height }` keyframes and inline `style="height: 0px"` interpolate smoothly from `36px` / `41px` to `0px`, while collapsing non-selected sibling `margin-block` synchronously in `[collapsed][has-active]` mode with `0.0pt` residual ghost gaps.
+  - **Folder & Collapsible Pinned Header Overflow-Clip Guard (`SB21-03`)**: Enforced `overflow-y: clip` on `zen-folder > .tab-group-container` (outside `[movingtab]`) and `zen-workspace[collapsedpinnedtabs] .zen-workspace-pinned-tabs-section` so negative `.zen-tab-group-start` `marginTop` shifts never paint child tabs over the folder header pill.
+- **Codebase-Wide Analogous Animation, Cascade & State-Origin Fixes (`SB22-01..05`)**:
+  - **Dynamic `--zen-folder-indent` Inline JS Bridge (`SB22-01`)**: Gated `--zen-folder-indent: var(--zen-arc-folder-step, 12px)` behind `:not([style*="--zen-folder-indent"])` and bound `margin-inline-start` to `var(--zen-folder-indent, ...)` so `ZenFolders.mjs` `setFolderIndentation()` glides active child tabs cleanly during nested `FolderPeek` collapse and drag-into-folder indentation.
+  - **Smooth Vertical Tab Open & Close Slide (`SB22-02`)**: Restored smooth `0px <-> 36px` vertical tab open/close transitions (`[height-animating]`, `:not([fadein])`, and `@starting-style`) while preserving `grid-template-rows` in `transition-property` for `tabs.mjs` `#hasPendingTransition()` completion.
+  - **Base `transform-origin`, Idle CPU & Reduced-Motion Guards (`SB22-03..05`)**: Promoted `transform-origin: top center` onto base `.zen-media-card`, paused hidden `.zen-media-notes::before` sprite animations (`gh-16805`), anchored `.zen-workspace-scroll-to-tab[direction="up"|"down"]` `transform-origin` across `[hidden]` exit transitions, isolated `#tabbrowser-tabs[movingtab]` drag-reorder, and enforced `@media (prefers-reduced-motion: reduce)` fallbacks.
+- **Universal Classic Scrollbar Compensation & Gecko 162 `USER_SHEET` Shadow-Part Host Bridges (`SB20-01..08`)**:
+  - Extended classic scrollbar (`ui.useOverlayScrollbars = 0`) gutter compensation (`+12px` macOS / `+15px` Win & Linux) to Collapsed `48pt` icon-only, Compact floating, Right-side `[zen-right-side="true"]`, and auxiliary strips (`#vertical-pinned-tabs-container`, `#zen-essentials`, `#tab-label-input`, `#allTabsMenu-allTabsView`).
+  - Aligned folder-nested Split-View right edge (`(8 + 12*N)pt .. 264.00pt`), bridged host surface tokens for `#confirmation-hint` (`#3139FB`), `#tab-preview-panel` (with `8px` thumbnail canvas clip), `#zen-folder-tabs-popup` (`284px`), `moz-button.searchmode-switcher` (`28px`), and 7 arrow popovers (Bugzilla 1505489), and synced `readme.md` / `README.zh-CN.md` preference option tables 1:1 with `preferences.json`.
+
 ## [1.0.212] - 2026-12-23
 
 ### Fixed

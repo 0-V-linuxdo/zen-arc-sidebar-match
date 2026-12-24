@@ -2,7 +2,7 @@
 
 [English](readme.md) | **简体中文**
 
-[![Version](https://img.shields.io/badge/version-v1.0.212-5A67D8?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.0.213-5A67D8?style=flat-square)](CHANGELOG.md)
 [![Zen Browser](https://img.shields.io/badge/Zen_Browser-1.24b--1.27.1b%2B-1E1E2E?style=flat-square)](https://zen-browser.app)
 [![Arc Baseline](https://img.shields.io/badge/Arc_Baseline-1.178.2_%402x-3B82F6?style=flat-square)](https://arc.net)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)
@@ -20,7 +20,7 @@
 | **1. 侧栏 `256.0pt` 垂直标线** | `272.0pt` 默认栏宽，全宽胶囊严格锁定 `x = 8.0..264.0pt`（`256.0pt`），图标/标题对齐 `31.0pt` 标线 | 地址栏、`4x3` Essentials 外框、固定文件夹、分屏胶囊与普通标签页严丝合缝共线；在轻 DOM 层穿透 Gecko Shadow DOM 经典滚动条槽位（外接鼠标 `Show scroll bars: Always` 下零缩水、零右侧灰条） |
 | **2. 停靠地址栏与 `764px` 命令栏** | 单层磨砂地址胶囊；`Cmd+T` 居中 `764px` Spotlight 悬浮卡片与 `46px` 五行韵律 | 消除空标签悬停双层叠加泛白与扩展图标右侧渐变裁切；完整还原 `764px` 命令栏几何与 `Switch to Tab` 键帽徽章 |
 | **3. `4x3` Essentials 网格** | `47px` 圆角方块（`12px` 圆角）、激活态立体抬升、未加载图标保持清晰 | 四列网格外沿对齐 `8.0..264.0pt`，`18px` 居中图标在未加载态不发灰，并支持 `2px` 媒体播放高亮环 |
-| **4. 3D 文件夹（`zen-folder`）** | 左下共轴铰链翻盖动画（`FolderIconView`）、6 套配色预设、展开态标题零底框 | 内置电光蓝/薰衣草/薄荷/落日/玫瑰/石墨灰 6 款 3D 文件夹图标；展开态容器 100% 透明，折叠激活态悬停平滑递进提亮 |
+| **4. 3D 文件夹（`zen-folder`）** | 左下共轴铰链翻盖动画（`FolderIconView`）、6 套配色预设、展开态标题零底框 | 内置电光蓝/石板灰/琥珀金/祖母绿/紫罗兰/跟随工作区原生色 6 套 3D 文件夹预设；展开态容器 100% 透明，折叠激活态悬停平滑递进提亮 |
 | **5. Peek / Glance 预览生命周期** | `t=0ms` 即时磨砂圆角占位徽章（`EmptyFavicon.svg`），解析头部即刻切换站点图标 | 打开 Peek 瞬间呈现磨砂占位块，无需等待子资源 `[busy]` 结束即可提前切换真实站点图标，宿主行统一 `0.162` 平面磨砂选中态 |
 | **6. `Ctrl+Tab` 可视化切换面板** | 紧凑磨砂玻璃 HUD（`20px` 圆角）、激活卡片发光描边、`16x16` 行内高清图标+左对齐标题 | 通过 `popup.css` `--panel-*` 宿主变量驱动 `fit-content` 紧凑包裹，彻底移除原生 `1.25x` 宽大黑框与右下角 `54x54` 模糊放大图标，自适应浅色/深色模式 |
 | **7. 顶部控制栏与底部空间栏** | 聚焦/禁用/失焦三级亮度标定（启用峰值 `188`、禁用 `125`、失焦窗口 `0.50x` 柔化） | 精确标定底部 `Library` / `+`、SVG 空间图标、Emoji 空间图标（`0.80` 不刺眼）与非激活空间图标（`0.30`）对比度 |
@@ -98,9 +98,9 @@ cd zen-arc-sidebar-match
 | `mod.arc-sidebar-match.essentials.radius` | `dropdown` | `12px` | Essentials 磁贴圆角（`8px` / `12px` / `16px`） |
 | `mod.arc-sidebar-match.essentials.arc_active_elevation` | `checkbox` | `true` | 激活态磁贴立体阴影抬升与 `18px` 均衡图标尺寸 |
 | `mod.arc-sidebar-match.essentials.unloaded_icon_guard` | `checkbox` | `true` | 未加载 Essentials 磁贴保持全清图标亮度不发灰 |
-| `mod.arc-sidebar-match.folder.icon_preset` | `dropdown` | `arc` | 3D 文件夹配色预设（电光蓝 `arc` / 薰衣草 / 薄荷 / 落日 / 玫瑰 / 石墨灰） |
+| `mod.arc-sidebar-match.folder.icon_preset` | `dropdown` | `arc` | 3D 文件夹配色预设（`arc` 电光蓝 / `slate` 石板灰 / `amber` 琥珀金 / `emerald` 祖母绿 / `violet` 紫罗兰 / `native` 原生色） |
 | `mod.arc-sidebar-match.folder.tree_indent` | `dropdown` | `12px` | 文件夹及子标签每级树状缩进（`8px` / `12px` / `16px` / `20px`） |
-| `mod.arc-sidebar-match.tabs.pill_radius` | `dropdown` | `12px` | 标签与文件夹行悬停/选中胶囊圆角（`8px` / `10px` / `12px`） |
+| `mod.arc-sidebar-match.tabs.pill_radius` | `dropdown` | `12px` | 标签与文件夹行悬停/选中胶囊圆角（`6px` / `8px` / `10px` / `12px` Arc 默认 / `14px`） |
 | `mod.arc-sidebar-match.splitview.unified_pill` | `checkbox` | `true` | 分屏视图合并为 `36px` 双列一体式 Arc 胶囊 |
 | `mod.arc-sidebar-match.footer.height` | `dropdown` | `32px` | 底部工作区空间栏高度（`28px` / `32px` / `36px`） |
 | `mod.arc-sidebar-match.footer.compact_spacing` | `checkbox` | `true` | 紧凑空间图标间距与两端按钮 `8px` 内边距对齐 |
@@ -111,7 +111,7 @@ cd zen-arc-sidebar-match
 
 ## 常见问题排查
 
-- **外接鼠标后标签页或文件夹右侧变窄、出现竖向滚动条：** 请更新至 **`v1.0.212` 及以上版本**。Gecko 162 的 `USER_SHEET` 不会穿透 Shadow DOM 匹配 `::part(scrollbox)`，`v1.0.212` 已通过轻 DOM 宽度补偿与 `currentColor` 透明桥接彻底消除外接鼠标（`ui.useOverlayScrollbars = 0`）下的 `12pt` 经典滚动条挤压，所有标签与文件夹均严丝合缝锁定 `256.0pt`（`x = 8.0..264.0pt`）。
+- **外接鼠标后标签页或文件夹右侧变窄、出现竖向滚动条：** 请更新至 **`v1.0.212` 及以上版本**。Gecko 162 的 `USER_SHEET` 不会穿透 Shadow DOM 匹配 `::part(scrollbox)`，`v1.0.213` 已通过轻 DOM 宽度补偿与 `currentColor` 透明桥接彻底消除外接鼠标（`ui.useOverlayScrollbars = 0`）下的 `12pt` 经典滚动条挤压，所有标签与文件夹均严丝合缝锁定 `256.0pt`（`x = 8.0..264.0pt`）。
 - **按下 `Ctrl+Tab` 直接切走了标签，没弹出可视化缩略图面板：** 请确认 `about:config` 中 `browser.ctrlTab.sortByRecentlyUsed` 为 `true`；快速轻按 `Ctrl+Tab`（`<200ms` 松开）为快速闪切上一个标签，按住 `Ctrl` 不放再按 `Tab`（`>200ms`）即会呼出 Arc 磨砂缩略图面板。
 
 ## 开源许可

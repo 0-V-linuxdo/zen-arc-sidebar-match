@@ -2,7 +2,7 @@
 
 **English** | [Simplified Chinese (zh-CN)](README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/version-v1.0.212-5A67D8?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.0.213-5A67D8?style=flat-square)](CHANGELOG.md)
 [![Zen Browser](https://img.shields.io/badge/Zen_Browser-1.24b--1.27.1b%2B-1E1E2E?style=flat-square)](https://zen-browser.app)
 [![Arc Baseline](https://img.shields.io/badge/Arc_Baseline-1.178.2_%402x-3B82F6?style=flat-square)](https://arc.net)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)
@@ -20,7 +20,7 @@ No JavaScript injection or `fx-autoconfig` loader is required. Every layout rail
 | **1. Sidebar Plumb Rail** | `272.0pt` default sidebar, `x = 8.0..264.0pt` (`256.0pt`) full-width pills, `31.0pt` icon/text spine | Unifies URL pill, `4x3` Essentials outer span, `zen-folder` rows, Split-View pills, and top-level tabs on the exact `256.0pt` rail with zero classic-scrollbar gutter shift (`ui.useOverlayScrollbars = 0` safe) |
 | **2. URL Capsule & Command Bar** | Single-layer translucent URL pill; `764px` Spotlight card (`Cmd+T`) with `46px` 5-row rhythm | Eliminates double-stacked hover fills & right-half extension masks; renders 1:1 `764px` floating Spotlight dialog with `Switch to Tab` keycap |
 | **3. `4x3` Essentials Grid** | `47px` squircle tiles (`12px` radius), elevated active card, crisp unloaded favicons | Locks 4-column grid to `8.0..264.0pt`, keeps `18px` balanced icons crisp on unloaded tabs, and styles `2px` audio/media rings |
-| **4. 3D Folders (`zen-folder`)** | Coaxial bottom-left flap hinge (`FolderIconView`), 6 color presets, zero expanded header box | Matches Arc Electric Blue / Lavender / Mint / Sunset / Rose / Graphite 3D folder icons, transparent expanded headers, and smooth `[has-active]` hover progression |
+| **4. 3D Folders (`zen-folder`)** | Coaxial bottom-left flap hinge (`FolderIconView`), 6 color presets, zero expanded header box | Matches Arc Electric Blue / Slate / Amber / Emerald / Violet / Native 3D folder icons, transparent expanded headers, and smooth `[has-active]` hover progression |
 | **5. Peek / Glance Lifecycle** | Instant `t=0ms` frosted squircle badge (`EmptyFavicon.svg`), early favicon swap | Shows frosted modal icon immediately on Peek open, swaps to real site favicon on `DOMHeadElementParsed` before full `[busy]` finishes, and matches flat `0.162` active host pill |
 | **6. `Ctrl+Tab` Visual Switcher** | Tight frosted glass HUD (`20px` radius), luminous active card ring, `16x16` inline favicon + title | Drives `popup.css` `--panel-*` tokens for `fit-content` framing, replaces Gecko's blurry `54x54` corner icon with a crisp `16x16` inline favicon + left-aligned title row |
 | **7. Top Header & Space Footer** | 3-tier contrast hierarchy (`pk 188` enabled, `125` disabled, `0.50x` unfocused dimming) | Calibrates `Library` / `+`, active SVG Space icons, Emoji `label.zen-workspace-icon` (`0.80`), inactive Space buttons (`0.30`), and unfocused window softening |
@@ -99,9 +99,9 @@ When installed via `install.sh`, Sine, or `chrome/zen-themes/`, all **20 prefere
 | `mod.arc-sidebar-match.essentials.radius` | `dropdown` | `12px` | Essentials tile corner radius (`8px`, `12px`, `16px`) |
 | `mod.arc-sidebar-match.essentials.arc_active_elevation` | `checkbox` | `true` | Active Essentials tile elevation & `18px` balanced icon |
 | `mod.arc-sidebar-match.essentials.unloaded_icon_guard` | `checkbox` | `true` | Keep full icon clarity on unloaded Essentials tiles |
-| `mod.arc-sidebar-match.folder.icon_preset` | `dropdown` | `arc` | 3D folder color preset (`arc`, `lavender`, `mint`, `sunset`, `rose`, `graphite`) |
+| `mod.arc-sidebar-match.folder.icon_preset` | `dropdown` | `arc` | 3D folder color preset (`arc`, `slate`, `amber`, `emerald`, `violet`, `native`) |
 | `mod.arc-sidebar-match.folder.tree_indent` | `dropdown` | `12px` | Folder & child tab indentation per nesting level (`8px`, `12px`, `16px`, `20px`) |
-| `mod.arc-sidebar-match.tabs.pill_radius` | `dropdown` | `12px` | Tab & folder hover/selected pill radius (`8px`, `10px`, `12px`) |
+| `mod.arc-sidebar-match.tabs.pill_radius` | `dropdown` | `12px` | Tab & folder hover/selected pill radius (`6px`, `8px`, `10px`, `12px` Arc Default, `14px`) |
 | `mod.arc-sidebar-match.splitview.unified_pill` | `checkbox` | `true` | Unified `36px` dual-column Arc Split-View pill |
 | `mod.arc-sidebar-match.footer.height` | `dropdown` | `32px` | Workspace Space footer bar height (`28px`, `32px`, `36px`) |
 | `mod.arc-sidebar-match.footer.compact_spacing` | `checkbox` | `true` | Tight Space icon rhythm & `8px` end-button inset |
@@ -139,7 +139,7 @@ zen-arc-sidebar-match/
 ## Troubleshooting
 
 - **Sidebar looks solid grey instead of translucent on macOS:** Check **System Settings -> Accessibility -> Display -> Reduce transparency** (must be **OFF**) and ensure Low Power Mode is disabled.
-- **Tabs or folders look narrower when an external mouse is plugged in:** Update to **`v1.0.212+`**. Earlier versions relied on `::part(scrollbox)` inside `USER_SHEET`, which Gecko 162 ignores across Shadow DOM; `v1.0.212` compensates classic scrollbars (`ui.useOverlayScrollbars = 0`) directly in light DOM so all pills remain locked to `256.0pt` (`x = 8.0..264.0pt`).
+- **Tabs or folders look narrower when an external mouse is plugged in:** Update to **`v1.0.213+`**. Earlier versions relied on `::part(scrollbox)` inside `USER_SHEET`, which Gecko 162 ignores across Shadow DOM; `v1.0.213` compensates classic scrollbars (`ui.useOverlayScrollbars = 0`) directly in light DOM so all pills remain locked to `256.0pt` (`x = 8.0..264.0pt`).
 - **`Ctrl+Tab` switches immediately without showing the visual HUD:** Set `browser.ctrlTab.sortByRecentlyUsed` to `true` in `about:config`, and hold `Ctrl` for `>200ms` after pressing `Tab`.
 
 ## License
