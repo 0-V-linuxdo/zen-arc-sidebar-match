@@ -24105,7 +24105,7 @@ tooltip .places-tooltip-uri,
   opacity: 1 !important;
 }
 /* ========================================================================== */
-/* v1.0.218: SB27 -- Mac mini @2x Deep-Dive & Ghidra Arc 1.178.2 Closures     */
+/* v1.0.219: SB27 -- Mac mini @2x Deep-Dive & Ghidra Arc 1.178.2 Closures     */
 /*   - SB27-01: Zone 3 4x3 Essentials constant 0 1px 2px rgba(0,0,0,0.10)     */
 /*     drop shadow, zero 0.5px top inset rim, selected 0.80/0.45 white fill   */
 /*     + 2px inner ring (suppressing ::before tint), & scale(0.992) press.    */
@@ -24400,7 +24400,8 @@ tooltip .places-tooltip-uri,
   box-sizing: border-box !important;
   width: calc(100% - 4px) !important;
   max-width: 256px !important;
-  margin-inline: 2px !important;
+  margin-inline-start: 0 !important;
+  margin-inline-end: 4px !important;
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
@@ -24509,11 +24510,11 @@ tooltip .places-tooltip-uri,
 /* SB27-06: Bottom Footer 32x32pt Rail (x = 8..40 / 232..264pt, y = 880..912) */
 /*          6px ArcButtonStyle, ARCUI.PlusMenuIcon & Reload 264.0pt Rail      */
 /* -------------------------------------------------------------------------- */
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-window-buttons-reversed="true"]):not([inFullscreen]):not([inFullscreen="true"]):not([inDOMFullscreen="true"]):not([zen-little-window]):not([popup-window]):not([customizing])
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-right-side="true"]):not([inFullscreen]):not([inFullscreen="true"]):not([inDOMFullscreen="true"]):not([zen-little-window]):not([popup-window]):not([customizing])
   #navigator-toolbox
   #zen-sidebar-top-buttons
   #zen-sidebar-top-buttons-customization-target {
-  padding-inline-end: 8px !important;
+  padding-inline-end: 2px !important;
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]:not([customizing]):not([zen-little-window]):not([popup-window])
@@ -24536,7 +24537,10 @@ tooltip .places-tooltip-uri,
   #zen-library-download-list:empty,
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
-  #zen-library-download-list[hidden="true"] {
+  #zen-library-download-list[hidden="true"],
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #zen-library-download-list:not(:has(> :not([hidden]))) {
   display: none !important;
   height: 0 !important;
   min-height: 0 !important;

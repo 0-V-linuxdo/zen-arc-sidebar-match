@@ -3,6 +3,14 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.219] - 2026-12-24
+
+### Fixed
+- **Live Mac mini `@2x` DOM Zero-Delta Micro-Calibrations (`SB27b`)**:
+  - **Zone 1 Top-Right Navigation Cluster `x = 168..264pt` Rail Lock on macOS**: Removed the `:not([zen-window-buttons-reversed="true"])` guard (which evaluates false on macOS left-traffic-light windows where Zen sets `zen-window-buttons-reversed="true"`) and calibrated `#zen-sidebar-top-buttons-customization-target` `padding-inline-end: 2px` inside `x = 6..266pt` `#zen-sidebar-top-buttons`, locking `Back` / `Forward` / `Reload` to `x = 168..196 / 202..230 / 236..264pt` (`cx = 182.0 / 216.0 / 250.0pt`, `Reload` flush with `264.0pt` right sidebar rail).
+  - **Zone 6 `+ New Tab` (`#tabs-newtab-button`) Exact `x = 8..264pt` (`256pt`) Alignment**: Accounted for `#tabbrowser-arrowscrollbox-periphery` starting at `x = 8.0..268.0pt` (`w = 260pt`), using `margin-inline-start: 0; margin-inline-end: 4px; width: calc(100% - 4px);` to lock `#tabs-newtab-button` to `x = 8.0..264.0pt` (`w = 256.0pt`), `+` icon at `x = 18.0..34.0pt`, and text at `x = 44.0pt`.
+  - **Zone 8 `#zen-library-download-list` Pre-Allocated Hidden Slots Collapse**: Added flat `:not(:has(> :not([hidden])))` guard to collapse `#zen-library-download-list`'s `10pt` phantom box when all 4 pre-allocated `.zen-library-download-list-download` slots are `[hidden]`.
+
 ## [1.0.218] - 2026-12-24
 
 ### Fixed
