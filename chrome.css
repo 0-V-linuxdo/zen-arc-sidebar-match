@@ -29545,3 +29545,894 @@ tooltip .places-tooltip-uri,
   background-color: light-dark(rgba(20, 20, 28, 0.84), rgba(244, 245, 248, 0.90)) !important;
   background-image: none !important;
 }
+
+/* ========================================================================== */
+/* v1.0.231: SB35 -- Audio/Close In-Flow Title Fade-Mask Fix (Recover +46pt   */
+/*                   Clipped Tab Title Width), Tab/Folder Hover Previews,     */
+/*                   Modal/Subdialogs & Welcome Wizard, Fullscreen/Borderless */
+/*                   & Multi-Toolbar 1:1 Native macOS Arc 1.178.2 Parity      */
+/*   - SB35-00: Eliminate double-subtracted 46pt/24pt .tab-label-container    */
+/*              mask-image offset (SB11 L19621-19654 & SB29 L25785) when      */
+/*              in-flow flex .tab-audio-button and/or .tab-close-button       */
+/*              already shrink .tab-label-container; use clean 14pt right-    */
+/*              edge fade (calc(100% - 16px) to calc(100% - 2px)) right up    */
+/*              to 4pt before the speaker / close button.                     */
+/*   - SB35-01: #tab-preview-panel & #tab-note-preview-panel single-layer     */
+/*              Neutral15 (#fcfcfe / #242626 @ 0.96) surface, 12px HOVER_CARD */
+/*              rim/shadow, concentric 4pt card inset + 8px thumbnail frame,  */
+/*              and 13px/590 (-0.08px) title + 11.5px/450 URI/PID typography. */
+/*   - SB35-02: #zen-folder-tabs-popup 256pt Neutral15 card, 36pt             */
+/*              .tabs-list-header 0.5px hairline, uniform 34pt/8px rows,      */
+/*              de-purpled --arc-active selected pill (replacing #3139FB),    */
+/*              and 14x14pt EmptyFavicon.svg two-layer squircle fallback.     */
+/*   - SB35-03: In-window modal sheets (#window-modal-dialog,                 */
+/*              #tab-modal-dialog, .dialogOverlay, .dialogBox, .dialogFrame,  */
+/*              .printSettingsBrowser, .content-prompt-dialog) 16px round     */
+/*              Neutral15 card, 1px neutral border & dual-layer sheet shadow. */
+/*   - SB35-04: Chrome subdialogs & Page Info (:root[dialogroot],             */
+/*              :root[windowtype="Browser:page-info"]) Neutral15 surfaces,    */
+/*              8px SecondaryWindowInputBackground (#ffffff / #161718) fields */
+/*              with Arc focus ring, 8px buttons & MenuDisabledText.          */
+/*   - SB35-05: #editBookmarkPanel internal fields (#zenEditBookmarkPanel     */
+/*              10px favicon well, 8px inputs) & #zen-welcome 18px Neutral15  */
+/*              split onboarding card, 12px option tiles & 10px blue CTA.     */
+/*   - SB35-06: Fullscreen & Borderless modes ([inFullscreen] Zone 1 traffic- */
+/*              light gap reclamation, [inDOMFullscreen="true"] zero-bleed    */
+/*              teardown, [zen-no-padding="true"] flush canvas + 0.5px seam). */
+/*   - SB35-07: Multi-Toolbar & Collapsed-Toolbar (:not([zen-single-toolbar]))*/
+/*              Light-Mode Essential tile 0.28 / 0.48 / 0.85 card parity.     */
+/*   - SB35-08: Multi-Toolbar top chrome (#zen-appcontent-navbar-wrapper,     */
+/*              #nav-bar, docked 32pt/10px #urlbar, 28pt/7px ArcButtonStyle,  */
+/*              #PersonalToolbar 26pt/6px bookmark pills & compact frosted    */
+/*              top-toolbar reveal backdrop).                                 */
+/* ========================================================================== */
+
+/* -------------------------------------------------------------------------- */
+/* SB35-00: Fix Double-Subtracted .tab-label-container Fade Mask Next to      */
+/*          In-Flow .tab-audio-button & .tab-close-button / .tab-reset-button */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not([zen-renaming-tab]):not(tab-group[split-view-group] *)
+  .tab-label-container:not(.tab-label-container-editing),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not([zen-renaming-tab]):not(tab-group[split-view-group] *):is(
+    :hover,
+    [selected],
+    [visuallyselected],
+    [soundplaying],
+    [muted],
+    [activemedia-blocked],
+    [zen-pinned-changed="true"]
+  )
+  .tab-label-container:not(.tab-label-container-editing) {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  margin-inline-end: 2px !important;
+  overflow-x: clip !important;
+  mask-image: linear-gradient(
+    to right,
+    #000000 0%,
+    #000000 calc(100% - 16px),
+    transparent calc(100% - 2px)
+  ) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB35-01: Tab Hover Preview (#tab-preview-panel) & Tab Note Preview         */
+/*          (#tab-note-preview-panel) Neutral15 HOVER_CARD Internals          */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  :is(#tab-preview-panel, #tab-note-preview-panel) {
+  --panel-width: 280px !important;
+  --panel-shadow-margin: 0px !important;
+  --panel-padding: 0px !important;
+  --panel-border-radius: 12px !important;
+  --panel-background: light-dark(rgba(252, 252, 254, 0.96), rgba(36, 38, 38, 0.96)) !important;
+  --panel-background-color: light-dark(rgba(252, 252, 254, 0.96), rgba(36, 38, 38, 0.96)) !important;
+  --panel-border-color: light-dark(rgba(14, 15, 16, 0.10), rgba(255, 255, 255, 0.12)) !important;
+  --panel-color: light-dark(#0e0f10, #f5f5f7) !important;
+  --panel-text-color: light-dark(#0e0f10, #f5f5f7) !important;
+  --text-color-deemphasized: light-dark(rgba(14, 15, 16, 0.56), rgba(245, 245, 247, 0.58)) !important;
+  --tab-note-text-background: light-dark(rgba(14, 15, 16, 0.04), rgba(255, 255, 255, 0.06)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel::part(content),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-note-preview-panel::part(content) {
+  background: none !important;
+  background-image: none !important;
+  background-color: light-dark(rgba(252, 252, 254, 0.96), rgba(36, 38, 38, 0.96)) !important;
+  background-clip: padding-box !important;
+  backdrop-filter: blur(24px) saturate(1.2) !important;
+  border-radius: 12px !important;
+  corner-shape: round !important;
+  border: 1px solid light-dark(rgba(14, 15, 16, 0.10), rgba(255, 255, 255, 0.12)) !important;
+  box-shadow:
+    0 4px 12px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.28)),
+    0 14px 34px light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.52)) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel
+  :is(.tab-preview-content-main, .tab-preview-content-interactive:not(:empty)) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  padding: 4px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel
+  .tab-preview-text-container {
+  margin: 0 !important;
+  padding: 5px 8px 3px 8px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel
+  .tab-preview-thumbnail-container {
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel
+  .tab-preview-thumbnail-container
+  > :is(canvas, img) {
+  display: block !important;
+  width: 100% !important;
+  border-radius: 8px !important;
+  corner-shape: round !important;
+  border: 0.5px solid light-dark(rgba(14, 15, 16, 0.08), rgba(255, 255, 255, 0.08)) !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel
+  .tab-preview-title {
+  font-size: 13px !important;
+  font-weight: 590 !important;
+  line-height: 17px !important;
+  letter-spacing: -0.08px !important;
+  color: light-dark(#0e0f10, #f5f5f7) !important;
+  overflow: hidden !important;
+  -webkit-line-clamp: 2 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel
+  :is(.tab-preview-uri, .tab-preview-pid-activeness) {
+  font-size: 11.5px !important;
+  font-weight: 450 !important;
+  line-height: 15px !important;
+  color: light-dark(rgba(14, 15, 16, 0.56), rgba(245, 245, 247, 0.58)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel
+  .tab-preview-container-indicator {
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 14px !important;
+  color: light-dark(rgba(14, 15, 16, 0.56), rgba(245, 245, 247, 0.58)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel
+  .tab-preview-add-note {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 16px !important;
+  border-radius: 6px !important;
+  color: light-dark(rgba(14, 15, 16, 0.72), rgba(245, 245, 247, 0.78)) !important;
+  background-color: transparent !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel
+  .tab-preview-add-note:hover {
+  background-color: light-dark(rgba(14, 15, 16, 0.06), rgba(255, 255, 255, 0.09)) !important;
+  color: light-dark(#0e0f10, #f5f5f7) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-note-preview-panel
+  .tab-note-preview-container {
+  background-color: transparent !important;
+  padding: 8px 10px !important;
+  gap: 6px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-note-preview-panel
+  .tab-note-preview-text {
+  background-color: var(--tab-note-text-background) !important;
+  color: light-dark(#0e0f10, #f5f5f7) !important;
+  font-size: 12px !important;
+  font-weight: 450 !important;
+  line-height: 16px !important;
+  border-radius: 8px !important;
+  padding: 6px 8px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-note-preview-panel
+  .tab-note-preview-expand {
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  line-height: 15px !important;
+  color: light-dark(rgba(14, 15, 16, 0.56), rgba(245, 245, 247, 0.58)) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB35-02: Collapsed Folder Hover Popup (#zen-folder-tabs-popup) 256pt       */
+/*          Neutral15 Card, 36pt Search Header, Uniform 8px Rows & Active Pill*/
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-folder-tabs-popup {
+  --zen-folder-tabs-popup-width: 256px !important;
+  --zen-folder-tabs-list-item-edge-radius: 8px !important;
+  --panel-width: 256px !important;
+  --panel-padding: 0px !important;
+  --panel-border-radius: 12px !important;
+  --panel-background: light-dark(rgba(252, 252, 254, 0.96), rgba(36, 38, 38, 0.96)) !important;
+  --panel-background-color: light-dark(rgba(252, 252, 254, 0.96), rgba(36, 38, 38, 0.96)) !important;
+  --panel-border-color: light-dark(rgba(14, 15, 16, 0.10), rgba(255, 255, 255, 0.12)) !important;
+  --panel-color: light-dark(#0e0f10, #f5f5f7) !important;
+  width: 256px !important;
+  min-width: 256px !important;
+  max-width: 256px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-folder-tabs-popup::part(content) {
+  background: none !important;
+  background-image: none !important;
+  background-color: light-dark(rgba(252, 252, 254, 0.96), rgba(36, 38, 38, 0.96)) !important;
+  background-clip: padding-box !important;
+  backdrop-filter: blur(24px) saturate(1.2) !important;
+  border-radius: 12px !important;
+  corner-shape: round !important;
+  border: 1px solid light-dark(rgba(14, 15, 16, 0.10), rgba(255, 255, 255, 0.12)) !important;
+  box-shadow:
+    0 4px 12px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.28)),
+    0 14px 34px light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.52)) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-folder-tabs-popup
+  .tabs-list-header {
+  box-sizing: border-box !important;
+  min-height: 36px !important;
+  height: 36px !important;
+  padding: 0 10px !important;
+  gap: 6px !important;
+  align-items: center !important;
+  background-color: transparent !important;
+  border-bottom: 0.5px solid light-dark(rgba(14, 15, 16, 0.08), rgba(255, 255, 255, 0.10)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-folder-tabs-popup
+  .zen-folder-tabs-list-search-icon {
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 2px !important;
+  color: light-dark(rgba(14, 15, 16, 0.56), rgba(245, 245, 247, 0.58)) !important;
+  fill: currentColor !important;
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-folder-tabs-popup
+  #zen-folder-tabs-list-search {
+  font-size: 13px !important;
+  font-weight: 450 !important;
+  color: light-dark(#0e0f10, #f5f5f7) !important;
+  background-color: transparent !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-folder-tabs-popup
+  #zen-folder-tabs-list {
+  padding: 4px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-folder-tabs-popup
+  :is(
+    .folders-tabs-list-item-content,
+    .folders-tabs-list-item-content:first-child,
+    .folders-tabs-list-item-content:last-child
+  ) {
+  box-sizing: border-box !important;
+  min-height: 34px !important;
+  height: 34px !important;
+  padding-inline: 8px !important;
+  margin: 1px 0 !important;
+  border-radius: 8px !important;
+  border-top-left-radius: 8px !important;
+  border-top-right-radius: 8px !important;
+  border-bottom-left-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
+  corner-shape: round !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 17px !important;
+  letter-spacing: -0.08px !important;
+  color: light-dark(#0e0f10, #f5f5f7) !important;
+  background-color: transparent !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-folder-tabs-popup
+  .folders-tabs-list-item:hover:not([selected]):not([visuallyselected])
+  .folders-tabs-list-item-content {
+  background-color: light-dark(rgba(14, 15, 16, 0.06), rgba(255, 255, 255, 0.09)) !important;
+  color: light-dark(#0e0f10, #f5f5f7) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-folder-tabs-popup
+  .folders-tabs-list-item:is([selected], [visuallyselected])
+  .folders-tabs-list-item-content {
+  background-color: light-dark(rgba(14, 15, 16, 0.08), rgba(255, 255, 255, 0.16)) !important;
+  color: light-dark(#0e0f10, #f5f5f7) !important;
+  font-weight: 590 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-folder-tabs-popup
+  .tab-list-item-secondary-label {
+  font-size: 11px !important;
+  font-weight: 450 !important;
+  line-height: 14px !important;
+  color: light-dark(rgba(14, 15, 16, 0.56), rgba(245, 245, 247, 0.58)) !important;
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-folder-tabs-popup
+  .folders-tabs-list-item-icon {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  margin-inline: 2px 8px !important;
+  border-radius: 4px !important;
+  flex-shrink: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-folder-tabs-popup
+  .folders-tabs-list-item-icon:is(
+    :not([src]),
+    [src=""],
+    :-moz-broken,
+    [src="chrome://global/skin/icons/defaultFavicon.svg"]
+  ) {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M0 6C0 3.17157 0 1.75736 0.87868 0.87868C1.75736 0 3.17157 0 6 0H8C10.8284 0 12.2426 0 13.1213 0.87868C14 1.75736 14 3.17157 14 6V8C14 10.8284 14 12.2426 13.1213 13.1213C12.2426 14 10.8284 14 8 14H6C3.17157 14 1.75736 14 0.87868 13.1213C0 12.2426 0 10.8284 0 8V6Z' fill='%23FAFBFF' fill-opacity='0.1'/%3E%3Cpath d='M0 6C0 3.17157 0 1.75736 0.87868 0.87868C1.75736 0 3.17157 0 6 0H8C10.8284 0 12.2426 0 13.1213 0.87868C14 1.75736 14 3.17157 14 6V8C14 10.8284 14 12.2426 13.1213 13.1213C12.2426 14 10.8284 14 8 14H6C3.17157 14 1.75736 14 0.87868 13.1213C0 12.2426 0 10.8284 0 8V6Z' fill='%2386888D' fill-opacity='0.2'/%3E%3C/svg%3E") !important;
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+  margin-inline: 3px 9px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-folder-tabs-popup
+  #zen-folder-tabs-search-no-results {
+  font-size: 12px !important;
+  font-weight: 450 !important;
+  line-height: 16px !important;
+  color: light-dark(rgba(14, 15, 16, 0.56), rgba(245, 245, 247, 0.58)) !important;
+  padding: 16px 12px !important;
+  text-align: center !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB35-03: In-Window Modal Dialog Sheets (#window-modal-dialog,              */
+/*          #tab-modal-dialog, .dialogBox, .printSettingsBrowser) 16px Card   */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window {
+  --zen-dialog-border-color: light-dark(rgba(14, 15, 16, 0.12), rgba(255, 255, 255, 0.14)) !important;
+  --zen-dialog-box-shadow:
+    0 8px 24px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.34)),
+    0 24px 60px light-dark(rgba(0, 0, 0, 0.26), rgba(0, 0, 0, 0.62)) !important;
+  --zen-settings-background: light-dark(#fcfcfe, #242626) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  .dialogOverlay[topmost="true"] {
+  background-color: light-dark(rgba(0, 0, 0, 0.26), rgba(0, 0, 0, 0.46)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  :is(#window-modal-dialog, #tab-modal-dialog, .dialogOverlay)
+  .dialogBox,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  .dialogBox {
+  border-radius: 16px !important;
+  corner-shape: round !important;
+  border: 1px solid light-dark(rgba(14, 15, 16, 0.12), rgba(255, 255, 255, 0.14)) !important;
+  box-shadow:
+    0 8px 24px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.34)),
+    0 24px 60px light-dark(rgba(0, 0, 0, 0.26), rgba(0, 0, 0, 0.62)) !important;
+  background-color: light-dark(#fcfcfe, #242626) !important;
+  overflow: hidden !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  :is(.dialogBox > .dialogFrame, .dialogFrame.printSettingsBrowser, .dialogBox.content-prompt-dialog) {
+  background-color: light-dark(#fcfcfe, #242626) !important;
+  border-radius: 16px !important;
+  corner-shape: round !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB35-04: Chrome Subdialogs (:root[dialogroot]) & Page Info Window          */
+/*          (:root[windowtype="Browser:page-info"]) Neutral15 Controls        */
+/* -------------------------------------------------------------------------- */
+:root[dialogroot],
+:root[windowtype="Browser:page-info"] {
+  --background-color-box: light-dark(#fcfcfe, #242626) !important;
+  --zen-settings-background: light-dark(#fcfcfe, #242626) !important;
+  --in-content-page-background: light-dark(#fcfcfe, #242626) !important;
+  --in-content-page-color: light-dark(#0e0f10, #f5f5f7) !important;
+  --in-content-box-background: light-dark(#fcfcfe, #242626) !important;
+  --in-content-box-background-odd: light-dark(#f4f5f7, #1b1d1d) !important;
+  --in-content-box-border-color: light-dark(rgba(14, 15, 16, 0.12), rgba(255, 255, 255, 0.14)) !important;
+  --in-content-border-color: light-dark(rgba(14, 15, 16, 0.12), rgba(255, 255, 255, 0.14)) !important;
+  --in-content-button-background: light-dark(rgba(14, 15, 16, 0.06), rgba(255, 255, 255, 0.09)) !important;
+  --in-content-button-background-hover: light-dark(rgba(14, 15, 16, 0.10), rgba(255, 255, 255, 0.14)) !important;
+  --in-content-button-background-active: light-dark(rgba(14, 15, 16, 0.14), rgba(255, 255, 255, 0.18)) !important;
+  --in-content-primary-button-background: light-dark(#2c74eb, #5294ff) !important;
+  --in-content-primary-button-background-hover: light-dark(#2362cc, #6ba4ff) !important;
+  --in-content-primary-button-text-color: #ffffff !important;
+  background-color: light-dark(#fcfcfe, #242626) !important;
+  color: light-dark(#0e0f10, #f5f5f7) !important;
+}
+
+:is(:root[dialogroot], :root[windowtype="Browser:page-info"]) dialog {
+  background-color: light-dark(#fcfcfe, #242626) !important;
+  color: light-dark(#0e0f10, #f5f5f7) !important;
+}
+
+:is(:root[dialogroot], :root[windowtype="Browser:page-info"])
+  :is(input:not([type="checkbox"], [type="radio"]), textarea, menulist, select) {
+  background-color: light-dark(#ffffff, #161718) !important;
+  color: light-dark(#0e0f10, #f5f5f7) !important;
+  border: 0.5px solid light-dark(rgba(14, 15, 16, 0.14), rgba(255, 255, 255, 0.16)) !important;
+  border-radius: 8px !important;
+  outline: none !important;
+}
+
+:is(:root[dialogroot], :root[windowtype="Browser:page-info"])
+  :is(input:not([type="checkbox"], [type="radio"]), textarea, menulist, select):focus-visible {
+  border-color: light-dark(#2c74eb, #5294ff) !important;
+  box-shadow: 0 0 0 2px light-dark(rgba(44, 116, 235, 0.35), rgba(82, 148, 255, 0.45)) !important;
+}
+
+:is(:root[dialogroot], :root[windowtype="Browser:page-info"])
+  :is(button, moz-button) {
+  border-radius: 8px !important;
+}
+
+:is(:root[dialogroot], :root[windowtype="Browser:page-info"])
+  :is(button, input, menulist, checkbox, label):is([disabled="true"], [disabled], :disabled) {
+  color: light-dark(#ababab, #797881) !important;
+  opacity: 1 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB35-05: #editBookmarkPanel Internal Fields & #zen-welcome Onboarding Card */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #editBookmarkPanel {
+  --zen-bookmark-panel-favicon-container-background: light-dark(rgba(14, 15, 16, 0.04), rgba(255, 255, 255, 0.06)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #editBookmarkPanel
+  .panel-header {
+  border-bottom: 0.5px solid light-dark(rgba(14, 15, 16, 0.08), rgba(255, 255, 255, 0.10)) !important;
+  color: light-dark(#0e0f10, #f5f5f7) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zenEditBookmarkPanelFaviconContainer {
+  background: light-dark(rgba(14, 15, 16, 0.04), rgba(255, 255, 255, 0.06)) !important;
+  border: 0.5px solid light-dark(rgba(14, 15, 16, 0.12), rgba(255, 255, 255, 0.14)) !important;
+  border-radius: 10px !important;
+  corner-shape: round !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  :is(
+    #editBMPanel_namePicker,
+    #editBMPanel_folderMenuList,
+    #editBookmarkPanel .zenEditBMPanel_fieldContainer input
+  ) {
+  background-color: light-dark(#ffffff, #161718) !important;
+  color: light-dark(#0e0f10, #f5f5f7) !important;
+  border: 0.5px solid light-dark(rgba(14, 15, 16, 0.14), rgba(255, 255, 255, 0.16)) !important;
+  border-radius: 8px !important;
+  outline: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  :is(
+    #editBMPanel_namePicker,
+    #editBMPanel_folderMenuList,
+    #editBookmarkPanel .zenEditBMPanel_fieldContainer input
+  ):focus-visible {
+  border-color: light-dark(#2c74eb, #5294ff) !important;
+  box-shadow: 0 0 0 2px light-dark(rgba(44, 116, 235, 0.35), rgba(82, 148, 255, 0.45)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #editBookmarkPanel
+  :is(label.editBMPanel_folderRow, label.editBMPanel_nameRow) {
+  color: light-dark(rgba(14, 15, 16, 0.62), rgba(245, 245, 247, 0.66)) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #editBookmarkPanel
+  .panel-footer
+  > button {
+  border-radius: 8px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-welcome {
+  --zen-welcome-content-bg: light-dark(#fcfcfe, #242626) !important;
+  --zen-welcome-sidebar-bg: light-dark(#f4f5f7, #1b1d1d) !important;
+  --zen-welcome-pages-text-color: light-dark(#0e0f10, #f5f5f7) !important;
+  --zen-welcome-pages-border-radius: 18px !important;
+  --zen-welcome-pages-shadow:
+    0 8px 24px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.34)),
+    0 24px 60px light-dark(rgba(0, 0, 0, 0.26), rgba(0, 0, 0, 0.62)) !important;
+  --zen-welcome-start-button-background: light-dark(#2c74eb, #5294ff) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-welcome-pages {
+  background: var(--zen-welcome-content-bg) !important;
+  color: var(--zen-welcome-pages-text-color) !important;
+  border-radius: 18px !important;
+  corner-shape: round !important;
+  border: 0.5px solid light-dark(rgba(14, 15, 16, 0.12), rgba(255, 255, 255, 0.14)) !important;
+  box-shadow:
+    0 8px 24px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.34)),
+    0 24px 60px light-dark(rgba(0, 0, 0, 0.26), rgba(0, 0, 0, 0.62)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-welcome-page-sidebar {
+  background: var(--zen-welcome-sidebar-bg) !important;
+  border-inline-end: 0.5px solid light-dark(rgba(14, 15, 16, 0.08), rgba(255, 255, 255, 0.10)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-welcome-page-content {
+  background: var(--zen-welcome-content-bg) !important;
+  color: var(--zen-welcome-pages-text-color) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-welcome
+  :is(.zen-welcome-option, .zen-welcome-essential) {
+  border-radius: 12px !important;
+  corner-shape: round !important;
+  background-color: light-dark(rgba(14, 15, 16, 0.04), rgba(255, 255, 255, 0.06)) !important;
+  border: 0.5px solid light-dark(rgba(14, 15, 16, 0.08), rgba(255, 255, 255, 0.10)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-welcome
+  :is(.zen-welcome-option:hover, .zen-welcome-essential:hover) {
+  background-color: light-dark(rgba(14, 15, 16, 0.075), rgba(255, 255, 255, 0.11)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-welcome
+  .zen-welcome-essential[selected] {
+  border-color: light-dark(#2c74eb, #5294ff) !important;
+  box-shadow: 0 0 0 1.5px light-dark(rgba(44, 116, 235, 0.35), rgba(82, 148, 255, 0.45)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-welcome-back:is([disabled], [disabled="true"]) {
+  color: light-dark(#ababab, #797881) !important;
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-welcome-start-button {
+  background: light-dark(#2c74eb, #5294ff) !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  corner-shape: round !important;
+  border: 0 !important;
+  box-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.36)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #zen-welcome-start-button:hover {
+  background: light-dark(#2362cc, #6ba4ff) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB35-06: Fullscreen ([inFullscreen], [inDOMFullscreen="true"]) &           */
+/*          Borderless ([zen-no-padding="true"]) Viewport / Zone 1 Precision  */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([inFullscreen], [inFullscreen="true"]):not([inDOMFullscreen="true"])
+  :is(#zen-sidebar-top-buttons, #zen-sidebar-top-buttons-customization-target) {
+  padding-inline-start: 4px !important;
+  padding-inline-end: 4px !important;
+  margin-inline-start: 0px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([inFullscreen], [inFullscreen="true"]):not([inDOMFullscreen="true"])
+  :is(.titlebar-buttonbox-container, .titlebar-spacer[type="pre-tabs"]) {
+  min-width: 0px !important;
+  width: 0px !important;
+  margin: 0px !important;
+  padding: 0px !important;
+  visibility: collapse !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[inDOMFullscreen="true"]
+  :is(
+    #zen-main-app-wrapper,
+    #zen-tabbox-wrapper,
+    #tabbrowser-tabbox,
+    #tabbrowser-tabpanels,
+    #tabbrowser-tabpanels .browserSidebarContainer,
+    #tabbrowser-tabpanels .browserContainer,
+    #tabbrowser-tabpanels .browserStack,
+    #tabbrowser-tabpanels browser
+  ) {
+  margin: 0px !important;
+  padding: 0px !important;
+  border: 0px !important;
+  outline: none !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  corner-shape: square !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[inDOMFullscreen="true"]
+  :is(#zen-appcontent-navbar-wrapper, #zen-sidebar-splitter) {
+  visibility: collapse !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-no-padding="true"]:not([inDOMFullscreen="true"])
+  #tabbrowser-tabbox
+  #tabbrowser-tabpanels
+  :is(.browserSidebarContainer:not(.zen-glance-overlay), .browserContainer) {
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-width: 0px !important;
+  corner-shape: square !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-no-padding="true"]:not([inDOMFullscreen="true"]):not([zen-compact-mode="true"]):not([zen-right-side="true"])
+  #tabbrowser-tabbox
+  #tabbrowser-tabpanels
+  .browserSidebarContainer:not(.zen-glance-overlay) {
+  border-inline-start: 0.5px solid light-dark(rgba(14, 15, 16, 0.10), rgba(255, 255, 255, 0.12)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-no-padding="true"]:not([inDOMFullscreen="true"]):not([zen-compact-mode="true"])[zen-right-side="true"]
+  #tabbrowser-tabbox
+  #tabbrowser-tabpanels
+  .browserSidebarContainer:not(.zen-glance-overlay) {
+  border-inline-end: 0.5px solid light-dark(rgba(14, 15, 16, 0.10), rgba(255, 255, 255, 0.12)) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB35-07: Multi-Toolbar & Collapsed-Toolbar (:not([zen-single-toolbar]))    */
+/*          Light-Mode Essential Tile 0.28 / 0.48 / 0.85 White Card Parity    */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([zen-single-toolbar="true"]):not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential]:not([selected]):not([visuallyselected]):not([multiselected])
+  > .tab-stack
+  > .tab-background {
+  background: rgba(255, 255, 255, 0.28) !important;
+  background-color: rgba(255, 255, 255, 0.28) !important;
+  background-image: none !important;
+  box-shadow: var(--zen-arc-sb27-fav-shadow, 0 1px 2px rgba(0, 0, 0, 0.10)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([zen-single-toolbar="true"]):not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential]:not([selected]):not([visuallyselected]):not([multiselected]):hover
+  > .tab-stack
+  > .tab-background {
+  background: rgba(255, 255, 255, 0.48) !important;
+  background-color: rgba(255, 255, 255, 0.48) !important;
+  background-image: none !important;
+  box-shadow: var(--zen-arc-sb27-fav-shadow, 0 1px 2px rgba(0, 0, 0, 0.10)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"][zen-sidebar-expanded="true"]:not([zen-single-toolbar="true"]):not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential]:is([selected], [visuallyselected])
+  > .tab-stack
+  > .tab-background {
+  background: rgba(255, 255, 255, 0.85) !important;
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  background-image: none !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB35-08: Multi-Toolbar Top Chrome (#zen-appcontent-navbar-wrapper,         */
+/*          #nav-bar, Docked 32pt/10px #urlbar, #PersonalToolbar Pills &      */
+/*          Compact-Mode Frosted Top-Bar Reveal Surface)                      */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-single-toolbar="true"]):not([zen-compact-mode="true"]):not([inDOMFullscreen="true"])
+  :is(#zen-appcontent-navbar-wrapper, #nav-bar) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0px !important;
+  box-shadow: none !important;
+  --toolbar-bgcolor: transparent !important;
+  --focus-outline-color: transparent !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:not([zen-single-toolbar="true"]):not([inDOMFullscreen="true"])
+  #zen-appcontent-navbar-wrapper
+  .zen-toolbar-background {
+  background: light-dark(rgba(252, 252, 254, 0.94), rgba(36, 38, 38, 0.95)) !important;
+  backdrop-filter: blur(24px) saturate(1.2) !important;
+  border-bottom: 0.5px solid light-dark(rgba(14, 15, 16, 0.10), rgba(255, 255, 255, 0.12)) !important;
+  box-shadow: 0 4px 16px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.30)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-single-toolbar="true"])
+  :is(
+    #nav-bar toolbarbutton.toolbarbutton-1,
+    #nav-bar .webextension-browser-action,
+    #zen-overflow-extensions-list .unified-extensions-item-action-button
+  ) {
+  min-width: 28px !important;
+  min-height: 28px !important;
+  height: 28px !important;
+  border-radius: 7px !important;
+  corner-shape: round !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transition: background-color 120ms ease, transform 90ms ease !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-single-toolbar="true"])
+  :is(
+    #nav-bar toolbarbutton.toolbarbutton-1,
+    #nav-bar .webextension-browser-action,
+    #zen-overflow-extensions-list .unified-extensions-item-action-button
+  ):not([disabled]):not([disabled="true"]):hover {
+  background-color: light-dark(rgba(3, 7, 17, 0.075), rgba(232, 236, 236, 0.114)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-single-toolbar="true"])
+  :is(
+    #nav-bar toolbarbutton.toolbarbutton-1,
+    #nav-bar .webextension-browser-action,
+    #zen-overflow-extensions-list .unified-extensions-item-action-button
+  ):not([disabled]):not([disabled="true"]):active {
+  transform: scale(0.95) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-single-toolbar="true"])
+  #nav-bar
+  toolbarbutton.toolbarbutton-1:is([disabled], [disabled="true"]) {
+  opacity: 1 !important;
+  color: light-dark(#ababab, #797881) !important;
+  fill: currentColor !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-single-toolbar="true"])
+  #nav-bar
+  #urlbar:not([open]) {
+  min-height: 32px !important;
+  height: 32px !important;
+  outline: none !important;
+  box-shadow: none !important;
+  --focus-outline-color: transparent !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-single-toolbar="true"])
+  #nav-bar
+  #urlbar:not([open])
+  > #urlbar-background {
+  border-radius: 10px !important;
+  corner-shape: round !important;
+  background-color: light-dark(rgba(14, 15, 16, 0.06), rgba(255, 255, 255, 0.09)) !important;
+  border: 0px !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-single-toolbar="true"])
+  #nav-bar
+  #urlbar:not([open]):hover
+  > #urlbar-background {
+  background-color: light-dark(rgba(14, 15, 16, 0.085), rgba(255, 255, 255, 0.125)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-single-toolbar="true"])
+  #PersonalToolbar {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0px !important;
+  box-shadow: none !important;
+  min-height: 30px !important;
+  padding-block: 2px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-single-toolbar="true"])
+  #PlacesToolbarItems
+  > toolbarbutton.bookmark-item {
+  min-height: 26px !important;
+  height: 26px !important;
+  border-radius: 6px !important;
+  corner-shape: round !important;
+  font-size: 12.5px !important;
+  font-weight: 450 !important;
+  padding-inline: 8px !important;
+  margin-inline: 1px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transition: background-color 120ms ease, transform 90ms ease !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-single-toolbar="true"])
+  #PlacesToolbarItems
+  > toolbarbutton.bookmark-item:hover {
+  background-color: light-dark(rgba(3, 7, 17, 0.075), rgba(232, 236, 236, 0.114)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-single-toolbar="true"])
+  #PlacesToolbarItems
+  > toolbarbutton.bookmark-item:active {
+  transform: scale(0.95) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-single-toolbar="true"])
+  #PlacesToolbarItems
+  > toolbarbutton.bookmark-item
+  > .toolbarbutton-icon {
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 3px !important;
+}
