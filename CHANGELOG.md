@@ -3,6 +3,21 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.234] - 2026-12-24
+
+### Fixed
+- **Third-Wave Ghidra `1.178.2` Binary-Verified Sidebar Closures (`SB37a-01..10`)**:
+  - **Zone 8 Footer `+` Menu Real XUL `#zenCreateNewPopup` Shadowless `ArcMenu` (`SB37a-01`, Ghidra `B-04` `T-K3 hasShadow=false`)**: Added dedicated `#zenCreateNewPopup` and `::part(content)` rules enforcing `box-shadow: none`, non-translucent `MenuBackground` (`#fcfcfe` Light / `#242626` Dark), `0.5px` hairline border, `10px` radius, `26px/6px` `NSColor.controlAccentColor` active rows, and `1px` `6px 4px` separators.
+  - **Cross-Zone Unfocused Window (`:-moz-window-inactive`) Full Sidebar Brightness (`SB37a-02`, Ghidra `H-01` `blurDim=false`)**: Eliminated residual unfocused-window foreground dimming across `#zen-sidebar-top-buttons` (`0.55` compounding), `#urlbar-container`, `.zen-current-workspace-indicator` (`0.85`), `#zen-media-controls-toolbar` (`0.24`), and `#zen-sidebar-foot-buttons` (`0.85`/`0.24`) while preserving native macOS traffic-light uncoloring.
+  - **Zone 7 Media Mini-Player Default Ellipsis Without Hover Marquee or Permanent Bilateral Mask (`SB37a-03`, Ghidra `M-01`)**: Disabled `zen-media-controls.css:88`'s `zen-back-and-forth-text` hover oscillation and legacy `.zen-media-info-vbox` bilateral `mask-image` shaving so overflowing titles truncate cleanly with `text-overflow: ellipsis` (`mini-player-marquee-title-enabled = false`).
+  - **Zone 8 Bottom Library / Downloads Native `HomeBadging` `scale(1.2)` (`150ms`) (`SB37a-04`)**: Added `transform: scale(1.2)` (`150ms ease`, `:active` `scale(0.95)`) on badged/attention `#downloads-button` and `#zen-library-button` icons.
+  - **Zone 5 Pinned Tab Drift (`[zen-pinned-changed="true"]`) `-7px` Vertical Title Shift & Split-View Inclusion (`SB37a-05`, Ghidra `P-01`)**: Calibrated `.tab-reset-pin-button:hover ~ .tab-label-container .tab-label` to `translateY(-7px)` and extended the `4x15pt` `/` drift slash and `"Back to Pinned URL"` hover subtitle to drifted pinned tabs inside `tab-group[split-view-group]`.
+  - **Zones 5-6 Multi-Selected Tab Fill (`T-C8 alpha 0.10`) Across Split-View & Collapsed Rail (`SB37a-06`, Ghidra `P-03`)**: Unified `[multiselected]:not([selected])` background across normal rows, Split-View sub-tabs, and collapsed rail to `rgba(0, 0, 0, 0.10)` Light / `rgba(250, 251, 255, 0.10)` Dark with zero ring or shadow.
+  - **Zone 6 Today `Clear` `27.5px` Left-Aligned Label Box & Sort/Tidy Broom `-25deg` Press-Only Rotation (`SB37a-07`, Ghidra `N-01`)**: Locked `Clear` label box to `min-width: 27.5px; text-align: left` and added `:active`-only `rotate(-25deg)` around `60% 100%` on Today sort/tidy buttons.
+  - **Sidebar Spinner, Drop Indicator, Folder Dragover, Inline Rename & Secondary Surfaces `--zen-primary-color` Black-on-Dark / Indigo De-Purpling (`SB37a-08`)**: Replaced `var(--zen-primary-color, #4149d7)` (near-black `rgb(11, 10, 11)` in default Zen `zen-theme.css:781`) and `#4149d7 / #3b44e0 / #8a92ff / #8b93ff` across `.tab-throbber[busy]`, `.tab-drop-indicator`, `zen-folder[dragover="true"]`, inline rename focus rings, `#ctrlTab-panel`, `findbar`, `notification-message`, `zen-workspace-creation`, Split-View drag previews, `#downloadsPanel`, `.zen-share-overlay-add`, and `#zenBoostWindow` with native Arc `controlAccentColor` (`#2c74eb / #5294ff`).
+  - **Zone 7/8 `zen-library` Archive Rows, Bare `24x24` Favbox & Download Fly-Arc Accent (`SB37a-09`)**: De-purpled `zen-library` download conic progress ring, active filter chips, progress arcs, and `<zen-download-animation>` / `.zen-download-box-animation`, and aligned `.zen-library-row` to `12px` radius, bare transparent `24x24` icon slots (`16x16` favicons), and `14px/12px` `0.85 -> 1.0` / `0.60` Archive typography.
+  - **Zone 8 Active Space Dot Zero Redundant Pseudo-Indicator (`SB37a-10`, `rel73 #4`)**: Guaranteed transparent idle fill and zero `::after` bottom dot/bar on active Space switcher buttons.
+
 ## [1.0.233] - 2026-12-24
 
 ### Fixed
