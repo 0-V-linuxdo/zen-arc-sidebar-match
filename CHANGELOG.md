@@ -3,6 +3,21 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.236] - 2026-12-24
+
+### Fixed
+- **Fourth-Wave Ghidra Binary Plugin-Spec Sidebar Closures (`SB38a-01..10`)**:
+  - **Folder Header & Folder Inline Rename `14px Semibold (600)` Restoration (`SB38a-01`, Ghidra `ListHeaderCellView FUN_1003e7990 L22`)**: Restored `font-weight: 600` on `zen-folder` labels and inline folder rename inputs while keeping normal tab titles and tab inline rename inputs at `14px Regular (400)` (`TabCellView FUN_1000efc3c L22`).
+  - **Space Header `8px`-Radius Hover Card (`0.05 / 0.10` Fill, `100ms` Enter Dwell / `0ms` Instant Fade-Out) (`SB38a-02`, Ghidra `space-header-idle.md S1/S4`)**: Restored `SidebarSectionHeaderView` hover background card (`inset-inline: 8px; border-radius: 8px`, zero idle card, `0.1s` hover enter delay, immediate fade-out on leave).
+  - **Zone 8 Bottom `+` Menu (`#zenCreateNewPopup`) Exact `ArcMenu.Configuration` (`@0x101e3adf4`) & Zero Stuck `[open]` Background (`SB38a-03`)**: Aligned `#zenCreateNewPopup` to `210px` min-width, `12px` radius, `6px` padding, `40px` `13pt Medium` items, `#FAFBFF / #242626` surface, `#494949 / #EBEBEC` ink, `#B7D1FF + #151515` Light / `#3970C5 + #FFFFFF` Dark hover fills, `8px 4px` separators, and cleared stuck background fills on `#zen-create-new-button[open]:not(:hover)`.
+  - **Drifted Pinned Tab Left-Icon Hover (`.tab-reset-pin-button:hover`) `0.05 / 0.10` Fill & Trailing `-` / `x` Suppression (`SB38a-04`, Ghidra `pinned-icon-hover.md`)**: Calibrated Region-0 hover/press fills (`0.05/0.10` -> `0.065`) and hid sibling trailing close/reset buttons while hovering the reset zone so shifted titles and `"Back to Pinned URL"` extend cleanly to the row's trailing content edge.
+  - **Native Context Menus (`NSMenu`) Hovered `.menu-accel` White Contrast & `5px 10px` Separators (`SB38a-05`, `menus-spec.md S3`)**: Guaranteed crisp `#ffffff` contrast on hovered shortcut hints and icons, inherited `MenuDisabledText` across disabled item children, and aligned `NSMenu` separator margins to `5px 10px`.
+  - **Space & Folder Icon/Emoji Picker (`#PanelUI-zen-emojis-picker`) Ghidra `IconPickerGrid` (`FUN_102243c30`) (`SB38a-06`)**: Upgraded `#PanelUI-zen-emojis-picker` to `280px` panel width (`272px` content), `8 x 30px` icon/emoji grid (`row-gap: 2px`, `4px` cell radius), `14x14px` `#7E7E7E / #FFFFFF` SVG icons (`10%` hover / `25%` selected), `18px` emojis, `6px` segmented header (`#2c74eb / #5294ff` active tab), and `26px` `6px`-radius search field.
+  - **`zen-library` Monochrome Active Rail Icon, `0.55` `[missing]` Dimming & `8px` Placeholder Favbox (`SB38a-07`, `library-entries.md S3` / `FUN_1026d5f54`)**: Kept active `zen-library` rail tab icons monochrome, dimmed deleted/missing download rows to `0.55`, and styled missing-favicon `24x24` slots as `8px`-radius `0.05` neutral placeholders.
+  - **Unified Site Control Center `48x32px / 6px` Centered Top Action Buttons & `0.35` Grayscale Disabled Extensions (`SB38a-08`, Ghidra `FUN_1013876b0 / FUN_101372d34`)**: Centered `#zen-site-data-header` `48x32px` `6px`-radius quick-action buttons and dimmed disabled extension icons to `0.35` grayscale.
+  - **Floating Command Bar (`#urlbar[open]`, `Cmd+T`) Selected Row `#3b44e0` De-Purpling (`SB38a-09`, `ARC_CommandBar.bundle`)**: Replaced residual `#3b44e0 / #4149d7` purple on `.urlbarView-row[selected]`, `#editBookmarkPanel` primary CTA, and `#protections-popup` milestone illustration with Arc `controlAccentColor` (`#2c74eb / #5294ff`), `0.05` hover rows, and `rgba(255,255,255,0.18)` selected action keycaps.
+  - **Zone 6 `+ New Tab` (`#tabs-newtab-button`) `13.086px` Natural `SF plus (16pt Medium)` Sizing (`SB38a-10`, Ghidra `rIon2/1000104c4.c`)**: Inset `#tabs-newtab-button > .toolbarbutton-icon` by `1.45px` inside its `16x16px` slot so the `+` glyph renders at its natural `~13.1px` `16pt Medium` optical size without `+22%` stretching.
+
 ## [1.0.235] - 2026-12-24
 
 ### Fixed
