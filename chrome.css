@@ -23687,3 +23687,420 @@ tooltip .places-tooltip-uri,
   > :is(.tab-group-label, label) {
   padding-inline-start: 37px !important;
 }
+
+/* ========================================================================== */
+/* v1.0.217: SB26 -- Deep Zen-vs-Arc 1.178.2 Multi-Zone Decompiled Closures   */
+/*   - SB26-01: Zero-tooltip parity on docked sidebar #urlbar & inner icons   */
+/*     (CommandBarPlaceholderView / CommandBarIconView, tooltip-urlbar.md)    */
+/*     and on 4x3 Essentials tiles (.tabbrowser-tab[zen-essential],           */
+/*     tooltip-favorites.md, preserving audio mute button tooltips & Zen      */
+/*     1.27b Integration panels), plus 60fps boost-shimmer idle stop.         */
+/*   - SB26-02: Decompiled Native Arc 14px sidebar row typography & 600       */
+/*     Semibold folder/Space hierarchy (font-sizes.md):                       */
+/*       * Tab title & inline rename (#tab-label-input): 14px / 400 (500      */
+/*         when selected), line-height: 18px.                                 */
+/*       * Folder title & inline rename: 14px / 600 Semibold (listHeader).    */
+/*       * Space Title Header & inline rename: 13px / 600 Semibold.           */
+/*       * 28px unclipped .tab-editor-container / #tab-label-input box for    */
+/*         Latin descenders & CJK IME pre-edit underline.                     */
+/*   - SB26-03: Decompiled SidebarCellButtonCloseContentView (pinned-hover.md */
+/*     S2.4) 24x24px hit box & 14x2px (rx=1) rounded action bars:             */
+/*       * Loaded pinned tab (.tab-reset-button): crisp 14x2px '-' minus bar. */
+/*       * Unloaded pinned & Today tab (.tab-close-button): crisp 14x2px      */
+/*         +-45deg 'x' cross (replacing spindly 15x1.5px / 12x1.5px bars).    */
+/*   - SB26-04: + New Tab (newtab-plus.md S2 & S4) 14px label, centered       */
+/*     13.086px medium '+' glyph inside 16x16px slot, and split resting ink   */
+/*     (icon 0.50 / 0.50 vs label 0.30 light / 0.45 dark).                    */
+/*   - SB26-05: Space Title Header (space-header-idle.md S1-S5) 8px hover     */
+/*     card (#0E0F10 a0.05 light / #FAFBFF a0.10 dark) with 0.1s entry delay  */
+/*     & 0s exit delay, plus 24x24px GrayA11 trailing action button polish.   */
+/*   - SB26-06: Pinned-to-Today 16px separator row at 18px horizontal inset   */
+/*     (x = 18..254pt, gap: 8px, todayHeader.test.ts) & collapsed/empty       */
+/*     zen-folder body 0px gap guard (rowPitch.test.ts).                      */
+/*   - SB26-07: Bottom footer bar exact GrayA11 resting icon contrast         */
+/*     (rgba(0,0,0,0.565) light / rgba(255,255,255,0.592) dark,               */
+/*     bottom-bar.md S5 / S7.4).                                              */
+/* ========================================================================== */
+
+/* -------------------------------------------------------------------------- */
+/* SB26-01: Docked URL Pill & 4x3 Essentials Grid Zero-Tooltip Parity         */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window:has(
+    #navigator-toolbox
+      #urlbar:not([open]):not([breakout-extend]):not([zen-floating-urlbar="true"]):hover
+  )
+  :is(
+    #dynamic-shortcut-tooltip,
+    #trust-icon-tooltip,
+    #tracking-protection-icon-tooltip,
+    #bhTooltip
+  ),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  #urlbar:not([open]):not([breakout-extend]):not([zen-floating-urlbar="true"]):hover
+  tooltip {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window:has(
+    #navigator-toolbox .tabbrowser-tab[zen-essential]:hover
+  ):not(
+    :has(
+      #navigator-toolbox
+        .tabbrowser-tab[zen-essential]
+        :is(.tab-icon-overlay, .tab-audio-button):hover
+    )
+  )
+  :is(#tabbrowser-tab-tooltip, #tab-preview-panel) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  #zen-site-data-icon-button[boosting]
+  .zen-site-data-boost-animation {
+  display: none !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB26-02: Decompiled 14px Sidebar Row Typography & 600 Folder/Space Weight  */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential])
+  .tab-label {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 18px !important;
+  letter-spacing: -0.008em !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):is([selected], [visuallyselected])
+  .tab-label {
+  font-weight: 500 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container
+  > :is(.tab-group-label, label) {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 18px !important;
+  letter-spacing: -0.008em !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .zen-current-workspace-indicator
+  .zen-current-workspace-indicator-name,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .zen-current-workspace-indicator-name
+  + #tab-label-input {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 18px !important;
+  letter-spacing: -0.006em !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential])
+  .tab-editor-container {
+  min-height: 28px !important;
+  height: 28px !important;
+  align-self: center !important;
+  justify-content: center !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential])
+  #tab-label-input#tab-label-input {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 18px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding-block: 0 !important;
+  box-sizing: border-box !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container
+  > #tab-label-input#tab-label-input {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 18px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding-block: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB26-03: SidebarCellButtonCloseContentView 24x24 Box & 14x2px '-' / 'x'    */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab])
+  > .tab-stack
+  > .tab-content
+  > :is(.tab-close-button, .tab-reset-button) {
+  --zen-tab-button-line-length: 14px !important;
+  list-style-image: none !important;
+  flex: 0 0 24px !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+  box-sizing: border-box !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab])
+  > .tab-stack
+  > .tab-content
+  > :is(.tab-close-button, .tab-reset-button)::before,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab])
+  > .tab-stack
+  > .tab-content
+  > :is(.tab-close-button, .tab-reset-button)::after {
+  width: var(--zen-tab-button-line-length, 14px) !important;
+  height: 2px !important;
+  border-radius: 1px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab])
+  > .tab-stack
+  > .tab-content
+  > :is(.tab-close-button, .tab-reset-button):hover {
+  background-color: light-dark(
+    rgba(0, 0, 0, 0.071),
+    rgba(255, 255, 255, 0.09)
+  ) !important;
+  opacity: 1 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB26-04: + New Tab 14px Label, 13.086px Centered Plus & Split Resting Ink  */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabs-newtab-button
+  > .toolbarbutton-icon {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  padding: 1.45px !important;
+  box-sizing: border-box !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabs-newtab-button
+  > .toolbarbutton-text {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 18px !important;
+  letter-spacing: -0.008em !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabs-newtab-button:not(:hover):not(:active):not([open]):not([open="true"])
+  > .toolbarbutton-icon {
+  color: light-dark(
+    rgba(0, 0, 0, 0.50),
+    rgba(255, 255, 255, 0.50)
+  ) !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabs-newtab-button:not(:hover):not(:active):not([open]):not([open="true"])
+  > .toolbarbutton-text {
+  color: light-dark(
+    rgba(0, 0, 0, 0.30),
+    rgba(255, 255, 255, 0.45)
+  ) !important;
+  -webkit-text-fill-color: light-dark(
+    rgba(0, 0, 0, 0.30),
+    rgba(255, 255, 255, 0.45)
+  ) !important;
+  opacity: 1 !important;
+}
+
+@media -moz-pref("mod.arc-sidebar-match.shell.follow_space_theme", true) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])[zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    #tabs-newtab-button:not(:hover):not(:active):not([open]):not([open="true"])
+    > .toolbarbutton-icon {
+    color: rgba(255, 255, 255, 0.50) !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])[zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    #tabs-newtab-button:not(:hover):not(:active):not([open]):not([open="true"])
+    > .toolbarbutton-text {
+    color: rgba(255, 255, 255, 0.45) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.45) !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])[zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    #tabs-newtab-button:not(:hover):not(:active):not([open]):not([open="true"])
+    > .toolbarbutton-icon {
+    color: rgba(0, 0, 0, 0.50) !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])[zen-sidebar-expanded="true"]
+    #navigator-toolbox
+    #tabs-newtab-button:not(:hover):not(:active):not([open]):not([open="true"])
+    > .toolbarbutton-text {
+    color: rgba(0, 0, 0, 0.30) !important;
+    -webkit-text-fill-color: rgba(0, 0, 0, 0.30) !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB26-05: Space Title Header 8px 0.1s-Delayed Hover Card & GrayA11 Actions  */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .zen-current-workspace-indicator,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .zen-current-workspace-indicator:active {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .zen-current-workspace-indicator::before {
+  content: "" !important;
+  position: absolute !important;
+  inset-inline: 8px !important;
+  inset-block: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 8px !important;
+  corner-shape: round !important;
+  background-color: light-dark(
+    rgba(14, 15, 16, 0.05),
+    rgba(250, 251, 255, 0.10)
+  ) !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.1s ease-out 0s !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .zen-current-workspace-indicator:hover::before {
+  opacity: 1 !important;
+  transition: opacity 0.1s ease-out 0.1s !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .zen-current-workspace-indicator
+  .zen-workspaces-actions {
+  border-radius: 6px !important;
+  color: light-dark(
+    rgba(0, 0, 0, 0.565),
+    rgba(255, 255, 255, 0.592)
+  ) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .zen-current-workspace-indicator
+  .zen-workspaces-actions:is(:hover, [open="true"], [open]) {
+  background-color: light-dark(
+    rgba(0, 0, 0, 0.071),
+    rgba(255, 255, 255, 0.077)
+  ) !important;
+  color: light-dark(
+    rgba(0, 0, 0, 0.88),
+    rgba(255, 255, 255, 0.92)
+  ) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB26-06: Pinned-to-Today 16px Divider at 18px Inset & Empty Folder Guard   */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .zen-workspace-pinned-tabs-section:not([hide-separator])
+  .pinned-tabs-container-separator {
+  height: 16px !important;
+  min-height: 16px !important;
+  padding-inline: 18px !important;
+  gap: 8px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder[collapsed]
+  > .tab-group-container,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-container:empty {
+  min-height: 0 !important;
+  padding-block: 0 !important;
+  margin-block: 0 !important;
+  gap: 0 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB26-07: Bottom Footer Bar Exact GrayA11 (0.565 / 0.592) Resting Contrast  */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]:not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #zen-sidebar-foot-buttons
+  > toolbarbutton:not(#zen-workspaces-button):not(:hover):not(:active):not([open]):not([open="true"]):not([checked="true"]) {
+  color: light-dark(
+    rgba(0, 0, 0, 0.565),
+    rgba(255, 255, 255, 0.592)
+  ) !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+}

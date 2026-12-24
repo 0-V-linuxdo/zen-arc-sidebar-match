@@ -3,6 +3,18 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.217] - 2026-12-24
+
+### Fixed
+- **Deep Multi-Zone Zen-vs-Arc `1.178.2` Decompiled Sidebar Closures (`SB26-01..07`)**:
+  - **Docked URL Bar & `4x3` Essentials Zero-Tooltip Parity (`SB26-01`)**: Suppressed hover `<tooltip>` popups on the docked sidebar `#urlbar` and its inner icons (`CommandBarPlaceholderView` / `CommandBarIconView`, `tooltip-urlbar.md`, while preserving Zone 1 `Back`/`Forward`/`Reload` and floating `Cmd+T`/`Cmd+L` tooltips) and suppressed `#tabbrowser-tab-tooltip` / `#tab-preview-panel` on `4x3` Essentials tiles (`tooltip-favorites.md`, while preserving audio mute button tooltips and Zen `1.27b` Integration preview panels); disabled continuous 60fps idle GPU shimmer on `#zen-site-data-icon-button[boosting] .zen-site-data-boost-animation`.
+  - **Decompiled `14px` Sidebar Row Typography & `600` Semibold Folder/Space Hierarchy (`SB26-02`)**: Aligned sidebar row typography 1:1 with Native Arc `1.178.2` (`font-sizes.md`): tab titles and tab `#tab-label-input` upgraded from `13px` to `14px / 400` (`500` when selected, `line-height: 18px`), folder titles and folder `#tab-label-input` upgraded from `13px / 400` to `14px / 600` Semibold (`listHeader`), Space Title Header (`.zen-current-workspace-indicator-name`) upgraded from `500` to `13px / 600` Semibold, and `.tab-editor-container` / `#tab-label-input` locked to a `28px` unclipped box for Latin descenders and CJK IME underlines.
+  - **Decompiled `SidebarCellButtonCloseContentView` `24x24` Action Box & `14x2px` Rounded `'-'` / `'x'` Glyphs (`SB26-03`)**: Calibrated loaded pinned tab `.tab-reset-button` (`'-'` horizontal minus bar) and unpinned/unloaded `.tab-close-button` (`+-45deg` `'x'` cross) from Zen's spindly `15x1.5px` / `12x1.5px` (`20x20px` box) to Native Arc's crisp even-pixel `14x2px` (`border-radius: 1px`, `4px @2x`) bars inside a `24x24px` (`6px` radius) hover button (`pinned-hover.md S2.4`).
+  - **`+ New Tab` `14px` Label, `13.086px` Centered Plus & Split Resting Ink (`SB26-04`)**: Upgraded `#tabs-newtab-button` to `14px / 400` text, centered a `13.1px` medium `+` glyph inside the `16x16px` icon slot (preserving `x = 44.5pt` text start), and applied Native Arc's split resting ink (`0.50 / 0.50` icon vs `0.30` light / `0.45` dark label, `newtab-plus.md S2 & S4`).
+  - **Space Title Header `8px` `0.1s`-Delayed Hover Card & `GrayA11` Actions (`SB26-05`)**: Aligned `.zen-current-workspace-indicator::before` to an `8px`-radius card (`rgba(14, 15, 16, 0.05)` light / `rgba(250, 251, 255, 0.10)` dark) with Native Arc's `0.1s` entry delay and `0s` exit delay, plus `GrayA11` trailing `.zen-workspaces-actions` hover wash (`space-header-idle.md S1-S5`).
+  - **Pinned-to-Today `16px` Divider Row at `18px` Inset & Empty Folder Gap Guard (`SB26-06`)**: Calibrated `.pinned-tabs-container-separator` to `16px` height, `18px` horizontal inset (`x = 18..254pt`), and `gap: 8px` (`todayHeader.test.ts`), and zeroed collapsed/empty `zen-folder > .tab-group-container` vertical padding/gap (`rowPitch.test.ts`).
+  - **Bottom Footer Bar `GrayA11` (`0.565 / 0.592`) Resting Contrast (`SB26-07`)**: Calibrated resting outer `#zen-sidebar-foot-buttons` icons from `0.72 / 0.62` to exact decompiled `GrayA11` (`rgba(0, 0, 0, 0.565)` light / `rgba(255, 255, 255, 0.592)` dark, `bottom-bar.md S5 / S7.4`).
+
 ## [1.0.216] - 2026-12-24
 
 ### Fixed
