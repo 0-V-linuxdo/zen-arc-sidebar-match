@@ -3,6 +3,23 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.235] - 2026-12-24
+
+### Fixed
+- **Third-Wave Second-Batch Parallel Audit Closures (`SB37b-01..12` / `T1-01..04`, `T2-01..04`, `T3-01..04`)**:
+  - **Split-View Drifted Pinned Tab `.tab-reset-pin-button` `36x36pt` Region-0 Box & Hover Icon Swap (`SB37b-01` / `T1-01`)**: Lifted `:not(tab-group[split-view-group] *)` on `.tab-reset-pin-button` (`position: relative; flex: 0 0 36px`), hover/press capsule fills, and `:hover ~ .tab-icon-stack` suppression so drifted pinned tabs inside Split-View anchor the `4x15pt` `/` slash accurately.
+  - **Folder Header `14px Regular (400)` Weight, `24x24pt` Icon Slot (`x = 44.0pt` Plumb Line) & `36pt` Hover Trailing Reserve (`SB37b-02` / `T1-02`)**: Overrode `zen-folders.css:86, 93` semibold `600` weight and `28x28px` folder icon box to `400` and `24x24px` (`0.0pt` title column delta vs normal tabs) with `36px` hover trailing padding for the `24x24pt` minus button.
+  - **Space Header `x = 42.0pt` Origin (`-2px`), Zero Full-Row Hover Box & Asymmetric `100ms` Enter / `0ms` Instant Exit Swap (`SB37b-03` / `T1-03`)**: Calibrated `.zen-current-workspace-indicator-name` to `-2px` (`x = 42.0pt`), suppressed full-row `::before` hover fill (`spaceHeaderIdle`), and enforced `0.1s` enter / `0s` exit icon transition.
+  - **Nested `zen-folder` Fluid Trailing Edge (`x <= 264.0pt`) & Right-Docked Compact Logical Inline Anchoring (`SB37b-04` / `T1-04`)**: Prevented fixed-width child overflow past `x = 264.0pt` across nested folder levels and switched right-docked compact `#navigator-toolbox` offset to logical `inset-inline`.
+  - **Multi-Selected Essential Tile (`[zen-essential][multiselected]:not([selected])`) `T-C8` Fill & `1.5px` Neutral Ring (`SB37b-05` / `T2-01`)**: Closed the selector dead zone between `:not([multiselected])` and `:not([zen-essential])` across both expanded `4x3` grid and collapsed rail.
+  - **Pure Neutral Arc Shell When `follow_space_theme = false` (`SB37b-06` / `T2-02`)**: Eliminated unrequested `--zen-primary-color` mixing into Light/Dark `#navigator-toolbox`, `#zen-appcontent-wrapper`, compact `.zen-toolbar-background`, and Little Arc `#zen-appcontent-wrapper` when `follow_space_theme` is at its default `false`.
+  - **Compact Floating Sidebar (`[zen-compact-mode="true"]`) `rel75 #5` `12px` Radius, `0.5px` Rim, Deep Elevation & `90ms/140ms` Grace (`SB37b-07` / `T2-03`)**: Aligned `.zen-toolbar-background` to `12px` radius, `0.5px` neutral outline, split Light/Dark floating card elevation shadows, and `90ms` hover-enter dwell / `140ms` mouse-leave grace.
+  - **Essential Tile `120ms` (`favBlurT`) Smooth Selection Transition & Single-Toolbar Collapsed-Rail Light-Mode `2px` Neutral Ring (`SB37b-08` / `T2-04`)**: Added `120ms ease` `background-color` / `box-shadow` transition on Essential `.tab-background` and overrode `L26728`'s `78% --zen-primary-color` ring with `rgba(0, 0, 0, 0.08)`.
+  - **Copy-Link / Bookmark Toast `#confirmation-hint` `#3139FB` De-Purpling (`SB37b-09` / `T3-01`)**: Replaced legacy `#3139FB` electric purple fill and indigo shadow with Ghidra `ShinyToastView` frosted `Neutral15` (`rgba(252,252,254,0.94)` / `rgba(36,38,38,0.95)`), `0.5px` neutral rim, `#0e0f10 / #f5f5f7` `13px/500` ink, and `#2c74eb / #5294ff` checkmark.
+  - **`ArcTooltip` (`<tooltip>`) Light-Mode White-on-White Invisibility Fix & Right-Docked `3px` Pointer-Corner Mirror (`SB37b-10` / `T3-02`)**: Added outer elevation shadow (`0 4px 14px`, `0 1px 3px`) + `0.5px` hairline so `#FFFFFF` Light-Mode tooltips remain crisp over white web pages, and mirrored the `3px` sharp corner to `border-start-end-radius: 3px` under `[zen-right-side="true"]`.
+  - **Context Menu `10px` Radius Lock Against macOS Tahoe `12px` Override & `X-02` `ArcMenu` Tokens (`SB37b-11` / `T3-03`)**: Locked `#tabContextMenu`, `#zenFolderActions`, `#zen-workspace-actions-menu`, `#placesContext`, `#toolbar-context-menu`, and `#contentAreaContextMenu` to `10px` radius, `#2c74eb / #5294ff` active highlight, `#ababab / #797881` disabled ink, and `1px` `6px 4px` separators.
+  - **`#tab-preview-panel` Dark Neutral Charcoal `Neutral15` Alignment (`SB37b-12` / `T3-04`)**: Replaced cool blue-indigo `#1C1D22` with `#fcfcfe / #242626` and `0.5px` neutral border.
+
 ## [1.0.234] - 2026-12-24
 
 ### Fixed

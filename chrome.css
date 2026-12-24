@@ -32103,3 +32103,593 @@ tooltip .places-tooltip-uri,
   content: none !important;
   display: none !important;
 }
+/* ========================================================================== */
+/* v1.0.235 -- SB37b-01..12: Wave-3B Parallel 3-Track Ghidra Arc 1.178.2      */
+/*   1. SB37b-01 (T1-01): Split-View Drifted Pinned Tab .tab-reset-pin-button */
+/*      36x36pt Region-0 Box, Hover Capsule & Icon-Swap Inclusion.            */
+/*   2. SB37b-02 (T1-02): Folder Header 14px Regular (400) Weight, 24x24pt    */
+/*      Icon Slot (x = 44.0pt Plumb Line) & 36pt Hover Trailing Minus Reserve.*/
+/*   3. SB37b-03 (T1-03): Space Header x = 42.0pt Origin (-2px), Zero Full-   */
+/*      Row Hover Box & Asymmetric 100ms Enter / 0ms Instant Exit Swap.       */
+/*   4. SB37b-04 (T1-04): Nested zen-folder Fluid Trailing Edge (x <= 264pt)  */
+/*      & Right-Docked Compact Logical Inline Anchoring.                      */
+/*   5. SB37b-05 (T2-01): Multi-Selected Essential Tile ([zen-essential]      */
+/*      [multiselected]:not([selected])) T-C8 Fill & 1.5px Neutral Ring.      */
+/*   6. SB37b-06 (T2-02): Eliminate Unrequested --zen-primary-color Muddying  */
+/*      When follow_space_theme = false Across Normal, Compact & Little Arc.  */
+/*   7. SB37b-07 (T2-03): Compact Floating Sidebar ([zen-compact-mode="true"])*/
+/*      rel75 #5 12px Radius, 0.5px Rim, Deep Elevation & 90ms/140ms Grace.   */
+/*   8. SB37b-08 (T2-04): Essential Tile 120ms (favBlurT) Fill/Ring Transition*/
+/*      & Single-Toolbar Collapsed-Rail Light-Mode 2px Neutral Ring Fix.      */
+/*   9. SB37b-09 (T3-01): De-Purple #confirmation-hint (#3139FB -> Ghidra     */
+/*      ShinyToastView Neutral15 Frosted Card + Arc Blue Checkmark).          */
+/*  10. SB37b-10 (T3-02): Fix Light-Mode Invisible White-on-White <tooltip>   */
+/*      Outer Shadow + 0.5px Rim & [zen-right-side="true"] 3px Corner Mirror. */
+/*  11. SB37b-11 (T3-03): Lock Context Menus to 10px Radius Against macOS     */
+/*      Tahoe 12px Override & Enforce X-02 ArcMenu Active/Disabled Tokens.    */
+/*  12. SB37b-12 (T3-04): Align #tab-preview-panel Dark Surface from Cool     */
+/*      #1C1D22 to Neutral Charcoal Neutral15 (#fcfcfe / #242626).            */
+/* ========================================================================== */
+
+/* -------------------------------------------------------------------------- */
+/* SB37b-01 (T1-01): Split-View Drifted Pinned Tab .tab-reset-pin-button      */
+/*                   36x36pt Region-0 Box, Hover Capsule & Icon Swap          */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab])
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  margin-inline-start: -10px !important;
+  margin-inline-end: 2px !important;
+  padding-block: 0 !important;
+  padding-inline: 10px !important;
+  border-radius: 12px !important;
+  corner-shape: round !important;
+  background-color: transparent !important;
+  opacity: 1 !important;
+  z-index: 2 !important;
+  transition: background-color 0.1s ease-in-out !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):is([selected], [visuallyselected], [multiselected])
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button {
+  border-start-start-radius: 12px !important;
+  border-end-start-radius: 12px !important;
+  border-start-end-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab])
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button
+  > image {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  transition: opacity 0.1s ease-in-out !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab])
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button:hover {
+  background-color: var(--zen-arc-sb28-drift-hz-bg, light-dark(rgba(0, 0, 0, 0.08), rgba(250, 251, 255, 0.10))) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab])
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button:active {
+  background-color: var(--zen-arc-sb27-row-press, light-dark(rgba(0, 0, 0, 0.06), rgba(250, 251, 255, 0.065))) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab])
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button:hover
+  > image {
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab])
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button:hover
+  ~ .tab-icon-stack {
+  opacity: 0 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB37b-02 (T1-02): Folder Header 14px Regular (400), 24x24pt Icon Slot      */
+/*                   (x = 44.0pt Plumb Line) & 36pt Hover Trailing Reserve    */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container
+  .tab-group-label {
+  font-weight: 400 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container:hover {
+  padding-inline-end: 36px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container
+  .tab-group-folder-icon {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  flex: 0 0 24px !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB37b-03 (T1-03): Space Header x = 42.0pt Origin (-2px), Zero Full-Row     */
+/*                   Hover Box & Asymmetric 100ms Enter / 0ms Instant Exit    */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .zen-current-workspace-indicator::before,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .zen-current-workspace-indicator:hover::before {
+  opacity: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .zen-current-workspace-indicator
+  .zen-current-workspace-indicator-name {
+  margin-inline-start: -2px !important;
+  transition: color 0s linear 0s !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .zen-current-workspace-indicator
+  .zen-current-workspace-indicator-icon {
+  transition: opacity 0s linear 0s, color 0s linear 0s !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .zen-current-workspace-indicator:hover
+  .zen-current-workspace-indicator-icon {
+  transition: opacity 0s linear 0.1s, color 0s linear 0s !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB37b-04 (T1-04): Nested zen-folder Fluid Trailing Edge (x <= 264.0pt)     */
+/*                   & Right-Docked Compact Logical Inline Anchoring          */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  :is(#navigator-toolbox, .zen-library-space-body)
+  zen-folder
+  > .tab-group-container
+  > * {
+  width: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  margin-inline-end: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  :is(#navigator-toolbox, .zen-library-space-body)
+  zen-folder
+  > .tab-group-container
+  > zen-folder {
+  margin-inline-start: var(--zen-folder-indent, 14px) !important;
+}
+
+@media -moz-pref("zen.view.compact.hide-tabbar") or -moz-pref("zen.view.use-single-toolbar") {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"][zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
+    #navigator-toolbox:not([animate="true"]) {
+    inset-inline-start: auto !important;
+    inset-inline-end: calc(var(--zen-compact-float, 10px) / -2) !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB37b-05 (T2-01): Multi-Selected Essential Tile ([zen-essential]           */
+/*                   [multiselected]:not([selected])) T-C8 Fill & 1.5px Ring  */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential][multiselected]:not([selected]):not([visuallyselected])
+  > .tab-stack
+  > .tab-background {
+  background: light-dark(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.32)) !important;
+  background-color: light-dark(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.32)) !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow:
+    inset 0 0 0 1.5px light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.22)),
+    0 1px 2px light-dark(rgba(0, 0, 0, 0.10), rgba(0, 0, 0, 0.24)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential][multiselected]:not([selected]):not([visuallyselected])
+  > .tab-stack
+  > .tab-background {
+  background: rgba(255, 255, 255, 0.58) !important;
+  background-color: rgba(255, 255, 255, 0.58) !important;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(0, 0, 0, 0.14),
+    0 1px 2px rgba(0, 0, 0, 0.10) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([zen-should-be-dark-mode="true"], [privatebrowsingmode="temporary"], [zen-private-window="true"])
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential][multiselected]:not([selected]):not([visuallyselected])
+  > .tab-stack
+  > .tab-background {
+  background: rgba(255, 255, 255, 0.32) !important;
+  background-color: rgba(255, 255, 255, 0.32) !important;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.22),
+    0 1px 2px rgba(0, 0, 0, 0.24) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB37b-06 (T2-02): Pure Neutral Arc Shell When follow_space_theme = false   */
+/*                   (Prevents --zen-primary-color Muddying Light/Dark Glass) */
+/* -------------------------------------------------------------------------- */
+@media not -moz-pref("mod.arc-sidebar-match.shell.follow_space_theme", true) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([zen-compact-mode="true"]):not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([popup-window]):not(:-moz-window-inactive)
+    :is(#navigator-toolbox, #zen-appcontent-wrapper) {
+    background: linear-gradient(
+      180deg,
+      rgba(236, 233, 241, 0.80) 0%,
+      rgba(235, 232, 240, 0.84) 55%,
+      rgba(233, 230, 239, 0.88) 100%
+    ) !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]):not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
+    #navigator-toolbox
+    :is(#zen-toolbar-background, .zen-toolbar-background) {
+    background: light-dark(rgba(244, 244, 247, 0.90), rgba(30, 32, 32, 0.90)) !important;
+    background-color: light-dark(rgba(244, 244, 247, 0.90), rgba(30, 32, 32, 0.90)) !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-little-window][zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([zen-little-window-urlbar-only])
+    #zen-appcontent-wrapper {
+    background: linear-gradient(180deg, #ece9f1 0%, #e7e4ed 100%) !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-little-window]:is([zen-should-be-dark-mode="true"], [privatebrowsingmode="temporary"], [zen-private-window="true"]):not([zen-little-window-urlbar-only])
+    #zen-appcontent-wrapper {
+    background: linear-gradient(180deg, #1e2020 0%, #1a1c1c 100%) !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB37b-07 (T2-03): Compact Floating Sidebar ([zen-compact-mode="true"])     */
+/*                   rel75 #5 12px Radius, 0.5px Rim, Deep Shadow & Grace     */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]) {
+  --zen-compact-mode-toolbar-outline-color: light-dark(rgba(14, 15, 16, 0.10), rgba(255, 255, 255, 0.14)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
+  #navigator-toolbox
+  :is(.zen-toolbar-background, .zen-toolbar-background::before, .zen-toolbar-background::after) {
+  border-radius: 12px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
+  #navigator-toolbox
+  :is(.zen-toolbar-background::before, .zen-toolbar-background::after) {
+  outline: 0.5px solid light-dark(rgba(14, 15, 16, 0.10), rgba(255, 255, 255, 0.14)) !important;
+  outline-offset: -0.5px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-compact-mode="true"][zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([customizing]):not([inDOMFullscreen="true"])
+  #navigator-toolbox
+  .zen-toolbar-background {
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.20),
+    0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:is([zen-should-be-dark-mode="true"], [privatebrowsingmode="temporary"], [zen-private-window="true"]):not([customizing]):not([inDOMFullscreen="true"])
+  #navigator-toolbox
+  .zen-toolbar-background {
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, 0.52),
+    0 2px 10px rgba(0, 0, 0, 0.30) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
+  #navigator-toolbox:not([animate="true"]) {
+  transition-delay: 140ms !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"])
+  #navigator-toolbox:not([animate="true"]):is(
+    [zen-has-hover],
+    [zen-user-show],
+    [zen-has-empty-tab],
+    [flash-popup],
+    [has-popup-menu],
+    [movingtab],
+    [zen-compact-mode-active]
+  ),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-compact-mode="true"][zen-renaming-tab="true"]:not([customizing]):not([inDOMFullscreen="true"])
+  #navigator-toolbox:not([animate="true"]) {
+  transition-delay: 90ms !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB37b-08 (T2-04): Essential Tile 120ms (favBlurT) Transition & Single-     */
+/*                   Toolbar Collapsed-Rail Light-Mode 2px Neutral Ring Fix   */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential]
+  > .tab-stack
+  > .tab-background {
+  transition:
+    background-color 120ms ease,
+    box-shadow 120ms ease !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([zen-sidebar-expanded="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  .tabbrowser-tab[zen-essential]:is([selected], [visuallyselected])
+  > .tab-stack
+  > .tab-background {
+  background: rgba(255, 255, 255, 0.85) !important;
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB37b-09 (T3-01): De-Purple #confirmation-hint (#3139FB -> Ghidra          */
+/*                   ShinyToastView Neutral15 Frosted Card + Arc Blue Check)  */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #confirmation-hint {
+  appearance: none !important;
+  --zen-panel-translucent-background: light-dark(rgba(252, 252, 254, 0.94), rgba(36, 38, 38, 0.95)) !important;
+  --arrowpanel-background: light-dark(rgba(252, 252, 254, 0.94), rgba(36, 38, 38, 0.95)) !important;
+  --panel-background: light-dark(rgba(252, 252, 254, 0.94), rgba(36, 38, 38, 0.95)) !important;
+  --panel-background-color: light-dark(rgba(252, 252, 254, 0.94), rgba(36, 38, 38, 0.95)) !important;
+  --panel-color: light-dark(#0e0f10, #f5f5f7) !important;
+  --panel-text-color: light-dark(#0e0f10, #f5f5f7) !important;
+  --arrowpanel-color: light-dark(#0e0f10, #f5f5f7) !important;
+  --panel-border-color: light-dark(rgba(14, 15, 16, 0.10), rgba(255, 255, 255, 0.14)) !important;
+  --arrowpanel-border-color: light-dark(rgba(14, 15, 16, 0.10), rgba(255, 255, 255, 0.14)) !important;
+  --panel-border-radius: 10px !important;
+  --panel-box-shadow-margin: 0px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  color: light-dark(#0e0f10, #f5f5f7) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #confirmation-hint::part(content) {
+  background: light-dark(rgba(252, 252, 254, 0.94), rgba(36, 38, 38, 0.95)) !important;
+  background-color: light-dark(rgba(252, 252, 254, 0.94), rgba(36, 38, 38, 0.95)) !important;
+  color: light-dark(#0e0f10, #f5f5f7) !important;
+  border: 0.5px solid light-dark(rgba(14, 15, 16, 0.10), rgba(255, 255, 255, 0.14)) !important;
+  border-radius: 10px !important;
+  box-shadow:
+    0 8px 24px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.46)),
+    0 1px 4px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.28)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #confirmation-hint
+  :is(#confirmation-hint-message, #confirmation-hint-description, label, description) {
+  color: light-dark(#0e0f10, #f5f5f7) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #confirmation-hint
+  #confirmation-hint-checkmark-image {
+  -moz-context-properties: fill, stroke !important;
+  color: light-dark(#2c74eb, #5294ff) !important;
+  fill: light-dark(#2c74eb, #5294ff) !important;
+  stroke: light-dark(#2c74eb, #5294ff) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB37b-10 (T3-02): Light-Mode Tooltip Outer Elevation + 0.5px Hairline Fix  */
+/*                   & Right-Docked [zen-right-side="true"] 3px Corner Mirror */
+/* -------------------------------------------------------------------------- */
+tooltip,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  tooltip,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  tooltip,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  :is(#tabbrowser-tab-tooltip, #dynamic-shortcut-tooltip, #back-button-tooltip, #forward-button-tooltip, .places-tooltip) {
+  --tooltip-border-color: light-dark(rgba(14, 15, 16, 0.09), rgba(255, 255, 255, 0.10)) !important;
+  box-shadow:
+    inset 0 0 0 0.5px light-dark(rgba(14, 15, 16, 0.09), rgba(255, 255, 255, 0.12)),
+    0 4px 14px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.42)),
+    0 1px 3px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.26)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"]
+  tooltip,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"]
+  #mainPopupSet
+  tooltip,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"]
+  :is(#tabbrowser-tab-tooltip, #dynamic-shortcut-tooltip) {
+  border-start-start-radius: 14px !important;
+  border-start-end-radius: 3px !important;
+  border-end-end-radius: 14px !important;
+  border-end-start-radius: 14px !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB37b-11 (T3-03): Context Menu 10px Radius Lock Against macOS Tahoe 12px   */
+/*                   Override & X-02 ArcMenu Active / Disabled Token Parity   */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  :is(
+    #tabContextMenu,
+    #zenFolderActions,
+    #zen-workspace-actions-menu,
+    #placesContext,
+    #toolbar-context-menu,
+    #contentAreaContextMenu
+  ) {
+  --panel-border-radius: 10px !important;
+  border-radius: 10px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  :is(
+    #tabContextMenu,
+    #zenFolderActions,
+    #zen-workspace-actions-menu,
+    #placesContext,
+    #toolbar-context-menu,
+    #contentAreaContextMenu
+  )::part(content) {
+  border-radius: 10px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  :is(
+    #tabContextMenu,
+    #zenFolderActions,
+    #zen-workspace-actions-menu,
+    #placesContext,
+    #toolbar-context-menu,
+    #contentAreaContextMenu
+  )
+  :is(menuitem, menu):is([_moz-menuactive="true"], [_moz-menuactive]):not([disabled="true"]):not([disabled]) {
+  background: light-dark(#2c74eb, #5294ff) !important;
+  background-color: light-dark(#2c74eb, #5294ff) !important;
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  :is(
+    #tabContextMenu,
+    #zenFolderActions,
+    #zen-workspace-actions-menu,
+    #placesContext,
+    #toolbar-context-menu,
+    #contentAreaContextMenu
+  )
+  :is(menuitem, menu):is([disabled="true"], [disabled]) {
+  opacity: 1 !important;
+  color: light-dark(#ababab, #797881) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  :is(
+    #tabContextMenu,
+    #zenFolderActions,
+    #zen-workspace-actions-menu,
+    #placesContext,
+    #toolbar-context-menu,
+    #contentAreaContextMenu
+  )
+  menuseparator {
+  appearance: none !important;
+  min-height: 1px !important;
+  height: 1px !important;
+  max-height: 1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  margin: 6px 4px !important;
+  background: light-dark(rgba(14, 15, 16, 0.08), rgba(255, 255, 255, 0.10)) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB37b-12 (T3-04): #tab-preview-panel Dark Neutral Charcoal Neutral15       */
+/*                   (#fcfcfe / #242626 Instead of Cool Blue-Indigo #1C1D22)  */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #mainPopupSet
+  #tab-preview-panel,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel {
+  --zen-panel-translucent-background: light-dark(#fcfcfe, #242626) !important;
+  --panel-background: light-dark(#fcfcfe, #242626) !important;
+  --panel-background-color: light-dark(#fcfcfe, #242626) !important;
+  --panel-border-color: light-dark(rgba(14, 15, 16, 0.10), rgba(255, 255, 255, 0.14)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel
+  .tab-preview-content-main {
+  background-color: light-dark(#fcfcfe, #242626) !important;
+  border: 0.5px solid light-dark(rgba(14, 15, 16, 0.10), rgba(255, 255, 255, 0.14)) !important;
+}
