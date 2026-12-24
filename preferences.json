@@ -195,6 +195,12 @@
     ]
   },
   {
+    "property": "mod.arc-sidebar-match.tabs.hide_expanded_tooltip",
+    "label": "Tabs: Hide hover title tooltip on expanded sidebar tabs (keep button & Essentials tooltips)",
+    "type": "checkbox",
+    "defaultValue": false
+  },
+  {
     "property": "mod.arc-sidebar-match.splitview.unified_pill",
     "label": "Split View: Unified 36px dual-column Arc pill",
     "type": "checkbox",

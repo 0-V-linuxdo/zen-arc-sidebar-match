@@ -20819,7 +20819,7 @@ zen-folder:not([open]):not([state="open"]):has(.tabbrowser-tab:is([selected], [v
   ) !important;
 }
 
-@media -moz-pref("mod.arc-sidebar-match.essentials.arc_active_elevation", true) {
+@media not -moz-pref("mod.arc-sidebar-match.essentials.arc_active_elevation", false) {
   :root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
     #navigator-toolbox
     .tabbrowser-tab[zen-essential]:not([zen-glance-tab]):is(
@@ -23108,4 +23108,366 @@ zen-workspace > arrowscrollbox::part(items-wrapper),
     ) {
     animation: none !important;
   }
+}
+
+/* ========================================================================== */
+/* v1.0.214: SB23 -- 1:1 Native Arc 1.178.2 Hover Tooltip & Preview Parity    */
+/*                   + Mac mini Live @2x 8-Zone Zen-vs-Arc Precision Closures */
+/*   - SB23-01: Style all chrome XUL <tooltip> surfaces (#tabbrowser-tab-     */
+/*     tooltip, #dynamic-shortcut-tooltip, #bhTooltip, #aHTMLTooltip,         */
+/*     #back-button-tooltip, #forward-button-tooltip, #trust-icon-tooltip,    */
+/*     #tracking-protection-icon-tooltip & document-level anonymous tooltips  */
+/*     inside browser.xhtml per xul.css:53) as 1:1 Arc frosted single-        */
+/*     hairline 8px pills, eliminating Gecko's raw #2B2A33 double-bordered    */
+/*     charcoal box while avoiding macOS popup-frame outer shadow clipping.   */
+/*   - SB23-02: Unify #tab-preview-panel (when hoverPreview.enabled = true)   */
+/*     with the same Arc popover palette, typography, 12px card geometry,     */
+/*     per-Space [zen-should-be-dark-mode] color-scheme polarity sync, and    */
+/*     optional mod.arc-sidebar-match.tabs.hide_expanded_tooltip toggle.      */
+/*   - SB23-03 (Zone 1 @2x): Align Top Header right nav buttons (Back,        */
+/*     Forward, Reload) from cx = 184/218/252pt (266pt right edge) by -2.0pt  */
+/*     to exact Native Arc cx = 182.0/216.0/250.0pt (264.0pt right plumb).    */
+/*   - SB23-04 (Zone 2 @2x): Calibrate resting docked #urlbar domain & Tune   */
+/*     icon ink (--zen-arc-domain-fg: 0.78 -> 0.64 dark / 0.64 light) to      */
+/*     match Native Arc's calm secondary resting domain contrast (0.60-0.64)  */
+/*     while preserving crisp 0.94 / 0.90 hover/focus step-up.                */
+/*   - SB23-05 (Zones 4-6 @2x): Tighten Folder, + New Tab & Tab icon-to-label */
+/*     gap by 1.0pt (45.5-46.0pt -> 44.5-45.0pt) to lock onto the exact       */
+/*     Native Arc x = 44.5pt left text plumb line alongside Space Title.      */
+/* ========================================================================== */
+
+/* -------------------------------------------------------------------------- */
+/* SB23-01: 1:1 Native Arc 1.178.2 Chrome Hover Tooltips (Zero Double Border) */
+/* -------------------------------------------------------------------------- */
+@-moz-document url("chrome://browser/content/browser.xhtml"),
+               url("chrome://browser/content/places/places.xhtml") {
+  tooltip,
+  :root#main-window#main-window#main-window#main-window#main-window#main-window
+    tooltip,
+  :root#main-window#main-window#main-window#main-window#main-window#main-window
+    #mainPopupSet
+    tooltip {
+    appearance: none !important;
+    color-scheme: light !important;
+    --tooltip-border-radius: 8px !important;
+    --tooltip-background: light-dark(
+      rgba(250, 251, 255, 0.96),
+      rgba(30, 30, 42, 0.96)
+    ) !important;
+    --tooltip-color: light-dark(
+      #141028,
+      rgba(255, 255, 255, 0.94)
+    ) !important;
+    --tooltip-border-color: light-dark(
+      rgba(20, 16, 40, 0.11),
+      rgba(255, 255, 255, 0.14)
+    ) !important;
+    background: none !important;
+    background-image: none !important;
+    background-color: var(--tooltip-background) !important;
+    color: var(--tooltip-color) !important;
+    border: 1px solid var(--tooltip-border-color) !important;
+    outline: none !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 0.5px 0 0 light-dark(
+      rgba(255, 255, 255, 0.72),
+      rgba(255, 255, 255, 0.07)
+    ) !important;
+    padding: 5px 10px !important;
+    margin: 0 !important;
+    max-width: 320px !important;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.34 !important;
+    letter-spacing: -0.006em !important;
+  }
+
+  @media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
+    tooltip,
+    :root#main-window#main-window#main-window#main-window#main-window#main-window
+      tooltip,
+    :root#main-window#main-window#main-window#main-window#main-window#main-window
+      #mainPopupSet
+      tooltip {
+      color-scheme: dark !important;
+    }
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window:is(
+      [privatebrowsingmode="temporary"],
+      [zen-private-window="true"]
+    )
+    tooltip,
+  :root#main-window#main-window#main-window#main-window#main-window#main-window:is(
+      [privatebrowsingmode="temporary"],
+      [zen-private-window="true"]
+    )
+    #mainPopupSet
+    tooltip {
+    color-scheme: dark !important;
+  }
+
+  @media -moz-pref("mod.arc-sidebar-match.shell.follow_space_theme", true) {
+    :root#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
+      tooltip,
+    :root#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
+      #mainPopupSet
+      :is(tooltip, #tab-preview-panel) {
+      color-scheme: dark !important;
+    }
+
+    :root#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
+      tooltip,
+    :root#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"])
+      #mainPopupSet
+      :is(tooltip, #tab-preview-panel) {
+      color-scheme: light !important;
+    }
+  }
+
+  tooltip :is(.places-tooltip-box, .tooltip-label, description, label, hbox),
+  :root#main-window#main-window#main-window#main-window#main-window#main-window
+    tooltip
+    :is(.places-tooltip-box, .tooltip-label, description, label, hbox) {
+    appearance: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: inherit !important;
+    font: inherit !important;
+  }
+
+  tooltip .places-tooltip-box,
+  :root#main-window#main-window#main-window#main-window#main-window#main-window
+    :is(#tabbrowser-tab-tooltip, #bhTooltip, .places-tooltip)
+    .places-tooltip-box,
+  :root#main-window#main-window#main-window#main-window#main-window#main-window
+    :is(#back-button-tooltip, #forward-button-tooltip) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+  }
+
+  tooltip
+    .places-tooltip-box
+    > hbox:not(:has(.places-tooltip-uri:not([hidden]):not(:empty))),
+  :root#main-window#main-window#main-window#main-window#main-window#main-window
+    tooltip
+    .places-tooltip-box
+    > hbox:not(:has(.places-tooltip-uri:not([hidden]):not(:empty))) {
+    display: none !important;
+  }
+
+  tooltip .places-tooltip-uri,
+  :root#main-window#main-window#main-window#main-window#main-window#main-window
+    tooltip
+    .places-tooltip-uri,
+  :root#main-window#main-window#main-window#main-window#main-window#main-window
+    :is(#back-button-tooltip, #forward-button-tooltip)
+    > description + description {
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    line-height: 1.28 !important;
+    color: light-dark(
+      rgba(20, 16, 40, 0.58),
+      rgba(255, 255, 255, 0.58)
+    ) !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB23-02: Unified Arc Rich Tab Hover Preview (#tab-preview-panel) &         */
+/*          Optional Expanded-Tab Duplicate Tooltip Suppression Toggle        */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel {
+  --panel-background: light-dark(
+    rgba(250, 251, 255, 0.96),
+    rgba(30, 30, 42, 0.96)
+  ) !important;
+  --panel-background-color: light-dark(
+    rgba(250, 251, 255, 0.96),
+    rgba(30, 30, 42, 0.96)
+  ) !important;
+  --zen-panel-translucent-background: light-dark(
+    rgba(250, 251, 255, 0.96),
+    rgba(30, 30, 42, 0.96)
+  ) !important;
+  --panel-color: light-dark(
+    #141028,
+    rgba(255, 255, 255, 0.94)
+  ) !important;
+  --panel-text-color: light-dark(
+    #141028,
+    rgba(255, 255, 255, 0.94)
+  ) !important;
+  --panel-border-color: light-dark(
+    rgba(20, 16, 40, 0.11),
+    rgba(255, 255, 255, 0.14)
+  ) !important;
+  --text-color-deemphasized: light-dark(
+    rgba(20, 16, 40, 0.58),
+    rgba(255, 255, 255, 0.58)
+  ) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel
+  .tab-preview-content-main {
+  background-color: light-dark(
+    rgba(250, 251, 255, 0.96),
+    rgba(30, 30, 42, 0.96)
+  ) !important;
+  border: 1px solid light-dark(
+    rgba(20, 16, 40, 0.11),
+    rgba(255, 255, 255, 0.14)
+  ) !important;
+  box-shadow: inset 0 0.5px 0 0 light-dark(
+    rgba(255, 255, 255, 0.72),
+    rgba(255, 255, 255, 0.07)
+  ) !important;
+  border-radius: 12px !important;
+  overflow: clip !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel
+  .tab-preview-text-container {
+  background: transparent !important;
+  padding: 9px 12px !important;
+  gap: 2px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel
+  .tab-preview-title {
+  font-size: 12.5px !important;
+  font-weight: 560 !important;
+  line-height: 1.32 !important;
+  letter-spacing: -0.008em !important;
+  color: light-dark(
+    #141028,
+    rgba(255, 255, 255, 0.94)
+  ) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel
+  .tab-preview-uri {
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.28 !important;
+  color: light-dark(
+    rgba(20, 16, 40, 0.58),
+    rgba(255, 255, 255, 0.58)
+  ) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel
+  .tab-preview-thumbnail-container {
+  padding: 0 8px 8px 8px !important;
+  border: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window
+  #tab-preview-panel
+  .tab-preview-thumbnail-container
+  > :is(canvas, img) {
+  border-radius: 8px !important;
+  border: 1px solid light-dark(
+    rgba(20, 16, 40, 0.08),
+    rgba(255, 255, 255, 0.09)
+  ) !important;
+}
+
+@media -moz-pref("mod.arc-sidebar-match.tabs.hide_expanded_tooltip", true) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]:has(
+      #navigator-toolbox .tabbrowser-tab:not([zen-essential]):hover
+    ):not(
+      :has(
+        #navigator-toolbox
+          .tabbrowser-tab
+          :is(.tab-close-button, .tab-reset-button, .tab-icon-overlay):hover
+      )
+    )
+    #tabbrowser-tab-tooltip {
+    display: none !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB23-03: Zone 1 Top Header Right Nav Buttons -> Exact 264.0pt Right Plumb  */
+/*          (Shifts Back/Forward/Reload cx from 184/218/252pt to 182/216/250) */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-window-buttons-reversed="true"]):not([inFullscreen]):not([inFullscreen="true"]):not([inDOMFullscreen="true"]):not([zen-little-window]):not([popup-window]):not([customizing])
+  #navigator-toolbox
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target {
+  padding-inline-end: 6px !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB23-04: Zone 2 Resting Docked URL Pill Secondary Domain Ink Calibration   */
+/*          (Matches Native Arc resting ~0.62 muted domain vs 0.92 hover)     */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) {
+  --zen-arc-domain-fg: rgba(20, 16, 40, 0.64) !important;
+  --zen-arc-domain-fg-hover: rgba(20, 16, 40, 0.90) !important;
+}
+
+@media (-moz-pref("zen.view.window.scheme", 0)) or ((-moz-system-dark-theme) and (not (-moz-pref("zen.view.window.scheme", 1)))) {
+  :root#main-window#main-window:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) {
+    --zen-arc-domain-fg: rgba(255, 255, 255, 0.64) !important;
+    --zen-arc-domain-fg-hover: rgba(255, 255, 255, 0.94) !important;
+  }
+}
+
+:root#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) {
+  --zen-arc-domain-fg: rgba(255, 255, 255, 0.64) !important;
+  --zen-arc-domain-fg-hover: rgba(255, 255, 255, 0.94) !important;
+}
+
+@media -moz-pref("mod.arc-sidebar-match.shell.follow_space_theme", true) {
+  :root#main-window#main-window#main-window[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) {
+    --zen-arc-domain-fg: rgba(255, 255, 255, 0.64) !important;
+    --zen-arc-domain-fg-hover: rgba(255, 255, 255, 0.94) !important;
+  }
+
+  :root#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) {
+    --zen-arc-domain-fg: rgba(20, 16, 40, 0.64) !important;
+    --zen-arc-domain-fg-hover: rgba(20, 16, 40, 0.90) !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB23-05: Zones 4-6 Unified x = 44.5pt Left Text Plumb Line                 */
+/*          (Aligns Folder, + New Tab & Tab labels with Space Title & Arc)    */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential])
+  .tab-icon-stack {
+  margin-inline-end: 10px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabs-newtab-button {
+  gap: 10px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container
+  > :is(.tab-group-label, label) {
+  padding-inline-start: 37px !important;
 }

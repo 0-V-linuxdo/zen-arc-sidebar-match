@@ -3,6 +3,17 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.214] - 2026-12-23
+
+### Fixed
+- **1:1 Native Arc `1.178.2` Chrome Hover Tooltips & Tab Hover Preview Alignment (`SB23-01..02`)**:
+  - **All XUL & Anonymous Chrome `<tooltip>` Surfaces (`SB23-01`)**: Styled `#tabbrowser-tab-tooltip` (active by default in Zen where `browser.tabs.hoverPreview.enabled = false`), `#dynamic-shortcut-tooltip`, `#bhTooltip`, `#aHTMLTooltip`, `#back-button-tooltip`, `#forward-button-tooltip`, `#trust-icon-tooltip`, `#tracking-protection-icon-tooltip`, and document-level native anonymous `browser.xhtml` tooltips (`xul.css:53`) as crisp single-hairline `8px` Arc frosted pills (`5px 10px` padding, `12px` SF Pro Text `500`, `rgba(250, 251, 255, 0.96)` light / `rgba(30, 30, 42, 0.96)` dark, `1px` single border + `0.5px` inner top specular highlight), completely eliminating Firefox's raw `#2B2A33` double-bordered charcoal box without triggering macOS popup-frame outer shadow clipping.
+  - **Rich Tab Hover Preview Card & Per-Space Polarity Sync (`SB23-02`)**: Unified `#tab-preview-panel` (`browser.tabs.hoverPreview.enabled = true`) with the same Arc popover palette, typography (`12.5px` title + `11px` `0.58` muted domain), `12px` outer card / `8px` inner thumbnail hairline, and per-Space `[zen-should-be-dark-mode]` `color-scheme` sync; added optional `mod.arc-sidebar-match.tabs.hide_expanded_tooltip` preference (`default: false`).
+- **Mac mini `@2x` 8-Zone Zen-vs-Arc Precision Closures (`SB23-03..05` & Default-True Guard)**:
+  - **Zone 1 Top Header Right Plumb (`SB23-03`)**: Shifted `Back`, `Forward`, and `Reload` centers by `-2.0pt` from `184.0 / 218.0 / 252.0pt` to exact Native Arc `182.0 / 216.0 / 250.0pt` so `Reload`'s `28pt` hit box aligns flush with the `264.0pt` right sidebar plumb rail.
+  - **Zone 2 Resting URL Bar Secondary Domain Contrast (`SB23-04`)**: Calibrated resting docked `--zen-arc-domain-fg` (`0.78 -> 0.64`) to match Native Arc's muted secondary resting domain hierarchy while keeping crisp `0.94 / 0.90` hover/focus contrast.
+  - **Zones 4-6 Unified `x = 44.5pt` Left Text Plumb Line (`SB23-05`)**: Tightened folder label `padding-inline-start` (`38px -> 37px`), `#tabs-newtab-button` `gap` (`11px -> 10px`), and `.tab-icon-stack` `margin-inline-end` (`11px -> 10px`) so Space Title, Folder Title, `+ New Tab`, and Tab Title all lock onto Native Arc's exact `x = 44.5pt` text column, and normalized default-`true` `essentials.arc_active_elevation` `@media not -moz-pref(..., false)` evaluation.
+
 ## [1.0.213] - 2026-12-23
 
 ### Fixed

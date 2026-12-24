@@ -195,6 +195,12 @@
     ]
   },
   {
+    "property": "mod.arc-sidebar-match.tabs.hide_expanded_tooltip",
+    "label": "标签行：展开侧边栏时隐藏标签标题悬停提示（保留关闭/静音按钮与顶部收藏网格提示）",
+    "type": "checkbox",
+    "defaultValue": false
+  },
+  {
     "property": "mod.arc-sidebar-match.splitview.unified_pill",
     "label": "分屏标签组 (Split View)：合并为 36px 双栏一体胶囊",
     "type": "checkbox",

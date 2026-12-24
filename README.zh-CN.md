@@ -2,7 +2,7 @@
 
 [English](readme.md) | **简体中文**
 
-[![Version](https://img.shields.io/badge/version-v1.0.213-5A67D8?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.0.214-5A67D8?style=flat-square)](CHANGELOG.md)
 [![Zen Browser](https://img.shields.io/badge/Zen_Browser-1.24b--1.27.1b%2B-1E1E2E?style=flat-square)](https://zen-browser.app)
 [![Arc Baseline](https://img.shields.io/badge/Arc_Baseline-1.178.2_%402x-3B82F6?style=flat-square)](https://arc.net)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)
@@ -101,6 +101,7 @@ cd zen-arc-sidebar-match
 | `mod.arc-sidebar-match.folder.icon_preset` | `dropdown` | `arc` | 3D 文件夹配色预设（`arc` 电光蓝 / `slate` 石板灰 / `amber` 琥珀金 / `emerald` 祖母绿 / `violet` 紫罗兰 / `native` 原生色） |
 | `mod.arc-sidebar-match.folder.tree_indent` | `dropdown` | `12px` | 文件夹及子标签每级树状缩进（`8px` / `12px` / `16px` / `20px`） |
 | `mod.arc-sidebar-match.tabs.pill_radius` | `dropdown` | `12px` | 标签与文件夹行悬停/选中胶囊圆角（`6px` / `8px` / `10px` / `12px` Arc 默认 / `14px`） |
+| `mod.arc-sidebar-match.tabs.hide_expanded_tooltip` | `checkbox` | `false` | 展开侧边栏时隐藏标签标题重复悬停提示（保留关闭/静音按钮、顶部收藏网格与折叠窄栏提示） |
 | `mod.arc-sidebar-match.splitview.unified_pill` | `checkbox` | `true` | 分屏视图合并为 `36px` 双列一体式 Arc 胶囊 |
 | `mod.arc-sidebar-match.footer.height` | `dropdown` | `32px` | 底部工作区空间栏高度（`28px` / `32px` / `36px`） |
 | `mod.arc-sidebar-match.footer.compact_spacing` | `checkbox` | `true` | 紧凑空间图标间距与两端按钮 `8px` 内边距对齐 |

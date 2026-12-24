@@ -2,7 +2,7 @@
 
 **English** | [Simplified Chinese (zh-CN)](README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/version-v1.0.213-5A67D8?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.0.214-5A67D8?style=flat-square)](CHANGELOG.md)
 [![Zen Browser](https://img.shields.io/badge/Zen_Browser-1.24b--1.27.1b%2B-1E1E2E?style=flat-square)](https://zen-browser.app)
 [![Arc Baseline](https://img.shields.io/badge/Arc_Baseline-1.178.2_%402x-3B82F6?style=flat-square)](https://arc.net)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)
@@ -102,6 +102,7 @@ When installed via `install.sh`, Sine, or `chrome/zen-themes/`, all **20 prefere
 | `mod.arc-sidebar-match.folder.icon_preset` | `dropdown` | `arc` | 3D folder color preset (`arc`, `slate`, `amber`, `emerald`, `violet`, `native`) |
 | `mod.arc-sidebar-match.folder.tree_indent` | `dropdown` | `12px` | Folder & child tab indentation per nesting level (`8px`, `12px`, `16px`, `20px`) |
 | `mod.arc-sidebar-match.tabs.pill_radius` | `dropdown` | `12px` | Tab & folder hover/selected pill radius (`6px`, `8px`, `10px`, `12px` Arc Default, `14px`) |
+| `mod.arc-sidebar-match.tabs.hide_expanded_tooltip` | `checkbox` | `false` | Hide hover title tooltip on expanded sidebar tabs while keeping action-button, Essentials, and collapsed-rail tooltips |
 | `mod.arc-sidebar-match.splitview.unified_pill` | `checkbox` | `true` | Unified `36px` dual-column Arc Split-View pill |
 | `mod.arc-sidebar-match.footer.height` | `dropdown` | `32px` | Workspace Space footer bar height (`28px`, `32px`, `36px`) |
 | `mod.arc-sidebar-match.footer.compact_spacing` | `checkbox` | `true` | Tight Space icon rhythm & `8px` end-button inset |
