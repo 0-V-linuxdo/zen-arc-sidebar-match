@@ -10100,7 +10100,7 @@ zen-library #zen-library-side {
   zen-folder[selected][collapsed]
   > .tab-group-label-container::before {
   background-color: light-dark(rgba(255, 255, 255, 0.78), var(--zen-arc-tab-selected)) !important;
-  box-shadow: light-dark(var(--zen-arc-light-card-shadow), var(--zen-arc-tab-selected-shadow, none)) !important;
+  box-shadow: 0 1px 3px light-dark(rgba(0, 0, 0, 0.20), transparent) !important;
 }
 
 /* ==========================================================================
@@ -24727,4 +24727,910 @@ tooltip .places-tooltip-uri,
   background-image: linear-gradient(180deg, var(--zen-arc-sb27-toast-hi-top), var(--zen-arc-sb27-toast-hi-bot)) !important;
   border: 1px solid rgba(0, 0, 0, 0.30) !important;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.20) !important;
+}
+/* ========================================================================== */
+/* v1.0.222: SB28 -- Deep Multi-Zone Ghidra Arc 1.178.2 Decompiled Closures   */
+/*   - SB28-01: Zone 1 macOS [zen-window-buttons-reversed="true"] selector    */
+/*     fix + 1:1 ArcButtonStyle (6px radius, GrayA11 0.565/0.592 resting,     */
+/*     GrayA8 0.220/0.249 disabled, GrayA4 0.071/0.077 hover, GrayA5/GrayA12  */
+/*     scale(0.95) press, & 0.55x unfocused dimming).                         */
+/*   - SB28-02: Zone 2 CommandBarPlaceholderView 13.0pt (x=21.0pt) / 34.0pt   */
+/*     (x=42.0pt) text columns, 0.60 URL / 0.30 placeholder ink, insecure     */
+/*     HTTP 22x22pt (left 7px) lock-warning slot (#F53714/#F25E6B 0.75/0.95), */
+/*     and 7px radius / GrayA4 hover on trailing URL pill actions.            */
+/*   - SB28-03: Zones 4-6 TabCellBackgroundCurrent (0.85 + 0 1px 3px 0.20     */
+/*     Light / 0.20 flat Dark), TabCellBackgroundHovered (0.10 Light / 0.15   */
+/*     Dark on unselected tabs & folders), and dedicated + New Tab hover      */
+/*     (NewTabPageButtonBackground Hovered 0.06 Light / 0.075 Dark).          */
+/*   - SB28-04: Zones 4-6 SidebarCellConstants.indentationPerLevel = 16.0pt   */
+/*     default folder tree step (--zen-arc-folder-step: 16px, num: 16) with   */
+/*     full 8px / 12px / 16px / 20px reactive preference parity.              */
+/*   - SB28-05: Zones 4-6 SidebarCellButtonCloseContentView 24x24pt 8px       */
+/*     corner radius & 0.065 press-tint hover across BOTH tab close/reset     */
+/*     buttons and zen-folder header reset buttons (r = 258.0pt rail).        */
+/*   - SB28-06: Zone 5 Drifted Pinned Tab ([zen-pinned-changed="true"])       */
+/*     decompiled 4x15pt round-cap '/' TabCellSlash (0.30 alpha at x=38..42,  */
+/*     shifting title to x=46.0pt), 36x36pt Region-0 left-icon hover capsule  */
+/*     (x=8..44pt, 0.05/0.10), and "Back to Pinned URL" 11px hover subtitle.  */
+/*   - SB28-07: Zones 5-6 Unloaded / Sleeping Tab ([pending] / [discarded])   */
+/*     0.50 secondary title ink & 0.62 softened favicon hierarchy.            */
+/*   - SB28-08: Zone 4 Space Header '...' 24x26pt (7px radius, 0.1s delay) +  */
+/*     Zone 7 26pt ScrollToSelectedTabButton pill & --arc-active MiniPlayer.  */
+/* ========================================================================== */
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window {
+  --zen-arc-folder-step: 16px;
+  --zen-arc-folder-step-num: 16;
+  --zen-arc-sb28-top-fg: light-dark(rgba(0, 0, 0, 0.565), rgba(255, 255, 255, 0.592));
+  --zen-arc-sb28-top-dis: light-dark(rgba(0, 0, 0, 0.220), rgba(255, 255, 255, 0.249));
+  --zen-arc-sb28-top-hover: light-dark(rgba(0, 0, 0, 0.071), rgba(255, 255, 255, 0.077));
+  --zen-arc-sb28-top-press: light-dark(rgba(0, 0, 0, 0.090), rgba(255, 255, 255, 0.103));
+  --zen-arc-sb28-top-press-fg: light-dark(rgba(0, 0, 0, 0.910), rgba(255, 255, 255, 0.923));
+  --zen-arc-sb28-url-fg: light-dark(rgba(0, 0, 0, 0.60), rgba(255, 255, 255, 0.60));
+  --zen-arc-sb28-url-fg-hover: light-dark(rgba(14, 15, 16, 0.90), rgba(255, 255, 255, 0.90));
+  --zen-arc-sb28-url-ph: light-dark(rgba(0, 0, 0, 0.30), rgba(255, 255, 255, 0.35));
+  --zen-arc-sb28-url-insecure: light-dark(rgba(245, 55, 20, 0.75), rgba(242, 94, 107, 0.75));
+  --zen-arc-sb28-url-insecure-hover: light-dark(rgba(245, 55, 20, 0.95), rgba(242, 94, 107, 0.95));
+  --zen-arc-sb28-row-active: light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.20));
+  --zen-arc-sb28-row-active-sh: light-dark(rgba(0, 0, 0, 0.20), transparent);
+  --zen-arc-sb28-row-hover: light-dark(rgba(14, 15, 16, 0.10), rgba(250, 251, 255, 0.15));
+  --zen-arc-sb28-newtab-hover: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.075));
+  --zen-arc-sb28-close-fg: light-dark(rgba(14, 15, 16, 0.50), rgba(255, 255, 255, 0.50));
+  --zen-arc-sb28-close-hover-fg: light-dark(rgba(14, 15, 16, 0.90), rgba(255, 255, 255, 0.90));
+  --zen-arc-sb28-drift-slash: light-dark(rgba(0, 0, 0, 0.30), rgba(255, 255, 255, 0.30));
+  --zen-arc-sb28-drift-hz-bg: light-dark(rgba(14, 15, 16, 0.05), rgba(250, 251, 255, 0.10));
+  --zen-arc-sb28-drift-sub-fg: light-dark(rgba(14, 15, 16, 0.45), rgba(255, 255, 255, 0.40));
+  --zen-arc-sb28-pending-fg: light-dark(rgba(14, 15, 16, 0.50), rgba(255, 255, 255, 0.50));
+  --zen-arc-sb28-scroll-bg: light-dark(rgba(252, 252, 254, 0.90), rgba(36, 38, 38, 0.90));
+  --zen-arc-sb28-scroll-bg-hover: light-dark(#FCFCFE, #242626);
+  --zen-arc-sb28-scroll-bd: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.09));
+  --zen-arc-tab-hover: var(--zen-arc-sb28-row-hover) !important;
+  --zen-arc-folder-hover-bg: var(--zen-arc-sb28-row-hover) !important;
+  --zen-arc-domain-fg: var(--zen-arc-sb28-url-fg) !important;
+  --zen-arc-domain-fg-hover: var(--zen-arc-sb28-url-fg-hover) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) {
+  --zen-arc-sb28-top-fg: rgba(255, 255, 255, 0.592);
+  --zen-arc-sb28-top-dis: rgba(255, 255, 255, 0.249);
+  --zen-arc-sb28-top-hover: rgba(255, 255, 255, 0.077);
+  --zen-arc-sb28-top-press: rgba(255, 255, 255, 0.103);
+  --zen-arc-sb28-top-press-fg: rgba(255, 255, 255, 0.923);
+  --zen-arc-sb28-url-fg: rgba(255, 255, 255, 0.60);
+  --zen-arc-sb28-url-fg-hover: rgba(255, 255, 255, 0.90);
+  --zen-arc-sb28-url-ph: rgba(255, 255, 255, 0.35);
+  --zen-arc-sb28-url-insecure: rgba(242, 94, 107, 0.75);
+  --zen-arc-sb28-url-insecure-hover: rgba(242, 94, 107, 0.95);
+  --zen-arc-sb28-row-active: rgba(255, 255, 255, 0.20);
+  --zen-arc-sb28-row-active-sh: transparent;
+  --zen-arc-sb28-row-hover: rgba(250, 251, 255, 0.15);
+  --zen-arc-sb28-newtab-hover: rgba(255, 255, 255, 0.075);
+  --zen-arc-sb28-close-fg: rgba(255, 255, 255, 0.50);
+  --zen-arc-sb28-close-hover-fg: rgba(255, 255, 255, 0.90);
+  --zen-arc-sb28-drift-slash: rgba(255, 255, 255, 0.30);
+  --zen-arc-sb28-drift-hz-bg: rgba(250, 251, 255, 0.10);
+  --zen-arc-sb28-drift-sub-fg: rgba(255, 255, 255, 0.40);
+  --zen-arc-sb28-pending-fg: rgba(255, 255, 255, 0.50);
+  --zen-arc-sb28-scroll-bg: rgba(36, 38, 38, 0.90);
+  --zen-arc-sb28-scroll-bg-hover: #242626;
+  --zen-arc-sb28-scroll-bd: rgba(255, 255, 255, 0.09);
+}
+
+@media -moz-pref("mod.arc-sidebar-match.shell.follow_space_theme", true) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) {
+    --zen-arc-sb28-top-fg: rgba(0, 0, 0, 0.565);
+    --zen-arc-sb28-top-dis: rgba(0, 0, 0, 0.220);
+    --zen-arc-sb28-top-hover: rgba(0, 0, 0, 0.071);
+    --zen-arc-sb28-top-press: rgba(0, 0, 0, 0.090);
+    --zen-arc-sb28-top-press-fg: rgba(0, 0, 0, 0.910);
+    --zen-arc-sb28-url-fg: rgba(0, 0, 0, 0.60);
+    --zen-arc-sb28-url-fg-hover: rgba(14, 15, 16, 0.90);
+    --zen-arc-sb28-url-ph: rgba(0, 0, 0, 0.30);
+    --zen-arc-sb28-url-insecure: rgba(245, 55, 20, 0.75);
+    --zen-arc-sb28-url-insecure-hover: rgba(245, 55, 20, 0.95);
+    --zen-arc-sb28-row-active: rgba(255, 255, 255, 0.85);
+    --zen-arc-sb28-row-active-sh: rgba(0, 0, 0, 0.20);
+    --zen-arc-sb28-row-hover: rgba(14, 15, 16, 0.10);
+    --zen-arc-sb28-newtab-hover: rgba(0, 0, 0, 0.06);
+    --zen-arc-sb28-close-fg: rgba(14, 15, 16, 0.50);
+    --zen-arc-sb28-close-hover-fg: rgba(14, 15, 16, 0.90);
+    --zen-arc-sb28-drift-slash: rgba(0, 0, 0, 0.30);
+    --zen-arc-sb28-drift-hz-bg: rgba(14, 15, 16, 0.05);
+    --zen-arc-sb28-drift-sub-fg: rgba(14, 15, 16, 0.45);
+    --zen-arc-sb28-pending-fg: rgba(14, 15, 16, 0.50);
+    --zen-arc-sb28-scroll-bg: rgba(252, 252, 254, 0.90);
+    --zen-arc-sb28-scroll-bg-hover: #FCFCFE;
+    --zen-arc-sb28-scroll-bd: rgba(0, 0, 0, 0.08);
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) {
+    --zen-arc-sb28-top-fg: rgba(255, 255, 255, 0.592);
+    --zen-arc-sb28-top-dis: rgba(255, 255, 255, 0.249);
+    --zen-arc-sb28-top-hover: rgba(255, 255, 255, 0.077);
+    --zen-arc-sb28-top-press: rgba(255, 255, 255, 0.103);
+    --zen-arc-sb28-top-press-fg: rgba(255, 255, 255, 0.923);
+    --zen-arc-sb28-url-fg: rgba(255, 255, 255, 0.60);
+    --zen-arc-sb28-url-fg-hover: rgba(255, 255, 255, 0.90);
+    --zen-arc-sb28-url-ph: rgba(255, 255, 255, 0.35);
+    --zen-arc-sb28-url-insecure: rgba(242, 94, 107, 0.75);
+    --zen-arc-sb28-url-insecure-hover: rgba(242, 94, 107, 0.95);
+    --zen-arc-sb28-row-active: rgba(255, 255, 255, 0.20);
+    --zen-arc-sb28-row-active-sh: transparent;
+    --zen-arc-sb28-row-hover: rgba(250, 251, 255, 0.15);
+    --zen-arc-sb28-newtab-hover: rgba(255, 255, 255, 0.075);
+    --zen-arc-sb28-close-fg: rgba(255, 255, 255, 0.50);
+    --zen-arc-sb28-close-hover-fg: rgba(255, 255, 255, 0.90);
+    --zen-arc-sb28-drift-slash: rgba(255, 255, 255, 0.30);
+    --zen-arc-sb28-drift-hz-bg: rgba(250, 251, 255, 0.10);
+    --zen-arc-sb28-drift-sub-fg: rgba(255, 255, 255, 0.40);
+    --zen-arc-sb28-pending-fg: rgba(255, 255, 255, 0.50);
+    --zen-arc-sb28-scroll-bg: rgba(36, 38, 38, 0.90);
+    --zen-arc-sb28-scroll-bg-hover: #242626;
+    --zen-arc-sb28-scroll-bd: rgba(255, 255, 255, 0.09);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB28-01: Zone 1 macOS [zen-window-buttons-reversed="true"] Fix &           */
+/*          1:1 ArcButtonStyle (6px Radius, GrayA11/GrayA8/GrayA4/GrayA5)     */
+/* -------------------------------------------------------------------------- */
+@media (-moz-platform: macos) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-right-side="true"]):not([inFullscreen]):not([inFullscreen="true"]):not([inDOMFullscreen="true"]):not([zen-little-window]):not([popup-window]):not([customizing])
+    #navigator-toolbox
+    #zen-sidebar-top-buttons
+    #zen-sidebar-top-buttons-customization-target {
+    padding-inline-start: 0px !important;
+    padding-inline-end: 2px !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-right-side="true"]):not([inFullscreen]):not([inFullscreen="true"]):not([inDOMFullscreen="true"]):not([zen-little-window]):not([popup-window]):not([customizing])
+    #navigator-toolbox
+    #zen-sidebar-top-buttons
+    .titlebar-buttonbox-container {
+    margin-inline-start: 1px !important;
+    align-self: center !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-right-side="true"]):not([customizing]):not([zen-little-window]):not([popup-window])
+    #navigator-toolbox
+    #zen-sidebar-top-buttons
+    #zen-sidebar-top-buttons-customization-target
+    > .titlebar-buttonbox-container
+    + :is(#zen-toggle-compact-mode, #zen-expand-sidebar-button, #zen-sidebars-button) {
+    margin-inline-start: 4px !important;
+  }
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target
+  .toolbarbutton-1:not(.webextension-browser-action):not(#unified-extensions-button):not(#add-ons-button) {
+  border-radius: 6px !important;
+  corner-shape: round !important;
+  scale: none !important;
+  transition:
+    background-color 0.1s ease-in,
+    color 0.1s ease-in,
+    opacity 0.12s ease,
+    transform 0.3s var(--zen-arc-spring-press) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not(:-moz-window-inactive):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target
+  .toolbarbutton-1:not(.webextension-browser-action):not(#unified-extensions-button):not(#add-ons-button):not([disabled]):not([disabled="true"]):not(:hover):not(:active):not([open]):not([open="true"]):not([checked="true"]) {
+  color: var(--zen-arc-sb28-top-fg) !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+  background-color: transparent !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not(:-moz-window-inactive):not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target
+  .toolbarbutton-1:not(.webextension-browser-action):not(#unified-extensions-button):not(#add-ons-button):is([disabled="true"], [disabled]) {
+  color: var(--zen-arc-sb28-top-dis) !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target
+  .toolbarbutton-1:not(.webextension-browser-action):not(#unified-extensions-button):not(#add-ons-button):not([disabled]):not([disabled="true"]):is(:hover, [open], [open="true"], [checked="true"]):not(:active) {
+  background-color: var(--zen-arc-sb28-top-hover) !important;
+  color: var(--zen-arc-sb28-top-press-fg) !important;
+  fill: currentColor !important;
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([customizing]):not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #zen-sidebar-top-buttons
+  #zen-sidebar-top-buttons-customization-target
+  .toolbarbutton-1:not(.webextension-browser-action):not(#unified-extensions-button):not(#add-ons-button):not([disabled]):not([disabled="true"]):not([open="true"]):active {
+  background-color: var(--zen-arc-sb28-top-press) !important;
+  color: var(--zen-arc-sb28-top-press-fg) !important;
+  fill: currentColor !important;
+  opacity: 1 !important;
+  scale: none !important;
+  transform: scale(0.95) !important;
+}
+
+@media not -moz-pref("mod.arc-sidebar-match.shell.inactive_dim_foreground", false) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:-moz-window-inactive:not([customizing]):not([zen-little-window]):not([popup-window])
+    #navigator-toolbox
+    #zen-sidebar-top-buttons
+    #zen-sidebar-top-buttons-customization-target
+    .toolbarbutton-1:not(.webextension-browser-action):not(#unified-extensions-button):not(#add-ons-button):not([disabled]):not([disabled="true"]):not(:hover) {
+    color: var(--zen-arc-sb28-top-fg) !important;
+    opacity: 0.55 !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:-moz-window-inactive:not([customizing]):not([zen-little-window]):not([popup-window])
+    #navigator-toolbox
+    #zen-sidebar-top-buttons
+    #zen-sidebar-top-buttons-customization-target
+    .toolbarbutton-1:not(.webextension-browser-action):not(#unified-extensions-button):not(#add-ons-button):is([disabled="true"], [disabled]) {
+    color: var(--zen-arc-sb28-top-dis) !important;
+    opacity: 0.55 !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB28-02: Zone 2 CommandBarPlaceholderView 13pt/34pt Text Columns,          */
+/*          0.60/0.30 Ink, Insecure HTTP 22x22pt Lock & 7px Action Radius     */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container:has(
+    #urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar="true"])
+      #urlbar-input:placeholder-shown
+  )::after {
+  padding-inline: 34px 12px !important;
+  color: var(--zen-arc-sb28-url-ph) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar#urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar="true"]):has(
+    #urlbar-input:not(:placeholder-shown)
+  )
+  .urlbar-input-container {
+  padding-inline-start: 13px !important;
+  padding-inline-end: 8px !important;
+}
+
+/* Insecure HTTP page: reveal 22x22pt left lock-slash slot at left: 7px (x=15..37pt)
+ * and shift URL text start to 34px (x=42.0pt, urlbar-icon.md S1 & S5). */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window]):not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar#urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar="true"]):has(
+    #identity-box[pageproxystate="valid"]:is(.notSecure, .insecureLoginForms)
+  )
+  .urlbar-input-container {
+  padding-inline-start: 34px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window]):not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container
+  #urlbar#urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar="true"])
+  #identity-box[pageproxystate="valid"]:is(.notSecure, .insecureLoginForms)
+  > #identity-icon-box {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: absolute !important;
+  inset-inline-start: 7px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 22px !important;
+  min-width: 22px !important;
+  max-width: 22px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  max-height: 22px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--zen-arc-sb28-url-insecure) !important;
+  fill: currentColor !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window]):not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container
+  #urlbar#urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar="true"])
+  #identity-box[pageproxystate="valid"]:is(.notSecure, .insecureLoginForms)
+  > #identity-icon-box:hover {
+  color: var(--zen-arc-sb28-url-insecure-hover) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window]):not([zen-has-empty-tab="true"])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container
+  #urlbar#urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar="true"])
+  #identity-box[pageproxystate="valid"]:is(.notSecure, .insecureLoginForms)
+  > #identity-icon-box
+  > #identity-icon {
+  width: 14px !important;
+  height: 14px !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  -moz-context-properties: fill, fill-opacity !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container
+  #urlbar#urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar="true"])
+  :is(#zen-copy-url-button, #zen-site-data-icon-button) {
+  border-radius: 7px !important;
+  corner-shape: round !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar-container#urlbar-container
+  #urlbar#urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar="true"])
+  :is(#zen-copy-url-button:not([disabled]):hover, #zen-site-data-icon-button:is(:hover, [open], [open="true"], [showing])) {
+  background-color: var(--zen-arc-sb28-top-hover) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB28-03: Zones 4-6 Decompiled Active Card (0.85/0.20), Unselected Hover    */
+/*          (0.10/0.15) & Dedicated + New Tab Hover (0.06/0.075)              */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *):is([selected], [visuallyselected])
+  > .tab-stack
+  > .tab-background,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *):is([selected], [visuallyselected]):hover
+  > .tab-stack
+  > .tab-background,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group]:not([zen-essential]):is([hasactivetab], [has-active])
+  > .tab-group-container,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  tab-group[split-view-group]:not([zen-essential]):has(> .tab-group-container > .tabbrowser-tab:is([selected], [visuallyselected]))
+  > .tab-group-container,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not(.tabbrowser-tab .tabbrowser-tab):not(tab-group[split-view-group] *)[glance-id]
+  > .tab-stack
+  > .tab-background,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not(.tabbrowser-tab .tabbrowser-tab):not(tab-group[split-view-group] *):has(.tabbrowser-tab[zen-glance-tab])
+  > .tab-stack
+  > .tab-background {
+  background: none !important;
+  background-image: none !important;
+  background-color: var(--zen-arc-sb28-row-active) !important;
+  box-shadow: 0 1px 3px var(--zen-arc-sb28-row-active-sh) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *):not([selected]):not([visuallyselected]):not([multiselected]):hover:not(:active)
+  > .tab-stack
+  > .tab-background,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder:not([collapsed])
+  > .tab-group-label-container:hover:not(:active)::before,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder[collapsed]:not([selected]):not([has-active]):not([active="true"]):not(:has(.tabbrowser-tab:is([selected], [visuallyselected])))
+  > .tab-group-label-container:hover:not(:active)::before {
+  background: none !important;
+  background-image: none !important;
+  background-color: var(--zen-arc-sb28-row-hover) !important;
+  box-shadow: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder[collapsed]:is([selected], [has-active], [active="true"])
+  > .tab-group-label-container::before,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder[collapsed]:has(.tabbrowser-tab:is([selected], [visuallyselected]))
+  > .tab-group-label-container::before {
+  background: none !important;
+  background-image: none !important;
+  background-color: var(--zen-arc-sb28-row-active) !important;
+  box-shadow: 0 1px 3px var(--zen-arc-sb28-row-active-sh) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabs-newtab-button:is(:hover, [open], [open="true"]):not(:active) {
+  background: var(--zen-arc-sb28-newtab-hover) !important;
+  background-color: var(--zen-arc-sb28-newtab-hover) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabs-newtab-button:active {
+  background: var(--zen-arc-sb27-row-press) !important;
+  background-color: var(--zen-arc-sb27-row-press) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabs-newtab-button:is(:hover, :active, [open], [open="true"])
+  > :is(.toolbarbutton-icon, .toolbarbutton-text) {
+  color: var(--zen-arc-sb27-row-fg) !important;
+  -webkit-text-fill-color: var(--zen-arc-sb27-row-fg) !important;
+  fill: currentColor !important;
+  opacity: 1 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB28-04: Zones 4-6 SidebarCellConstants.indentationPerLevel = 16px         */
+/*          Default Folder Step with Full 8px / 12px / 16px / 20px Bindings   */
+/* -------------------------------------------------------------------------- */
+@media -moz-pref("mod.arc-sidebar-match.folder.tree_indent", "8px") {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window {
+    --zen-arc-folder-step: 8px !important;
+    --zen-arc-folder-step-num: 8 !important;
+  }
+}
+
+@media -moz-pref("mod.arc-sidebar-match.folder.tree_indent", "12px") {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window {
+    --zen-arc-folder-step: 12px !important;
+    --zen-arc-folder-step-num: 12 !important;
+  }
+}
+
+@media -moz-pref("mod.arc-sidebar-match.folder.tree_indent", "16px") {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window {
+    --zen-arc-folder-step: 16px !important;
+    --zen-arc-folder-step-num: 16 !important;
+  }
+}
+
+@media -moz-pref("mod.arc-sidebar-match.folder.tree_indent", "20px") {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window {
+    --zen-arc-folder-step: 20px !important;
+    --zen-arc-folder-step-num: 20 !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB28-05: Zones 4-6 SidebarCellButtonCloseContentView 24x24pt 8px Radius,   */
+/*          0.065 Press-Tint Hover & Unified zen-folder '-' Action Button     */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab])
+  > .tab-stack
+  > .tab-content
+  > :is(.tab-close-button, .tab-reset-button) {
+  border-radius: 8px !important;
+  corner-shape: round !important;
+  color: var(--zen-arc-sb28-close-fg) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab])
+  > .tab-stack
+  > .tab-content
+  > :is(.tab-close-button, .tab-reset-button):hover {
+  background-color: var(--zen-arc-sb27-row-press) !important;
+  color: var(--zen-arc-sb28-close-hover-fg) !important;
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container
+  > .tab-reset-button:not([live-folder-action]) {
+  list-style-image: none !important;
+  position: absolute !important;
+  inset-inline-end: 8px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  corner-shape: round !important;
+  display: grid !important;
+  place-items: center !important;
+  color: var(--zen-arc-sb28-close-fg) !important;
+  background-color: transparent !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container
+  > .tab-reset-button:not([live-folder-action])
+  > image {
+  display: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container
+  > .tab-reset-button:not([live-folder-action])::before {
+  content: "" !important;
+  display: block !important;
+  width: 14px !important;
+  height: 2px !important;
+  border-radius: 1px !important;
+  background-color: currentColor !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-label-container
+  > .tab-reset-button:not([live-folder-action]):hover {
+  background-color: var(--zen-arc-sb27-row-press) !important;
+  color: var(--zen-arc-sb28-close-hover-fg) !important;
+  opacity: 1 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB28-06: Zone 5 Drifted Pinned Tab ([zen-pinned-changed="true"])           */
+/*          4x15pt '/' TabCellSlash (0.30, x=38..42pt, Title x=46.0pt),       */
+/*          36x36pt Region-0 Icon-Hover Capsule & "Back to Pinned URL"        */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *)
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  margin-inline-start: -10px !important;
+  margin-inline-end: 2px !important;
+  padding-block: 0 !important;
+  padding-inline: 10px !important;
+  border-radius: 12px !important;
+  corner-shape: round !important;
+  background-color: transparent !important;
+  opacity: 1 !important;
+  z-index: 2 !important;
+  transition: background-color 0.1s ease-in-out !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *):is([selected], [visuallyselected], [multiselected])
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button {
+  border-start-start-radius: 12px !important;
+  border-end-start-radius: 12px !important;
+  border-start-end-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *)
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button
+  > image {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  transition: opacity 0.1s ease-in-out !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *)
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button:hover {
+  background-color: var(--zen-arc-sb28-drift-hz-bg) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *)
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button:active {
+  background-color: var(--zen-arc-sb27-row-press) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *)
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button:hover
+  > image {
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *)
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button:hover
+  ~ .tab-icon-stack {
+  opacity: 0 !important;
+}
+
+/* Decompiled TabCellSlash (pinned-drift.md S1): 4x15pt SVG line, stroke 2 round, alpha 0.30 at x=38..42pt */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *)
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset-inline-start: 30px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 4px !important;
+  height: 15px !important;
+  background-color: var(--zen-arc-sb28-drift-slash) !important;
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%204%2015%22%3E%3Cline%20x1%3D%223%22%20y1%3D%221.5%22%20x2%3D%221%22%20y2%3D%2213.5%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") !important;
+  mask-size: 4px 15px !important;
+  mask-repeat: no-repeat !important;
+  mask-position: center !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *)
+  > .tab-stack
+  > .tab-content
+  > .tab-reset-pin-button:hover::after {
+  opacity: 0 !important;
+}
+
+/* Left icon-zone hover subtitle ("Back to Pinned URL", pinned-hover.md SB/O3) */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *)
+  .tab-label-container:not(.tab-label-container-editing) {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *)
+  .tab-label-container:not(.tab-label-container-editing)
+  .tab-label {
+  transition: transform 0.1s ease-in-out !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *)
+  .tab-reset-pin-button:hover
+  ~ .tab-label-container:not(.tab-label-container-editing)
+  .tab-label {
+  transform: translateY(-6.5px) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *)
+  .tab-label-container:not(.tab-label-container-editing)::after {
+  content: "Back to Pinned URL" !important;
+  position: absolute !important;
+  inset-inline: 0 !important;
+  top: calc(50% + 1.5px) !important;
+  height: 14px !important;
+  line-height: 14px !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  color: var(--zen-arc-sb28-drift-sub-fg) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.1s ease-in-out !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *)
+  .tab-reset-pin-button:hover
+  ~ .tab-label-container:not(.tab-label-container-editing)::after {
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *)
+  .tab-reset-pin-button:hover
+  ~ :is(.tab-close-button, .tab-reset-button) {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB28-07: Zones 5-6 Unloaded / Sleeping Tab ([pending] / [discarded])       */
+/*          Secondary Title Ink (0.50) & Softened Favicon Hierarchy           */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not([selected]):not([visuallyselected]):is([pending="true"], [pending], [discarded])
+  .tab-label {
+  color: var(--zen-arc-sb28-pending-fg) !important;
+  -webkit-text-fill-color: var(--zen-arc-sb28-pending-fg) !important;
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential]):not([selected]):not([visuallyselected]):is([pending="true"], [pending], [discarded]):not(:hover)
+  .tab-icon-image {
+  opacity: 0.62 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB28-08: Zone 4 Space '...' (24x26pt, 7px Radius, 0.1s Delayed Reveal) +   */
+/*          Zone 7 26pt ScrollToSelectedTabButton & --arc-active MiniPlayer   */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .zen-current-workspace-indicator
+  .zen-workspaces-actions {
+  width: 24px !important;
+  min-width: 24px !important;
+  max-width: 24px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  max-height: 26px !important;
+  padding: 0 !important;
+  border-radius: 7px !important;
+  corner-shape: round !important;
+  color: var(--zen-arc-sb28-top-fg) !important;
+  fill: currentColor !important;
+  transition: opacity 0s linear 0s, background-color 0.1s ease-in !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .zen-current-workspace-indicator:hover
+  .zen-workspaces-actions {
+  transition: opacity 0s linear 0.1s, background-color 0.1s ease-in !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  .zen-current-workspace-indicator
+  .zen-workspaces-actions:is(:hover, [open="true"], [open]) {
+  background-color: var(--zen-arc-sb28-top-hover) !important;
+  color: var(--zen-arc-sb28-top-fg) !important;
+  fill: currentColor !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-workspace
+  > .zen-workspace-scroll-to-tab:not([hidden]) {
+  height: 26px !important;
+  min-height: 26px !important;
+  max-height: 26px !important;
+  padding: 0 10px !important;
+  gap: 6px !important;
+  max-width: calc(100% - 28px) !important;
+  border-radius: 999px !important;
+  border: 0.5px solid var(--zen-arc-sb28-scroll-bd) !important;
+  background-color: var(--zen-arc-sb28-scroll-bg) !important;
+  backdrop-filter: blur(12px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.20) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-workspace
+  > .zen-workspace-scroll-to-tab:not([hidden]):hover {
+  background-color: var(--zen-arc-sb28-scroll-bg-hover) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  #zen-media-controls-toolbar
+  .zen-media-card {
+  border-radius: 12px !important;
+  corner-shape: round !important;
+  background: none !important;
+  background-color: var(--zen-arc-sb28-row-active) !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: 0 1px 3px var(--zen-arc-sb28-row-active-sh) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  #zen-media-controls-toolbar
+  .toolbarbutton-1 {
+  width: 26px !important;
+  min-width: 26px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  border-radius: 6px !important;
+  color: var(--zen-arc-sb28-top-fg) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #navigator-toolbox
+  #zen-media-controls-toolbar
+  .toolbarbutton-1:hover {
+  background-color: var(--zen-arc-sb28-top-hover) !important;
+  color: var(--zen-arc-sb28-top-press-fg) !important;
 }

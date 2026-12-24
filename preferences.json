@@ -142,21 +142,21 @@
   },
   {
     "property": "mod.arc-sidebar-match.folder.tree_indent",
-    "label": "Folders & child tabs: Tree indentation per level (default 12px)",
+    "label": "Folders & child tabs: Tree indentation per level (default 16px)",
     "type": "dropdown",
     "placeholder": "Select indent step",
-    "defaultValue": "12px",
+    "defaultValue": "16px",
     "options": [
       {
         "label": "Compact (8px)",
         "value": "8px"
       },
       {
-        "label": "Arc Default (12px)",
+        "label": "Medium (12px)",
         "value": "12px"
       },
       {
-        "label": "Relaxed (16px)",
+        "label": "Arc Default (16px)",
         "value": "16px"
       },
       {

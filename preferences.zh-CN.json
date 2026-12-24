@@ -142,21 +142,21 @@
   },
   {
     "property": "mod.arc-sidebar-match.folder.tree_indent",
-    "label": "文件夹与子标签：每层递归缩进宽度（默认 12px）",
+    "label": "文件夹与子标签：每层递归缩进宽度（默认 16px）",
     "type": "dropdown",
     "placeholder": "选择缩进",
-    "defaultValue": "12px",
+    "defaultValue": "16px",
     "options": [
       {
         "label": "紧凑 (8px)",
         "value": "8px"
       },
       {
-        "label": "Arc 默认 (12px)",
+        "label": "适中 (12px)",
         "value": "12px"
       },
       {
-        "label": "适中 (16px)",
+        "label": "Arc 默认 (16px)",
         "value": "16px"
       },
       {
