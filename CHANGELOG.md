@@ -3,6 +3,19 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.224] - 2026-12-24
+
+### Fixed
+- **Deep Multi-Zone Ghidra-Decompiled Arc `1.178.2` Closures (`SB29-01..08`)**:
+  - **Zone 3 `4x3` Essentials Bottom-Right `17x17pt` Audio Badge & Zones 5-6 `24x24pt` `8px`-Radius Tab Audio Box (`SB29-01`)**: Relocated Essentials audio/mute `.tab-icon-overlay` from `top: 2px; right: 2px; 14x14px` to decompiled `bottom: 3px; right: 3px; 17x17pt` circular badge (`88%` `--arc-pop-solid` `#fcfcfe / #242626` backdrop + `0 1px 2px rgba(0, 0, 0, 0.22)` shadow + accent hover), aligned standard tab `.tab-audio-button` to `24x24pt` `8px` radius, suppressed `.tab-secondary-label`, and restored `+22.0pt` of readable title width on silent drifted `[zen-pinned-changed="true"]` tabs.
+  - **Zones 3, 5 & 6 Decompiled `EmptyFavicon.svg` `14x14pt` Squircle Fallback & Zero Favicon Plate (`SB29-02`)**: Replaced Firefox's `defaultFavicon.svg` wireframe globe on missing/broken `.tab-icon-image` slots with Arc `1.178.2`'s `14x14pt` two-layer translucent squircle (`#FAFBFF @ 0.10` + `#86888D @ 0.20`) centered inside the `16x16pt` (`x = 18..34pt`) icon box, and guaranteed zero unintended background plate behind favicons.
+  - **Zones 3, 5 & 6 `20x20pt` Concentric Arc Ring Loading Spinner (`SB29-03`)**: Replaced Firefox's `480px` `steps(30)` bouncing horizontal dots on `.tab-throbber[busy]::before` with Arc's `20x20pt` concentric `0.75s linear` `1.5px` accent ring (`x = 16..36pt`, `cx = 26.0pt`, with `prefers-reduced-motion: reduce` static ring guard).
+  - **Split View Sidebar Row `1x11pt` `0.15` Inner Divider & Per-Pane Hover (`SB29-04`)**: Calibrated `tab-group[split-view-group]` inner pane separator `::after` from `16px` to `1x11pt` in `--arc-divider` (`0.15` alpha), restored individual `9px`-radius hover highlight (`0.08` Light / `0.12` Dark) on unselected split sub-panes, and locked active Split View hover strictly to `--arc-active` (`0.85 / 0.20`).
+  - **Zero-Jump Inline Rename Capsule (`#tab-label-input`) Across Tabs, Folders & Space Header (`SB29-05`)**: Styled `#tab-label-input` as Arc's `28pt` `10px`-radius (`24pt / 8px` on Space header) `--arc-pop-solid` focus capsule with a `2px` `55%`-accent focus ring and `-6px / 31px / -7.5px` inline padding compensation, locking edited text to `x = 44.00pt` (`+ depth * 16.0pt` on folders, `46.00pt` on drifted pinned tabs, `42.00pt` on Space header) with `0.00pt` horizontal jump.
+  - **Drag-and-Drop `2px` Insertion Bar (`x = 16..256pt`) & `zen-folder[dragover="true"]` Surface (`SB29-06`)**: Inset `.tab-drop-indicator` to `x = 16.0..256.0pt` (`2px` height, `2px` radius, accent fill), added `zen-folder[dragover="true"]` `12px`-radius `--arc-hover` (`0.10 / 0.15`) drop-into highlight, and matched `[zen-drag-placeholder="true"]` corner radius.
+  - **Unfocused Window `0.72 + saturate(0.6)` Sidebar Desaturation & Command Bar `0.05` Hover + `22pt` Action Pill (`SB29-07`)**: Added smooth `opacity: 0.72; filter: saturate(0.6)` unfocused dimming on sidebar body zones (respecting `mod.arc-sidebar-match.shell.inactive_dim_foreground`), calibrated floating Command Bar `.urlbarView-row:hover` to `0.05`, and upgraded `"Switch to Tab"` `.urlbarView-action` into Arc's `22pt` `6px`-radius `11.5px/500` accessory pill (`0.05` resting -> `0.18` white on `[selected]`).
+  - **Non-Native XUL Context Menu (`menupopup`) `8px` Frosted `Neutral15` Surface & Color-Only `MenuDisabledText` (`SB29-08`)**: Aligned XUL `menupopup` to `8px` radius, `5px` padding, `0.86` frosted `#fcfcfe / #242626` surface, `22pt` `4px`-radius items with system `AccentColor` hover, `5px 10px` `0.10` separators, and color-only `#ababab / #797881` (`opacity: 1`) disabled items.
+
 ## [1.0.223] - 2026-12-24
 
 ### Fixed
