@@ -3,6 +3,13 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.238] - 2026-12-24
+
+### Fixed (Wave-5A SB39a-01..13 Live Mac mini @2x Retina DOM Plumb-Line & Ghidra Arc 1.178.2 Calibration)
+- **SB39a-01..04**: Restored `#zen-sidebar-top-buttons-separator` (`<html:div>`) `flex: 1 1 auto` spring while hiding only `<toolbarseparator>` (fixing `63pt` leftward collapse of Back/Forward/Reload on single-toolbar sidebar), aligned `#stop-reload-button` `6px` radius, calibrated docked `#urlbar` `12pt` symmetric inline inset with `0.5px` recessed hairline, and restored symmetric `6px` trailing `#nav-bar` padding in non-reversed Little Arc windows.
+- **SB39a-05..09**: Calibrated Space header (`.zen-current-workspace-indicator`) to Ghidra `SidebarSectionHeaderView` `36pt` height (`cy = 0.0pt` delta across `[icon, name, '...']`, fixing `+8.0pt` action button drop and `x = 42.00pt` title plumb line), aligned folder `.tab-group-folder-icon` (`24x24`) to `x = 14.00pt` (`cx = 26.00pt`, title `x = 44.00pt`, fixing `-1.5pt` shift), upgraded row pill corner radius (`--zen-arc-row-pill-radius`) from `9.5px` to Ghidra `SidebarCellConstants` `12px`, unified loaded & unloaded `.tab-icon-image` to `16x16` (`x = 18.00pt`), vertically centered `.tab-close-button` (`24x24`, `8px` radius, fixing `-8.5pt` top offset), switched tab titles to `lineBreakMode = 4` tail ellipsis without gradient `mask-image`, and applied split `0.50` icon / `0.30..0.45` text foregrounds on `#tabs-newtab-button`.
+- **SB39a-10..13**: Implemented Ghidra `ARCUI.PlusMenuIcon` code-drawn `14.4x2px` `1px`-radius crossbars with `0.5s linear(...)` `scale(0.95)` spring press on `#zen-create-new-button`, compacted `#zen-workspaces-button` Space dots to flexible `28x28px` (`min-width: 22px`, `0.45` grayscale inactive, `GrayA4` `6px` hover) to prevent 6+ Space clipping, restored `6px` radius on `.zen-library-download-action.no-squircles`, and de-purpled `zen-sidebar-notification .zen-text-gradient` + `#zen-sidebar-splitter` hover guide.
+
 ## [1.0.237] - 2026-12-24
 
 ### Fixed (Wave-4B SB38b-01..12 Split-View, Theme Picker & Command Bar Parity)
