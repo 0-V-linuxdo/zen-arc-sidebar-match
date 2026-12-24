@@ -3,6 +3,11 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.223] - 2026-12-24
+
+### Fixed
+- **Docked Sidebar URL Capsule `#remote-control-box` Suppression & `16px` Folder Step `!important` Lock (`SB28b`)**: Suppressed Gecko's `#remote-control-box` (`26pt` robot badge) inside the docked sidebar browsing `#urlbar` so `#urlbar-input` stays locked to exact `x = 21.00pt` (HTTPS) and `x = 42.00pt` (insecure HTTP) even under Marionette/WebDriver sessions, and promoted default `:root#main-window` `--zen-arc-folder-step: 16px !important` (`--zen-arc-folder-step-num: 16 !important`) so unset profiles resolve `16.0pt` per folder depth deterministically.
+
 ## [1.0.222] - 2026-12-24
 
 ### Fixed

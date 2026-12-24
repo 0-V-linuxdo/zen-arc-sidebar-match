@@ -24729,7 +24729,7 @@ tooltip .places-tooltip-uri,
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.20) !important;
 }
 /* ========================================================================== */
-/* v1.0.222: SB28 -- Deep Multi-Zone Ghidra Arc 1.178.2 Decompiled Closures   */
+/* v1.0.222-v1.0.223: SB28 -- Deep Multi-Zone Ghidra Arc 1.178.2 Decompiled Closures   */
 /*   - SB28-01: Zone 1 macOS [zen-window-buttons-reversed="true"] selector    */
 /*     fix + 1:1 ArcButtonStyle (6px radius, GrayA11 0.565/0.592 resting,     */
 /*     GrayA8 0.220/0.249 disabled, GrayA4 0.071/0.077 hover, GrayA5/GrayA12  */
@@ -24759,8 +24759,8 @@ tooltip .places-tooltip-uri,
 /* ========================================================================== */
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window {
-  --zen-arc-folder-step: 16px;
-  --zen-arc-folder-step-num: 16;
+  --zen-arc-folder-step: 16px !important;
+  --zen-arc-folder-step-num: 16 !important;
   --zen-arc-sb28-top-fg: light-dark(rgba(0, 0, 0, 0.565), rgba(255, 255, 255, 0.592));
   --zen-arc-sb28-top-dis: light-dark(rgba(0, 0, 0, 0.220), rgba(255, 255, 255, 0.249));
   --zen-arc-sb28-top-hover: light-dark(rgba(0, 0, 0, 0.071), rgba(255, 255, 255, 0.077));
@@ -25007,6 +25007,18 @@ tooltip .places-tooltip-uri,
   .urlbar-input-container {
   padding-inline-start: 13px !important;
   padding-inline-end: 8px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window])
+  #navigator-toolbox
+  #urlbar#urlbar:not([open]):not([usertyping]):not([breakout-extend]):not([zen-floating-urlbar="true"])
+  #remote-control-box {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 /* Insecure HTTP page: reveal 22x22pt left lock-slash slot at left: 7px (x=15..37pt)
