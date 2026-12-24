@@ -3,6 +3,11 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.221] - 2026-12-24
+
+### Fixed
+- **Eliminated Double `2px` Inline Margin Between `#tabbrowser-arrowscrollbox-periphery` and `#tabs-newtab-button` (`SB27d`)**: Zeroed `#tabbrowser-arrowscrollbox-periphery` `margin-inline: 0` (`x = 6.0..266.0pt`, `w = 260.0pt`) while keeping a single `margin-inline: 2px` on `#tabs-newtab-button#tabs-newtab-button`, locking `+ New Tab` to exact `x = 8.0..264.0pt` (`w = 256.0pt`), `+` icon to `x = 18.0..34.0pt`, and `New Tab` label to `x = 44.0pt`.
+
 ## [1.0.220] - 2026-12-24
 
 ### Fixed
