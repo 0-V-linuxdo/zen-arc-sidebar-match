@@ -3,6 +3,13 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.215] - 2026-12-24
+
+### Fixed
+- **Live Mod Hot-Reload (`ZenStyleSheetCache`) Tooltip Parsing & 1:1 Arc `SidebarCellTooltipView` Subtitle (`SB24-01..02`)**:
+  - **Eliminated `@-moz-document` Silent Drop in `zen-themes.css` (`SB24-01`)**: Unwrapped all chrome `<tooltip>` rules from `@-moz-document url("chrome://browser/content/browser.xhtml")` (and migrated the legacy `print.html` block to `:root:has(#print-button)`), achieving `0` `@-moz-document` blocks codebase-wide. `ZenMods.mjs` compiles `chrome/zen-themes.css` via `nsIZenModsBackend.rebuildModsStyles()` (`ZenStyleSheetCache`) at Author-sheet origin where Gecko Stylo silently rejects `@-moz-document` (Bugzilla 1035091); removing `@-moz-document` makes all tooltip rules apply immediately on live mod toggle/reload without restarting Zen.
+  - **1:1 Native Arc `1.178.2` `SidebarCellTooltipView` (`Arc/TabCellState.swift`) Two-Line Tab Hover Card (`SB24-02`)**: Replicated Native Arc's two-line hover tooltip on expanded renameable sidebar tabs (`Line 1`: tab title at `12px / 550`; `Line 2`: muted `"Double-click to rename"` plus zh-locale CSS escape subtitle at `11px / 400 / 0.54` matching `ZenTabRenamer.mjs`), collapsed `#tabbrowser-tab-tooltip`'s unpopulated light-DOM `.places-tooltip-box` (`Tabbrowser.sys.mjs:10177`), and switched `#bhTooltip` `.places-tooltip-uri` collapse from `:not(:empty)` to `:not([hidden])` to preserve XUL `[value]` URLs (`browser-places.js:993`).
+
 ## [1.0.214] - 2026-12-23
 
 ### Fixed
