@@ -325,7 +325,16 @@ Every visual and geometric milestone is verified at `@2x` Retina resolution agai
 ## [1.0.206] - 2026-12-22
 
 ### Fixed
-- **Compact Floating Sidebar Single-Layer Shadow**: Eliminated `12pt` right-edge shadow bleed and double-shadow stacking in Compact Mode.## [1.0.242] - 2026-12-25
+- **Compact Floating Sidebar Single-Layer Shadow**: Eliminated `12pt` right-edge shadow bleed and double-shadow stacking in Compact Mode.## [1.0.243] - 2026-12-25
+
+- **Folder Title Bottom-Left Corner Clipping Fix, Inline Rename Plumb-Line Sync & Sidebar/Nova Hardening (`SB43-01..05`)**:
+  - **Eliminate Folder Title Bottom-Left Rounded-Corner Clipping (`SB43-01`)**: Reset upstream `tabs.css:2338/2353-2354` `border-radius` (`10px` / `border-end-start-radius`) on `.tab-group-label` and `.tab-label` (which combined with `tabs.css:2332` `overflow: hidden` and `SB41-00` `padding-inline: 0` to slice a `10px` quarter-circle notch out of the bottom-left stroke of CJK folder names like `mai` and Latin stems like `Read`), and expanded `.tab-group-label` `height`/`line-height` from `18px` to `22px` for full CJK & `g/j/p/q/y` descender clearance.
+  - **Inline Folder Rename Input `x = 42.00pt` Sync (`SB43-02`)**: Replaced legacy `margin-inline-start: 31px` on `zen-folder > .tab-group-label-container > #tab-label-input` with `margin-inline-start: -6px; padding-inline: 6px; flex: 1 1 auto` so inline folder editing stays locked to `x = 42.00pt` beside the in-flow `24x24px` folder icon.
+  - **`24x24px` Folder SVG Bounds Lock (`SB43-03`)**: Explicitly constrained `.tab-group-folder-icon > svg` (`28x28` intrinsic attribute) to `24x24px` so tilted open-folder flaps (`svg[state="open"]`) maintain crisp clearance before the `x = 42.00pt` title axis.
+  - **Drag Drop-Indicator & Theme-Picker Focus Ring De-Purpling (`SB43-04`)**: Replaced `var(--zen-primary-color, #4149d7)` on `.tab-drop-indicator` (`L26006`) and `#PanelUI-zen-gradient-generator :focus-visible` (`L28538`) with Arc Blue (`#2c74eb` / `#5294ff`).
+  - **Gecko 162 Nova `.urlbarView-background` Guard (`SB43-05`)**: Cleared `.urlbarView-background` fill/border/shadow inside `#urlbar[open]` so `browser.nova.enabled = true` never layers a second popover sheet behind `.urlbarView-results`.
+
+## [1.0.242] - 2026-12-25
 
 - **Floating Command Bar (`#urlbar[open]`, `Cmd+T` / `Cmd+L`) Layout, Plumb-Line & Token Parity (`SB42-01..06`)**:
   - **Eliminate `Switch to Tab` Double-Nested Pill, `1pt` Vertical Overflow & `8pt` Protruding Tail (`SB42-01`)**: Cleared the `22px` outer pill fill and `0 8px` horizontal padding (`SB38b-10` / `SB38a-09` / `SB33`) that wrapped around `.urlbarView-action::after`'s `24x24px` `SuggestionArrowView` `[->]` keycap on `switchtab` / `remotetab` / `clipboard` rows, locking all trailing `[->]` keycaps across regular and `Switch to Tab` rows onto the exact same `x_end - 13pt` right column (`0.00pt` horizontal drift) with `>= 14pt` title clearance.

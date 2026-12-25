@@ -35638,3 +35638,155 @@ tooltip,
   .urlbarView-title-separator::before {
   margin-inline: 6px !important;
 }
+/* ========================================================================== */
+/* v1.0.243 (SB43-01..05): Folder Title Bottom-Left Corner Clipping Fix,      */
+/*   Inline Folder Rename Plumb-Line Sync, 24x24 Open-Flap SVG Box Lock,      */
+/*   Drag Drop-Indicator De-Purpling & Nova .urlbarView-background Guard      */
+/*   - SB43-01: Reset inherited tabs.css:2338/2353-2354 border-radius (10px / */
+/*     border-end-start-radius) on .tab-group-label + .tab-label; paired with */
+/*     tabs.css:2332 overflow:hidden and padding-inline:0 (SB41-00), the      */
+/*     10px rounded left corner sliced a quarter-circle notch out of the      */
+/*     bottom-left stroke of CJK glyphs ('mai') and Latin stems ('Read') at   */
+/*     x = 0. Widen line-height/height to 22px so CJK & g/j/p/q/y descenders  */
+/*     never clip top or bottom.                                              */
+/*   - SB43-02: Sync zen-folder inline rename #tab-label-input with in-flow   */
+/*     24x24 .tab-group-folder-icon (removing legacy 31px margin-inline-start */
+/*     double-shift so edit text stays locked at x = 42.00pt).                */
+/*   - SB43-03: Lock .tab-group-folder-icon > svg to 24x24px box so tilted    */
+/*     open-folder flap (svg[state="open"]) never encroaches on x = 42.00pt.  */
+/*   - SB43-04: Replace var(--zen-primary-color, #4149d7) on sidebar drag     */
+/*     .tab-drop-indicator (L26006) & gradient-picker :focus-visible (L28538) */
+/*     with Arc Blue (#2c74eb / #5294ff).                                     */
+/*   - SB43-05: Neutralize Gecko 162 Nova .urlbarView-background double fill. */
+/* ========================================================================== */
+
+/* -------------------------------------------------------------------------- */
+/* SB43-01: Eliminate .tab-group-label / .tab-label Rounded-Corner &          */
+/*   Descender Clipping (Zero Bottom-Left Glyph Notch on CJK & Latin Stems)   */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  :is(
+    :root[zen-sidebar-expanded="true"] #navigator-toolbox,
+    #navigator-toolbox[zen-sidebar-expanded="true"],
+    #navigator-toolbox[zen-sidebar-expanded],
+    .zen-library-space-body
+  )
+  zen-folder
+  > .tab-group-label-container
+  > :is(.tab-group-label, label) {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+  corner-shape: square !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  max-height: 24px !important;
+  line-height: 22px !important;
+  padding-block: 0 !important;
+  padding-inline: 0 !important;
+  margin-block: 0 !important;
+  margin-inline: 0 !important;
+  display: block !important;
+  align-content: center !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  #tabbrowser-tabs
+  .tabbrowser-tab:not([zen-essential])
+  :is(.tab-label-container, .tab-label) {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+  line-height: 20px !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB43-02: Inline Folder Rename Input (#tab-label-input) x = 42.00pt Sync    */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  :is(
+    :root[zen-sidebar-expanded="true"] #navigator-toolbox,
+    #navigator-toolbox[zen-sidebar-expanded="true"],
+    #navigator-toolbox[zen-sidebar-expanded],
+    .zen-library-space-body
+  )
+  zen-folder
+  > .tab-group-label-container
+  > #tab-label-input#tab-label-input {
+  margin-inline-start: -6px !important;
+  margin-inline-end: 0 !important;
+  padding-inline: 6px !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB43-03: 24x24px Folder SVG Bounds Lock (Clean Open-Flap Clearance)        */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  :is(
+    :root[zen-sidebar-expanded="true"] #navigator-toolbox,
+    #navigator-toolbox[zen-sidebar-expanded="true"],
+    #navigator-toolbox[zen-sidebar-expanded],
+    .zen-library-space-body
+  )
+  zen-folder
+  > .tab-group-label-container
+  .tab-group-folder-icon
+  > svg {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  flex: 0 0 24px !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB43-04: Sidebar Drag Drop-Indicator & Theme-Picker Focus Ring De-Purpling */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  :is(#tabbrowser-tabs[orient="vertical"], #vertical-pinned-tabs-container, #pinned-tabs-container)
+  .tab-drop-indicator {
+  background-color: light-dark(#2c74eb, #5294ff) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
+  #PanelUI-zen-gradient-generator
+  :is(
+    #PanelUI-zen-gradient-generator-color-actions button,
+    #PanelUI-zen-gradient-generator-scheme button,
+    #PanelUI-zen-gradient-generator-opacity,
+    #PanelUI-zen-gradient-generator-texture-handler
+  ):focus-visible {
+  outline: 2px solid light-dark(rgba(44, 116, 235, 0.72), rgba(82, 148, 255, 0.72)) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB43-05: Gecko 162 Nova Popover .urlbarView-background Double-Sheet Guard  */
+/* -------------------------------------------------------------------------- */
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([popup-window]) #urlbar#urlbar[open],
+    :root[zen-little-window] #urlbar#urlbar[open],
+    :root[popup-window] #urlbar#urlbar[open]
+  )
+  .urlbarView-background {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
