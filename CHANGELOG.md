@@ -3,6 +3,13 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.250] - 2026-12-25
+
+### Fixed (Wave-8 SB46-01..10 Live Mac mini @2x Indicators, Space Rename, Multi-Select, Collapsed Rail & Light-Mode Closure)
+- **SB46-01..03 (Favorites Audio Badge, Loading Spinner & Container Stripe)**: Un-trapped Zone 3 Favorites (`.tabbrowser-tab[zen-essential]`) `.tab-icon-overlay` from the centered `16x16` `.tab-icon-stack` so the `16x16` audio/mute pill lands cleanly at the top-right (`4px` inset, `x = 46..62pt, y = 94..110pt`) instead of covering the `18x18` site favicon; restored `[busy]` `.tab-throbber` from `display: none` as a concentric `16x16` Arc Blue ring spinner (`0.75s linear`) while hiding the stale favicon via `opacity: 0` so `.tab-label` never shifts from `x = 42.00pt`; and moved `.tab-context-line` on Container tabs (`[usercontextid]`) from the right-corner-clipped `r = 264.00pt` edge to a clean `2.5x14pt` leading pill at `inset-inline-start: 4px` (`x = 12.00..14.50pt`).
+- **SB46-04..06 (Space Inline Rename, Multi-Select Ring & Drag Indicator)**: Locked Space Header (`.zen-current-workspace-indicator`) `#tab-label-input` to `x = 36.00..260.00pt` (`6px` inline pad -> `0.00pt` text jump at `x = 42.00pt`, fixing the `+6.50pt` rightward jump and `#6b5baa` purple focus ring); added crisp `1.5px` multi-selection rings (`0.66 / 0.13` elevated surface + Arc Blue active+multiselected ring) on `[multiselected]` tabs; and de-purpled `.tab-drop-indicator` (`x = 16.00..256.00pt`, `2px` Arc Blue `#2c74eb / #5294ff`).
+- **SB46-07..10 (Collapsed Narrow Rail & Light-Mode Unfocused/Header Calibration)**: Fixed all 4 live `@2x` geometric bugs in collapsed `:not([zen-sidebar-expanded="true"])` mode (`+12pt` arrowscrollbox overflow causing `+6.00pt` folder/tab/newtab center drift, `-2.00pt` folder icon offset, `-10.00pt` Space icon offset from unhidden name, and `303.00pt` vertical overlap between `#zen-essentials` and `zen-workspace`); replaced Light-Mode unfocused window `--zen-arc-sidebar-inactive: #ece9f1` lavender-purple wash with warm-neutral `#ededf0`; and calibrated Light/Dark resting & hover contrast on `.zen-current-workspace-indicator` (`0.62 / 0.64 -> 0.90 / 0.92`) and `#tabs-newtab-button` (`0.56 / 0.52 -> 0.90 / 0.92`).
+
 ## [1.0.249] - 2026-12-25
 
 ### Fixed (Wave-7 SB45-01..10 Live Mac mini @2x Deep Sidebar State, Split-View, Audio/Folder & Light-Mode Closure)
