@@ -3,7 +3,7 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
-## [1.0.248] - 2026-12-25
+## [1.0.249] - 2026-12-25
 
 ### Fixed (Wave-7 SB45-01..10 Live Mac mini @2x Deep Sidebar State, Split-View, Audio/Folder & Light-Mode Closure)
 - **SB45-01..04 (Zones 1, 3, 4 & Gecko 162 Scrollport)**: Restored 3-tier enabled (`0.68 / 0.72` -> `0.92 / 0.94` + `6px` hover pill) vs disabled (`0.25 / 0.26`) contrast on `#zen-sidebar-top-buttons` navigation buttons; guarded `.tabbrowser-tab[zen-essential][hidden]` collapse and eliminated the `-4.00pt` overlap between Favorites and `.zen-current-workspace-indicator` (`8.00pt` symmetric vertical rhythm); upgraded Space Header hover pill to `12px` radius with a permanently centered `24x24pt` `.zen-workspaces-actions` button (eliminating `+13.00pt` resting offset); and removed the broken `[scrolledtostart]`/`[scrolledtoend]` top `14px` scrollport mask that permanently shaved the first pinned row in Gecko `162.0.2`.

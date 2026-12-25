@@ -36844,7 +36844,7 @@ tooltip,
   outline-offset: 1px !important;
 }
 /* ========================================================================== */
-/* v1.0.248 -- SB45-01..10: Wave-4 Live Mac mini @2x Deep Sidebar Closure     */
+/* v1.0.249 -- SB45-01..10: Wave-4 Live Mac mini @2x Deep Sidebar Closure     */
 /*   1. SB45-01: Zone 1 Top Toolbar 3-Tier Enabled (0.68/0.72 -> 0.92/0.94 +  */
 /*      6px Hover Pill) vs Disabled (0.25/0.26) Navigation Button Contrast.   */
 /*   2. SB45-02: Zone 3 Favorites [hidden] Collapse Guard & Symmetric 8.00pt  */
@@ -36959,9 +36959,23 @@ tooltip,
 
 /* -------------------------------------------------------------------------- */
 /* SB45-02: Zone 3 Favorites [hidden] Guard & 8.00pt Zone 3->4 Vertical Rhythm*/
+/*   Consolidate #zen-essentials top 4px pad into .zen-essentials-container   */
+/*   (8px top + 8px bottom) so Zen's ResizeObserver reserves 173px instead of */
+/*   169px on zen-workspace padding-top (eliminating -4.00pt overlap).        */
 /* -------------------------------------------------------------------------- */
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window .tabbrowser-tab[zen-essential]:is([hidden], [hidden="true"]) {
   display: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox #zen-essentials {
+  padding-block-start: 0 !important;
+  padding-top: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox :is(#zen-essentials > .zen-essentials-container:not([hidden="true"]), .zen-essentials-container:not([hidden="true"]), .zen-essentials-container[data-hack-type]:not([hidden="true"])) {
+  padding-block: 8px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox :is(#titlebar, #TabsToolbar, .zen-current-workspace-indicator) {
