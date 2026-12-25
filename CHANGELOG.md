@@ -3,7 +3,7 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
-## [1.0.245] - 2026-12-25
+## [1.0.246] - 2026-12-25
 
 ### Fixed (Wave-6 SB44-01..09 Live Mac mini @2x Retina Full-Sidebar Plumb-Line & Light/Dark Parity)
 - **SB44-01..03 (Zones 1-3)**: Restored docked `#urlbar:not([open])` `.urlbar-background` recessed surface (`0.05` Light / `0.07` Dark + `0.5px` hairline, clearing `L19128` `0.15` double-layer fill across expanded and collapsed `60pt` rails), reclaimed `+24pt` resting URL input width (`12px` pad at rest -> `62px` / `36px` hover clearance so `#zen-copy-url-button` never overlaps), migrated multi-toolbar `#nav-bar #urlbar` selectors to Gecko 162 `.urlbar-background` / `.urlbar-input-container` classes, added `4pt` traffic-light clearance + `0px` unclipped SVG mask + native fullscreen `70pt` reclamation on `#zen-sidebar-top-buttons`, and restored crisp Light-Mode Favorites (`[zen-essential]`) translucent white cards (`0.42` / `0.62` / `0.90`) with `1.5px` neutral multi-select rings.

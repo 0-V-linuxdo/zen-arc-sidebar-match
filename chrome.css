@@ -35780,7 +35780,7 @@ tooltip,
   box-shadow: none !important;
 }
 /* ========================================================================== */
-/* v1.0.245 -- SB44-01..09: Live Mac mini @2x Retina Full-Sidebar Plumb-Line  */
+/* v1.0.246 -- SB44-01..09: Live Mac mini @2x Retina Full-Sidebar Plumb-Line  */
 /*   1. SB44-01: Zone 2 Docked #urlbar:not([open]) Recessed Surface Restore   */
 /*      (0.05/0.07 + 0.5px Rim, Clearing L19128 0.15 Double-Layer Fill),      */
 /*      Resting +24pt Width (12px Pad) -> Hover 62px/36px Button Clearance,   */
@@ -36346,6 +36346,21 @@ tooltip,
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
+  zen-folder,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
+  zen-folder
+  > .tab-group-container {
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
+  #navigator-toolbox
   zen-folder
   > .tab-group-container
   > :is(.tabbrowser-tab:not([zen-glance-tab]), zen-folder, tab-group[split-view-group]) {
@@ -36354,6 +36369,7 @@ tooltip,
   width: calc(100% - var(--zen-arc-folder-step, 12px)) !important;
   max-width: calc(100% - var(--zen-arc-folder-step, 12px)) !important;
   min-width: 0 !important;
+  align-self: stretch !important;
   box-sizing: border-box !important;
 }
 
@@ -36520,14 +36536,17 @@ tooltip,
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
   #navigator-toolbox
   #tabbrowser-tabs
-  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab])
+  .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] .tabbrowser-tab)
   > .tab-stack
   > .tab-content
   > .tab-icon-stack {
   width: 16px !important;
   height: 16px !important;
   flex: 0 0 16px !important;
-  margin-inline: -28px 12px !important;
+  inset-inline: 12px auto !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  margin: 0 !important;
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]
@@ -36715,18 +36734,22 @@ tooltip,
   border-color: rgba(255, 255, 255, 0.14) !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([inDOMFullscreen="true"]):not([zen-no-padding="true"]):not([zen-compact-mode="true"]):not([zen-right-side="true"]) #tabbrowser-tabbox {
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([inDOMFullscreen="true"]):not([zen-no-padding="true"]) #tabbrowser-tabbox {
+  margin: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([inDOMFullscreen="true"]):not([zen-no-padding="true"]):not([zen-compact-mode="true"]):not([zen-right-side="true"]) #zen-tabbox-wrapper {
   margin-top: 8px !important;
   margin-right: 8px !important;
   margin-bottom: 8px !important;
-  margin-inline-end: 8px !important;
+  margin-left: 0 !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([inDOMFullscreen="true"]):not([zen-no-padding="true"]):not([zen-compact-mode="true"])[zen-right-side="true"] #tabbrowser-tabbox {
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([inDOMFullscreen="true"]):not([zen-no-padding="true"]):not([zen-compact-mode="true"])[zen-right-side="true"] #zen-tabbox-wrapper {
   margin-top: 8px !important;
-  margin-left: 8px !important;
+  margin-right: 0 !important;
   margin-bottom: 8px !important;
-  margin-inline-start: 8px !important;
+  margin-left: 8px !important;
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([inDOMFullscreen="true"]):not([zen-no-padding="true"]) #tabbrowser-tabbox .browserSidebarContainer {
