@@ -39196,7 +39196,7 @@ tooltip[zen-right-side="true"]:is([side="bottom"], [position^="before"]),
 }
 
 /* ==========================================================================
-   Arc Match v1.0.252 -- SB48 (Full-Sidebar Native Arc 1.178.2 & Official Apple
+   Arc Match v1.0.253 -- SB48 (Full-Sidebar Native Arc 1.178.2 & Official Apple
    SF Symbols Vector Icon Parity) + SB49 (Top Window Border 8.00pt 3-Edge
    Symmetry, Concentric Viewport Rim & Multi-Mode Frame Alignment)
    Target: macOS Zen Browser 1.27.1b / 1.28b (Gecko 162.0.1 / 162.0.2) @2x
@@ -40604,7 +40604,7 @@ tooltip[zen-right-side="true"]:is([side="bottom"], [position^="before"]),
 }
 
 /* ==========================================================================
-   Arc Match v1.0.252 -- SB50 (Wave 9: Native Arc 1.178.2 Favicon Loading
+   Arc Match v1.0.253 -- SB50 (Wave 9: Native Arc 1.178.2 Favicon Loading
    Concentric Ring + EmptyFavicon.svg Parity & 16.00pt Multi-Depth Folder /
    Subfolder / Child-Tab Harmonic Indentation Alignment)
    Target: macOS Zen Browser 1.27.1b / 1.28b (Gecko 162.0.1 / 162.0.2) @2x
@@ -41164,7 +41164,7 @@ tooltip[zen-right-side="true"]:is([side="bottom"], [position^="before"]),
 }
 
 /* ==========================================================================
-   Arc Match v1.0.252 -- SB51 Post-Live Visual & Parallel Audit Defect Closure
+   Arc Match v1.0.253 -- SB51 Post-Live Visual & Parallel Audit Defect Closure
    (:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window = 32x #main-window)
    1. SB51-01: Zone 8 Footer Left Library (.zen-library-sprite vs .toolbarbutton-icon
       double-icon fix) & Right '+' (#zen-create-new-button::before/::after double-cross
@@ -41644,7 +41644,7 @@ dialog#commonDialog::part(dialog-button) {
 }
 
 /* ==========================================================================
-   Arc Match v1.0.252 -- SB52 Full-Sidebar Parallel Audit & Live Defect Closure
+   Arc Match v1.0.253 -- SB52 Full-Sidebar Parallel Audit & Live Defect Closure
    (:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window = 33x #main-window)
    1. SB52-01 (Zone 1 Top Bar): Restore Firefox/Zen #reload-button[displaystop]
       <-> #stop-button mutual exclusion (fixes Reload + Stop showing side-by-side),
@@ -42355,7 +42355,7 @@ dialog#commonDialog::part(dialog-button) {
 }
 
 /* ==========================================================================
-   Arc Match v1.0.252 -- SB53 (Wave 4 Parallel Audit Closure: CSS Transforms
+   Arc Match v1.0.253 -- SB53 (Wave 4 Parallel Audit Closure: CSS Transforms
    Level 2 Individual Property Collision Reset & 20x20 SF Symbol Canvas Scale)
    (:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window = 34x #main-window)
    1. SB53-01..04 (Track 1 -- CSS Individual Transform Collisions):
@@ -42928,7 +42928,7 @@ dialog#commonDialog::part(dialog-button) {
 }
 
 /* ==========================================================================
-   Arc Match v1.0.252 -- SB54 (Wave 5 Parallel Audit Closure: Docked Sidebar
+   Arc Match v1.0.253 -- SB54 (Wave 5 Parallel Audit Closure: Docked Sidebar
    URL Bar Hover Occlusion Fix, Full-Sidebar Hover Label Clearance & Unified
    Arc 1.178.2 Chrome Tooltip Polarity / Symmetrical 8px Pill Alignment)
    (:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window = 35x #main-window)
@@ -43310,6 +43310,225 @@ tooltip,
   #trust-icon-tooltip,
   #tracking-protection-icon-tooltip,
   .places-tooltip
+) :is(.tooltip-label, description, label) {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ==========================================================================
+   Arc Match v1.0.253 -- SB55 [Wave 6 Parallel Audit Closure: SB44-01 L35923
+   62px URL Bar Hover Padding Reset, Layout-Agnostic Close/Reset Glyph
+   Centering & Complete Browser Tooltip Parity]
+   [:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window = 36x #main-window]
+   1. SB55-01 [Zone 2 Docked #urlbar:hover 62px/36px Padding Override]:
+      Override SB44-01 L35916 [12px], L35923 [62px], and L35930 [36px]
+      padding-inline-end on #urlbar-input-container / .urlbar-input-container
+      in single-toolbar docked sidebar mode to 8px !important across both idle
+      and :hover states [preserving insecure HTTP padding-inline-start and
+      multi-toolbar #nav-bar #urlbar], restoring the full 236pt .urlbar-input-box
+      span inside a 256pt pill so 'web.telegram.org' renders crisp and unoccluded
+      with 0.00pt dead gap flush against pinned extensions + Copy Link + Site Data.
+   2. SB55-02 [Layout-Agnostic .tab-close-button / .tab-reset-button ::before]:
+      Harden ::before pseudo-element centering across regular/pinned tabs,
+      split-view sub-tabs, and zen-folder headers using explicit top: 50%,
+      left: 50%, transform: translate(-50%, -50%) + translate/rotate/scale: none
+      so centering is 100% invariant across XUL -moz-box, flexbox, and grid.
+   3. SB55-03 [Complete browser/omni.ja Named <tooltip> Coverage]:
+      Extend Arc.app 1.178.2 Neutral15 [#fcfcfe / #242626, 0.5px rim, 8px
+      symmetrical pill radius, per-Space polarity] to #remoteBrowserTooltip
+      [web-content title tooltips] and #protections-popup-not-blocking-why-etp-*
+      tooltips.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   SB55-01: Docked Single-Toolbar #urlbar Trailing Padding Reset [62px -> 8px]
+   Eliminates double subtraction [62px container padding + 140px input-box mask]
+   while leaving multi-toolbar #nav-bar #urlbar [L35961-35981] untouched.
+   -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window]) #navigator-toolbox #urlbar:not([open]):not([breakout-extend]):not([zen-floating-urlbar="true"]) :is(#urlbar-input-container, .urlbar-input-container),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window]) #navigator-toolbox #urlbar:not([open]):not([breakout-extend]):not([zen-floating-urlbar="true"]):hover :is(#urlbar-input-container, .urlbar-input-container),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"][zen-has-empty-tab="true"]:not([zen-little-window]):not([popup-window]) #navigator-toolbox #urlbar:not([open]):not([breakout-extend]):not([zen-floating-urlbar="true"]):hover :is(#urlbar-input-container, .urlbar-input-container) {
+  padding-inline-end: 8px !important;
+}
+
+@media -moz-pref("mod.arc-sidebar-match.search.hover_reveal_tools", false) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window]):not([zen-has-empty-tab="true"]) #navigator-toolbox #urlbar-container:hover #urlbar:not([open]):not([focused]):not([focused="true"]):not([usertyping]):not([pageproxystate="invalid"]):not([breakout-extend]):not([breakout-extend="true"]):not([zen-floating-urlbar]):not([zen-floating-urlbar="true"]) .urlbar-input-container:not([pageproxystate="invalid"]) .urlbar-input-box {
+    mask-image: linear-gradient(
+      to right,
+      #000000 0%,
+      #000000 calc(100% - 38px),
+      transparent calc(100% - 28px)
+    ) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SB55-02: Layout-Agnostic Dead-Center ::before on .tab-close-button ['x'] &
+   .tab-reset-button ['-'] Across Tabs, Split-View Sub-Tabs & Folder Headers
+   -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox .tabbrowser-tab:not([zen-essential]) > .tab-stack > .tab-content > :is(.tab-close-button, .tab-reset-button) {
+  --zen-tab-button-line-length: 20px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox .tabbrowser-tab:not([zen-essential]) .tab-close-button::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: auto !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 12px !important;
+  height: 12px !important;
+  min-width: 12px !important;
+  max-width: 12px !important;
+  min-height: 12px !important;
+  max-height: 12px !important;
+  border-radius: 0 !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+  transform: translate(-50%, -50%) !important;
+  transform-origin: center !important;
+  pointer-events: none !important;
+  background-color: currentColor !important;
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2211%22%20height%3D%2211%22%20viewBox%3D%220%200%2011%2011%22%20fill%3D%22black%22%3E%3Cpath%20fill-rule%3D%22nonzero%22%20fill%3D%22black%22%20fill-opacity%3D%221%22%20d%3D%22M%208.957031%203.457031%20C%209.347656%203.066406%209.347656%202.433594%208.957031%202.042969%20C%208.566406%201.652344%207.933594%201.652344%207.542969%202.042969%20Z%20M%202.042969%207.542969%20C%201.652344%207.933594%201.652344%208.566406%202.042969%208.957031%20C%202.433594%209.347656%203.066406%209.347656%203.457031%208.957031%20Z%20M%207.542969%202.042969%20L%202.042969%207.542969%20L%203.457031%208.957031%20L%208.957031%203.457031%20Z%20M%207.542969%202.042969%20%22%2F%3E%0A%3Cpath%20fill-rule%3D%22nonzero%22%20fill%3D%22black%22%20fill-opacity%3D%221%22%20d%3D%22M%203.457031%202.042969%20C%203.066406%201.652344%202.433594%201.652344%202.042969%202.042969%20C%201.652344%202.433594%201.652344%203.066406%202.042969%203.457031%20Z%20M%207.542969%208.957031%20C%207.933594%209.347656%208.566406%209.347656%208.957031%208.957031%20C%209.347656%208.566406%209.347656%207.933594%208.957031%207.542969%20Z%20M%202.042969%203.457031%20L%207.542969%208.957031%20L%208.957031%207.542969%20L%203.457031%202.042969%20Z%20M%202.042969%203.457031%20%22%2F%3E%3C%2Fsvg%3E") !important;
+  mask-size: 12px 12px !important;
+  mask-repeat: no-repeat !important;
+  mask-position: center !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox .tabbrowser-tab:not([zen-essential]) .tab-reset-button::before,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox zen-folder:not([split-view-group]) > .tab-group-label-container > .tab-reset-button::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: auto !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  max-width: 20px !important;
+  min-height: 20px !important;
+  max-height: 20px !important;
+  border-radius: 0 !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+  transform: translate(-50%, -50%) !important;
+  transform-origin: center !important;
+  pointer-events: none !important;
+  background-color: currentColor !important;
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2020%2020%22%3E%3Csvg%20x%3D%223.402%22%20y%3D%228.996%22%20width%3D%2213.195%22%20height%3D%222.008%22%20viewBox%3D%22255%20-849%201689%20257%22%3E%3Cpath%20transform%3D%22scale%281%2C-1%29%22%20fill%3D%22black%22%20d%3D%22M382%20592H1817C1885%20592%201944%20651%201944%20721C1944%20791%201885%20849%201817%20849H382C316%20849%20255%20791%20255%20721C255%20651%20316%20592%20382%20592Z%22%2F%3E%3C%2Fsvg%3E%3C%2Fsvg%3E") !important;
+  mask-size: 20px 20px !important;
+  mask-repeat: no-repeat !important;
+  mask-position: center !important;
+}
+
+/* --------------------------------------------------------------------------
+   SB55-03: Remaining browser/omni.ja Named <tooltip> IDs [#remoteBrowserTooltip
+   & ETP Why-Tooltips] -> Arc.app 1.178.2 Neutral15 8px Floating Pill Parity
+   -------------------------------------------------------------------------- */
+#remoteBrowserTooltip,
+#protections-popup-not-blocking-why-etp-on-tooltip,
+#protections-popup-not-blocking-why-etp-off-tooltip,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(
+  #remoteBrowserTooltip,
+  #protections-popup-not-blocking-why-etp-on-tooltip,
+  #protections-popup-not-blocking-why-etp-off-tooltip
+),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] :is(
+  #remoteBrowserTooltip,
+  #protections-popup-not-blocking-why-etp-on-tooltip,
+  #protections-popup-not-blocking-why-etp-off-tooltip
+),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(
+  #remoteBrowserTooltip,
+  #protections-popup-not-blocking-why-etp-on-tooltip,
+  #protections-popup-not-blocking-why-etp-off-tooltip
+):is([side="bottom"], [position^="before"]) {
+  appearance: none !important;
+  -moz-default-appearance: none !important;
+  color-scheme: light dark !important;
+  --tooltip-border-radius: 8px !important;
+  --tooltip-background: light-dark(#fcfcfe, #242626) !important;
+  --tooltip-color: light-dark(rgba(14, 15, 16, 0.92), rgba(255, 255, 255, 0.94)) !important;
+  --tooltip-sub-color: light-dark(rgba(14, 15, 16, 0.62), rgba(255, 255, 255, 0.64)) !important;
+  --tooltip-border-color: light-dark(rgba(14, 15, 16, 0.11), rgba(255, 255, 255, 0.14)) !important;
+  background: none !important;
+  background-image: none !important;
+  background-color: light-dark(#fcfcfe, #242626) !important;
+  background-clip: padding-box !important;
+  color: light-dark(rgba(14, 15, 16, 0.92), rgba(255, 255, 255, 0.94)) !important;
+  border: 0 !important;
+  outline: none !important;
+  border-radius: 8px !important;
+  border-start-start-radius: 8px !important;
+  border-start-end-radius: 8px !important;
+  border-end-end-radius: 8px !important;
+  border-end-start-radius: 8px !important;
+  corner-shape: round !important;
+  box-shadow: inset 0 0 0 0.5px light-dark(rgba(14, 15, 16, 0.11), rgba(255, 255, 255, 0.14)) !important;
+  -moz-window-shadow: default !important;
+  min-height: 26px !important;
+  padding: 5px 10px !important;
+  margin: 0 !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 16px !important;
+  letter-spacing: -0.005em !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"] :is(
+  #remoteBrowserTooltip,
+  #protections-popup-not-blocking-why-etp-on-tooltip,
+  #protections-popup-not-blocking-why-etp-off-tooltip
+) {
+  color-scheme: light !important;
+  --tooltip-background: #fcfcfe !important;
+  --tooltip-color: rgba(14, 15, 16, 0.92) !important;
+  --tooltip-sub-color: rgba(14, 15, 16, 0.62) !important;
+  --tooltip-border-color: rgba(14, 15, 16, 0.11) !important;
+  background-color: #fcfcfe !important;
+  color: rgba(14, 15, 16, 0.92) !important;
+  box-shadow: inset 0 0 0 0.5px rgba(14, 15, 16, 0.11) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] :is(
+  #remoteBrowserTooltip,
+  #protections-popup-not-blocking-why-etp-on-tooltip,
+  #protections-popup-not-blocking-why-etp-off-tooltip
+),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) :is(
+  #remoteBrowserTooltip,
+  #protections-popup-not-blocking-why-etp-on-tooltip,
+  #protections-popup-not-blocking-why-etp-off-tooltip
+) {
+  color-scheme: dark !important;
+  --tooltip-background: #242626 !important;
+  --tooltip-color: rgba(255, 255, 255, 0.94) !important;
+  --tooltip-sub-color: rgba(255, 255, 255, 0.64) !important;
+  --tooltip-border-color: rgba(255, 255, 255, 0.14) !important;
+  background-color: #242626 !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(
+  #remoteBrowserTooltip,
+  #protections-popup-not-blocking-why-etp-on-tooltip,
+  #protections-popup-not-blocking-why-etp-off-tooltip
 ) :is(.tooltip-label, description, label) {
   margin: 0 !important;
   padding: 0 !important;
