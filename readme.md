@@ -2,7 +2,7 @@
 
 **English** | [Simplified Chinese (zh-CN)](README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/version-v1.0.251-5A67D8?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.0.252-5A67D8?style=flat-square)](CHANGELOG.md)
 [![Zen Browser](https://img.shields.io/badge/Zen_Browser-1.24b--1.27.1b%2B-1E1E2E?style=flat-square)](https://zen-browser.app)
 [![Arc Baseline](https://img.shields.io/badge/Arc_Baseline-1.178.2_%402x-3B82F6?style=flat-square)](https://arc.net)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)

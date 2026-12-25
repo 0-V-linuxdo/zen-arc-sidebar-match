@@ -3,6 +3,11 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.252] - 2026-12-25
+- **SB48 (Full-Sidebar Native Arc 1.178.2 & Official SF Symbols Vector Icons)**: Replaced legacy/hand-drawn sidebar glyphs across all 8 zones with 34 extracted `Arc.app 1.178.2` & Apple `CoreGlyphs.bundle` official vector outlines (`29x #main-window`).
+- **SB49 (8.00pt 3-Edge Window Frame Symmetry & Step-10 Concentric Viewport Rim)**: Eliminated duplicate `8pt + 8pt` top window frame margin (`16.00pt -> 8.00pt` across single/multi/right-side modes) and upgraded `.browserSidebarContainer` rim to top-layer `0.5px` concentric `outline` (`30x #main-window`).
+- **SB50 (Favicon Loading Concentric Arc & 16.00pt Multi-Depth Folder Indentation)**: Preserved `16x16pt` `.tab-icon-image` visibility (`14x14pt` `EmptyFavicon.svg` fallback) during `[busy]` inside a transparent-track `1.5px` concentric spinning arc (`20x20pt` rows, `25x25pt` Favorites, zero Peek spinner), and aligned multi-depth folders, subfolders, and child tabs on Arc's `16.00pt` harmonic indentation grid (`31x #main-window`).
+
 ## [1.0.251] - 2026-12-25
 
 ### Fixed (Wave-9 SB47-01..10 Tooltip & Zero-Margin Panel 90deg Corner-Shadow Elimination, PiP/Sharing/Attention/Glance/Collapsed Badges & Right-Side/Compact/Light-Mode Closure)
