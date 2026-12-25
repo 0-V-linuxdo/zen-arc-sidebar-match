@@ -35274,3 +35274,367 @@ tooltip,
   border-radius: 14px !important;
   corner-shape: round !important;
 }
+/* ========================================================================== */
+/* v1.0.242 (SB42-01..06): Floating Command Bar (#urlbar[open], Cmd+T/Cmd+L)  */
+/*   1:1 Native Arc 1.178.2 Layout, Plumb-Line & Token Alignment              */
+/*   - SB42-01: Eliminate Switch-to-Tab double-nested pill + 1pt vertical     */
+/*     overflow + 8pt empty right tail (SB38b-10 / SB38a-09 / SB33 collision  */
+/*     with CB8 ::after 24x24 keycap); lock all [->] keycaps to x_end - 13pt. */
+/*   - SB42-02: Lock two-column vertical plumb lines across 63pt header and   */
+/*     46pt result rows: cx = 30.50pt (24x24 slot / 18x18 glyph at 18.5..42.5)*/
+/*     and x = 52.50pt ("Search or Enter URL..." == .urlbarView-title, 0.0pt).*/
+/*   - SB42-03: Unify 18x18px website favicons across [selected] & unselected */
+/*     rows (eliminating 24x24 #FFFFFF block jutting 3pt left & 18->16px jump,*/
+/*     locking 13.00pt == 13.00pt bilateral pill inset symmetry); use 0.18    */
+/*     frosted badge with #FFFFFF glyph on system/action/fallback-globe rows. */
+/*   - SB42-04: Full Command Bar de-purpling -- replace #4149D7 / #3139FB     */
+/*     arrow inside selected #FFFFFF [->] keycap, caret-color, tip CTA, and   */
+/*     searchmode fallback tokens with Arc Blue (#2c74eb / #5294ff).          */
+/*   - SB42-05: Clear opaque square .urlbar-input-container fill (SB38b-09)   */
+/*     that smothered #urlbar-background 1px top inset specular highlight,    */
+/*     and restore elevated #fcfcfe / #191a1c Arc Command Bar card surface.   */
+/*   - SB42-06: Enforce >= 12pt trailing URL/title breathing gap before [->]  */
+/*     keycap (fixing 5pt crowd on long URLs) and >= 14pt before Switch text. */
+/* ========================================================================== */
+
+/* -------------------------------------------------------------------------- */
+/* SB42-01: Switch-to-Tab / Remotetab / Clipboard Single-Keycap Layout        */
+/*   Transparent text + standalone 24x24 / 6px SuggestionArrowView [->] box   */
+/* -------------------------------------------------------------------------- */
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([popup-window]) #urlbar#urlbar[open],
+    :root[zen-little-window] #urlbar#urlbar[open],
+    :root[popup-window] #urlbar#urlbar[open]
+  )
+  .urlbarView-row[has-action]:is([type="switchtab"], [type="remotetab"], [type="clipboard"])
+  .urlbarView-action:last-child {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  padding: 0 !important;
+  padding-inline-start: 14px !important;
+  margin-block: 0 !important;
+  margin-inline: auto 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  position: static !important;
+  scale: 1 !important;
+  opacity: 1 !important;
+}
+
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([popup-window]) #urlbar#urlbar[open],
+    :root[zen-little-window] #urlbar#urlbar[open],
+    :root[popup-window] #urlbar#urlbar[open]
+  )
+  .urlbarView-row[has-action]:is([type="switchtab"], [type="remotetab"], [type="clipboard"]):not([selected])
+  .urlbarView-action:last-child {
+  color: light-dark(rgba(14, 15, 16, 0.40), rgba(245, 245, 247, 0.44)) !important;
+}
+
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([popup-window]) #urlbar#urlbar[open],
+    :root[zen-little-window] #urlbar#urlbar[open],
+    :root[popup-window] #urlbar#urlbar[open]
+  )
+  .urlbarView-row[has-action]:is([type="switchtab"], [type="remotetab"], [type="clipboard"]):hover:not([selected])
+  .urlbarView-action:last-child {
+  color: light-dark(rgba(14, 15, 16, 0.56), rgba(245, 245, 247, 0.60)) !important;
+}
+
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([popup-window]) #urlbar#urlbar[open],
+    :root[zen-little-window] #urlbar#urlbar[open],
+    :root[popup-window] #urlbar#urlbar[open]
+  )
+  .urlbarView-row[has-action]:is([type="switchtab"], [type="remotetab"], [type="clipboard"])[selected]
+  .urlbarView-action:last-child {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([popup-window]) #urlbar#urlbar[open],
+    :root[zen-little-window] #urlbar#urlbar[open],
+    :root[popup-window] #urlbar#urlbar[open]
+  )
+  .urlbarView-row:is([dynamicType="calculator"], [dynamicType="unitConversion"], [type="tabtosearch"])
+  :is(.urlbarView-action, .urlbarView-dynamic-calculator-action) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 4px 0 12px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([popup-window])
+  #urlbar#urlbar[open]
+  .urlbarView-row[has-action]:is([type="switchtab"], [type="remotetab"], [type="clipboard"]):not([selected])
+  .urlbarView-action:last-child::after {
+  background-color: rgba(14, 15, 16, 0.055) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 8h9M8.75 4.25L12.5 8l-3.75 3.75' stroke='%230E0F10' stroke-opacity='0.56' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([zen-should-be-dark-mode="true"], [privatebrowsingmode="temporary"], [zen-private-window="true"]):not([popup-window])
+  #urlbar#urlbar[open]
+  .urlbarView-row[has-action]:is([type="switchtab"], [type="remotetab"], [type="clipboard"]):not([selected])
+  .urlbarView-action:last-child::after {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 8h9M8.75 4.25L12.5 8l-3.75 3.75' stroke='%23FFFFFF' stroke-opacity='0.72' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB42-02: Header <-> Result-Row Two-Column Plumb-Line Lock                  */
+/*   Col 1 (Icon): 24x24 slot at 18.50..42.50pt (cx = 30.50pt, 18x18 glyph)   */
+/*   Col 2 (Text): x = 52.50pt ("Search or Enter URL..." == .urlbarView-title)*/
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar#urlbar:not([searchmode]):is([open], [focused], [breakout-extend]):is(
+    [zen-floating-urlbar="true"],
+    [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+  )
+  #identity-icon-box {
+  width: 24px !important;
+  min-width: 24px !important;
+  max-width: 24px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  margin-block: 0 !important;
+  margin-inline: 18.5px 10px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar#urlbar:not([searchmode]):is([open], [focused], [breakout-extend]):is(
+    [zen-floating-urlbar="true"],
+    [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+  )
+  :is(#identity-icon, #identity-box #identity-icon) {
+  width: 18px !important;
+  height: 18px !important;
+  transform: translateY(0.25px) !important;
+  color: light-dark(rgba(14, 15, 16, 0.76), rgba(245, 245, 247, 0.86)) !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar#urlbar:not([searchmode]):is([open], [focused], [breakout-extend]):is(
+    [zen-floating-urlbar="true"],
+    [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+  )
+  :is(#urlbar-input, .urlbar-input) {
+  padding-inline-start: 0 !important;
+  margin-inline-start: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar#urlbar:not([searchmode]):is([open], [focused], [breakout-extend]):is(
+    [zen-floating-urlbar="true"],
+    [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+  )
+  .urlbar-input-box::after {
+  inset-inline: 0 auto !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar#urlbar[searchmode]:is([open], [focused], [breakout-extend]):is(
+    [zen-floating-urlbar="true"],
+    [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+  )
+  moz-button.searchmode-switcher {
+  margin-inline: 18.5px 6px !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB42-03: Selected Row 18x18 Favicon Collinearity & 13pt == 13pt Symmetry   */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar#urlbar[open]:is(
+    [zen-floating-urlbar="true"],
+    [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+  )
+  .urlbarView-row[selected]:not([type="dynamic"]):not([dynamicType="zen-actions"]):not([type="action"]):not([type="clipboard"]):not([type="addon"]):not([type="search"]):not([type="rich-search"]):not([restyled-search])
+  .urlbarView-favicon:is([src]):not([src=""]):not([src*="defaultFavicon"]):not([src*="globe"]) {
+  padding: 3px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #ffffff !important;
+  fill: currentColor !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar#urlbar[open]:is(
+    [zen-floating-urlbar="true"],
+    [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+  )
+  .urlbarView-row[selected]:is(
+    [type="dynamic"],
+    [dynamicType="zen-actions"],
+    [type="action"],
+    [type="clipboard"],
+    [type="addon"]
+  )
+  .urlbarView-favicon,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar#urlbar[open]:is(
+    [zen-floating-urlbar="true"],
+    [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+  )
+  .urlbarView-row[selected]:not([type="search"]):not([type="rich-search"]):not([restyled-search])
+  .urlbarView-favicon:is([src*="defaultFavicon"], [src*="globe"], :not([src]), [src=""]) {
+  padding: 4px !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB42-04: Command Bar Full De-Purpling -> Arc Blue (#2c74eb / #5294ff)      */
+/*   Eliminates #4149D7 / #3139FB inside selected #FFFFFF [->] keycap, caret, */
+/*   tip/action buttons, and searchmode switcher fallback variables.          */
+/* -------------------------------------------------------------------------- */
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([popup-window]) #urlbar#urlbar[open],
+    :root[zen-little-window] #urlbar#urlbar[open],
+    :root[popup-window] #urlbar#urlbar[open]
+  )
+  .urlbarView-row[has-action]:is([type="switchtab"], [type="remotetab"], [type="clipboard"])[selected]
+  .urlbarView-action:last-child::after,
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([popup-window]) #urlbar#urlbar[open],
+    :root[zen-little-window] #urlbar#urlbar[open],
+    :root[popup-window] #urlbar#urlbar[open]
+  )
+  .urlbarView-row[selected]:not([type="switchtab"]):not([type="remotetab"]):not([type="clipboard"]):not([type="tip"])
+  > .urlbarView-row-inner::after {
+  background-color: #ffffff !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 8h9M8.75 4.25L12.5 8l-3.75 3.75' stroke='%232C74EB' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([popup-window])
+  #urlbar#urlbar:is([open], [focused], [breakout-extend])
+  :is(#urlbar-input, .urlbar-input, #urlbar-scheme) {
+  caret-color: light-dark(#2c74eb, #5294ff) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([popup-window])
+  #urlbar#urlbar[open]
+  :is(
+    .urlbarView-action-btn:is(:hover, [selected]),
+    .urlbarView-row[type="tip"] :is(.urlbarView-button, button, [role="button"])
+  ) {
+  background-color: light-dark(#2c74eb, #5294ff) !important;
+  color: #ffffff !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB42-05: Transparent Input Container & Elevated #fcfcfe / #191a1c Card     */
+/*   Restores #urlbar-background 1px top inset specular highlight & 12px clip */
+/* -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([popup-window])
+  #urlbar#urlbar[open]
+  > :is(.urlbar-input-container, #urlbar-input-container) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([zen-little-window]):not([popup-window])
+  #urlbar#urlbar[open]:is(
+    [zen-floating-urlbar="true"],
+    [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+  )
+  > :is(.urlbar-background, #urlbar-background) {
+  background: #fcfcfe !important;
+  background-color: #fcfcfe !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  corner-shape: round !important;
+  box-shadow:
+    0 0 0 0.5px rgba(14, 15, 16, 0.12),
+    0 1px 0 0 rgba(255, 255, 255, 0.88) inset,
+    0 6px 18px rgba(0, 0, 0, 0.10),
+    0 26px 68px rgba(0, 0, 0, 0.22) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([zen-should-be-dark-mode="true"], [privatebrowsingmode="temporary"], [zen-private-window="true"]):not([zen-little-window]):not([popup-window])
+  #urlbar#urlbar[open]:is(
+    [zen-floating-urlbar="true"],
+    [zen-floating-urlbar]:not([zen-floating-urlbar="false"])
+  )
+  > :is(.urlbar-background, #urlbar-background) {
+  background: #191a1c !important;
+  background-color: #191a1c !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  corner-shape: round !important;
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.18),
+    0 1px 0 0 rgba(255, 255, 255, 0.07) inset,
+    0 8px 24px rgba(0, 0, 0, 0.46),
+    0 28px 72px rgba(0, 0, 0, 0.68) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-little-window]):not([popup-window])
+  #urlbar#urlbar
+  #zen-urlbar-notification {
+  background: light-dark(#fcfcfe, #1e2022) !important;
+  background-color: light-dark(#fcfcfe, #1e2022) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SB42-06: Trailing >= 12pt URL / Title Clearance Before [->] Keycap         */
+/* -------------------------------------------------------------------------- */
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([popup-window]) #urlbar#urlbar[open],
+    :root[zen-little-window] #urlbar#urlbar[open],
+    :root[popup-window] #urlbar#urlbar[open]
+  )
+  .urlbarView-row[selected]:not([type="switchtab"]):not([type="remotetab"]):not([type="clipboard"]):not([type="tip"])
+  :is(.urlbarView-url, .urlbarView-row-body .urlbarView-url):not([hidden]):not(:empty) {
+  margin-inline-end: 12px !important;
+}
+
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([popup-window]) #urlbar#urlbar[open],
+    :root[zen-little-window] #urlbar#urlbar[open],
+    :root[popup-window] #urlbar#urlbar[open]
+  )
+  .urlbarView-row[selected]:not([has-url]):not([type="switchtab"]):not([type="remotetab"]):not([type="clipboard"]):not([type="tip"])
+  > .urlbarView-row-inner
+  > :is(.urlbarView-no-wrap, .urlbarView-row-body) {
+  margin-inline-end: 12px !important;
+}
+
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([popup-window]) #urlbar#urlbar[open],
+    :root[zen-little-window] #urlbar#urlbar[open],
+    :root[popup-window] #urlbar#urlbar[open]
+  )
+  .urlbarView-title-separator::before {
+  margin-inline: 6px !important;
+}

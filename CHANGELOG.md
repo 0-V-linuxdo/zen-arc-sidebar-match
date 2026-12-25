@@ -325,4 +325,14 @@ Every visual and geometric milestone is verified at `@2x` Retina resolution agai
 ## [1.0.206] - 2026-12-22
 
 ### Fixed
-- **Compact Floating Sidebar Single-Layer Shadow**: Eliminated `12pt` right-edge shadow bleed and double-shadow stacking in Compact Mode.
+- **Compact Floating Sidebar Single-Layer Shadow**: Eliminated `12pt` right-edge shadow bleed and double-shadow stacking in Compact Mode.## [1.0.242] - 2026-12-25
+
+- **Floating Command Bar (`#urlbar[open]`, `Cmd+T` / `Cmd+L`) Layout, Plumb-Line & Token Parity (`SB42-01..06`)**:
+  - **Eliminate `Switch to Tab` Double-Nested Pill, `1pt` Vertical Overflow & `8pt` Protruding Tail (`SB42-01`)**: Cleared the `22px` outer pill fill and `0 8px` horizontal padding (`SB38b-10` / `SB38a-09` / `SB33`) that wrapped around `.urlbarView-action::after`'s `24x24px` `SuggestionArrowView` `[->]` keycap on `switchtab` / `remotetab` / `clipboard` rows, locking all trailing `[->]` keycaps across regular and `Switch to Tab` rows onto the exact same `x_end - 13pt` right column (`0.00pt` horizontal drift) with `>= 14pt` title clearance.
+  - **Two-Column Vertical Plumb-Line Lock Across Header & Result Rows (`SB42-02`)**: Widened `#identity-icon-box` on `:not([searchmode])` floating Command Bar to a `24x24px` slot at `margin-inline: 18.5px 10px` (`18.50..42.50pt`, `cx = 30.50pt`, inner `18x18px` search magnifier) and zeroed `#urlbar-input` / `.urlbar-input-box::after` inline-start inset so both the icon axis (`cx = 30.50pt`) and text axis (`x = 52.50pt`) align `0.00pt` collinearly with `.urlbarView-favicon` and `.urlbarView-title` below.
+  - **Selected Row `18x18px` Favicon Stability & `13.00pt == 13.00pt` Bilateral Pill Symmetry (`SB42-03`)**: Preserved `padding: 3px` (`18x18px`) transparent rendering on `[selected]` website favicons (eliminating the `24x24px` `#FFFFFF` square jutting `3pt` left of unselected favicons and the `18px -> 16px` size jump on arrow navigation), reserving `rgba(255, 255, 255, 0.18)` `24x24px` frosted badges with `#FFFFFF` ink for system/action/fallback-globe rows.
+  - **Full Command Bar De-Purpling (`SB42-04`)**: Replaced residual `#4149D7` / `#3139FB` Zen indigo strokes inside selected `#FFFFFF` `[->]` keycaps, `#urlbar-input` `caret-color`, `.urlbarView-action-btn` / `[type="tip"]` CTAs, and `searchmode` tokens with Arc Blue (`#2c74eb` / `#5294ff`).
+  - **Transparent `.urlbar-input-container` & Elevated `#fcfcfe` / `#191a1c` Card Surface (`SB42-05`)**: Removed the opaque square `.urlbar-input-container` fill (`SB38b-09`) that occluded `#urlbar-background`'s `1px` top inset specular highlight, and restored the elevated `#fcfcfe` (Light) / `#191a1c` (Dark) floating Command Bar card surface.
+  - **Trailing `>= 12pt` URL / Title Clearance Before `[->]` Keycap (`SB42-06`)**: Added `margin-inline-end: 12px` before `> .urlbarView-row-inner::after` on selected rows so long truncated URLs and titles never crowd the `24x24px` `#FFFFFF` `[->]` keycap.
+
+
