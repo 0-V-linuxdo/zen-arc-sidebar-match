@@ -325,7 +325,12 @@ Every visual and geometric milestone is verified at `@2x` Retina resolution agai
 ## [1.0.206] - 2026-12-22
 
 ### Fixed
-- **Compact Floating Sidebar Single-Layer Shadow**: Eliminated `12pt` right-edge shadow bleed and double-shadow stacking in Compact Mode.## [1.0.243] - 2026-12-25
+- **Compact Floating Sidebar Single-Layer Shadow**: Eliminated `12pt` right-edge shadow bleed and double-shadow stacking in Compact Mode.## [1.0.244] - 2026-12-25
+
+- **Root-Attribute Selector Fix for Folder De-Overlap & Label Un-Clipping (`SB43-06`)**:
+  - Fixed impossible `:root#main-window :root[zen-sidebar-expanded="true"]` descendant combinator in `SB41-00` and `SB43-01..03` (anchoring `[zen-sidebar-expanded="true"]` directly on `:root#main-window`) and broadened `.tab-group-label` matching across `.tab-group-label-hover-highlight` wrappers so `0px` corner radius, `22px` line-height, `24x24px` folder SVG bounds, and `x = 42.00pt` folder title alignment apply deterministically in Zen `1.27.1b` and `1.28b`.
+
+## [1.0.243] - 2026-12-25
 
 - **Folder Title Bottom-Left Corner Clipping Fix, Inline Rename Plumb-Line Sync & Sidebar/Nova Hardening (`SB43-01..05`)**:
   - **Eliminate Folder Title Bottom-Left Rounded-Corner Clipping (`SB43-01`)**: Reset upstream `tabs.css:2338/2353-2354` `border-radius` (`10px` / `border-end-start-radius`) on `.tab-group-label` and `.tab-label` (which combined with `tabs.css:2332` `overflow: hidden` and `SB41-00` `padding-inline: 0` to slice a `10px` quarter-circle notch out of the bottom-left stroke of CJK folder names like `mai` and Latin stems like `Read`), and expanded `.tab-group-label` `height`/`line-height` from `18px` to `22px` for full CJK & `g/j/p/q/y` descender clearance.

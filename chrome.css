@@ -14151,7 +14151,7 @@ findbar :is(.findbar-find-previous, .findbar-find-next, .findbar-closebutton):no
   #navigator-toolbox
   zen-folder
   > .tab-group-label-container
-  > :is(.tab-group-label, label) {
+  :is(.tab-group-label-hover-highlight, .tab-group-label, label) {
   display: block !important;
   align-self: center !important;
   align-content: center !important;
@@ -34919,11 +34919,10 @@ tooltip,
 /*   (.zen-library-space-body), resets zen-folders.css:105 translate(-1,-1),  */
 /*   and restores 36px hover trailing clearance for the folder '-' button     */
 /* -------------------------------------------------------------------------- */
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(
-    :root[zen-sidebar-expanded="true"] #navigator-toolbox,
-    #navigator-toolbox[zen-sidebar-expanded="true"],
-    #navigator-toolbox[zen-sidebar-expanded],
-    .zen-library-space-body
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox,
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox[zen-sidebar-expanded],
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window .zen-library-space-body
   )
   zen-folder
   > .tab-group-label-container {
@@ -34935,22 +34934,20 @@ tooltip,
   gap: 4px !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(
-    :root[zen-sidebar-expanded="true"] #navigator-toolbox,
-    #navigator-toolbox[zen-sidebar-expanded="true"],
-    #navigator-toolbox[zen-sidebar-expanded],
-    .zen-library-space-body
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox,
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox[zen-sidebar-expanded],
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window .zen-library-space-body
   )
   zen-folder
   > .tab-group-label-container:hover {
   padding-inline-end: 36px !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(
-    :root[zen-sidebar-expanded="true"] #navigator-toolbox,
-    #navigator-toolbox[zen-sidebar-expanded="true"],
-    #navigator-toolbox[zen-sidebar-expanded],
-    .zen-library-space-body
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox,
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox[zen-sidebar-expanded],
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window .zen-library-space-body
   )
   zen-folder
   > .tab-group-label-container
@@ -34977,11 +34974,10 @@ tooltip,
   align-self: center !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(
-    :root[zen-sidebar-expanded="true"] #navigator-toolbox,
-    #navigator-toolbox[zen-sidebar-expanded="true"],
-    #navigator-toolbox[zen-sidebar-expanded],
-    .zen-library-space-body
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox,
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox[zen-sidebar-expanded],
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window .zen-library-space-body
   )
   zen-folder
   > .tab-group-label-container
@@ -34991,11 +34987,10 @@ tooltip,
   margin: 0 !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(
-    :root[zen-sidebar-expanded="true"] #navigator-toolbox,
-    #navigator-toolbox[zen-sidebar-expanded="true"],
-    #navigator-toolbox[zen-sidebar-expanded],
-    .zen-library-space-body
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox,
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox[zen-sidebar-expanded],
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window .zen-library-space-body
   )
   zen-folder
   > .tab-group-label-container
@@ -35639,7 +35634,7 @@ tooltip,
   margin-inline: 6px !important;
 }
 /* ========================================================================== */
-/* v1.0.243 (SB43-01..05): Folder Title Bottom-Left Corner Clipping Fix,      */
+/* v1.0.244 (SB43-01..06): Folder Title Bottom-Left Corner Clipping Fix,      */
 /*   Inline Folder Rename Plumb-Line Sync, 24x24 Open-Flap SVG Box Lock,      */
 /*   Drag Drop-Indicator De-Purpling & Nova .urlbarView-background Guard      */
 /*   - SB43-01: Reset inherited tabs.css:2338/2353-2354 border-radius (10px / */
@@ -35664,12 +35659,10 @@ tooltip,
 /* SB43-01: Eliminate .tab-group-label / .tab-label Rounded-Corner &          */
 /*   Descender Clipping (Zero Bottom-Left Glyph Notch on CJK & Latin Stems)   */
 /* -------------------------------------------------------------------------- */
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
-  :is(
-    :root[zen-sidebar-expanded="true"] #navigator-toolbox,
-    #navigator-toolbox[zen-sidebar-expanded="true"],
-    #navigator-toolbox[zen-sidebar-expanded],
-    .zen-library-space-body
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox,
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox[zen-sidebar-expanded],
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window .zen-library-space-body
   )
   zen-folder
   > .tab-group-label-container
@@ -35712,12 +35705,10 @@ tooltip,
 /* -------------------------------------------------------------------------- */
 /* SB43-02: Inline Folder Rename Input (#tab-label-input) x = 42.00pt Sync    */
 /* -------------------------------------------------------------------------- */
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
-  :is(
-    :root[zen-sidebar-expanded="true"] #navigator-toolbox,
-    #navigator-toolbox[zen-sidebar-expanded="true"],
-    #navigator-toolbox[zen-sidebar-expanded],
-    .zen-library-space-body
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox,
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox[zen-sidebar-expanded],
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window .zen-library-space-body
   )
   zen-folder
   > .tab-group-label-container
@@ -35733,12 +35724,10 @@ tooltip,
 /* -------------------------------------------------------------------------- */
 /* SB43-03: 24x24px Folder SVG Bounds Lock (Clean Open-Flap Clearance)        */
 /* -------------------------------------------------------------------------- */
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
-  :is(
-    :root[zen-sidebar-expanded="true"] #navigator-toolbox,
-    #navigator-toolbox[zen-sidebar-expanded="true"],
-    #navigator-toolbox[zen-sidebar-expanded],
-    .zen-library-space-body
+:is(
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox,
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox[zen-sidebar-expanded],
+    :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window .zen-library-space-body
   )
   zen-folder
   > .tab-group-label-container
