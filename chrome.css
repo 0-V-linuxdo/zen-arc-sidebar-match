@@ -36844,7 +36844,7 @@ tooltip,
   outline-offset: 1px !important;
 }
 /* ========================================================================== */
-/* v1.0.247 -- SB45-01..10: Wave-4 Live Mac mini @2x Deep Sidebar Closure     */
+/* v1.0.248 -- SB45-01..10: Wave-4 Live Mac mini @2x Deep Sidebar Closure     */
 /*   1. SB45-01: Zone 1 Top Toolbar 3-Tier Enabled (0.68/0.72 -> 0.92/0.94 +  */
 /*      6px Hover Pill) vs Disabled (0.25/0.26) Navigation Button Contrast.   */
 /*   2. SB45-02: Zone 3 Favorites [hidden] Collapse Guard & Symmetric 8.00pt  */
@@ -37187,7 +37187,8 @@ tooltip,
     ) !important;
   }
 
-  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([zen-compact-mode="true"]) #navigator-toolbox {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([zen-compact-mode="true"]) #navigator-toolbox,
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]):not([zen-compact-mode="true"]) #zen-appcontent-wrapper {
     background: linear-gradient(
       180deg,
       rgba(245, 245, 247, 0.78) 0%,
