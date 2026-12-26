@@ -16283,9 +16283,9 @@ moz-provider {
 
 :root#main-window,
 :root,
-panel,
-menupopup,
-.menupopup-arrowscrollbox,
+panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete),
+menupopup:not(#ContentSelectDropdownPopup),
+menupopup:not(#ContentSelectDropdownPopup) > .menupopup-arrowscrollbox,
 #downloadsPanel,
 #unified-extensions-panel,
 #identity-popup,
@@ -16303,7 +16303,7 @@ menupopup,
   --panel-shadow: 0 8px 24px light-dark(rgba(15, 14, 28, 0.14), rgba(0, 0, 0, 0.55)) !important;
 }
 
-.menupopup-arrowscrollbox,
+menupopup:not(#ContentSelectDropdownPopup) > .menupopup-arrowscrollbox,
 #downloadsPanel::part(content),
 #unified-extensions-panel::part(content),
 #identity-popup::part(content),
@@ -26085,7 +26085,7 @@ tooltip .places-tooltip-uri,
 /*          Surface, 22pt 4px-Radius Items & Color-Only MenuDisabledText      */
 /* -------------------------------------------------------------------------- */
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
-  menupopup {
+  menupopup:not(#ContentSelectDropdownPopup) {
   --panel-border-radius: 8px !important;
   --panel-padding: 5px !important;
   --panel-background: var(--zen-arc-sb29-menu-bg, light-dark(rgba(252, 252, 254, 0.86), rgba(36, 38, 38, 0.86))) !important;
@@ -26095,7 +26095,7 @@ tooltip .places-tooltip-uri,
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
-  menupopup
+  menupopup:not(#ContentSelectDropdownPopup)
   > .menupopup-arrowscrollbox {
   background-color: var(--zen-arc-sb29-menu-bg, light-dark(rgba(252, 252, 254, 0.86), rgba(36, 38, 38, 0.86))) !important;
   backdrop-filter: blur(24px) saturate(1.6) !important;
@@ -26105,7 +26105,7 @@ tooltip .places-tooltip-uri,
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]
-  menupopup
+  menupopup:not(#ContentSelectDropdownPopup)
   > .menupopup-arrowscrollbox {
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.06),
@@ -26114,7 +26114,7 @@ tooltip .places-tooltip-uri,
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"]
-  menupopup
+  menupopup:not(#ContentSelectDropdownPopup)
   > .menupopup-arrowscrollbox {
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.50),
@@ -26123,7 +26123,7 @@ tooltip .places-tooltip-uri,
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
-  menupopup
+  menupopup:not(#ContentSelectDropdownPopup)
   > :is(menuitem, menu) {
   min-height: 22px !important;
   font-size: 13px !important;
@@ -26131,17 +26131,17 @@ tooltip .places-tooltip-uri,
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
-  menupopup
+  menupopup:not(#ContentSelectDropdownPopup)
   > :is(menuitem, menu):is([_moz-menuactive="true"], :hover):not([disabled="true"]):not([disabled]) {
   background-color: AccentColor !important;
   color: AccentColorText !important;
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
-  menupopup
+  menupopup:not(#ContentSelectDropdownPopup)
   > :is(menuitem, menu):is([disabled="true"], [disabled]),
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
-  menupopup
+  menupopup:not(#ContentSelectDropdownPopup)
   > :is(menuitem, menu):is([disabled="true"], [disabled])
   * {
   opacity: 1 !important;
@@ -26149,7 +26149,7 @@ tooltip .places-tooltip-uri,
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window
-  menupopup
+  menupopup:not(#ContentSelectDropdownPopup)
   > menuseparator {
   margin: 5px 10px !important;
   border-top-color: var(--zen-arc-sb29-menu-sep, light-dark(rgba(20, 20, 28, 0.10), rgba(227, 226, 226, 0.10))) !important;
@@ -45150,23 +45150,23 @@ tooltip,
    SB60-01B: Unconditional Popup & Menu color-scheme Space Polarity
    -------------------------------------------------------------------------- */
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #mainPopupSet,
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #mainPopupSet panel,
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #mainPopupSet menupopup,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #mainPopupSet panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #mainPopupSet menupopup:not(#ContentSelectDropdownPopup),
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #customization-uidensity-menu,
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) popupset panel {
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) popupset panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete) {
   color-scheme: light !important;
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] #mainPopupSet,
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] #mainPopupSet panel,
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] #mainPopupSet menupopup,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] #mainPopupSet panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] #mainPopupSet menupopup:not(#ContentSelectDropdownPopup),
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] #customization-uidensity-menu,
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] popupset panel,
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #mainPopupSet,
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #mainPopupSet panel,
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #mainPopupSet menupopup,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #mainPopupSet panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #mainPopupSet menupopup:not(#ContentSelectDropdownPopup),
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #customization-uidensity-menu,
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) popupset panel {
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) popupset panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete) {
   color-scheme: dark !important;
 }
 
@@ -45177,8 +45177,8 @@ tooltip,
    & tab previews, confirmation-hint, and future panel[type="arrow"] popups.
    -------------------------------------------------------------------------- */
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(
-  #mainPopupSet panel[type="arrow"]:not(#feature-callout),
-  #mainPopupSet panel[nonnative]:not(#feature-callout):not(#zen-split-view-actions),
+  #mainPopupSet panel[type="arrow"]:not(#feature-callout):not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup),
+  #mainPopupSet panel[nonnative]:not(#feature-callout):not(#zen-split-view-actions):not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete),
   #zen-unified-site-data-panel,
   #customizationui-widget-panel,
   #identity-popup,
@@ -45228,8 +45228,8 @@ tooltip,
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) :is(
-  #mainPopupSet panel[type="arrow"]:not(#feature-callout),
-  #mainPopupSet panel[nonnative]:not(#feature-callout):not(#zen-split-view-actions),
+  #mainPopupSet panel[type="arrow"]:not(#feature-callout):not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup),
+  #mainPopupSet panel[nonnative]:not(#feature-callout):not(#zen-split-view-actions):not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete),
   #zen-unified-site-data-panel,
   #customizationui-widget-panel,
   #identity-popup,
@@ -45272,8 +45272,8 @@ tooltip,
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] :is(
-  #mainPopupSet panel[type="arrow"]:not(#feature-callout),
-  #mainPopupSet panel[nonnative]:not(#feature-callout):not(#zen-split-view-actions),
+  #mainPopupSet panel[type="arrow"]:not(#feature-callout):not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup),
+  #mainPopupSet panel[nonnative]:not(#feature-callout):not(#zen-split-view-actions):not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete),
   #zen-unified-site-data-panel,
   #customizationui-widget-panel,
   #identity-popup,
@@ -45692,7 +45692,7 @@ tooltip,
    SB60-03: Autocomplete, Search-Mode Switcher, XUL Menupopup, Split-View
    Actions & Toast HUD Perimeter & Neutral15 Alignment
    -------------------------------------------------------------------------- */
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#PopupAutoComplete, #PopupSearchAutoComplete, .searchmode-switcher-panel) {
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#PopupSearchAutoComplete, .searchmode-switcher-panel) {
   background-color: light-dark(#fcfcfe, #242626) !important;
   --panel-background-color: light-dark(#fcfcfe, #242626) !important;
   --panel-background: light-dark(#fcfcfe, #242626) !important;
@@ -45701,15 +45701,15 @@ tooltip,
   border-radius: 12px !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) :is(#PopupAutoComplete, #PopupSearchAutoComplete, .searchmode-switcher-panel) {
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) :is(#PopupSearchAutoComplete, .searchmode-switcher-panel) {
   background-color: #fcfcfe !important;
   --panel-background-color: #fcfcfe !important;
   --panel-background: #fcfcfe !important;
   --panel-color: #181b1f !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] :is(#PopupAutoComplete, #PopupSearchAutoComplete, .searchmode-switcher-panel),
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) :is(#PopupAutoComplete, #PopupSearchAutoComplete, .searchmode-switcher-panel) {
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] :is(#PopupSearchAutoComplete, .searchmode-switcher-panel),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) :is(#PopupSearchAutoComplete, .searchmode-switcher-panel) {
   background-color: #242626 !important;
   --panel-background-color: #242626 !important;
   --panel-background: #242626 !important;
@@ -45717,7 +45717,6 @@ tooltip,
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(
-  #PopupAutoComplete > .autocomplete-richlistbox,
   #PopupSearchAutoComplete > .autocomplete-richlistbox,
   .searchmode-switcher-panel > .panel-arrowcontent,
   .searchmode-switcher-panel .panel-viewcontainer,
@@ -45730,7 +45729,6 @@ tooltip,
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) :is(
-  #PopupAutoComplete > .autocomplete-richlistbox,
   #PopupSearchAutoComplete > .autocomplete-richlistbox,
   .searchmode-switcher-panel > .panel-arrowcontent,
   .searchmode-switcher-panel .panel-viewcontainer,
@@ -45741,14 +45739,12 @@ tooltip,
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] :is(
-  #PopupAutoComplete > .autocomplete-richlistbox,
   #PopupSearchAutoComplete > .autocomplete-richlistbox,
   .searchmode-switcher-panel > .panel-arrowcontent,
   .searchmode-switcher-panel .panel-viewcontainer,
   .searchmode-switcher-panel .panel-subview-body
 ),
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) :is(
-  #PopupAutoComplete > .autocomplete-richlistbox,
   #PopupSearchAutoComplete > .autocomplete-richlistbox,
   .searchmode-switcher-panel > .panel-arrowcontent,
   .searchmode-switcher-panel .panel-viewcontainer,
@@ -45759,31 +45755,31 @@ tooltip,
 }
 
 @media (-moz-platform: macos) {
-  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#PopupAutoComplete, #PopupSearchAutoComplete, .searchmode-switcher-panel) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#PopupSearchAutoComplete, .searchmode-switcher-panel) {
     --panel-border-color: transparent !important;
     border-color: transparent !important;
     box-shadow: none !important;
   }
 
-  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window menupopup {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window menupopup:not(#ContentSelectDropdownPopup) {
     --panel-background-color: light-dark(#fcfcfe, #242626) !important;
     --panel-color: light-dark(#181b1f, #f5f5f7) !important;
     --panel-border-color: transparent !important;
     --panel-border-radius: 12px !important;
   }
 
-  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) menupopup {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) menupopup:not(#ContentSelectDropdownPopup) {
     --panel-background-color: #fcfcfe !important;
     --panel-color: #181b1f !important;
   }
 
-  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] menupopup,
-  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) menupopup {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] menupopup:not(#ContentSelectDropdownPopup),
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) menupopup:not(#ContentSelectDropdownPopup) {
     --panel-background-color: #242626 !important;
     --panel-color: #f5f5f7 !important;
   }
 
-  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window menupopup > .menupopup-arrowscrollbox {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window menupopup:not(#ContentSelectDropdownPopup) > .menupopup-arrowscrollbox {
     background-color: light-dark(#fcfcfe, #242626) !important;
     color: light-dark(#181b1f, #f5f5f7) !important;
     border-radius: 0px !important;
@@ -45793,13 +45789,13 @@ tooltip,
     box-shadow: none !important;
   }
 
-  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) menupopup > .menupopup-arrowscrollbox {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) menupopup:not(#ContentSelectDropdownPopup) > .menupopup-arrowscrollbox {
     background-color: #fcfcfe !important;
     color: #181b1f !important;
   }
 
-  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] menupopup > .menupopup-arrowscrollbox,
-  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) menupopup > .menupopup-arrowscrollbox {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] menupopup:not(#ContentSelectDropdownPopup) > .menupopup-arrowscrollbox,
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) menupopup:not(#ContentSelectDropdownPopup) > .menupopup-arrowscrollbox {
     background-color: #242626 !important;
     color: #f5f5f7 !important;
   }
@@ -45901,7 +45897,7 @@ tooltip,
      and flush nested #editBMPanel_tagsAutocomplete richlistbox to Neutral15.
    ========================================================================== */
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#mainPopupSet, panel, menupopup, dialog, moz-button-group, zen-workspace-creation) {
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#mainPopupSet, panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete), menupopup:not(#ContentSelectDropdownPopup), dialog, moz-button-group, zen-workspace-creation) {
   --color-accent-primary: light-dark(#3139fb, #5458e8) !important;
   --color-accent-primary-hover: light-dark(#2c33e2, #6367f2) !important;
   --color-accent-primary-active: light-dark(#2a30d5, #474bd9) !important;
@@ -45936,7 +45932,7 @@ tooltip,
   accent-color: light-dark(#3139fb, #5458e8) !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) :is(#mainPopupSet, panel, menupopup, dialog, moz-button-group, zen-workspace-creation) {
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) :is(#mainPopupSet, panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete), menupopup:not(#ContentSelectDropdownPopup), dialog, moz-button-group, zen-workspace-creation) {
   --color-accent-primary: #3139fb !important;
   --color-accent-primary-hover: #2c33e2 !important;
   --color-accent-primary-active: #2a30d5 !important;
@@ -45961,8 +45957,8 @@ tooltip,
   accent-color: #3139fb !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] :is(#mainPopupSet, panel, menupopup, dialog, moz-button-group, zen-workspace-creation),
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) :is(#mainPopupSet, panel, menupopup, dialog, moz-button-group, zen-workspace-creation) {
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] :is(#mainPopupSet, panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete), menupopup:not(#ContentSelectDropdownPopup), dialog, moz-button-group, zen-workspace-creation),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) :is(#mainPopupSet, panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete), menupopup:not(#ContentSelectDropdownPopup), dialog, moz-button-group, zen-workspace-creation) {
   --color-accent-primary: #5458e8 !important;
   --color-accent-primary-hover: #6367f2 !important;
   --color-accent-primary-active: #474bd9 !important;
@@ -45987,8 +45983,8 @@ tooltip,
   accent-color: #5458e8 !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#mainPopupSet, panel, menupopup, dialog, moz-button-group),
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#mainPopupSet, panel, dialog) moz-button:not([type="primary"]):not([type="destructive"]):not([type="icon"]):not([type="ghost"]) {
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#mainPopupSet, panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete), menupopup:not(#ContentSelectDropdownPopup), dialog, moz-button-group),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#mainPopupSet, panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete), dialog) moz-button:not([type="primary"]):not([type="destructive"]):not([type="icon"]):not([type="ghost"]) {
   --button-background-color: light-dark(rgba(14, 15, 16, 0.06), rgba(245, 245, 247, 0.10)) !important;
   --button-background-color-hover: light-dark(rgba(14, 15, 16, 0.10), rgba(245, 245, 247, 0.15)) !important;
   --button-background-color-active: light-dark(rgba(14, 15, 16, 0.14), rgba(245, 245, 247, 0.20)) !important;
@@ -46000,8 +45996,8 @@ tooltip,
   --button-text-color-active: light-dark(#181b1f, #f5f5f7) !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) :is(#mainPopupSet, panel, menupopup, dialog, moz-button-group),
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) :is(#mainPopupSet, panel, dialog) moz-button:not([type="primary"]):not([type="destructive"]):not([type="icon"]):not([type="ghost"]) {
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) :is(#mainPopupSet, panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete), menupopup:not(#ContentSelectDropdownPopup), dialog, moz-button-group),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) :is(#mainPopupSet, panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete), dialog) moz-button:not([type="primary"]):not([type="destructive"]):not([type="icon"]):not([type="ghost"]) {
   --button-background-color: rgba(14, 15, 16, 0.06) !important;
   --button-background-color-hover: rgba(14, 15, 16, 0.10) !important;
   --button-background-color-active: rgba(14, 15, 16, 0.14) !important;
@@ -46010,10 +46006,10 @@ tooltip,
   --button-text-color-active: #181b1f !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] :is(#mainPopupSet, panel, menupopup, dialog, moz-button-group),
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) :is(#mainPopupSet, panel, menupopup, dialog, moz-button-group),
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] :is(#mainPopupSet, panel, dialog) moz-button:not([type="primary"]):not([type="destructive"]):not([type="icon"]):not([type="ghost"]),
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) :is(#mainPopupSet, panel, dialog) moz-button:not([type="primary"]):not([type="destructive"]):not([type="icon"]):not([type="ghost"]) {
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] :is(#mainPopupSet, panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete), menupopup:not(#ContentSelectDropdownPopup), dialog, moz-button-group),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) :is(#mainPopupSet, panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete), menupopup:not(#ContentSelectDropdownPopup), dialog, moz-button-group),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] :is(#mainPopupSet, panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete), dialog) moz-button:not([type="primary"]):not([type="destructive"]):not([type="icon"]):not([type="ghost"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) :is(#mainPopupSet, panel:not(#DateTimePickerPanel):not(#ColorPickerPanel):not(#invalid-form-popup):not(#PopupAutoComplete), dialog) moz-button:not([type="primary"]):not([type="destructive"]):not([type="icon"]):not([type="ghost"]) {
   --button-background-color: rgba(245, 245, 247, 0.10) !important;
   --button-background-color-hover: rgba(245, 245, 247, 0.15) !important;
   --button-background-color-active: rgba(245, 245, 247, 0.20) !important;
@@ -48597,77 +48593,106 @@ tooltip,
 }
 
 /* ==========================================================================
-   WAVE-16 SB69 (v1.0.269): Webpage HTML Tooltip & Link Preview Arc.app Parity
-   - SB69-01: Decouple webpage HTML title tooltips (#aHTMLTooltip,
-     #remoteBrowserTooltip, tooltip[page="true"]) from sidebar ArcTooltip
-     speech-bubble callouts (3px/14px asymmetric pointer + 12px/600 bold).
-     In native Arc.app 1.178.2, Chromium webviews delegate HTML title tooltips
-     to macOS AppKit NSToolTipPanel: symmetric 5px corners across all [side] /
-     [position] / [zen-right-side] states, 11px weight-400 system font, compact
-     3px 7px padding, min-height 0, and subtle #f2f2f4 / #2c2c2e neutral card.
-   - SB69-02: Align bottom-left webpage link URL hover preview (#statuspanel /
-     #statuspanel-label) to Arc Neutral15 (#fcfcfe / #242626) 6px compact pill
-     with full Space & Private Window polarity triads.
+   WAVE-16 SB69 + SB70 (v1.0.269 -> v1.0.270): Full Chrome-vs-Webpage UI &
+   Tooltip Boundary Audit (1:1 Native Arc.app 1.178.2 Build 93916 Parity)
+   - SB69-01 + SB70-02: Webpage HTML title tooltips (#aHTMLTooltip,
+     #remoteBrowserTooltip, tooltip[page="true"]) use macOS AppKit
+     NSToolTipPanel symmetric 5px geometry (11px/400, 3px 7px padding, 42em
+     natural wrap) AND follow OS/webpage prefers-color-scheme (forced dark
+     only in Private Windows) rather than sidebar Space wallpaper polarity.
+   - SB69-02 + SB70-05: Bottom-left webpage hovered-link URL preview pill
+     (#statuspanel / #statuspanel-label) resets residual toolbar blur and
+     follows OS/webpage prefers-color-scheme + Private Window dark guard.
+   - SB70-01: Scope sidebar ArcTooltip 3px/14px speech-bubble pointer and
+     600 bold strictly to #tabbrowser-tab-tooltip (SidebarCellTooltipView);
+     align all non-sidebar browser chrome tooltips (#dynamic-shortcut-tooltip,
+     #bhTooltip, .places-tooltip, #back-button-tooltip, #forward-button-tooltip,
+     #trust-icon-tooltip, #tracking-protection-icon-tooltip, ETP why tooltips,
+     extension/toolbar tooltips) to Arc TooltipCardContainerView symmetric 8px
+     rounded cards (12px/500 title + 11.5px/400 secondary/paragraph lines).
+   - SB70-03: Decouple webpage HTML <select> (#ContentSelectDropdown /
+     #ContentSelectDropdownPopup) from sidebar Space menupopup overrides so
+     Gecko SelectParent inline colorScheme and webpage custom <option> CSS
+     render untouched, with crisp 8px NSMenu corners on unstyled selects.
+   - SB70-04: Decouple webpage <input> popups (#DateTimePickerPanel,
+     #ColorPickerPanel, #PopupAutoComplete, #invalid-form-popup) from sidebar
+     Space wallpaper polarity to native per-input / OS prefers-color-scheme.
+   - SB70-06: Keep cross-platform #contentAreaContextMenu #context-navigation
+     icon buttons centered in 32x28px 6px-radius cells.
    ========================================================================== */
 
-/* SB69-01: Webpage HTML Content Tooltips -> macOS NSToolTipPanel Metrics */
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])),
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])),
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])):is([side="top"], [side="bottom"], [side="left"], [side="right"], [position^="before"], [position^="after"]),
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])):is([side="top"], [side="bottom"], [side="left"], [side="right"], [position^="before"], [position^="after"]) {
+/* --- SB69-01 + SB70-02: Webpage HTML Title Tooltips (NSToolTipPanel + OS/Page Polarity) --- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])):is([side="top"], [position^="before_"], [side="bottom"], [position^="after_"], [side="left"], [side="right"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])):is([side="top"], [position^="before_"], [side="bottom"], [position^="after_"], [side="left"], [side="right"]) {
+  appearance: none !important;
+  -moz-default-appearance: none !important;
   border-radius: 5px !important;
   border-start-start-radius: 5px !important;
   border-start-end-radius: 5px !important;
   border-end-end-radius: 5px !important;
   border-end-start-radius: 5px !important;
+  --tooltip-border-radius: 5px !important;
   min-height: 0 !important;
   height: auto !important;
   max-height: none !important;
   max-width: 42em !important;
   padding: 3px 7px !important;
-  white-space: pre-wrap !important;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
+  margin: 0 !important;
   font-size: 11px !important;
   font-weight: 400 !important;
   line-height: 15px !important;
   letter-spacing: 0 !important;
-  --tooltip-border-radius: 5px !important;
-  --tooltip-background: light-dark(#f2f2f4, #2c2c2e) !important;
-  --tooltip-color: light-dark(#1d1d1f, #f2f2f7) !important;
-  --tooltip-border-color: light-dark(rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.18)) !important;
-  --zen-arc-html-tooltip-ring: light-dark(rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.18)) !important;
   background: none !important;
   background-image: none !important;
   background-color: light-dark(#f2f2f4, #2c2c2e) !important;
   color: light-dark(#1d1d1f, #f2f2f7) !important;
+  --tooltip-background: light-dark(#f2f2f4, #2c2c2e) !important;
+  --tooltip-color: light-dark(#1d1d1f, #f2f2f7) !important;
+  --tooltip-border-color: light-dark(rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.18)) !important;
+  --zen-arc-html-tooltip-ring: light-dark(rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.18)) !important;
   border: 0 !important;
   outline: none !important;
   box-shadow: inset 0 0 0 0.5px var(--zen-arc-html-tooltip-ring) !important;
   -moz-window-shadow: default !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])) {
-  color-scheme: light !important;
-  --tooltip-background: #f2f2f4 !important;
-  --tooltip-color: #1d1d1f !important;
-  --tooltip-border-color: rgba(0, 0, 0, 0.16) !important;
-  --zen-arc-html-tooltip-ring: rgba(0, 0, 0, 0.16) !important;
-  background-color: #f2f2f4 !important;
-  color: #1d1d1f !important;
+@media (prefers-color-scheme: light) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])) {
+    color-scheme: light !important;
+    background-color: #f2f2f4 !important;
+    color: #1d1d1f !important;
+    --tooltip-background: #f2f2f4 !important;
+    --tooltip-color: #1d1d1f !important;
+    --tooltip-border-color: rgba(0, 0, 0, 0.16) !important;
+    --zen-arc-html-tooltip-ring: rgba(0, 0, 0, 0.16) !important;
+  }
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])),
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])) {
+@media (prefers-color-scheme: dark) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])) {
+    color-scheme: dark !important;
+    background-color: #2c2c2e !important;
+    color: #f2f2f7 !important;
+    --tooltip-background: #2c2c2e !important;
+    --tooltip-color: #f2f2f7 !important;
+    --tooltip-border-color: rgba(255, 255, 255, 0.18) !important;
+    --zen-arc-html-tooltip-ring: rgba(255, 255, 255, 0.18) !important;
+  }
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])) {
   color-scheme: dark !important;
+  background-color: #2c2c2e !important;
+  color: #f2f2f7 !important;
   --tooltip-background: #2c2c2e !important;
   --tooltip-color: #f2f2f7 !important;
   --tooltip-border-color: rgba(255, 255, 255, 0.18) !important;
   --zen-arc-html-tooltip-ring: rgba(255, 255, 255, 0.18) !important;
-  background-color: #2c2c2e !important;
-  color: #f2f2f7 !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])) :is(.tooltip-label, description, label) {
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])) :is(.tooltip-label, description, label) {
   font-size: 11px !important;
   font-weight: 400 !important;
   line-height: 15px !important;
@@ -48676,37 +48701,284 @@ tooltip,
   color: inherit !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"]))::before,
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"]))::after {
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"]))::before,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"]))::after {
   content: none !important;
   display: none !important;
 }
 
-/* SB69-02: Bottom-Left Webpage Link URL Preview (#statuspanel-label) Arc Neutral15 */
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #statuspanel-label {
+/* --- SB70-01: Non-Sidebar Browser Chrome Tooltips (Symmetric 8px Arc TooltipCardContainerView) --- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(tooltip, #mainPopupSet tooltip):not(#tabbrowser-tab-tooltip):not(#aHTMLTooltip):not(#remoteBrowserTooltip):not([page="true"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] :is(tooltip, #mainPopupSet tooltip):not(#tabbrowser-tab-tooltip):not(#aHTMLTooltip):not(#remoteBrowserTooltip):not([page="true"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(tooltip, #mainPopupSet tooltip):not(#tabbrowser-tab-tooltip):not(#aHTMLTooltip):not(#remoteBrowserTooltip):not([page="true"]):is([side="top"], [position^="before_"], [side="bottom"], [position^="after_"], [side="left"], [side="right"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] :is(tooltip, #mainPopupSet tooltip):not(#tabbrowser-tab-tooltip):not(#aHTMLTooltip):not(#remoteBrowserTooltip):not([page="true"]):is([side="top"], [position^="before_"], [side="bottom"], [position^="after_"], [side="left"], [side="right"]) {
+  --tooltip-border-radius: 8px !important;
+  border-radius: 8px !important;
+  border-start-start-radius: 8px !important;
+  border-start-end-radius: 8px !important;
+  border-end-end-radius: 8px !important;
+  border-end-start-radius: 8px !important;
+  min-height: 24px !important;
+  padding: 5px 9px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 16px !important;
+  letter-spacing: -0.005em !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(tooltip, #mainPopupSet tooltip):not(#tabbrowser-tab-tooltip):not(#aHTMLTooltip):not(#remoteBrowserTooltip):not([page="true"]) :is(.tooltip-label, description, label) {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 16px !important;
+  letter-spacing: -0.005em !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(:is(#protections-popup-not-blocking-why-etp-on-tooltip, #protections-popup-not-blocking-why-etp-off-tooltip) :is(.tooltip-label, description, label), :is(#bhTooltip, .places-tooltip) :is(#bhTooltipText, .places-tooltip-uri, label:not(:first-child), description:not(:first-child)), :is(#back-button-tooltip, #forward-button-tooltip) :is(label, description):not(:first-child)) {
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
+  line-height: 15px !important;
+  letter-spacing: 0 !important;
+  color: light-dark(rgba(0, 0, 0, 0.66), rgba(255, 255, 255, 0.68)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) :is(:is(#protections-popup-not-blocking-why-etp-on-tooltip, #protections-popup-not-blocking-why-etp-off-tooltip) :is(.tooltip-label, description, label), :is(#bhTooltip, .places-tooltip) :is(#bhTooltipText, .places-tooltip-uri, label:not(:first-child), description:not(:first-child)), :is(#back-button-tooltip, #forward-button-tooltip) :is(label, description):not(:first-child)) {
+  color: rgba(0, 0, 0, 0.66) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] :is(:is(#protections-popup-not-blocking-why-etp-on-tooltip, #protections-popup-not-blocking-why-etp-off-tooltip) :is(.tooltip-label, description, label), :is(#bhTooltip, .places-tooltip) :is(#bhTooltipText, .places-tooltip-uri, label:not(:first-child), description:not(:first-child)), :is(#back-button-tooltip, #forward-button-tooltip) :is(label, description):not(:first-child)),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) :is(:is(#protections-popup-not-blocking-why-etp-on-tooltip, #protections-popup-not-blocking-why-etp-off-tooltip) :is(.tooltip-label, description, label), :is(#bhTooltip, .places-tooltip) :is(#bhTooltipText, .places-tooltip-uri, label:not(:first-child), description:not(:first-child)), :is(#back-button-tooltip, #forward-button-tooltip) :is(label, description):not(:first-child)) {
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+
+/* --- SB70-03: Webpage HTML <select> (#ContentSelectDropdownPopup) Clean NSMenu Geometry --- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #ContentSelectDropdownPopup:not([customoptionstyling="true"]) {
+  --panel-border-radius: 8px !important;
+  border-radius: 8px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #ContentSelectDropdownPopup:not([customoptionstyling="true"]) > .menupopup-arrowscrollbox {
+  border-radius: 8px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #ContentSelectDropdownPopup:not([customoptionstyling="true"]) > :is(menuitem, menucaption) {
+  border-radius: 5px !important;
+}
+
+/* --- SB70-04: Webpage <input> Popups (#DateTimePickerPanel, #ColorPickerPanel, #PopupAutoComplete, #invalid-form-popup) --- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#DateTimePickerPanel, #ColorPickerPanel) {
+  --panel-border-radius: 10px !important;
+  --arrowpanel-border-radius: 10px !important;
+  border-radius: 10px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #PopupAutoComplete {
+  --panel-border-radius: 10px !important;
+  --panel-background: light-dark(#fcfcfe, #242626) !important;
+  --panel-background-color: light-dark(#fcfcfe, #242626) !important;
+  --panel-color: light-dark(#181b1f, #f5f5f7) !important;
+  --panel-border-color: light-dark(rgba(14, 15, 16, 0.12), rgba(255, 255, 255, 0.14)) !important;
+  border-radius: 10px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #PopupAutoComplete > .autocomplete-richlistbox {
+  border-radius: 10px !important;
+  padding: 4px !important;
+  border-width: 0.5px !important;
+  border-style: solid !important;
+  background-image: none !important;
+  background-color: light-dark(#fcfcfe, #242626) !important;
+  color: light-dark(#181b1f, #f5f5f7) !important;
+  border-color: light-dark(rgba(14, 15, 16, 0.12), rgba(255, 255, 255, 0.14)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #PopupAutoComplete > .autocomplete-richlistbox > richlistitem {
+  border-radius: 6px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #PopupAutoComplete > .autocomplete-richlistbox > richlistitem:is([selected="true"], [current="true"]) {
+  background-image: none !important;
+  background-color: light-dark(#3139fb, #5458e8) !important;
+  color: #ffffff !important;
+}
+
+@media (prefers-color-scheme: light) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #PopupAutoComplete {
+    color-scheme: light !important;
+    --panel-background: #fcfcfe !important;
+    --panel-background-color: #fcfcfe !important;
+    --panel-color: #181b1f !important;
+    --panel-border-color: rgba(14, 15, 16, 0.12) !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #PopupAutoComplete > .autocomplete-richlistbox {
+    background-color: #fcfcfe !important;
+    color: #181b1f !important;
+    border-color: rgba(14, 15, 16, 0.12) !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #PopupAutoComplete > .autocomplete-richlistbox > richlistitem:is([selected="true"], [current="true"]) {
+    background-color: #3139fb !important;
+    color: #ffffff !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #PopupAutoComplete {
+    color-scheme: dark !important;
+    --panel-background: #242626 !important;
+    --panel-background-color: #242626 !important;
+    --panel-color: #f5f5f7 !important;
+    --panel-border-color: rgba(255, 255, 255, 0.14) !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #PopupAutoComplete > .autocomplete-richlistbox {
+    background-color: #242626 !important;
+    color: #f5f5f7 !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+  }
+
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #PopupAutoComplete > .autocomplete-richlistbox > richlistitem:is([selected="true"], [current="true"]) {
+    background-color: #5458e8 !important;
+    color: #ffffff !important;
+  }
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #PopupAutoComplete {
+  color-scheme: dark !important;
+  --panel-background: #242626 !important;
+  --panel-background-color: #242626 !important;
+  --panel-color: #f5f5f7 !important;
+  --panel-border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #PopupAutoComplete > .autocomplete-richlistbox {
+  background-color: #242626 !important;
+  color: #f5f5f7 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #PopupAutoComplete > .autocomplete-richlistbox > richlistitem:is([selected="true"], [current="true"]) {
+  background-color: #5458e8 !important;
+  color: #ffffff !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #invalid-form-popup {
+  --panel-border-radius: 8px !important;
+  --arrowpanel-border-radius: 8px !important;
+  --panel-padding: 7px 11px !important;
+  --arrowpanel-padding: 7px 11px !important;
+  --panel-background: light-dark(#fcfcfe, #2c2c2e) !important;
+  --panel-background-color: light-dark(#fcfcfe, #2c2c2e) !important;
+  --arrowpanel-background: light-dark(#fcfcfe, #2c2c2e) !important;
+  --panel-color: light-dark(#1d1d1f, #f2f2f7) !important;
+  --arrowpanel-color: light-dark(#1d1d1f, #f2f2f7) !important;
+  --panel-border-color: light-dark(rgba(14, 15, 16, 0.14), rgba(255, 255, 255, 0.16)) !important;
+  --arrowpanel-border-color: light-dark(rgba(14, 15, 16, 0.14), rgba(255, 255, 255, 0.16)) !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 16px !important;
+  background-image: none !important;
+  background-color: light-dark(#fcfcfe, #2c2c2e) !important;
+  color: light-dark(#1d1d1f, #f2f2f7) !important;
+}
+
+@media (prefers-color-scheme: light) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #invalid-form-popup {
+    color-scheme: light !important;
+    --panel-background: #fcfcfe !important;
+    --panel-background-color: #fcfcfe !important;
+    --arrowpanel-background: #fcfcfe !important;
+    --panel-color: #1d1d1f !important;
+    --arrowpanel-color: #1d1d1f !important;
+    --panel-border-color: rgba(14, 15, 16, 0.14) !important;
+    --arrowpanel-border-color: rgba(14, 15, 16, 0.14) !important;
+    background-color: #fcfcfe !important;
+    color: #1d1d1f !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #invalid-form-popup {
+    color-scheme: dark !important;
+    --panel-background: #2c2c2e !important;
+    --panel-background-color: #2c2c2e !important;
+    --arrowpanel-background: #2c2c2e !important;
+    --panel-color: #f2f2f7 !important;
+    --arrowpanel-color: #f2f2f7 !important;
+    --panel-border-color: rgba(255, 255, 255, 0.16) !important;
+    --arrowpanel-border-color: rgba(255, 255, 255, 0.16) !important;
+    background-color: #2c2c2e !important;
+    color: #f2f2f7 !important;
+  }
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #invalid-form-popup {
+  color-scheme: dark !important;
+  --panel-background: #2c2c2e !important;
+  --panel-background-color: #2c2c2e !important;
+  --arrowpanel-background: #2c2c2e !important;
+  --panel-color: #f2f2f7 !important;
+  --arrowpanel-color: #f2f2f7 !important;
+  --panel-border-color: rgba(255, 255, 255, 0.16) !important;
+  --arrowpanel-border-color: rgba(255, 255, 255, 0.16) !important;
+  background-color: #2c2c2e !important;
+  color: #f2f2f7 !important;
+}
+
+/* --- SB69-02 + SB70-05: Webpage Bottom-Left Link URL Hover Pill (#statuspanel-label) --- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#statuspanel > #statuspanel-label, #statuspanel-label) {
   border-radius: 6px !important;
   padding: 3px 8px !important;
   font-size: 11.5px !important;
   font-weight: 400 !important;
   line-height: 15px !important;
+  letter-spacing: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: none !important;
   background-image: none !important;
   border-width: 0.5px !important;
   border-style: solid !important;
-  background-color: light-dark(#fcfcfe, #242626) !important;
-  color: light-dark(rgba(14, 15, 16, 0.80), rgba(245, 245, 247, 0.84)) !important;
+  background-color: light-dark(#f7f7f9, #242626) !important;
+  color: light-dark(rgba(14, 15, 16, 0.82), rgba(245, 245, 247, 0.86)) !important;
   border-color: light-dark(rgba(14, 15, 16, 0.12), rgba(255, 255, 255, 0.14)) !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14) !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #statuspanel-label {
-  background-color: #fcfcfe !important;
-  color: rgba(14, 15, 16, 0.80) !important;
-  border-color: rgba(14, 15, 16, 0.12) !important;
+@media (prefers-color-scheme: light) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) :is(#statuspanel > #statuspanel-label, #statuspanel-label) {
+    color-scheme: light !important;
+    background-color: #f7f7f9 !important;
+    color: rgba(14, 15, 16, 0.82) !important;
+    border-color: rgba(14, 15, 16, 0.12) !important;
+  }
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] #statuspanel-label,
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #statuspanel-label {
+@media (prefers-color-scheme: dark) {
+  :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#statuspanel > #statuspanel-label, #statuspanel-label) {
+    color-scheme: dark !important;
+    background-color: #242626 !important;
+    color: rgba(245, 245, 247, 0.86) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+  }
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) :is(#statuspanel > #statuspanel-label, #statuspanel-label) {
+  color-scheme: dark !important;
   background-color: #242626 !important;
-  color: rgba(245, 245, 247, 0.84) !important;
+  color: rgba(245, 245, 247, 0.86) !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* --- SB70-06: Cross-Platform Webpage Context Menu Top Navigation Icon Row Guard --- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #contentAreaContextMenu #context-navigation > .menuitem-iconic {
+  min-width: 32px !important;
+  min-height: 28px !important;
+  padding: 4px !important;
+  border-radius: 6px !important;
+  justify-content: center !important;
+  align-items: center !important;
 }
