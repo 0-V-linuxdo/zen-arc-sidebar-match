@@ -3,6 +3,13 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.261] - 2026-12-26
+
+### Fixed (Wave-14 SB63 Native Arc.app 1.178.2 `Assets.car` Palette Restoration & Generic-Blue Takeover Elimination)
+- **SB63-01 (Root Space Theme Variable Hijack Removal)**: Removed bare `:root` overrides of `--zen-arc-accent`, `--zen-primary-color`, `--zen-colors-primary`, and global `--color-accent-primary*` (`SB61-01` / `SB62-11`) that overwrote per-Space `ZenGradientGenerator` themes and `--zen-arc-accent: #6B5BAA` with generic `#2c74eb` / `#5294ff` blue; preserved `#2c74eb` exclusively on the Command Bar `Tab` site-search chip (`SB33-02`, matching `Arc.app 1.178.2`).
+- **SB63-02 (Native `ARCUI_ARCUI.bundle/Assets.car` Primary Controls, FocusRing & Monochrome Alignment)**: Aligned scoped popover/dialog primary CTAs, toggles, checkboxes, and selected suggestions to native `Arc.app 1.178.2` `Assets.car` tokens (`BrandBlue` / `PrimaryButtonFace` `#3139fb` Light, `Indigo10` `#5458e8` Dark, `PrimaryButtonHovered` `#2c33e2` / `#6367f2`, `PrimaryButtonPressed` `#2a30d5` / `#474bd9`, `PrimaryButtonForeground` `#ffffff`); restored `#zen-unified-site-data-panel #zen-site-data-header toolbarbutton.active` (`Tracking Protection`) to native inverted monochrome (`#181b1f` / `#fcfcfe` Light, `#f5f5f7` / `#181b1f` Dark); aligned folder/promo `[dragover]` to neutral `SidebarItemHoveredBackground` + `DragHint` (`rgba(14, 15, 16, 0.10)` / `rgba(250, 251, 255, 0.15)`); aligned linear download progress bars to monochrome (`0.50` / `0.55`) over `DownloadProgressBarBackground` (`#ced7e7` / `#717782`); and aligned `:focus-visible` / `#tab-label-input` / `#urlbar-input::selection` to `FocusRing` (`#458aff`).
+- **SB63-03 (CSS Color 5 `<color>`-Only `light-dark()` Hardening)**: Fixed all 10 non-`<color>` `light-dark(...)` declarations (`box-shadow`, `linear-gradient`, `outline`) in `SB62` so every `light-dark()` call wraps pure literal `<color>` values (`44x #main-window`).
+
 ## [1.0.260] - 2026-12-25
 
 ### Fixed (Wave-13 SB62 Deep 8-Zone Zen vs Arc.app 1.178.2 Sidebar Parity & Full De-Purpling Closure)
