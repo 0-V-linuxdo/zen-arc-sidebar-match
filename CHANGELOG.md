@@ -3,6 +3,13 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.255] - 2026-12-25
+
+### Fixed (Wave-8 SB57 Full-Sidebar Tab/Folder Plumb-Line Restoration & Cross-Zone Edge-Case Hardening)
+- **SB57-01 & SB57-02 (Diverged Pinned Tab `[zen-pinned-changed="true"]` Title Overlap Closure Across Root, Folder & Split-View Rows)**: Restored in-flow `36x36` `.tab-reset-pin-button` (`margin-inline: -12px 0; padding-inline: 12px 8px; flex: 0 0 36px;`) + `.tab-content { gap: 0 }` on root and nested `zen-folder` tabs (`Depths 0..6`, fixing the dual-`position: absolute` collapse where `.tab-label-container` shifted `-24pt` left onto the favicon on `[zen-pinned-changed="true"]` tabs like Discord, plus a `24px` `[hidden]`/`[collapsed]` fail-safe), and locked `tab-group[split-view-group]` `[zen-pinned-changed="true"]` sub-tabs to `31x36` (`9 - 9 + 31 = 31.00px` == normal split-view sub-tab label start, `0.00pt` drift).
+- **SB57-03 & SB57-04 (`24x24` Folder Icon Slot Restoration, Sublabel `-6px` Vertical Bounce Lock & Glance Immunity)**: Restored `zen-folder` `.tab-group-folder-icon` outer flex box to `24x24px` (`8 + 24 + 4 = 36px -> x = 42.00 + 16.00*d pt`, fixing `-7.00pt` folder title drift), locked `.zen-tab-sublabel` hidden at `38x #main-window` while neutralizing Zen's native `.tab-reset-pin-button:hover` `translateY(-6px)` vertical title bounce, locked `[zen-glance-tab]` `.tab-icon-stack` in-flow, and zeroed `.tab-icon-stack` child margins.
+- **SB57-05..07 (Space Header `1x1` Grid Cell, Empty-Tab HTTP Offset Reset, Duplicate Separator Re-Hide & Split-View Hairline Anchor)**: Locked `.zen-current-workspace-indicator-stack` to a `24x24` `1x1` CSS Grid cell so icon/chevron swaps never shift the Space title, reset `#urlbar` `+22px` HTTP offset on `[zen-has-empty-tab="true"]` while hiding `#identity-icon-label`, re-hid duplicate sibling `.pinned-tabs-container-separator` elements and `[collapsedpinnedtabs]` separators, stretched `47px` Favorites `.tab-stack`, and anchored split-view `0.5px` `::after` pane hairlines via `position: relative` (`38x #main-window`).
+
 ## [1.0.254] - 2026-12-25
 
 ### Fixed (Wave-7 SB56 8-Zone Deep Arc 1.178.2 Parity Closure: Resting Clear Divider Button, Insecure HTTP Lock-Slash Offset, 47px Rimless Favorites Tiles, Split-View `hasactivetab` & Grayscale Space Bar)

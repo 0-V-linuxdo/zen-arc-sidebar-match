@@ -39196,7 +39196,7 @@ tooltip[zen-right-side="true"]:is([side="bottom"], [position^="before"]),
 }
 
 /* ==========================================================================
-   Arc Match v1.0.254 -- SB48 (Full-Sidebar Native Arc 1.178.2 & Official Apple
+   Arc Match v1.0.255 -- SB48 (Full-Sidebar Native Arc 1.178.2 & Official Apple
    SF Symbols Vector Icon Parity) + SB49 (Top Window Border 8.00pt 3-Edge
    Symmetry, Concentric Viewport Rim & Multi-Mode Frame Alignment)
    Target: macOS Zen Browser 1.27.1b / 1.28b (Gecko 162.0.1 / 162.0.2) @2x
@@ -40604,7 +40604,7 @@ tooltip[zen-right-side="true"]:is([side="bottom"], [position^="before"]),
 }
 
 /* ==========================================================================
-   Arc Match v1.0.254 -- SB50 (Wave 9: Native Arc 1.178.2 Favicon Loading
+   Arc Match v1.0.255 -- SB50 (Wave 9: Native Arc 1.178.2 Favicon Loading
    Concentric Ring + EmptyFavicon.svg Parity & 16.00pt Multi-Depth Folder /
    Subfolder / Child-Tab Harmonic Indentation Alignment)
    Target: macOS Zen Browser 1.27.1b / 1.28b (Gecko 162.0.1 / 162.0.2) @2x
@@ -41164,7 +41164,7 @@ tooltip[zen-right-side="true"]:is([side="bottom"], [position^="before"]),
 }
 
 /* ==========================================================================
-   Arc Match v1.0.254 -- SB51 Post-Live Visual & Parallel Audit Defect Closure
+   Arc Match v1.0.255 -- SB51 Post-Live Visual & Parallel Audit Defect Closure
    (:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window = 32x #main-window)
    1. SB51-01: Zone 8 Footer Left Library (.zen-library-sprite vs .toolbarbutton-icon
       double-icon fix) & Right '+' (#zen-create-new-button::before/::after double-cross
@@ -41644,7 +41644,7 @@ dialog#commonDialog::part(dialog-button) {
 }
 
 /* ==========================================================================
-   Arc Match v1.0.254 -- SB52 Full-Sidebar Parallel Audit & Live Defect Closure
+   Arc Match v1.0.255 -- SB52 Full-Sidebar Parallel Audit & Live Defect Closure
    (:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window = 33x #main-window)
    1. SB52-01 (Zone 1 Top Bar): Restore Firefox/Zen #reload-button[displaystop]
       <-> #stop-button mutual exclusion (fixes Reload + Stop showing side-by-side),
@@ -42355,7 +42355,7 @@ dialog#commonDialog::part(dialog-button) {
 }
 
 /* ==========================================================================
-   Arc Match v1.0.254 -- SB53 (Wave 4 Parallel Audit Closure: CSS Transforms
+   Arc Match v1.0.255 -- SB53 (Wave 4 Parallel Audit Closure: CSS Transforms
    Level 2 Individual Property Collision Reset & 20x20 SF Symbol Canvas Scale)
    (:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window = 34x #main-window)
    1. SB53-01..04 (Track 1 -- CSS Individual Transform Collisions):
@@ -42928,7 +42928,7 @@ dialog#commonDialog::part(dialog-button) {
 }
 
 /* ==========================================================================
-   Arc Match v1.0.254 -- SB54 (Wave 5 Parallel Audit Closure: Docked Sidebar
+   Arc Match v1.0.255 -- SB54 (Wave 5 Parallel Audit Closure: Docked Sidebar
    URL Bar Hover Occlusion Fix, Full-Sidebar Hover Label Clearance & Unified
    Arc 1.178.2 Chrome Tooltip Polarity / Symmetrical 8px Pill Alignment)
    (:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window = 35x #main-window)
@@ -43316,7 +43316,7 @@ tooltip,
 }
 
 /* ==========================================================================
-   Arc Match v1.0.254 -- SB55 [Wave 6 Parallel Audit Closure: SB44-01 L35923
+   Arc Match v1.0.255 -- SB55 [Wave 6 Parallel Audit Closure: SB44-01 L35923
    62px URL Bar Hover Padding Reset, Layout-Agnostic Close/Reset Glyph
    Centering & Complete Browser Tooltip Parity]
    [:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window = 36x #main-window]
@@ -43535,7 +43535,7 @@ tooltip,
 }
 
 /* ==========================================================================
-   Arc Match v1.0.254 -- SB56 [Wave 7 Parallel 8-Zone Deep Parity Closure:
+   Arc Match v1.0.255 -- SB56 [Wave 7 Parallel 8-Zone Deep Parity Closure:
    Resting Clear Divider Button, Insecure HTTP Lock-Slash Offset, Favorites
    47px Shadow-Only Tiles, Zero-Jump Space Header, Split-View hasactivetab,
    Zero-Shift Pinned Reset Overlay, Neutral Media Card & Grayscale Space Bar]
@@ -43982,4 +43982,299 @@ tooltip,
   filter: none !important;
   opacity: 1 !important;
   border-radius: 8px !important;
+}
+
+/* ==========================================================================
+   Arc Match v1.0.255 -- SB57 [Wave 8 Parallel Plumb-Line & Cross-Zone Closure:
+   Diverged Pinned Tab Title Overlap Fix, Split-View 31px Sub-Tab Plumb-Line,
+   24x24 Folder Icon Slot Restoration, Sublabel Bounce Lock & 6 Edge Guards]
+   [:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window = 38x #main-window]
+   1. SB57-01 [Fixes Discord [zen-pinned-changed='true'] Title Overlap]:
+      Restore SB51-02 in-flow 36x36 .tab-reset-pin-button [position: relative,
+      margin-inline: -12px 0, padding-inline: 12px 8px, flex: 0 0 36px] +
+      .tab-content gap: 0 across root and nested zen-folder tabs [Depths 0..6]
+      so .tab-label-container lands at exact 34.00pt inside the pill [x = 42.00
+      + 16.00*d pt, 0.00pt overlap], with a 24px [hidden]/[collapsed] fail-safe.
+   2. SB57-02 [Split-View Sub-Tab [zen-pinned-changed='true'] 31px Alignment]:
+      Lock split-view [zen-pinned-changed='true'] .tab-content to gap: 0 and
+      in-flow .tab-reset-pin-button to 31x36 [margin-inline: -9px 0, padding-
+      inline: 9px 6px] so sub-tab labels land at exact 31.00px == normal split-
+      view sub-tabs [fixing both +8px pre-SB56 drift and -22px SB56 overlap].
+   3. SB57-03 [Zone 5 zen-folder 24x24 Icon Slot Restoration]:
+      Restore .tab-group-folder-icon outer flex box to 24x24px [8 + 24 + 4 =
+      36px -> x = 42.00 + 16.00*d pt, fixing SB56-05 -7.00pt folder title shift].
+   4. SB57-04 [Sublabel Vertical Bounce, Glance Immunity & Icon-Stack Margin]:
+      Lock .zen-tab-sublabel display:none at 38x #main-window, neutralize Zen
+      native .tab-reset-pin-button:hover translateY[-6px] label bounce, lock
+      [zen-glance-tab] .tab-icon-stack in-flow, and zero .tab-icon-stack child
+      margins [.tab-icon-pending, .zen-media-notes, .tab-icon-image].
+   5. SB57-05..07 [Space Header 1x1 Grid, Empty-Tab HTTP Guard & Pane Hairline]:
+      Lock .zen-current-workspace-indicator-stack to a 24x24 1x1 CSS Grid cell,
+      guard #urlbar +22px HTTP offset against [zen-has-empty-tab='true'] + hide
+      #identity-icon-label, re-hide duplicate .pinned-tabs-container-separator
+      siblings + [collapsedpinnedtabs], stretch 47px Favorites .tab-stack, and
+      add position: relative on split-view .tabbrowser-tab for 0.5px ::after.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   SB57-01: Root & Nested-Folder [zen-pinned-changed="true"] Title Restoration
+   -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] .tabbrowser-tab) > .tab-stack > .tab-content {
+  position: relative !important;
+  gap: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] .tabbrowser-tab) > .tab-stack > .tab-content > .tab-icon-stack {
+  position: absolute !important;
+  inset-inline: 12px auto !important;
+  top: 50% !important;
+  bottom: auto !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+  transform: translateY(-50%) !important;
+  width: 16px !important;
+  min-width: 16px !important;
+  max-width: 16px !important;
+  height: 16px !important;
+  min-height: 16px !important;
+  max-height: 16px !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] .tabbrowser-tab) > .tab-stack > .tab-content > .tab-reset-pin-button {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+  transform: none !important;
+  margin-inline-start: -12px !important;
+  margin-inline-end: 0 !important;
+  padding-inline: 12px 8px !important;
+  padding-block: 0 !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  flex: 0 0 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  box-sizing: border-box !important;
+  z-index: 3 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] .tabbrowser-tab) > .tab-stack > .tab-content > .tab-reset-pin-button > :is(.toolbarbutton-icon, image) {
+  width: 16px !important;
+  min-width: 16px !important;
+  max-width: 16px !important;
+  height: 16px !important;
+  min-height: 16px !important;
+  max-height: 16px !important;
+  margin: 0 !important;
+  flex: 0 0 16px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] .tabbrowser-tab) > .tab-stack > .tab-content > .tab-label-container {
+  margin-inline-start: 0 !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  transform: none !important;
+  translate: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] .tabbrowser-tab) > .tab-stack > .tab-content > .tab-reset-pin-button:is([hidden], [hidden="true"], [collapsed], [collapsed="true"]) ~ .tab-label-container {
+  margin-inline-start: 24px !important;
+}
+
+/* --------------------------------------------------------------------------
+   SB57-02: Split-View Sub-Tab [zen-pinned-changed="true"] 31.00px Alignment
+   -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox tab-group[split-view-group]:not([zen-essential]) > .tab-group-container > .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-glance-tab]) > .tab-stack > .tab-content {
+  position: relative !important;
+  gap: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox tab-group[split-view-group]:not([zen-essential]) > .tab-group-container > .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-icon-stack {
+  position: absolute !important;
+  inset-inline: 9px auto !important;
+  top: 50% !important;
+  bottom: auto !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+  transform: translateY(-50%) !important;
+  width: 16px !important;
+  min-width: 16px !important;
+  max-width: 16px !important;
+  height: 16px !important;
+  min-height: 16px !important;
+  max-height: 16px !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox tab-group[split-view-group]:not([zen-essential]) > .tab-group-container > .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-reset-pin-button {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+  transform: none !important;
+  margin-inline-start: -9px !important;
+  margin-inline-end: 0 !important;
+  padding-inline: 9px 6px !important;
+  padding-block: 0 !important;
+  width: 31px !important;
+  min-width: 31px !important;
+  max-width: 31px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  flex: 0 0 31px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  box-sizing: border-box !important;
+  z-index: 3 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox tab-group[split-view-group]:not([zen-essential]) > .tab-group-container > .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-reset-pin-button > :is(.toolbarbutton-icon, image) {
+  width: 16px !important;
+  min-width: 16px !important;
+  max-width: 16px !important;
+  height: 16px !important;
+  min-height: 16px !important;
+  max-height: 16px !important;
+  margin: 0 !important;
+  flex: 0 0 16px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox tab-group[split-view-group]:not([zen-essential]) > .tab-group-container > .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-label-container {
+  margin-inline-start: 0 !important;
+  min-width: 0 !important;
+  flex: 1 1 0% !important;
+  transform: none !important;
+  translate: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox tab-group[split-view-group]:not([zen-essential]) > .tab-group-container > .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-reset-pin-button:is([hidden], [hidden="true"], [collapsed], [collapsed="true"]) ~ .tab-label-container {
+  margin-inline-start: 22px !important;
+}
+
+/* --------------------------------------------------------------------------
+   SB57-03: Zone 5 zen-folder 24x24 Icon Slot Restoration [cx=26pt, x=42pt]
+   -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox zen-folder:not([split-view-group]) > .tab-group-label-container .tab-group-folder-icon {
+  width: 24px !important;
+  min-width: 24px !important;
+  max-width: 24px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  margin: 0 !important;
+  flex: 0 0 24px !important;
+}
+
+/* --------------------------------------------------------------------------
+   SB57-04: Sublabel Vertical Bounce Lock, Glance Immunity & Icon-Stack Margin
+   -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox .tabbrowser-tab .zen-tab-sublabel,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox #tabs-newtab-button .zen-tab-sublabel {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox .tabbrowser-tab > .tab-stack > .tab-content > .tab-label-container,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox .tabbrowser-tab > .tab-stack > .tab-content > .tab-label-container .tab-label,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox .tabbrowser-tab > .tab-stack > .tab-content > .tab-reset-pin-button:is(:hover, :focus-visible, :active) ~ .tab-label-container,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox .tabbrowser-tab > .tab-stack > .tab-content > .tab-reset-pin-button:is(:hover, :focus-visible, :active) ~ .tab-label-container .tab-label {
+  transform: none !important;
+  translate: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .tabbrowser-tab[zen-glance-tab]:not(.tabbrowser-tab[zen-essential] .tabbrowser-tab) > .tab-stack > .tab-content > .tab-icon-stack {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  translate: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .tabbrowser-tab[zen-glance-tab] > .tab-stack > .tab-content > .tab-reset-pin-button {
+  display: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox .tabbrowser-tab > .tab-stack > .tab-content > .tab-icon-stack > :is(.tab-icon-pending, .zen-media-notes, .tab-icon-image) {
+  margin: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   SB57-05..07: Space Header 1x1 Grid, Empty-Tab HTTP Guard & Pane Hairline
+   -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .zen-current-workspace-indicator .zen-current-workspace-indicator-stack {
+  display: grid !important;
+  place-items: center !important;
+  width: 24px !important;
+  min-width: 24px !important;
+  max-width: 24px !important;
+  height: 24px !important;
+  flex: 0 0 24px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .zen-current-workspace-indicator .zen-current-workspace-indicator-stack > * {
+  grid-area: 1 / 1 !important;
+  margin: 0 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-has-empty-tab="true"] #navigator-toolbox #urlbar:not([breakout-extend]):not([zen-floating-urlbar="true"]) :is(#urlbar-input-container, .urlbar-input-container) > #identity-box ~ .urlbar-input-box {
+  padding-inline-start: 0px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([zen-little-window]):not([popup-window]) #navigator-toolbox #urlbar:not([open]):not([breakout-extend]):not([zen-floating-urlbar="true"]) #identity-box[pageproxystate="valid"]:is(.notSecure, .insecureLoginForms) #identity-icon-label {
+  display: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) ~ :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox zen-workspace[collapsedpinnedtabs] .zen-workspace-pinned-tabs-section :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-sidebar-expanded="true"]) #navigator-toolbox :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator) > .zen-workspace-close-unpinned-tabs-button {
+  display: none !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox #zen-essentials .tabbrowser-tab[zen-essential] > .tab-stack {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 47px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox #tabbrowser-tabs tab-group[split-view-group]:not([zen-essential]) > .tab-group-container > .tabbrowser-tab {
+  position: relative !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-sidebar-expanded="true"]) #navigator-toolbox #zen-workspaces-button > toolbarbutton[zen-workspace-id]:not([active="true"]):not([active]) {
+  filter: none !important;
 }
