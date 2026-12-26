@@ -3,6 +3,13 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.258] - 2026-12-25
+
+### Fixed (Wave-11 SB60 Full-Chrome Popover & Menu Perimeter Bright-Halo Elimination & Space Polarity Closure)
+- **SB60-01 (Global `--zen-arc-popover-*` Neutral15 Upgrade & Unconditional Space `color-scheme` Polarity)**: Upgraded all 9 root `--zen-arc-popover-*` tokens from legacy purple-indigo (`#1C1B28`, `rgba(211, 206, 237, 0.13)`) to pure `Arc.app 1.178.2` `Neutral15` (`#fcfcfe` Light / `#242626` Dark), and bound `color-scheme: light / dark !important` unconditionally across `#mainPopupSet`, `panel`, and `menupopup` based on `[zen-should-be-dark-mode]` so macOS Tahoe never wraps a Dark-Space popup in a bright white Aqua `NSPopover` / `NSMenu` rim when `follow_space_theme` is off.
+- **SB60-02 (macOS Tahoe `NSPopover` / `menupopup` Zero-Moat Perimeter Flush Across 25+ Popovers)**: Painted opaque `Neutral15` (`#fcfcfe` / `#242626`) directly on `<panel>` hosts across `#zen-unified-site-data-panel`, `#customizationui-widget-panel` (WebExtension popups), `#appMenu-popup`, `#identity-popup`, `#permission-popup`, `#protections-popup`, `#editBookmarkPanel`, `#downloadsPanel`, `#unified-extensions-panel`, `#widget-overflow`, `#PanelUI-zen-gradient-generator`, `#PanelUI-zen-emojis-picker`, `[nonnative]` folder/integration/selection/preview panels, and `#confirmation-hint`; cleared `--panel-border-color: transparent` and inner `border-radius: 0px` on macOS so `::part(content)` never stacks a second `1px` bright white border inside macOS Tahoe's native Liquid Glass rim or exposes 4 bright translucent corner crescents and `10px`/`16px` padding moats.
+- **SB60-03 (Autocomplete, XUL `menupopup`, Split-View Actions, Bookmark CTA & Toast HUD Parity)**: Flushed `#PopupAutoComplete`, `#PopupSearchAutoComplete`, `.searchmode-switcher-panel`, and custom XUL `menupopup > .menupopup-arrowscrollbox` on macOS Tahoe, aligned `#editBookmarkPanel` / `#downloadsPanel` primary CTAs from `#3139FB` to Arc Blue (`#2c74eb` / `#5294ff`), and de-purpled `#zen-toast-container .zen-toast` and `#zen-split-view-actions` to `Neutral15` (`41x #main-window`).
+
 ## [1.0.257] - 2026-12-25
 
 ### Fixed (Wave-10 SB59 Live User-Reported Anomaly Closure & Full-Sidebar Arc 1.178.2 Parity)
