@@ -46889,7 +46889,7 @@ tooltip,
   color: var(--zen-primary-color, #8589ff) !important;
 }
 /* ==========================================================================
-   Wave-15 SB64 [v1.0.262]: Native Arc.app 1.178.2 ArcTooltip Restoration
+   Wave-15 SB64 [v1.0.263]: Native Arc.app 1.178.2 ArcTooltip Restoration
    [Fixing SB54-03 / SB55-03 Symmetrical 8px & #242626 Regression]
    - Restores decompiled Arc.app 1.178.2 FUN_100ddafa0 asymmetric callout
      speech-bubble corners [DAT_1036d3790: 3px on anchor/cursor-nearest corner,
@@ -47094,7 +47094,7 @@ tooltip,
   #protections-popup-not-blocking-why-etp-off-tooltip,
   .places-tooltip
 ):is([side="bottom"], [position^="before"]),
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-right-side="true"]):has(#zen-sidebar-foot-buttons:hover) :is(
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([sizemode="maximized"], [sizemode="fullscreen"], [inFullscreen="true"]):not([zen-right-side="true"]):has(#zen-sidebar-foot-buttons:hover) :is(
   tooltip,
   #tabbrowser-tab-tooltip,
   #dynamic-shortcut-tooltip,
@@ -47132,7 +47132,7 @@ tooltip,
   #protections-popup-not-blocking-why-etp-off-tooltip,
   .places-tooltip
 ):is([side="bottom"], [position^="before"]),
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"]:has(#zen-sidebar-foot-buttons:hover) :is(
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([sizemode="maximized"], [sizemode="fullscreen"], [inFullscreen="true"])[zen-right-side="true"]:has(#zen-sidebar-foot-buttons:hover) :is(
   tooltip,
   #tabbrowser-tab-tooltip,
   #dynamic-shortcut-tooltip,
