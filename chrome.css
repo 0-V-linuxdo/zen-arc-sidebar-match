@@ -48595,3 +48595,118 @@ tooltip,
   background-color: #5458e8 !important;
   color: #ffffff !important;
 }
+
+/* ==========================================================================
+   WAVE-16 SB69 (v1.0.269): Webpage HTML Tooltip & Link Preview Arc.app Parity
+   - SB69-01: Decouple webpage HTML title tooltips (#aHTMLTooltip,
+     #remoteBrowserTooltip, tooltip[page="true"]) from sidebar ArcTooltip
+     speech-bubble callouts (3px/14px asymmetric pointer + 12px/600 bold).
+     In native Arc.app 1.178.2, Chromium webviews delegate HTML title tooltips
+     to macOS AppKit NSToolTipPanel: symmetric 5px corners across all [side] /
+     [position] / [zen-right-side] states, 11px weight-400 system font, compact
+     3px 7px padding, min-height 0, and subtle #f2f2f4 / #2c2c2e neutral card.
+   - SB69-02: Align bottom-left webpage link URL hover preview (#statuspanel /
+     #statuspanel-label) to Arc Neutral15 (#fcfcfe / #242626) 6px compact pill
+     with full Space & Private Window polarity triads.
+   ========================================================================== */
+
+/* SB69-01: Webpage HTML Content Tooltips -> macOS NSToolTipPanel Metrics */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])):is([side="top"], [side="bottom"], [side="left"], [side="right"], [position^="before"], [position^="after"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])):is([side="top"], [side="bottom"], [side="left"], [side="right"], [position^="before"], [position^="after"]) {
+  border-radius: 5px !important;
+  border-start-start-radius: 5px !important;
+  border-start-end-radius: 5px !important;
+  border-end-end-radius: 5px !important;
+  border-end-start-radius: 5px !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  max-width: 42em !important;
+  padding: 3px 7px !important;
+  white-space: pre-wrap !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 15px !important;
+  letter-spacing: 0 !important;
+  --tooltip-border-radius: 5px !important;
+  --tooltip-background: light-dark(#f2f2f4, #2c2c2e) !important;
+  --tooltip-color: light-dark(#1d1d1f, #f2f2f7) !important;
+  --tooltip-border-color: light-dark(rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.18)) !important;
+  --zen-arc-html-tooltip-ring: light-dark(rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.18)) !important;
+  background: none !important;
+  background-image: none !important;
+  background-color: light-dark(#f2f2f4, #2c2c2e) !important;
+  color: light-dark(#1d1d1f, #f2f2f7) !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: inset 0 0 0 0.5px var(--zen-arc-html-tooltip-ring) !important;
+  -moz-window-shadow: default !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])) {
+  color-scheme: light !important;
+  --tooltip-background: #f2f2f4 !important;
+  --tooltip-color: #1d1d1f !important;
+  --tooltip-border-color: rgba(0, 0, 0, 0.16) !important;
+  --zen-arc-html-tooltip-ring: rgba(0, 0, 0, 0.16) !important;
+  background-color: #f2f2f4 !important;
+  color: #1d1d1f !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])) {
+  color-scheme: dark !important;
+  --tooltip-background: #2c2c2e !important;
+  --tooltip-color: #f2f2f7 !important;
+  --tooltip-border-color: rgba(255, 255, 255, 0.18) !important;
+  --zen-arc-html-tooltip-ring: rgba(255, 255, 255, 0.18) !important;
+  background-color: #2c2c2e !important;
+  color: #f2f2f7 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"])) :is(.tooltip-label, description, label) {
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 15px !important;
+  letter-spacing: 0 !important;
+  white-space: pre-wrap !important;
+  color: inherit !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"]))::before,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"], #mainPopupSet :is(#aHTMLTooltip, #remoteBrowserTooltip, tooltip[page="true"]))::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* SB69-02: Bottom-Left Webpage Link URL Preview (#statuspanel-label) Arc Neutral15 */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #statuspanel-label {
+  border-radius: 6px !important;
+  padding: 3px 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
+  line-height: 15px !important;
+  background-image: none !important;
+  border-width: 0.5px !important;
+  border-style: solid !important;
+  background-color: light-dark(#fcfcfe, #242626) !important;
+  color: light-dark(rgba(14, 15, 16, 0.80), rgba(245, 245, 247, 0.84)) !important;
+  border-color: light-dark(rgba(14, 15, 16, 0.12), rgba(255, 255, 255, 0.14)) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #statuspanel-label {
+  background-color: #fcfcfe !important;
+  color: rgba(14, 15, 16, 0.80) !important;
+  border-color: rgba(14, 15, 16, 0.12) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] #statuspanel-label,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #statuspanel-label {
+  background-color: #242626 !important;
+  color: rgba(245, 245, 247, 0.84) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
