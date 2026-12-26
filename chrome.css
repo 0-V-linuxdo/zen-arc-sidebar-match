@@ -23208,12 +23208,12 @@ tooltip,
   letter-spacing: -0.006em !important;
 }
 
-tooltip:is([side="bottom"], [position^="before"]),
+tooltip:is([side="top"], [position^="before"]),
 :root#main-window#main-window#main-window#main-window#main-window#main-window
-  tooltip:is([side="bottom"], [position^="before"]),
+  tooltip:is([side="top"], [position^="before"]),
 :root#main-window#main-window#main-window#main-window#main-window#main-window
   #mainPopupSet
-  tooltip:is([side="bottom"], [position^="before"]) {
+  tooltip:is([side="top"], [position^="before"]) {
   border-radius: 14px 14px 14px 3px !important;
   border-start-start-radius: 14px !important;
   border-start-end-radius: 14px !important;
@@ -38193,9 +38193,9 @@ tooltip,
   -moz-window-shadow: default !important;
 }
 /* SB47-01 4-quadrant pointer corner radius mirroring */
-tooltip:is([side="bottom"], [position^="before"]),
-#tabbrowser-tab-tooltip:is([side="bottom"], [position^="before"]),
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(tooltip, #tabbrowser-tab-tooltip, #dynamic-shortcut-tooltip, #aHTMLTooltip, #bhTooltip, #back-button-tooltip, #forward-button-tooltip, #trust-icon-tooltip, #tracking-protection-icon-tooltip, .places-tooltip):is([side="bottom"], [position^="before"]) {
+tooltip:is([side="top"], [position^="before"]),
+#tabbrowser-tab-tooltip:is([side="top"], [position^="before"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(tooltip, #tabbrowser-tab-tooltip, #dynamic-shortcut-tooltip, #aHTMLTooltip, #bhTooltip, #back-button-tooltip, #forward-button-tooltip, #trust-icon-tooltip, #tracking-protection-icon-tooltip, .places-tooltip):is([side="top"], [position^="before"]) {
   border-radius: 14px 14px 14px 3px !important;
   border-start-start-radius: 14px !important;
   border-start-end-radius: 14px !important;
@@ -38211,9 +38211,9 @@ tooltip[zen-right-side="true"],
   border-end-end-radius: 14px !important;
   border-end-start-radius: 14px !important;
 }
-tooltip[zen-right-side="true"]:is([side="bottom"], [position^="before"]),
-#tabbrowser-tab-tooltip[zen-right-side="true"]:is([side="bottom"], [position^="before"]),
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] :is(tooltip, #tabbrowser-tab-tooltip, #dynamic-shortcut-tooltip, #aHTMLTooltip, #bhTooltip, #back-button-tooltip, #forward-button-tooltip, #trust-icon-tooltip, #tracking-protection-icon-tooltip, .places-tooltip):is([side="bottom"], [position^="before"]) {
+tooltip[zen-right-side="true"]:is([side="top"], [position^="before"]),
+#tabbrowser-tab-tooltip[zen-right-side="true"]:is([side="top"], [position^="before"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] :is(tooltip, #tabbrowser-tab-tooltip, #dynamic-shortcut-tooltip, #aHTMLTooltip, #bhTooltip, #back-button-tooltip, #forward-button-tooltip, #trust-icon-tooltip, #tracking-protection-icon-tooltip, .places-tooltip):is([side="top"], [position^="before"]) {
   border-radius: 14px 14px 3px 14px !important;
   border-start-start-radius: 14px !important;
   border-start-end-radius: 14px !important;
@@ -43185,7 +43185,7 @@ tooltip,
   #trust-icon-tooltip,
   #tracking-protection-icon-tooltip,
   .places-tooltip
-):is([side="bottom"], [position^="before"]) {
+):is([side="top"], [position^="before"]) {
   appearance: none !important;
   -moz-default-appearance: none !important;
   color-scheme: light dark !important;
@@ -43445,7 +43445,7 @@ tooltip,
   #remoteBrowserTooltip,
   #protections-popup-not-blocking-why-etp-on-tooltip,
   #protections-popup-not-blocking-why-etp-off-tooltip
-):is([side="bottom"], [position^="before"]) {
+):is([side="top"], [position^="before"]) {
   appearance: none !important;
   -moz-default-appearance: none !important;
   color-scheme: light dark !important;
@@ -46889,7 +46889,7 @@ tooltip,
   color: var(--zen-primary-color, #8589ff) !important;
 }
 /* ==========================================================================
-   Wave-15 SB64 [v1.0.263]: Native Arc.app 1.178.2 ArcTooltip Restoration
+   Wave-15 SB64 [v1.0.264]: Native Arc.app 1.178.2 ArcTooltip Restoration
    [Fixing SB54-03 / SB55-03 Symmetrical 8px & #242626 Regression]
    - Restores decompiled Arc.app 1.178.2 FUN_100ddafa0 asymmetric callout
      speech-bubble corners [DAT_1036d3790: 3px on anchor/cursor-nearest corner,
@@ -47077,8 +47077,8 @@ tooltip,
   #protections-popup-not-blocking-why-etp-on-tooltip,
   #protections-popup-not-blocking-why-etp-off-tooltip,
   .places-tooltip
-):is([side="bottom"], [position^="before"]),
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #mainPopupSet tooltip:is([side="bottom"], [position^="before"]),
+):is([side="top"], [position^="before"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #mainPopupSet tooltip:is([side="top"], [position^="before"]),
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(
   tooltip,
   #tabbrowser-tab-tooltip,
@@ -47093,7 +47093,7 @@ tooltip,
   #protections-popup-not-blocking-why-etp-on-tooltip,
   #protections-popup-not-blocking-why-etp-off-tooltip,
   .places-tooltip
-):is([side="bottom"], [position^="before"]),
+):is([side="top"], [position^="before"]),
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([sizemode="maximized"], [sizemode="fullscreen"], [inFullscreen="true"]):not([zen-right-side="true"]):has(#zen-sidebar-foot-buttons:hover) :is(
   tooltip,
   #tabbrowser-tab-tooltip,
@@ -47116,7 +47116,7 @@ tooltip,
   border-end-start-radius: 3px !important;
 }
 
-:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] #mainPopupSet tooltip:is([side="bottom"], [position^="before"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] #mainPopupSet tooltip:is([side="top"], [position^="before"]),
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] :is(
   tooltip,
   #tabbrowser-tab-tooltip,
@@ -47131,7 +47131,7 @@ tooltip,
   #protections-popup-not-blocking-why-etp-on-tooltip,
   #protections-popup-not-blocking-why-etp-off-tooltip,
   .places-tooltip
-):is([side="bottom"], [position^="before"]),
+):is([side="top"], [position^="before"]),
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([sizemode="maximized"], [sizemode="fullscreen"], [inFullscreen="true"])[zen-right-side="true"]:has(#zen-sidebar-foot-buttons:hover) :is(
   tooltip,
   #tabbrowser-tab-tooltip,

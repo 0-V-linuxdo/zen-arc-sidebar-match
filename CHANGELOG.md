@@ -3,7 +3,7 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
-## [1.0.263] - 2026-12-26
+## [1.0.264] - 2026-12-26
 
 ### Fixed (Wave-15 SB64 Native Arc.app 1.178.2 `ArcTooltip` Asymmetric `3px / 14px` Speech-Bubble Callout, `#FFFFFF / #2B2B2B` Surface & Typography Restoration)
 - **SB64-01 (`SB54-03` / `SB55-03` Tooltip Regression Closure)**: Fixed the `SB54-03` (`8adca85` / `v1.0.252–v1.0.253`) tooltip regression that flattened `#tabbrowser-tab-tooltip` and chrome `<tooltip>` surfaces to symmetrical `8px` `#242626` rectangles with weight `500` titles; restored decompiled `Arc.app 1.178.2` (`FUN_100ddafa0`, `DAT_1036d3790 = [3, 14, 14, 14]`) asymmetric speech-bubble callout corners (`3px 14px 14px 14px` left-sidebar, `14px 3px 14px 14px` right-sidebar, and smart `14px 14px 14px 3px` / `14px 14px 3px 14px` bottom-pointer flip on `[side="bottom"]`, `[position^="before"]`, and `#zen-sidebar-foot-buttons:hover`).
