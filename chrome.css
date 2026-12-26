@@ -44278,3 +44278,258 @@ tooltip,
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-sidebar-expanded="true"]) #navigator-toolbox #zen-workspaces-button > toolbarbutton[zen-workspace-id]:not([active="true"]):not([active]) {
   filter: none !important;
 }
+
+/* ==========================================================================
+   Arc Match v1.0.256 -- SB58 [Wave 9 Live Pixel-Level & Hover-Geometry Closure:
+   Resting Clear Label Opacity/Color Unlock, New-Tab ::before Containing Block,
+   and Symmetric 22x22 Diverged Pinned-Tab Reset Hover Chip]
+   [:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window = 39x #main-window]
+   1. SB58-01 [Fixes Zone 6 Resting "Clear" Text Opacity=0 & ::before Active]:
+      Override Zen 1.28b native zen-tabs.css:209 [opacity: 0 on .toolbarbutton-
+      text] and L24343..L24394 child color/-webkit-text-fill-color shadowing on
+      .zen-workspace-close-unpinned-tabs-button :is[.toolbarbutton-text, label]
+      and ::before across rest [0.30], :hover [0.90/0.80 ink-only], and :active
+      [0.59/0.53 + ::before translateY 2px], keeping .toolbarbutton-icon hidden.
+   2. SB58-02 [Fixes Zone 7 #tabs-newtab-button Escaped ::before Pseudo-Box]:
+      Lock #tabs-newtab-button and .tabs-newtab-button to position: relative and
+      overflow: hidden so zen-squircle-before ::before stays inside 244x36px
+      instead of escaping to 276.5x49px / 264.5x213px.
+   3. SB58-03 [Fixes Zone 5 Asymmetric 36x36 / 31x36 .tab-reset-pin-button Hover]:
+      Suppress native toolbarbutton:hover full-box background on the asymmetric
+      36x36 [padding 12px/8px] and split-view 31x36 [padding 9px/6px] in-flow
+      .tab-reset-pin-button spacer, rendering a centered 22x22 6px-radius ::before
+      hover chip [inset-inline-start: 9px std / 6px split, top: 7px] and crisp
+      0.78 -> 1.0 minus icon ink across normal, [pending], [selected], and audio
+      co-states while preserving exact 0.00pt title alignment.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   SB58-01: Zone 6 Resting "Clear" Label Opacity/Color & ::before Press Fix
+   -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button :is(.toolbarbutton-text, label) {
+  opacity: 1 !important;
+  visibility: visible !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: light-dark(rgba(0, 0, 0, 0.30), rgba(255, 255, 255, 0.30)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  fill: currentColor !important;
+  transition: color 175ms ease, opacity 175ms ease !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="false"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="false"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button :is(.toolbarbutton-text, label) {
+  color: rgba(0, 0, 0, 0.30) !important;
+  -webkit-text-fill-color: rgba(0, 0, 0, 0.30) !important;
+  fill: rgba(0, 0, 0, 0.30) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button :is(.toolbarbutton-text, label) {
+  color: rgba(255, 255, 255, 0.30) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.30) !important;
+  fill: rgba(255, 255, 255, 0.30) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button::before {
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: light-dark(rgba(0, 0, 0, 0.30), rgba(255, 255, 255, 0.30)) !important;
+  background-color: currentColor !important;
+  transform: translateY(0px) !important;
+  transition: color 175ms ease, background-color 175ms ease, transform 175ms ease !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="false"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button::before {
+  color: rgba(0, 0, 0, 0.30) !important;
+  background-color: rgba(0, 0, 0, 0.30) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button::before {
+  color: rgba(255, 255, 255, 0.30) !important;
+  background-color: rgba(255, 255, 255, 0.30) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:hover,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:hover :is(.toolbarbutton-text, label) {
+  opacity: 1 !important;
+  visibility: visible !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: light-dark(rgba(14, 15, 16, 0.90), rgba(255, 255, 255, 0.80)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  fill: currentColor !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="false"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:hover,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="false"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:hover :is(.toolbarbutton-text, label) {
+  color: rgba(14, 15, 16, 0.90) !important;
+  -webkit-text-fill-color: rgba(14, 15, 16, 0.90) !important;
+  fill: rgba(14, 15, 16, 0.90) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:hover,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:hover :is(.toolbarbutton-text, label) {
+  color: rgba(255, 255, 255, 0.80) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.80) !important;
+  fill: rgba(255, 255, 255, 0.80) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:hover::before {
+  color: light-dark(rgba(14, 15, 16, 0.90), rgba(255, 255, 255, 0.80)) !important;
+  background-color: currentColor !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="false"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:hover::before {
+  color: rgba(14, 15, 16, 0.90) !important;
+  background-color: rgba(14, 15, 16, 0.90) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:hover::before {
+  color: rgba(255, 255, 255, 0.80) !important;
+  background-color: rgba(255, 255, 255, 0.80) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:active,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:active :is(.toolbarbutton-text, label) {
+  opacity: 1 !important;
+  visibility: visible !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: light-dark(rgba(14, 15, 16, 0.59), rgba(255, 255, 255, 0.53)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  fill: currentColor !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="false"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:active,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="false"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:active :is(.toolbarbutton-text, label) {
+  color: rgba(14, 15, 16, 0.59) !important;
+  -webkit-text-fill-color: rgba(14, 15, 16, 0.59) !important;
+  fill: rgba(14, 15, 16, 0.59) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:active,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:active :is(.toolbarbutton-text, label) {
+  color: rgba(255, 255, 255, 0.53) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.53) !important;
+  fill: rgba(255, 255, 255, 0.53) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:active::before {
+  color: light-dark(rgba(14, 15, 16, 0.59), rgba(255, 255, 255, 0.53)) !important;
+  background-color: currentColor !important;
+  transform: translateY(2px) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="false"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:active::before {
+  color: rgba(14, 15, 16, 0.59) !important;
+  background-color: rgba(14, 15, 16, 0.59) !important;
+  transform: translateY(2px) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button:active::before {
+  color: rgba(255, 255, 255, 0.53) !important;
+  background-color: rgba(255, 255, 255, 0.53) !important;
+  transform: translateY(2px) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .zen-workspace-pinned-tabs-section:not([hide-separator]) :is(.pinned-tabs-container-separator, #vertical-pinned-tabs-container-separator):not([hidden]) > .zen-workspace-close-unpinned-tabs-button > .toolbarbutton-icon {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   SB58-02: Zone 7 #tabs-newtab-button ::before Containing-Block Anchor
+   -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox :is(#tabs-newtab-button, .tabs-newtab-button) {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #navigator-toolbox :is(#tabs-newtab-button, .tabs-newtab-button)::before {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  box-sizing: border-box !important;
+  pointer-events: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   SB58-03: Zone 5 Symmetric 22x22 Diverged Pinned-Tab Reset Hover Chip
+   -------------------------------------------------------------------------- */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-reset-pin-button,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-reset-pin-button:is(:hover, :active, :focus-visible, [open]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  isolation: isolate !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]):is([soundplaying], [muted], [activemedia-blocked]):hover > .tab-stack > .tab-content > .tab-reset-pin-button {
+  z-index: 4 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-reset-pin-button::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset-inline-start: 9px !important;
+  inset-inline-end: auto !important;
+  top: 7px !important;
+  bottom: auto !important;
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 6px !important;
+  background-color: transparent !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  transition: background-color 120ms ease !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox tab-group[split-view-group]:not([zen-essential]) > .tab-group-container > .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-reset-pin-button::before {
+  inset-inline-start: 6px !important;
+  top: 7px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-reset-pin-button:hover::before {
+  background-color: light-dark(rgba(0, 0, 0, 0.08), rgba(250, 251, 255, 0.12)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="false"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-reset-pin-button:hover::before {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="true"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-reset-pin-button:hover::before {
+  background-color: rgba(250, 251, 255, 0.12) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-reset-pin-button:active::before {
+  background-color: light-dark(rgba(0, 0, 0, 0.13), rgba(250, 251, 255, 0.18)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="false"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-reset-pin-button:active::before {
+  background-color: rgba(0, 0, 0, 0.13) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"][zen-should-be-dark-mode="true"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-reset-pin-button:active::before {
+  background-color: rgba(250, 251, 255, 0.18) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-reset-pin-button > :is(.toolbarbutton-icon, image) {
+  position: relative !important;
+  z-index: 1 !important;
+  opacity: 0.78 !important;
+  transition: opacity 120ms ease !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-reset-pin-button:hover > :is(.toolbarbutton-icon, image) {
+  opacity: 1 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] #navigator-toolbox .tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential]):not([zen-glance-tab]) > .tab-stack > .tab-content > .tab-reset-pin-button:active > :is(.toolbarbutton-icon, image) {
+  opacity: 0.58 !important;
+}
