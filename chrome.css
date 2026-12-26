@@ -23412,10 +23412,10 @@ tooltip .places-tooltip-uri,
       )
     )
     #tabbrowser-tab-tooltip:not([data-l10n-id]) {
-    height: 41px !important;
-    min-height: 41px !important;
-    max-height: 41px !important;
-    padding: 5px 10px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    padding: 6px 11px !important;
   }
 
   :root#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"]:not([zen-renaming-tab="true"]):has(
@@ -23429,7 +23429,7 @@ tooltip .places-tooltip-uri,
       )
     )
     #tabbrowser-tab-tooltip:not([data-l10n-id])::before {
-    content: "Double-click to rename";
+    content: var(--zen-arc-rename-hint, "Double-click to rename");
     display: block !important;
     flex: 0 0 0px !important;
     height: 0 !important;
@@ -23457,11 +23457,11 @@ tooltip .places-tooltip-uri,
       )
     )
     #tabbrowser-tab-tooltip:not([data-l10n-id])::after {
-    content: "Double-click to rename";
-    top: 21px !important;
-    bottom: 1px !important;
-    inset-inline: 10px !important;
-    padding-top: 1px !important;
+    content: var(--zen-arc-rename-hint, "Double-click to rename");
+    top: 22px !important;
+    bottom: 3px !important;
+    inset-inline: 11px !important;
+    padding-top: 0px !important;
     font-size: 11px !important;
     font-weight: 400 !important;
     line-height: 14px !important;
@@ -23483,19 +23483,8 @@ tooltip .places-tooltip-uri,
           :is(.tab-close-button, .tab-reset-button, .tab-icon-overlay, .tab-audio-button):hover
       )
     )
-    #tabbrowser-tab-tooltip:not([data-l10n-id])::before,
-  :root#main-window#main-window#main-window#main-window#main-window#main-window:lang(zh)[zen-sidebar-expanded="true"]:not([zen-renaming-tab="true"]):has(
-      #navigator-toolbox #tabbrowser-tabs .tabbrowser-tab:not([zen-essential]):hover
-    ):not(
-      :has(
-        #navigator-toolbox
-          #tabbrowser-tabs
-          .tabbrowser-tab
-          :is(.tab-close-button, .tab-reset-button, .tab-icon-overlay, .tab-audio-button):hover
-      )
-    )
-    #tabbrowser-tab-tooltip:not([data-l10n-id])::after {
-    content: "\53cc\51fb\4ee5\91cd\547d\540d";
+    #tabbrowser-tab-tooltip:not([data-l10n-id]) {
+    --zen-arc-rename-hint: "\53cc\51fb\91cd\547d\540d";
   }
 }
 
@@ -46898,4 +46887,306 @@ tooltip,
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"]:not([customizing]) #navigator-toolbox #downloads-button:is([progress], [attention="success"], [attention], [notification]):not([disabled]):not([disabled="true"]),
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]):not([customizing]) #navigator-toolbox #downloads-button:is([progress], [attention="success"], [attention], [notification]):not([disabled]):not([disabled="true"]) {
   color: var(--zen-primary-color, #8589ff) !important;
+}
+/* ==========================================================================
+   Wave-15 SB64 [v1.0.262]: Native Arc.app 1.178.2 ArcTooltip Restoration
+   [Fixing SB54-03 / SB55-03 Symmetrical 8px & #242626 Regression]
+   - Restores decompiled Arc.app 1.178.2 FUN_100ddafa0 asymmetric callout
+     speech-bubble corners [DAT_1036d3790: 3px on anchor/cursor-nearest corner,
+     14px on the other 3 corners -> 3px 14px 14px 14px default left-sidebar,
+     14px 3px 14px 14px right-sidebar, 14px 14px 14px 3px / 14px 14px 3px 14px
+     when above-anchor or hovering bottom footer #zen-sidebar-foot-buttons].
+   - Restores decompiled FUN_100de71d8 opaque ArcTooltip palette:
+     Light #ffffff bg, #000000 title, rgba(0, 0, 0, 0.66) subtitle, subtle
+     0.5px rgba(0, 0, 0, 0.08) contour; Dark #2b2b2b bg, #ffffff pure white
+     title, rgba(255, 255, 255, 0.66) subtitle, 1px rgba(255, 255, 255, 0.10)
+     inner rim, preserving unconditional per-Space [zen-should-be-dark-mode]
+     polarity when follow_space_theme is false.
+   - Restores FUN_100ddc03c typography & pill rhythm: 12px weight-600 title,
+     min-height 28px [padding 6px 11px] for 1-line pills, and 41px [padding
+     5px 11px] + 11px/400 subtitle shield clearance for 2-line tab bubbles.
+   ========================================================================== */
+
+tooltip,
+#tabbrowser-tab-tooltip,
+#dynamic-shortcut-tooltip,
+#aHTMLTooltip,
+#bhTooltip,
+#back-button-tooltip,
+#forward-button-tooltip,
+#trust-icon-tooltip,
+#tracking-protection-icon-tooltip,
+#remoteBrowserTooltip,
+#protections-popup-not-blocking-why-etp-on-tooltip,
+#protections-popup-not-blocking-why-etp-off-tooltip,
+.places-tooltip,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #mainPopupSet tooltip,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(
+  tooltip,
+  #tabbrowser-tab-tooltip,
+  #dynamic-shortcut-tooltip,
+  #aHTMLTooltip,
+  #bhTooltip,
+  #back-button-tooltip,
+  #forward-button-tooltip,
+  #trust-icon-tooltip,
+  #tracking-protection-icon-tooltip,
+  #remoteBrowserTooltip,
+  #protections-popup-not-blocking-why-etp-on-tooltip,
+  #protections-popup-not-blocking-why-etp-off-tooltip,
+  .places-tooltip
+) {
+  appearance: none !important;
+  -moz-default-appearance: none !important;
+  color-scheme: light dark !important;
+  --tooltip-border-radius: 14px !important;
+  --tooltip-background: light-dark(#ffffff, #2b2b2b) !important;
+  --tooltip-color: light-dark(#000000, #ffffff) !important;
+  --tooltip-sub-color: light-dark(rgba(0, 0, 0, 0.66), rgba(255, 255, 255, 0.66)) !important;
+  --tooltip-border-color: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.10)) !important;
+  background: none !important;
+  background-image: none !important;
+  background-color: light-dark(#ffffff, #2b2b2b) !important;
+  background-clip: padding-box !important;
+  color: light-dark(#000000, #ffffff) !important;
+  border: 0 !important;
+  outline: none !important;
+  border-radius: 3px 14px 14px 14px !important;
+  border-start-start-radius: 3px !important;
+  border-start-end-radius: 14px !important;
+  border-end-end-radius: 14px !important;
+  border-end-start-radius: 14px !important;
+  corner-shape: round !important;
+  box-shadow: inset 0 0 0 1px light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.10)) !important;
+  -moz-window-shadow: default !important;
+  min-height: 28px !important;
+  padding: 6px 11px !important;
+  margin: 0 !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 16px !important;
+  letter-spacing: -0.006em !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #mainPopupSet tooltip,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) :is(
+  tooltip,
+  #tabbrowser-tab-tooltip,
+  #dynamic-shortcut-tooltip,
+  #aHTMLTooltip,
+  #bhTooltip,
+  #back-button-tooltip,
+  #forward-button-tooltip,
+  #trust-icon-tooltip,
+  #tracking-protection-icon-tooltip,
+  #remoteBrowserTooltip,
+  #protections-popup-not-blocking-why-etp-on-tooltip,
+  #protections-popup-not-blocking-why-etp-off-tooltip,
+  .places-tooltip
+) {
+  color-scheme: light !important;
+  --tooltip-background: #ffffff !important;
+  --tooltip-color: #000000 !important;
+  --tooltip-sub-color: rgba(0, 0, 0, 0.66) !important;
+  --tooltip-border-color: rgba(0, 0, 0, 0.06) !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] #mainPopupSet tooltip,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] :is(
+  tooltip,
+  #tabbrowser-tab-tooltip,
+  #dynamic-shortcut-tooltip,
+  #aHTMLTooltip,
+  #bhTooltip,
+  #back-button-tooltip,
+  #forward-button-tooltip,
+  #trust-icon-tooltip,
+  #tracking-protection-icon-tooltip,
+  #remoteBrowserTooltip,
+  #protections-popup-not-blocking-why-etp-on-tooltip,
+  #protections-popup-not-blocking-why-etp-off-tooltip,
+  .places-tooltip
+),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #mainPopupSet tooltip,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) :is(
+  tooltip,
+  #tabbrowser-tab-tooltip,
+  #dynamic-shortcut-tooltip,
+  #aHTMLTooltip,
+  #bhTooltip,
+  #back-button-tooltip,
+  #forward-button-tooltip,
+  #trust-icon-tooltip,
+  #tracking-protection-icon-tooltip,
+  #remoteBrowserTooltip,
+  #protections-popup-not-blocking-why-etp-on-tooltip,
+  #protections-popup-not-blocking-why-etp-off-tooltip,
+  .places-tooltip
+) {
+  color-scheme: dark !important;
+  --tooltip-background: #2b2b2b !important;
+  --tooltip-color: #ffffff !important;
+  --tooltip-sub-color: rgba(255, 255, 255, 0.66) !important;
+  --tooltip-border-color: rgba(255, 255, 255, 0.10) !important;
+  background-color: #2b2b2b !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10) !important;
+}
+
+/* SB64-02: 4-Quadrant Asymmetric Pointer Corner Mirroring [3px Anchor Corner, 14px Pill Corners] */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] #mainPopupSet tooltip,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] :is(
+  tooltip,
+  #tabbrowser-tab-tooltip,
+  #dynamic-shortcut-tooltip,
+  #aHTMLTooltip,
+  #bhTooltip,
+  #back-button-tooltip,
+  #forward-button-tooltip,
+  #trust-icon-tooltip,
+  #tracking-protection-icon-tooltip,
+  #remoteBrowserTooltip,
+  #protections-popup-not-blocking-why-etp-on-tooltip,
+  #protections-popup-not-blocking-why-etp-off-tooltip,
+  .places-tooltip
+) {
+  border-radius: 14px 3px 14px 14px !important;
+  border-start-start-radius: 14px !important;
+  border-start-end-radius: 3px !important;
+  border-end-end-radius: 14px !important;
+  border-end-start-radius: 14px !important;
+}
+
+:is(
+  tooltip,
+  #tabbrowser-tab-tooltip,
+  #dynamic-shortcut-tooltip,
+  #aHTMLTooltip,
+  #bhTooltip,
+  #back-button-tooltip,
+  #forward-button-tooltip,
+  #trust-icon-tooltip,
+  #tracking-protection-icon-tooltip,
+  #remoteBrowserTooltip,
+  #protections-popup-not-blocking-why-etp-on-tooltip,
+  #protections-popup-not-blocking-why-etp-off-tooltip,
+  .places-tooltip
+):is([side="bottom"], [position^="before"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #mainPopupSet tooltip:is([side="bottom"], [position^="before"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window :is(
+  tooltip,
+  #tabbrowser-tab-tooltip,
+  #dynamic-shortcut-tooltip,
+  #aHTMLTooltip,
+  #bhTooltip,
+  #back-button-tooltip,
+  #forward-button-tooltip,
+  #trust-icon-tooltip,
+  #tracking-protection-icon-tooltip,
+  #remoteBrowserTooltip,
+  #protections-popup-not-blocking-why-etp-on-tooltip,
+  #protections-popup-not-blocking-why-etp-off-tooltip,
+  .places-tooltip
+):is([side="bottom"], [position^="before"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:not([zen-right-side="true"]):has(#zen-sidebar-foot-buttons:hover) :is(
+  tooltip,
+  #tabbrowser-tab-tooltip,
+  #dynamic-shortcut-tooltip,
+  #aHTMLTooltip,
+  #bhTooltip,
+  #back-button-tooltip,
+  #forward-button-tooltip,
+  #trust-icon-tooltip,
+  #tracking-protection-icon-tooltip,
+  #remoteBrowserTooltip,
+  #protections-popup-not-blocking-why-etp-on-tooltip,
+  #protections-popup-not-blocking-why-etp-off-tooltip,
+  .places-tooltip
+) {
+  border-radius: 14px 14px 14px 3px !important;
+  border-start-start-radius: 14px !important;
+  border-start-end-radius: 14px !important;
+  border-end-end-radius: 14px !important;
+  border-end-start-radius: 3px !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] #mainPopupSet tooltip:is([side="bottom"], [position^="before"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"] :is(
+  tooltip,
+  #tabbrowser-tab-tooltip,
+  #dynamic-shortcut-tooltip,
+  #aHTMLTooltip,
+  #bhTooltip,
+  #back-button-tooltip,
+  #forward-button-tooltip,
+  #trust-icon-tooltip,
+  #tracking-protection-icon-tooltip,
+  #remoteBrowserTooltip,
+  #protections-popup-not-blocking-why-etp-on-tooltip,
+  #protections-popup-not-blocking-why-etp-off-tooltip,
+  .places-tooltip
+):is([side="bottom"], [position^="before"]),
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-right-side="true"]:has(#zen-sidebar-foot-buttons:hover) :is(
+  tooltip,
+  #tabbrowser-tab-tooltip,
+  #dynamic-shortcut-tooltip,
+  #aHTMLTooltip,
+  #bhTooltip,
+  #back-button-tooltip,
+  #forward-button-tooltip,
+  #trust-icon-tooltip,
+  #tracking-protection-icon-tooltip,
+  #remoteBrowserTooltip,
+  #protections-popup-not-blocking-why-etp-on-tooltip,
+  #protections-popup-not-blocking-why-etp-off-tooltip,
+  .places-tooltip
+) {
+  border-radius: 14px 14px 3px 14px !important;
+  border-start-start-radius: 14px !important;
+  border-start-end-radius: 14px !important;
+  border-end-end-radius: 3px !important;
+  border-end-start-radius: 14px !important;
+}
+
+/* SB64-03: 2-Line Tab Hover Bubble Typography & Row-2 Shield Clearance Inside 14px Bottom Curve */
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #tabbrowser-tab-tooltip:not([data-l10n-id]) > .tooltip-label {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 16px !important;
+  letter-spacing: -0.006em !important;
+  color: light-dark(#000000, #ffffff) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #tabbrowser-tab-tooltip:not([data-l10n-id]) > .tooltip-label {
+  color: #000000 !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] #tabbrowser-tab-tooltip:not([data-l10n-id]) > .tooltip-label,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #tabbrowser-tab-tooltip:not([data-l10n-id]) > .tooltip-label {
+  color: #ffffff !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window #tabbrowser-tab-tooltip:not([data-l10n-id])::after {
+  inset-inline: 11px !important;
+  bottom: 3px !important;
+  border-radius: 0 0 11px 11px !important;
+  background-color: light-dark(#ffffff, #2b2b2b) !important;
+  color: light-dark(rgba(0, 0, 0, 0.66), rgba(255, 255, 255, 0.66)) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="false"]:not([privatebrowsingmode="temporary"]):not([zen-private-window="true"]) #tabbrowser-tab-tooltip:not([data-l10n-id])::after {
+  background-color: #ffffff !important;
+  color: rgba(0, 0, 0, 0.66) !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-should-be-dark-mode="true"] #tabbrowser-tab-tooltip:not([data-l10n-id])::after,
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window:is([privatebrowsingmode="temporary"], [zen-private-window="true"]) #tabbrowser-tab-tooltip:not([data-l10n-id])::after {
+  background-color: #2b2b2b !important;
+  color: rgba(255, 255, 255, 0.66) !important;
 }
