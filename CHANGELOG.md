@@ -3,6 +3,20 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.257] - 2026-12-25
+
+### Fixed (Wave-10 SB59 Live User-Reported Anomaly Closure & Full-Sidebar Arc 1.178.2 Parity)
+- **SB59-U1 (Docked `#urlbar` `[disabled]` Copy-Link Overlap Fix)**: Hid `#zen-copy-url-button:is([disabled], [disabled="true"])` on `about:*` and `moz-extension://` pages and locked enabled `#zen-copy-url-button` to `position: fixed; right: 36px; inset-inline-end: 36px` so it never collides with `#zen-site-data-icon-button` (`right: 10px`).
+- **SB59-U2 (`#zen-unified-site-data-panel` Opaque Neutral15 Hardening, 6-Row Addons Scroll & Tracking Protection Shield Fix)**: Hardened `#zen-unified-site-data-panel` host tokens and Light-DOM `panelmultiview` / `#unified-extensions-view` with solid `Neutral15` (`#fcfcfe` / `#242626`) and zeroed `--panel-shadow-margin` (eliminating `Transparent Zen` background bleed and 90-degree corner shadow triangles); raised `#zen-site-data-addons` to `max-height: 276px; overflow-y: auto; scrollbar-width: none` so 6+ rows of extensions never spill over the `"Settings"` header; and overrode legacy `#FAFBFF` child icon fills on `[state="allow"]` / `[state="enabled"]` items so `Tracking Protection` renders a crisp `#242626` shield on `#f5f5f7` in Dark Mode.
+- **SB59-U3 & SB59-B3 (Single Centered `.tab-audio-button` Speaker & Click-Safe Shadow DOM Silence)**: Silenced `<moz-button class="tab-audio-button">` internal Shadow DOM `tab-audio-playing-small.svg` via `--icon-size: 0px` and transparent ghost tokens while keeping the `24x24` (`20x20` split-view) clickable hit target intact, and restored `.tab-audio-button::before` to dead-center `position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%)` with `6px` hover chip and `:active` `scale: 0.95`.
+- **SB59-U4 (Top Frame `#zen-loading-progress-bar` Monochrome Arc Vibrancy)**: Replaced glaring `#2AB6F6` neon cyan on `#zen-loading-progress-bar` with native `Arc.app 1.178.2` Space-frame monochrome vibrancy (`rgba(14, 15, 16, 0.38)` Light / `rgba(255, 255, 255, 0.46)` Dark, `3px` slim pill).
+- **SB59-A1..C4 (Full-Sidebar 8-Zone Arc 1.178.2 Parity Closure)**: Restored `@media not (-moz-overlay-scrollbars)` classic scrollbar gutter bypass (`260px` scrollport -> `x = 8.00..264.00pt` `256.00pt` full rail across tabs, folders, split-view cards, and `+ New Tab`); un-trapped Zone 3 Favorites and Collapsed Narrow Rail `.tab-icon-overlay` audio badges to their top-right pills; restored `.tab-close-button` / `.tab-reset-button` `0.68 -> 1.0` direct hover promotion, `:active` `scale: 0.95`, and `.tab-reset-pin-button:hover` sibling suppression; restored `1.0` label clarity on `[pending]` / `[discarded]` tabs and locked Zone 4 Space Header to `cx = 26.00pt` / `x = 42.00pt` (`0.00pt` inline-rename delta); fixed active Split-View `[hasactivetab]` close-button collision; aligned `+ New Tab` `:hover` to `0.10 / 0.15` row-hover luminance; restored `#zen-media-controls-toolbar` to `x = 8.00..264.00pt` (`margin-inline: 2px`); and restored outer `:active` `scale(0.95)` on footer controls (`40x #main-window`).
+
+## [1.0.256] - 2026-12-25
+
+### Fixed (Wave-9 SB58 Resting Clear Label Visibility, + New Tab Pseudo-Element Containment & 22x22 Symmetrical Reset-Pin Chip)
+- **SB58-01..03**: Overrode `zen-tabs.css` `.toolbarbutton-text { opacity: 0 }` on `.zen-workspace-close-unpinned-tabs-button` (`Clear`), anchored `#tabs-newtab-button` `position: relative; overflow: hidden` (`0` escaped pseudo-elements), and added a symmetrical `22x22px` (`6px` radius) `::before` hover chip on `[zen-pinned-changed="true"]` `.tab-reset-pin-button` (`39x #main-window`).
+
 ## [1.0.255] - 2026-12-25
 
 ### Fixed (Wave-8 SB57 Full-Sidebar Tab/Folder Plumb-Line Restoration & Cross-Zone Edge-Case Hardening)
