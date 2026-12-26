@@ -109,13 +109,13 @@
   },
   {
     "property": "mod.arc-sidebar-match.folder.icon_preset",
-    "label": "Folders: 3D folder icon color preset (default Arc Monochrome)",
+    "label": "Folders: 3D folder icon color preset (default Arc Electric Blue)",
     "type": "dropdown",
     "placeholder": "Select folder color",
     "defaultValue": "arc",
     "options": [
       {
-        "label": "Arc Monochrome (Default)",
+        "label": "Arc Electric Blue (#1f2aff)",
         "value": "arc"
       },
       {
