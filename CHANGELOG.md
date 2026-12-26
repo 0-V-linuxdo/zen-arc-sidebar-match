@@ -3,6 +3,12 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.259] - 2026-12-25
+
+### Fixed (Wave-12 SB61 Light-Space Popover Internal De-Purpling & Shadow-DOM CTA Closure)
+- **SB61-01 (Shadow-DOM `<moz-button>` Primary/Secondary CTA, Toggle, Checkbox & Site-Data Active Tile De-Purpling)**: Overrode legacy `#3139FB` (`L7198`) and Firefox 162 Nova violet tokens (`--color-accent-primary*`, `--button-background-color-primary*`, `--in-content-primary-button-background*`, `--toggle-background-color-pressed*`, `--checkbox-checked-bgcolor*`, `--zen-accent-button-background`, and secondary `--button-border-color` / `--button-text-color`) across `:root`, `#mainPopupSet`, `panel`, `menupopup`, `dialog`, `moz-button`, `moz-button-group`, and `moz-toggle` with `Arc.app 1.178.2` Arc Blue (`#2c74eb` Light / `#5294ff` Dark, hover `#2362cc` / `#6ba4ff`, active `#1c54b5` / `#82b3ff`, foreground `#fcfcfe` / `#0e0f10`) and neutral secondary button surfaces (`rgba(14, 15, 16, 0.06)` / `rgba(245, 245, 247, 0.10)`), eliminating the `5,943`-pixel `#3139FB` Save button inside `#editBookmarkPanel` (`#editBookmarkPanelDoneButton`).
+- **SB61-02 (`#appMenu-popup` Firefox Account Sign-In Promo Card De-Purpling & Nested Tag Autocomplete Flush)**: Neutralized Firefox 162 Nova's `#F4F0FF` / `#4E2E9D` (`--promo-background-color-vibrant`, `--promo-message-text-color-vibrant`) lavender-violet `#appMenu-fxa-sign-in-promo` / `#PanelUI-fxa-menu-sign-in-promo` banner and desaturated `.fxa-menu-sign-in-promo-image` inside `#appMenu-popup` to pure `Arc.app 1.178.2` neutral card tokens, while flushing nested `panel[type="autocomplete-richlistbox"]` (`#editBMPanel_tagsAutocomplete`) to solid `Neutral15` (`#fcfcfe` / `#242626`) (`42x #main-window`).
+
 ## [1.0.258] - 2026-12-25
 
 ### Fixed (Wave-11 SB60 Full-Chrome Popover & Menu Perimeter Bright-Halo Elimination & Space Polarity Closure)
