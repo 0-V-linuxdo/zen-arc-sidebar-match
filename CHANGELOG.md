@@ -3,6 +3,13 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.265] - 2026-12-26
+
+### Fixed (Wave-16 SB65 — Live Mac mini `@2x` Sidebar Parity & Audio Button Centering)
+- **Audio / Mute Tab Button Vertical Centering (`SB65-01`)**: Fixed the `+6.00px` downward sag and `60px` hover double-shift on `.tab-audio-button` caused by `SB59-U3` (`position: relative`) inheriting `SB45-06`/`SB47-04` `top: 50%` + `transform: translateY(-50%)` + `inset-inline-end: 8px/34px`; aligned optical glyph size (`14pt` medium) and `4px` hover chip radius to native `Arc.app 1.178.2`.
+- **Monochrome `FolderIconView` Default (`SB65-02`)**: Replaced legacy hardcoded `#1f2aff` electric-blue folder overrides with native `Arc.app 1.178.2` `FolderIconView` two-layer monochrome Space-adaptive tokens (`--zen-folder-behind-bgcolor`, `--zen-folder-front-bgcolor`, `--zen-folder-stroke`).
+- **Footer Space Switcher & Tab Polish (`SB65-03..08`)**: Removed the bulky resting background box on active `#zen-workspaces-button` Space icons (`transparent` at rest, `6px` hover chip, `1.0` Emoji clarity), eliminated `SB54-02` gradient-fade ghosting over `...` ellipsis on tab/folder/Space titles, restored native `0.52 / 0.68` dimming on unloaded `[pending]` tabs, aligned `+ New Tab` to `10px` radius & `0.06 / 0.075` hover wash, restored top toolbar `0.68 / 0.72 -> 0.94 / 1.0` resting-to-hover contrast step, and hardened docked `#urlbar` `#zen-copy-url-button` container anchoring and Essentials Private Window polarity.
+
 ## [1.0.264] - 2026-12-26
 
 ### Fixed (Wave-15 SB64 Native Arc.app 1.178.2 `ArcTooltip` Asymmetric `3px / 14px` Speech-Bubble Callout, `#FFFFFF / #2B2B2B` Surface & Typography Restoration)
