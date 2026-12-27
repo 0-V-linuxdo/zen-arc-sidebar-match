@@ -3,6 +3,13 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.294] - 2026-12-27
+
+### Fixed (Wave-16 SB93 - 73x #main-window)
+- **SB93-01 & SB93-02 (`zen-library` Sidebar Library Drawer)**: Fixed `.zen-library-tab` & `.zen-library-tab[active]` (`0px` raw system square -> `10px` rounded pill `rgba(14,15,16,0.08)` / `rgba(255,255,255,0.11)`), replaced `--zen-library-tab-icon-stroke` raw `light-dark()` with explicit 3-polarity `#3139fb` / `#8589ff`, cleared `:root[zen-right-side="true"] #zen-library-side` white gradient wash, added `1px` recessed borders & `1.5px` BrandBlue `:focus-within` rings on `.zen-library-search-box` / `.zen-library-filter-button` / `.zen-library-routing-*`, and fixed `.zen-library-row-actions moz-toggle` dark/private `#3139FB -> #4554ff` pressed track.
+- **SB93-03 & SB93-04 (`#zen-integrations-panel` Live Preview & Sidebar Meeting Banner)**: Upgraded `.zen-integrations-join-meeting` (`0px` system button -> `8px` `34px` `#3139fb`/`#4554ff` BrandBlue CTA), replaced `.zen-integrations-action::before` `#3c3c40` pseudo-circle with crisp `28x28px` `999px` floating action chips (`#ffffff`/`#2e3032`), replaced 100%-opaque `currentColor` dividers on `.zen-integrations-mail`/`.zen-integrations-page`/`.zen-integrations-pull` with `1px` `0.08`/`0.09` hairlines (`:last-child` `0px`), and locked 3-polarity parity on `.zen-integrations-meeting-*` & `.zen-integrations-pill`.
+- **SB93-05, SB93-06 & SB93-07 (`#zen-site-search-hint`, `#zen-urlbar-notification`, `#zen-split-view-actions`, `.zen-browser-toolbar` & `#zen-unified-site-data-panel`)**: Replaced `#zen-site-search-hint` raw Gecko `oklch()` & `0px` corners with Arc's `6px` Tab-to-Search BrandBlue accessory pill, rounded `#zen-urlbar-notification` (`10px`), `#zen-split-view-actions` pills (`8px` + coral remove hover), and `.zen-browser-toolbar` (`10px`) / `#zen-browser-toolbar-capture` (`12px`), and unified `#zen-site-data-header` action tiles at `8px` across Light, Dark, and `privInLight`.
+
 ## [1.0.293] - 2026-12-27
 
 ### Fixed (Wave-16 SB92 - 72x #main-window)
