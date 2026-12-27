@@ -52207,7 +52207,7 @@ tooltip,
 }
 
 /* ==========================================================================
-   Arc Match Wave-16 SB80 (v1.0.281) - Round-10 Mac mini Multi-Surface Audit
+   Arc Match Wave-16 SB80 (v1.0.281 - v1.0.282) - Round-10 Mac mini Multi-Surface Audit
    - SB80-01: Compact Floating Sidebar ([zen-compact-mode="true"]) full-height
      924pt card enclosure (#titlebar static positioning + z-index:-1 card
      backdrop), Single-Toolbar #nav-bar / #urlbar 256x36pt flow restoration,
@@ -52293,8 +52293,17 @@ tooltip,
   width: 100% !important;
   min-width: 0 !important;
   max-width: 100% !important;
-  padding-inline: 0 !important;
+  padding-inline: 8px !important;
   margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-compact-mode="true"][zen-single-toolbar="true"][zen-sidebar-expanded="true"]:not([inDOMFullscreen="true"]):not([inFullscreen]):not([inFullscreen="true"]):not([customizing]):not([zen-little-window]):not([popup-window]) #navigator-toolbox > #nav-bar #urlbar:not([open]):not([breakout-extend]):not([zen-floating-urlbar="true"]) {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  flex: 1 1 auto !important;
 }
 
 :root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-compact-mode="true"][zen-single-toolbar="true"]:not([zen-sidebar-expanded="true"]):not([inDOMFullscreen="true"]):not([inFullscreen]):not([inFullscreen="true"]):not([customizing]):not([zen-little-window]):not([popup-window]) #navigator-toolbox > #nav-bar,

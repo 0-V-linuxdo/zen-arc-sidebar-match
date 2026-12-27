@@ -3,6 +3,11 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.282] - 2026-12-27
+
+### Fixed (Wave-16 SB80b -- Compact Floating Expanded `#urlbar` `8pt` Card Inset Plumb Line `x=16..272pt` / `256x36pt`)
+- **Compact Floating Expanded `#urlbar` `8pt` Card Inset (`SB80-01b`)**: Added `padding-inline: 8px; box-sizing: border-box` on `[zen-compact-mode="true"][zen-single-toolbar="true"][zen-sidebar-expanded="true"] #navigator-toolbox > #nav-bar #urlbar-container` with `100%` inner `#urlbar:not([open])` width (`margin-inline: 0`) so the compact floating URL capsule sits at `x=16.0..272.0pt` (`256.0x36.0pt`) inside the `x=8.0..280.0pt` (`272.0pt`) floating card, collinear with Essentials tiles and tab pills instead of stretching border-to-border at `272.0pt`.
+
 ## [1.0.281] - 2026-12-27
 
 ### Fixed (Wave-16 SB80 -- Round-10 Live Mac mini Multi-Surface Audit: Compact Floating Full-Height Card & Single-Toolbar `#nav-bar` Flow, `--zen-arc-fg` `!important` De-Purpling & `SB29` `privInLight` Isolation, `14px/400` Selected Tab Anti-Jitter & `0.85` Card, `8px` Action Chips, Audio/MiniPlayer `privInLight` Closure, `32x32` Space Switcher `flex-basis` & `60x` `MenuDisabledText`)
