@@ -3,6 +3,13 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.275] - 2026-12-27
+
+### Fixed (Wave-16 SB74 — `40pt` Integer Row Pitch, `16x16` `x=18..34pt` Favicon Plumb Spine, `Assets.car` MultiSelect & 7 Zen 1.28b Sidebar Menus)
+- **Integer `40pt` Row Pitch, `16x16pt` Favicon Plumb Spine & `18..254pt` Divider/Clear Inset (`SB74-01..03`)**: Replaced legacy `2.5px` half-pixel block margins (`41pt` pitch causing `.5pt` sub-pixel vertical coordinates) with decompiled `Arc.app 1.178.2` `40pt` integer pitch (`36pt` pill + `2pt` top/bottom margin) while preserving `ZenFolders.mjs` WAAPI collapse; restored standard tab favicons from `14x14px` (`x=19..33`) to `16x16pt` (`x=18.0..34.0pt`, center `26.0pt`, flush with Space & `+ New Tab` icons while keeping labels locked at `x=42.0pt`); aligned `.pinned-tabs-container-separator` & `"Clear"` to `x=18.0..254.0pt`; and aligned `#zen-copy-url-button` to `6px` radius.
+- **`Assets.car` `TabCellBackgroundMutiselected`, `.tab-reset-pin-button` Polarity & Space Header `...` Persistence (`SB74-04..05`)**: Aligned `[multiselected]` tabs & Favorites tiles to native `Arc.app 1.178.2` `TabCellBackgroundMutiselected` (`rgba(0,0,0,0.10)` Light / `rgba(250,251,255,0.10)` Dark & Private, zero border/shadow); added Space & Private ink polarity triads on Zen 1.28b `.tab-reset-pin-button`; and shifted `.zen-current-workspace-indicator .zen-workspaces-actions` right edge to `x2=260pt` (`4pt` card inset) with `[open="true"]` chip persistence.
+- **All 7 Renamed/Added Zen 1.28b Sidebar Context Menus & Submenus (`SB74-06`)**: Styled `#zenWorkspaceMoreActions` (renamed from `#zen-workspace-actions-menu` in Zen 1.28b), `#context_zenSpaceLockPopup`, `#zenSiteDataActions`, `#zenMoveTabsToSyncedWorkspacePopup`, `#zen-split-view-layout-menu`, `#zen-browser-toolbar-menu`, `#zen-integrations-menu`, and nested `menupopup` submenus to Arc `Neutral15` (`#fcfcfe` / `#242626`, `10px` radius, `5px` padding, `#3139fb` / `#5458e8` active pill) without touching webpage form popups.
+
 ## [1.0.274] - 2026-12-27
 
 ### Fixed (Wave-16 SB73 — Zen 1.28b Sidebar Components, Unfocused Multi-State Arc Parity & jsDelivr/profiles.ini Updater Resilience)
