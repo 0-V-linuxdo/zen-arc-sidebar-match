@@ -3,6 +3,13 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.274] - 2026-12-27
+
+### Fixed (Wave-16 SB73 — Zen 1.28b Sidebar Components, Unfocused Multi-State Arc Parity & jsDelivr/profiles.ini Updater Resilience)
+- **Zen 1.28b Favorites Leak Guard, In-Sidebar Notifications & Inline Space Creation (`SB73-01..03`)**: Suppressed Zen 1.28b `zen.theme.essentials-unread-dot` bottom radial dots and `zen.theme.essentials-favicon-bg` blurred rainbow halos on `4x3` Favorites tiles; aligned `<zen-sidebar-notification>` Shadow-DOM host tokens (`12px` radius, `256pt` `8..264pt` rail, Light/Dark/Private/Unfocused frosted surface) with `0` `::part()`; and styled inline `<zen-workspace-creation>` cards with `12px` input wrappers, `#458aff` `:focus-within` `FocusRing`, and native `Arc.app 1.178.2` `Assets.car` primary CTAs (`#3139fb` / `#5458e8`).
+- **Unfocused Window Multi-State Softening & Right-Sidebar `#17038` Anchor Fix (`SB73-04..06`)**: Added `:-moz-window-inactive` softening for collapsed active `zen-folder[has-active]` pills, `#zen-media-controls-toolbar` mini-player cards, and `.browserSidebarContainer` `1px` web viewport contours; styled `.zen-media-pip-button` with an outer-only `6px` hover chip; and locked `[zen-compact-mode="true"]` `background-attachment: scroll` to eliminate Zen `#17038` right-sidebar `translate` gradient snapping.
+- **Zero-Rate-Limit jsDelivr Metadata Resolution & `profiles.ini` External Profile Discovery (`install.sh`)**: Added `data.jsdelivr.com/v1/packages/gh/.../resolved?specifier=latest` fallback (bypassing `api.github.com` 60 req/hr limits and `raw.githubusercontent.com` blocks) and full `profiles.ini` (`IsRelative=0/1`) custom profile path resolution.
+
 ## [1.0.273] - 2026-12-27
 
 ### Fixed (Updater & Profile Metadata Sync Hardening)
