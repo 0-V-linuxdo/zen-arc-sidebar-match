@@ -3,6 +3,15 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.293] - 2026-12-27
+
+### Fixed (Wave-16 SB92 - 72x #main-window)
+- **SB92-01 & SB92-02 (`#appMenu-popup` & Shared `panelview` Subviews)**: Aligned `.panel-header` (`36px`, `13px/600`, `1px` bottom border), `.subviewbutton-back` (`28x28px`, `6px` radius), `#appMenu-zoom-controls` (`28x28px` `-`/`+`/fullscreen chips, `48x28px` `#appMenu-zoomReset-button2` pill, `1px` `::before` divider), `#appMenu-fxa-label2`, `#appMenu-fxa-signed-out-sign-in-button` (`#3139fb` / `#4554ff` BrandBlue CTA), `#appMenu-update-banner`, `.subviewbutton` (`8px` radius, `30px` rows, `#ababab`/`#797881` disabled ink), `.subviewbutton-nav::after`, `toolbarseparator`, and `.panel-subview-footer-button` across Light, Dark, and `privInLight`.
+- **SB92-03 (`#zen-overflow-extensions-list` Single-Toolbar Grid)**: Upgraded single-toolbar sidebar pinned/overflow extension tiles (`28px`, `6px` radius) and `.toolbarbutton-badge` (`999px` BrandBlue capsule with `1.5px` `#f2f2f5`/`#1e2020` surface cutout ring) to full 3-polarity triads.
+- **SB92-04 (`#PersonalToolbar` Single + Multi-Toolbar Bookmarks)**: Unified `.bookmark-item` (`24px`, `6px` radius) and `#PlacesChevron` (`28x28px`, `6px` radius) across both `[zen-single-toolbar="true"]` and multi-toolbar modes with `privInLight` dark-surface protection.
+- **SB92-05 (`#editBookmarkPanel` Favicon Card & `.workspace-trigger`)**: Added 3-polarity triads for `#zenEditBookmarkPanelFaviconContainer` (`10px` radius), `#editBMPanel_namePicker` / `#editBMPanel_tagsField` / `#editBMPanel_folderMenuList` (`32px`, `8px` radius, `1.5px` `#3139fb`/`#8589ff` focus ring, zero `#ffffff` `privInLight` leak), and `.workspace-trigger`.
+- **SB92-06 & SB92-07 (`.dialogBox` Modal Sheets, Compact Sidebar Pseudo-Outline Suppression, Infobars & `#4554ff` Primary Controls)**: Upgraded `.dialogBox` (`14px` radius, `#fcfcfe`/`#242626`) & `.dialogOverlay[topmost="true"]`, suppressed `.zen-toolbar-background::before/::after` purple inner outlines in compact mode, added 3-polarity cards for `.notificationbox-stack notification-message` / `moz-message-bar`, and aligned primary checkboxes & workspace creation buttons to `#3139fb` / `#4554ff`.
+
 ## [1.0.292] - 2026-12-27
 
 ### Fixed (Wave-16 SB91 -- Round-21 Parallel 3-Track Live Mac mini `Zen 1.28b` vs `Arc 1.178.2` Sidebar & Companion HUD Excavation: All Chrome Tooltips Neutral Surface / Platform-Safe Radius / Multi-Line Hierarchy, Root & Chrome Control Accent Token 3-Polarity Parity, Docked `#urlbar` `#notification-popup-box` & `popupnotification` Prompts, In-Page Floating `findbar` Space & `privInLight` Polarity Restoration, Secondary `#sidebar-box` / `#sidebar-header` / `#sidebar-splitter` Two-Tone Fix & `:root[customizing]` / `#context-navigation` / `:focus-visible` Closure)
