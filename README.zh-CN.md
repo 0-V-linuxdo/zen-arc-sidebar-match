@@ -2,7 +2,7 @@
 
 [English](readme.md) | **简体中文**
 
-[![Version](https://img.shields.io/badge/version-v1.0.265-5A67D8?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.0.273-5A67D8?style=flat-square)](CHANGELOG.md)
 [![Zen Browser](https://img.shields.io/badge/Zen_Browser-1.24b--1.27.1b%2B-1E1E2E?style=flat-square)](https://zen-browser.app)
 [![Arc Baseline](https://img.shields.io/badge/Arc_Baseline-1.178.2_%402x-3B82F6?style=flat-square)](https://arc.net)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)
@@ -56,7 +56,11 @@ cd zen-arc-sidebar-match
 ./install.sh --local
 ```
 
-首次安装完成后重启一次 Zen Browser，即可在设置 -> **Zen Mods** 中看到 **Arc Match** 及其偏好开关。
+首次安装完成后重启一次 Zen Browser，即可在设置 -> **Zen Mods** 中看到 **Arc Match** 及其偏好开关。后续升级无需重启浏览器：运行上方一键脚本后，在 Zen 设置 -> **Zen Mods** 页面点击一次 **检查更新（Check for updates）** 即可触发本地热重载并刷新版本号。macOS 用户还可附加 `--enable-auto-update`（或 `--disable-auto-update`）开启 `launchd` 后台自动同步：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/main/install.sh | bash -s -- --enable-auto-update
+```
 
 ### 方式二：通过 Sine 模组管理器安装
 
@@ -112,6 +116,7 @@ cd zen-arc-sidebar-match
 
 ## 常见问题排查
 
+- **在 Zen 设置页点击「检查更新」无法获取 GitHub 新版本（版本号停留在旧版）：** Zen 原生更新器（`ZenMods.mjs` `#composeModApiUrl`）硬编码请求 `https://zen-browser.github.io/theme-store/themes/<id>/theme.json`（官方商店仓库已于 2026 年 7 月归档只读，第三方 Mod 返回 `HTTP 404`），不会读取 `theme.json` 中的 GitHub 地址。请运行一键更新命令（或启用 `--enable-auto-update` / **Sine** 管理器）拉取最新提交，随后在 Zen Mods 页面点击一次「检查更新」即可无重启热重载最新样式与版本号。
 - **外接鼠标后标签页或文件夹右侧变窄、出现竖向滚动条：** 请更新至 **`v1.0.212` 及以上版本**。Gecko 162 的 `USER_SHEET` 不会穿透 Shadow DOM 匹配 `::part(scrollbox)`，`v1.0.213` 已通过轻 DOM 宽度补偿与 `currentColor` 透明桥接彻底消除外接鼠标（`ui.useOverlayScrollbars = 0`）下的 `12pt` 经典滚动条挤压，所有标签与文件夹均严丝合缝锁定 `256.0pt`（`x = 8.0..264.0pt`）。
 - **按下 `Ctrl+Tab` 直接切走了标签，没弹出可视化缩略图面板：** 请确认 `about:config` 中 `browser.ctrlTab.sortByRecentlyUsed` 为 `true`；快速轻按 `Ctrl+Tab`（`<200ms` 松开）为快速闪切上一个标签，按住 `Ctrl` 不放再按 `Tab`（`>200ms`）即会呼出 Arc 磨砂缩略图面板。
 

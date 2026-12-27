@@ -2,7 +2,7 @@
 
 **English** | [Simplified Chinese (zh-CN)](README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/version-v1.0.272-5A67D8?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.0.273-5A67D8?style=flat-square)](CHANGELOG.md)
 [![Zen Browser](https://img.shields.io/badge/Zen_Browser-1.24b--1.27.1b%2B-1E1E2E?style=flat-square)](https://zen-browser.app)
 [![Arc Baseline](https://img.shields.io/badge/Arc_Baseline-1.178.2_%402x-3B82F6?style=flat-square)](https://arc.net)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)
@@ -56,7 +56,11 @@ cd zen-arc-sidebar-match
 ./install.sh --local
 ```
 
-Restart Zen Browser once after first-time installation so `zen-themes.json` and mod preferences initialize cleanly.
+Restart Zen Browser once after first-time installation so `zen-themes.json` and mod preferences initialize cleanly. For subsequent updates while Zen is open, run the command above and click **Check for updates** inside `about:preferences` -> **Zen Mods** to hot-reload the new stylesheet and version badge without restarting. On macOS, pass `--enable-auto-update` (or `--disable-auto-update`) to toggle background GitHub release sync via `launchd`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/main/install.sh | bash -s -- --enable-auto-update
+```
 
 ### Option 2: Sine Mod Manager
 
@@ -139,6 +143,7 @@ zen-arc-sidebar-match/
 
 ## Troubleshooting
 
+- **Clicking "Check for updates" in Zen Mods does not fetch new GitHub releases:** Zen Browser's built-in updater (`ZenMods.mjs` `#composeModApiUrl`) hardcodes `https://zen-browser.github.io/theme-store/themes/<id>/theme.json` (archived read-only in July 2026) and ignores custom GitHub URLs in `theme.json`. Run `install.sh` (or enable `--enable-auto-update` / **Sine**) to pull the latest commit directly from GitHub/jsDelivr, then click **Check for updates** once in Zen Mods to hot-reload the updated local CSS and version label live without restarting Zen.
 - **Sidebar looks solid grey instead of translucent on macOS:** Check **System Settings -> Accessibility -> Display -> Reduce transparency** (must be **OFF**) and ensure Low Power Mode is disabled.
 - **Tabs or folders look narrower when an external mouse is plugged in:** Update to **`v1.0.213+`**. Earlier versions relied on `::part(scrollbox)` inside `USER_SHEET`, which Gecko 162 ignores across Shadow DOM; `v1.0.213` compensates classic scrollbars (`ui.useOverlayScrollbars = 0`) directly in light DOM so all pills remain locked to `256.0pt` (`x = 8.0..264.0pt`).
 - **`Ctrl+Tab` switches immediately without showing the visual HUD:** Set `browser.ctrlTab.sortByRecentlyUsed` to `true` in `about:config`, and hold `Ctrl` for `>200ms` after pressing `Tab`.

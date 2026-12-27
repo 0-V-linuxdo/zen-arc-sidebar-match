@@ -7,7 +7,7 @@
   "readme": "https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/main/readme.md",
   "preferences": "https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/main/preferences.json",
   "author": "0-V-linuxdo",
-  "version": "1.0.272",
+  "version": "1.0.273",
   "tags": [
     "arc",
     "sidebar",
@@ -17,6 +17,6 @@
     "folders"
   ],
   "createdAt": "2026-12-09",
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "image": "https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/main/image.png"
 }

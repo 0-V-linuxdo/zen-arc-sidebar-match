@@ -3,6 +3,16 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.273] - 2026-12-27
+
+### Fixed (Updater & Profile Metadata Sync Hardening)
+- **Zero-Cache Exact-Commit Resolution & CDN Fallback (`install.sh`)**: Resolved `refs/heads/main` to its exact 40-char commit SHA via `git ls-remote` before fetching from GitHub Raw (with automatic jsDelivr `@<sha>` fallback), bypassing Fastly's 300-second branch cache on `raw.githubusercontent.com`, switching all profile writes (`zen-themes.json`, `chrome/zen-themes.json`, `chrome/zen-themes/<id>/theme.json`, `chrome/zen-themes.css`) to atomic `.tmp` + `rename`, guarding personal-overrides-only `chrome/userChrome.css` files from accidental full-stylesheet injection, and adding optional macOS `launchd` `--enable-auto-update` / `--disable-auto-update` support.
+
+## [1.0.272] - 2026-12-27
+
+### Fixed (Wave-16 SB72 — Multi-State `@2x` Corner Curve, Multiselect Polarity & Unfocused Compact Surface Parity)
+- **Unified `12px` `36pt` Sidebar Row Pill Radius & Preference Gates (`SB72-01..06`)**: Unified tabs, folder hover/drop highlights, `+ New Tab`, and Split-View active rows to native `Arc.app 1.178.2` `12px` radius (`#urlbar` `10px`), restored `mod.arc-sidebar-match.tabs.pill_radius` (`6px..14px`) and `folder.tree_indent` (`12px/16px/20px`) dynamic preferences, added Private-Window dark polarity guards for `[multiselected]` tabs & Essential tiles, softened Light-Space selected tab elevation (`0.92` white + `0.08` shadow), flattened idle Dark/Private Essential tile shadows, restored unfocused `[zen-compact-mode="true"]` neutral solid surfaces (`#f2f2f5` / `#202222`), and restored `.zen-workspace-scroll-to-tab:hover` lift (`v1.0.266–v1.0.271`: restored 3D folder presets, `1.0` unloaded tab clarity, outer-only `6px` masked button hover pills, dynamic extension-count URL mask, 3-tier `ArcTooltip` / chrome tooltip / webpage form popup isolation, top disabled nav `0.26` dimming, `16x16` Space 3-dot icon width, active Essential card elevation, and `0.30` inactive Space footer contrast).
+
 ## [1.0.265] - 2026-12-26
 
 ### Fixed (Wave-16 SB65 — Live Mac mini `@2x` Sidebar Parity & Audio Button Centering)

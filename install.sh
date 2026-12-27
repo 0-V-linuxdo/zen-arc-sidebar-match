@@ -2,15 +2,60 @@
 set -euo pipefail
 
 MOD_ID="a94f327c-60d0-4a24-b070-2cfcad693f43"
+REPO_SLUG="0-V-linuxdo/zen-arc-sidebar-match"
 REF="${ARC_SIDEBAR_REF:-main}"
-RAW_BASE="https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/${REF}"
+MODE="${1:-}"
+PLIST_LABEL="com.0vlinuxdo.zen-arc-sidebar-match.updater"
+PLIST_PATH="${HOME}/Library/LaunchAgents/${PLIST_LABEL}.plist"
+AUTO_SCRIPT_DIR="${HOME}/.local/share/zen-arc-sidebar-match"
+AUTO_SCRIPT_PATH="${AUTO_SCRIPT_DIR}/auto-update.sh"
+
+if [ "${MODE}" = "--disable-auto-update" ]; then
+  if [ "$(uname -s)" = "Darwin" ] && [ -f "${PLIST_PATH}" ]; then
+    launchctl bootout "gui/$(id -u)" "${PLIST_PATH}" 2>/dev/null || launchctl unload "${PLIST_PATH}" 2>/dev/null || true
+    rm -f "${PLIST_PATH}"
+  fi
+  rm -f "${AUTO_SCRIPT_PATH}"
+  echo "Disabled Arc Match background auto-updater."
+  exit 0
+fi
+
+RESOLVED_REF="${REF}"
+if [ "${MODE}" != "--local" ]; then
+  if command -v git >/dev/null 2>&1 && [[ ! "${REF}" =~ ^[0-9a-f]{40}$ ]]; then
+    REMOTE_SHA="$(git ls-remote "https://github.com/${REPO_SLUG}.git" "refs/heads/${REF}" "refs/tags/${REF}" 2>/dev/null | awk 'NR==1 {print $1}' || true)"
+    if [[ "${REMOTE_SHA}" =~ ^[0-9a-f]{40}$ ]]; then
+      RESOLVED_REF="${REMOTE_SHA}"
+    fi
+  fi
+fi
+
+RAW_BASE="https://raw.githubusercontent.com/${REPO_SLUG}/${RESOLVED_REF}"
+CDN_BASE="https://cdn.jsdelivr.net/gh/${REPO_SLUG}@${RESOLVED_REF}"
 TS="$(date +%s)"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
 CORE_FILES=(theme.json chrome.css readme.md preferences.json preferences.zh-CN.json)
 
-if [ "${1:-}" = "--local" ]; then
+fetch_remote_file() {
+  local rel="$1"
+  local dest="$2"
+  local optional="${3:-0}"
+  if curl -fsSL --connect-timeout 8 --max-time 45 -H "Cache-Control: no-cache" "${RAW_BASE}/${rel}?t=${TS}" -o "${dest}" 2>/dev/null; then
+    return 0
+  fi
+  if curl -fsSL --connect-timeout 8 --max-time 45 "${CDN_BASE}/${rel}" -o "${dest}" 2>/dev/null; then
+    return 0
+  fi
+  if [ "${optional}" = "1" ]; then
+    return 0
+  fi
+  echo "Failed to download ${rel} from GitHub Raw or jsDelivr CDN." >&2
+  return 1
+}
+
+if [ "${MODE}" = "--local" ]; then
   SRC_DIR="$(cd "$(dirname "$0")" && pwd)"
   for f in "${CORE_FILES[@]}"; do
     cp "${SRC_DIR}/${f}" "${TMP_DIR}/${f}"
@@ -20,9 +65,9 @@ if [ "${1:-}" = "--local" ]; then
   fi
 else
   for f in "${CORE_FILES[@]}"; do
-    curl -fsSL -H "Cache-Control: no-cache" "${RAW_BASE}/${f}?t=${TS}" -o "${TMP_DIR}/${f}"
+    fetch_remote_file "${f}" "${TMP_DIR}/${f}" 0
   done
-  curl -fsSL -H "Cache-Control: no-cache" "${RAW_BASE}/image.png?t=${TS}" -o "${TMP_DIR}/image.png" 2>/dev/null || true
+  fetch_remote_file "image.png" "${TMP_DIR}/image.png" 1
 fi
 
 perl -MJSON::PP -MFile::Path=make_path -MFile::Copy=copy -e '
@@ -41,11 +86,20 @@ perl -MJSON::PP -MFile::Path=make_path -MFile::Copy=copy -e '
     return $c;
   }
 
-  sub write_file {
+  sub write_file_atomic {
     my ($p, $c) = @_;
-    open my $fh, ">:raw", $p or die "Cannot write $p: $!\n";
+    my $tmp = "$p.tmp.$$";
+    open my $fh, ">:raw", $tmp or die "Cannot write $tmp: $!\n";
     print $fh $c;
-    close $fh;
+    close $fh or die "Cannot close $tmp: $!\n";
+    rename($tmp, $p) or die "Cannot rename $tmp -> $p: $!\n";
+  }
+
+  sub copy_file_atomic {
+    my ($src, $dst) = @_;
+    my $tmp = "$dst.tmp.$$";
+    copy($src, $tmp) or die "Copy $src -> $tmp failed: $!\n";
+    rename($tmp, $dst) or die "Rename $tmp -> $dst failed: $!\n";
   }
 
   my $json = JSON::PP->new->utf8->pretty->canonical;
@@ -75,10 +129,10 @@ perl -MJSON::PP -MFile::Path=make_path -MFile::Copy=copy -e '
       my $mod_dir = "$prof/chrome/zen-themes/$mod_id";
       make_path($mod_dir);
       for my $fn (qw(theme.json chrome.css readme.md preferences.json preferences.zh-CN.json)) {
-        copy("$tmp_dir/$fn", "$mod_dir/$fn") or die "Copy $fn failed: $!\n";
+        copy_file_atomic("$tmp_dir/$fn", "$mod_dir/$fn");
       }
       if (-f "$tmp_dir/image.png") {
-        copy("$tmp_dir/image.png", "$mod_dir/image.png");
+        copy_file_atomic("$tmp_dir/image.png", "$mod_dir/image.png");
       }
 
       my $profile_enabled = 1;
@@ -100,7 +154,7 @@ perl -MJSON::PP -MFile::Path=make_path -MFile::Copy=copy -e '
         my %entry = %{$theme_meta};
         $entry{enabled} = $enabled;
         $data->{$mod_id} = \%entry;
-        write_file($zp, $json->encode($data));
+        write_file_atomic($zp, $json->encode($data));
       }
 
       if ($profile_enabled) {
@@ -123,7 +177,7 @@ perl -MJSON::PP -MFile::Path=make_path -MFile::Copy=copy -e '
             $i0 = index($old, $legacy_marker);
           }
           if ($i0 == -1 && index($old, "/* Name: ") == -1 && index($old, $raw_banner) != -1) {
-            write_file($zt_css, $gen_hdr . $mod_header . $mod_css . $nl . $nl . "/* End of Zen Mods */" . $nl);
+            write_file_atomic($zt_css, $gen_hdr . $mod_header . $mod_css . $nl . $nl . "/* End of Zen Mods */" . $nl);
           } elsif ($i0 != -1) {
             my $after = $i0 + length($start_marker);
             my $p_name = index($old, "/* Name: ", $after);
@@ -133,33 +187,37 @@ perl -MJSON::PP -MFile::Path=make_path -MFile::Copy=copy -e '
             elsif ($p_name != -1) { $i1 = $p_name; }
             elsif ($p_end != -1)  { $i1 = $p_end; }
             if ($i1 != -1) {
-              write_file($zt_css, substr($old, 0, $i0) . $mod_header . $mod_css . $nl . $nl . substr($old, $i1));
+              write_file_atomic($zt_css, substr($old, 0, $i0) . $mod_header . $mod_css . $nl . $nl . substr($old, $i1));
             } else {
-              write_file($zt_css, substr($old, 0, $i0) . $mod_header . $mod_css . $nl . $nl . "/* End of Zen Mods */" . $nl);
+              write_file_atomic($zt_css, substr($old, 0, $i0) . $mod_header . $mod_css . $nl . $nl . "/* End of Zen Mods */" . $nl);
             }
           } else {
             my $p_end = index($old, "/* End of Zen Mods */");
             if ($p_end != -1) {
-              write_file($zt_css, substr($old, 0, $p_end) . $mod_header . $mod_css . $nl . $nl . substr($old, $p_end));
+              write_file_atomic($zt_css, substr($old, 0, $p_end) . $mod_header . $mod_css . $nl . $nl . substr($old, $p_end));
             } else {
               $old =~ s/\s+\z//;
-              write_file($zt_css, $old . $nl . $nl . $mod_header . $mod_css . $nl . $nl . "/* End of Zen Mods */" . $nl);
+              write_file_atomic($zt_css, $old . $nl . $nl . $mod_header . $mod_css . $nl . $nl . "/* End of Zen Mods */" . $nl);
             }
           }
         } else {
-          write_file($zt_css, $gen_hdr . $mod_header . $mod_css . $nl . $nl . "/* End of Zen Mods */" . $nl);
+          write_file_atomic($zt_css, $gen_hdr . $mod_header . $mod_css . $nl . $nl . "/* End of Zen Mods */" . $nl);
         }
       }
 
+      # Only update userChrome.css if the user explicitly installed Arc Match directly inside userChrome.css.
+      # Never touch a personal-overrides-only userChrome.css!
       my $uc_css = "$prof/chrome/userChrome.css";
       my $p_marker = "/* === Personal Profile Overrides";
       if (-f $uc_css) {
         my $uc_old = read_file($uc_css);
-        my $p_idx = rindex($uc_old, $p_marker);
-        if ($p_idx != -1) {
-          write_file($uc_css, $mod_css . "\n\n" . substr($uc_old, $p_idx));
-        } elsif (index($uc_old, "/* 0. Arc Match Foundation Layer") != -1) {
-          write_file($uc_css, $mod_css . "\n");
+        if (index($uc_old, "/* 0. Arc Match Foundation Layer") != -1) {
+          my $p_idx = rindex($uc_old, $p_marker);
+          if ($p_idx != -1) {
+            write_file_atomic($uc_css, $mod_css . "\n\n" . substr($uc_old, $p_idx));
+          } else {
+            write_file_atomic($uc_css, $mod_css . "\n");
+          }
         }
       }
 
@@ -168,4 +226,62 @@ perl -MJSON::PP -MFile::Path=make_path -MFile::Copy=copy -e '
     }
   }
   die "No Zen Browser profiles found.\n" if $updated == 0;
+  print "Tip: If Zen Browser is currently open, click \"Check for updates\" (\"检查更新\") in Settings -> Zen Mods to hot-reload CSS & version label immediately without restarting.\n";
 ' "$TMP_DIR" "$MOD_ID"
+
+if [ "${MODE}" = "--enable-auto-update" ]; then
+  if [ "$(uname -s)" != "Darwin" ]; then
+    echo "Note: --enable-auto-update LaunchAgent currently targets macOS. On Linux, schedule install.sh via cron or systemd --user."
+    exit 0
+  fi
+  mkdir -p "${AUTO_SCRIPT_DIR}" "${HOME}/Library/LaunchAgents"
+  cat > "${AUTO_SCRIPT_PATH}" << 'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+export PATH="/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/usr/local/bin"
+REPO_SLUG="0-V-linuxdo/zen-arc-sidebar-match"
+MOD_ID="a94f327c-60d0-4a24-b070-2cfcad693f43"
+SHA="$(git ls-remote "https://github.com/${REPO_SLUG}.git" refs/heads/main 2>/dev/null | awk 'NR==1 {print $1}' || echo main)"
+REMOTE_VER="$(curl -fsSL --connect-timeout 6 --max-time 15 "https://raw.githubusercontent.com/${REPO_SLUG}/${SHA}/theme.json" 2>/dev/null | /usr/bin/perl -MJSON::PP -0777 -ne 'my $d = eval { decode_json($_) }; print $d->{version} // "" if $d' || true)"
+[ -z "${REMOTE_VER}" ] && exit 0
+NEED_UPDATE=0
+for ZT in "${HOME}/Library/Application Support/zen/Profiles"/*/zen-themes.json; do
+  [ -f "${ZT}" ] || continue
+  LOCAL_VER="$(/usr/bin/perl -MJSON::PP -0777 -ne 'my $d = eval { decode_json($_) }; print $d->{"'"${MOD_ID}"'"}{version} // "" if $d' "${ZT}" || true)"
+  if [ -n "${LOCAL_VER}" ] && [ "${LOCAL_VER}" != "${REMOTE_VER}" ]; then
+    NEED_UPDATE=1
+    break
+  fi
+done
+if [ "${NEED_UPDATE}" = "1" ]; then
+  ARC_SIDEBAR_REF="${SHA}" /bin/bash -c "$(curl -fsSL "https://raw.githubusercontent.com/${REPO_SLUG}/${SHA}/install.sh")"
+fi
+EOF
+  chmod +x "${AUTO_SCRIPT_PATH}"
+  cat > "${PLIST_PATH}" << EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>${PLIST_LABEL}</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>${AUTO_SCRIPT_PATH}</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StartInterval</key>
+  <integer>14400</integer>
+  <key>StandardOutPath</key>
+  <string>/tmp/${PLIST_LABEL}.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/${PLIST_LABEL}.err</string>
+</dict>
+</plist>
+EOF
+  launchctl bootout "gui/$(id -u)" "${PLIST_PATH}" 2>/dev/null || launchctl unload "${PLIST_PATH}" 2>/dev/null || true
+  launchctl bootstrap "gui/$(id -u)" "${PLIST_PATH}" 2>/dev/null || launchctl load "${PLIST_PATH}"
+  echo "Enabled Arc Match macOS background auto-updater (checks GitHub every 4 hours & at login)."
+fi
