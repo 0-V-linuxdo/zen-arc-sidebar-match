@@ -3,6 +3,13 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.295] - 2026-12-27
+
+### Fixed (Wave-16 SB94 - 74x #main-window)
+- **SB94-01 & SB94-02 (`#zen-media-controls-toolbar` `.zen-media-card` & `.zen-glance-sidebar-container`)**: Eliminated `#zen-media-controls-toolbar toolbarbutton` `privInLight` black-icon leak (`rgba(14,15,16,0.68)` -> `rgba(245,245,247,0.78)`), refined Zen 1.28b `.zen-media-card` (`10px` radius, `1px` border, `rgba(255,255,255,0.90)` / `rgba(255,255,255,0.07)`), and aligned Glance floating pills (`.zen-glance-sidebar-container toolbarbutton` `#0e0f10`/`#f5f5f7` + coral `#zen-glance-sidebar-close:hover`).
+- **SB94-03 & SB94-04 (`zen-library` Media/Spaces/Boosts & `#PanelUI-zen-gradient-generator` Controls)**: Replaced `.zen-library-media-play` raw `oklch(0 0 0 / 0.5)` & `2px` grey border with a crisp `34x34px` `#ffffff`-icon frosted play badge (`BrandBlue` hover), de-purpled `.zen-library-media-opt-in` shadow (`14px` radius), styled `#zen-library-panel .toolbarbutton-1` (`6px` radius) & `.zen-library-space` (`12px` cards), and fixed `#PanelUI-zen-gradient-generator` `.zen-theme-picker-custom-list-item-remove` (`6px` coral hover), page nav buttons (`28x28px` `6px`), custom inputs, and `#PanelUI-zen-gradient-generator-opacity::-moz-range-thumb` `privInLight` polarity.
+- **SB94-05, SB94-06 & SB94-07 (`[zen-developer-mode]` Tabs, `#zen-folder-tabs-popup` & 24 `:root` Tokens)**: Fixed `.tabbrowser-tab[zen-developer-mode][visuallyselected] .tab-background` Light-Space dark wash & `privInLight` drift (`#ffffff` / `rgba(255,255,255,0.11)` + `1px` BrandBlue inset ring), aligned `.zen-tab-sublabel` (`10.5px` muted `0.52`/`0.54`), `.tab-reset-button`/`.tab-reset-pin-button` (`6px` chips), and `#zen-folder-tabs-popup` rows (`8px` pills), and closed `privInLight` & purple leaks across 24 legacy `:root` custom properties while preserving `--zen-primary-color`.
+
 ## [1.0.294] - 2026-12-27
 
 ### Fixed (Wave-16 SB93 - 73x #main-window)
