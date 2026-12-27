@@ -22,8 +22,8 @@ fi
 
 RESOLVED_REF="${REF}"
 if [ "${MODE}" != "--local" ]; then
-  if command -v git >/dev/null 2>&1 && [[ ! "${REF}" =~ ^[0-9a-f]{40}$ ]]; then
-    REMOTE_SHA="$(git ls-remote "https://github.com/${REPO_SLUG}.git" "refs/heads/${REF}" "refs/tags/${REF}" 2>/dev/null | awk 'NR==1 {print $1}' || true)"
+  if [[ ! "${REF}" =~ ^[0-9a-f]{40}$ ]]; then
+    REMOTE_SHA="$(curl -fsSL --connect-timeout 4 --max-time 6 -H "Accept: application/vnd.github.sha" "https://api.github.com/repos/${REPO_SLUG}/commits/${REF}" 2>/dev/null | tr -d '[:space:]' || true)"
     if [[ "${REMOTE_SHA}" =~ ^[0-9a-f]{40}$ ]]; then
       RESOLVED_REF="${REMOTE_SHA}"
     fi
@@ -241,8 +241,10 @@ set -euo pipefail
 export PATH="/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/usr/local/bin"
 REPO_SLUG="0-V-linuxdo/zen-arc-sidebar-match"
 MOD_ID="a94f327c-60d0-4a24-b070-2cfcad693f43"
-SHA="$(git ls-remote "https://github.com/${REPO_SLUG}.git" refs/heads/main 2>/dev/null | awk 'NR==1 {print $1}' || echo main)"
-REMOTE_VER="$(curl -fsSL --connect-timeout 6 --max-time 15 "https://raw.githubusercontent.com/${REPO_SLUG}/${SHA}/theme.json" 2>/dev/null | /usr/bin/perl -MJSON::PP -0777 -ne 'my $d = eval { decode_json($_) }; print $d->{version} // "" if $d' || true)"
+SHA="$(curl -fsSL --connect-timeout 4 --max-time 6 -H "Accept: application/vnd.github.sha" "https://api.github.com/repos/${REPO_SLUG}/commits/main" 2>/dev/null | tr -d '[:space:]' || true)"
+[[ "${SHA}" =~ ^[0-9a-f]{40}$ ]] || SHA="main"
+THEME_JSON="$(curl -fsSL --connect-timeout 6 --max-time 15 "https://raw.githubusercontent.com/${REPO_SLUG}/${SHA}/theme.json" 2>/dev/null || curl -fsSL --connect-timeout 6 --max-time 15 "https://cdn.jsdelivr.net/gh/${REPO_SLUG}@${SHA}/theme.json" 2>/dev/null || true)"
+REMOTE_VER="$(printf '%s' "${THEME_JSON}" | /usr/bin/perl -MJSON::PP -0777 -ne 'my $d = eval { decode_json($_) }; print $d->{version} // "" if $d' || true)"
 [ -z "${REMOTE_VER}" ] && exit 0
 NEED_UPDATE=0
 for ZT in "${HOME}/Library/Application Support/zen/Profiles"/*/zen-themes.json; do
@@ -254,7 +256,8 @@ for ZT in "${HOME}/Library/Application Support/zen/Profiles"/*/zen-themes.json; 
   fi
 done
 if [ "${NEED_UPDATE}" = "1" ]; then
-  ARC_SIDEBAR_REF="${SHA}" /bin/bash -c "$(curl -fsSL "https://raw.githubusercontent.com/${REPO_SLUG}/${SHA}/install.sh")"
+  INST_SH="$(curl -fsSL --connect-timeout 6 --max-time 15 "https://raw.githubusercontent.com/${REPO_SLUG}/${SHA}/install.sh" 2>/dev/null || curl -fsSL --connect-timeout 6 --max-time 15 "https://cdn.jsdelivr.net/gh/${REPO_SLUG}@${SHA}/install.sh" 2>/dev/null || true)"
+  [ -n "${INST_SH}" ] && ARC_SIDEBAR_REF="${SHA}" /bin/bash -c "${INST_SH}"
 fi
 EOF
   chmod +x "${AUTO_SCRIPT_PATH}"
