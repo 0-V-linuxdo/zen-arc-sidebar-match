@@ -2,14 +2,14 @@
 
 **English** | [Simplified Chinese (zh-CN)](README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/version-v1.0.297-5A67D8?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.0.298-5A67D8?style=flat-square)](CHANGELOG.md)
 [![Zen Browser](https://img.shields.io/badge/Zen_Browser-1.24b--1.28b%2B-1E1E2E?style=flat-square)](https://zen-browser.app)
 [![Arc Baseline](https://img.shields.io/badge/Arc_Baseline-1.178.2_%402x-3B82F6?style=flat-square)](https://arc.net)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)
 
-**Arc Match** (`zen-arc-sidebar-match`, Mod ID `a94f327c-60d0-4a24-b070-2cfcad693f43`) is a pure-CSS visual and geometric parity mod for **Zen Browser** that aligns every sidebar zone, floating Command Bar (`Cmd+T` / `Cmd+L`), Peek (Zen Glance) badge lifecycle, and `Ctrl+Tab` visual switcher 1:1 at `@2x` Retina precision with native **macOS Arc 1.178.2 (`Build 93916`)**.
+**Arc Match** brings the clean, familiar **Arc Browser** look and feel to **Zen Browser** -- covering the vertical sidebar, floating Command Bar (`Cmd+T` / `Cmd+L`), Essentials grid, 3D folders, Peek preview badges, Space switcher, and `Ctrl+Tab` tab switcher across Light Mode, Dark Mode, and Private Windows.
 
-No JavaScript injection or `fx-autoconfig` loader is required. Every layout rail, icon hinge, vibrancy layer, and Light/Dark polarity rule runs purely inside Zen's native `chrome.css` / `userChrome.css` stylesheet engine.
+It runs as a pure CSS mod inside Zen's native stylesheet engine with **21 customizable settings** in **Settings -> Zen Mods** -- no JavaScript injection or external loader required.
 
 ![Arc Match Preview Banner](https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/main/assets/preview-banner.png)
 
@@ -21,7 +21,7 @@ No JavaScript injection or `fx-autoconfig` loader is required. Every layout rail
 | **2. URL Capsule & Command Bar** | Single-layer translucent URL pill; `764px` Spotlight card (`Cmd+T`) with `46px` 5-row rhythm | Eliminates double-stacked hover fills & right-half extension masks; renders 1:1 `764px` floating Spotlight dialog with `Switch to Tab` keycap |
 | **3. `4x3` Essentials Grid** | `47px` squircle tiles (`12px` radius), elevated active card, crisp unloaded favicons | Locks 4-column grid to `8.0..264.0pt`, keeps `18px` balanced icons crisp on unloaded tabs, and styles `2px` audio/media rings |
 | **4. 3D Folders (`zen-folder`)** | Coaxial bottom-left flap hinge (`FolderIconView`), 6 color presets, zero expanded header box | Matches Arc Electric Blue / Slate / Amber / Emerald / Violet / Native 3D folder icons, transparent expanded headers, and smooth `[has-active]` hover progression |
-| **5. Peek / Glance Lifecycle** | Instant `t=0ms` frosted squircle badge (`EmptyFavicon.svg`), early favicon swap | Shows frosted modal icon immediately on Peek open, swaps to real site favicon on `DOMHeadElementParsed` before full `[busy]` finishes, and matches flat `0.162` active host pill |
+| **5. Peek / Glance Lifecycle** | Spinning progress ring on load, early favicon swap, globe fallback | Shows an Arc circular loading spinner immediately on Peek open (zero blank grey square), swaps early to the real site favicon, and falls back to a crisp wireframe globe when a page has no icon |
 | **6. `Ctrl+Tab` Visual Switcher** | Tight frosted glass HUD (`20px` radius), luminous active card ring, `16x16` inline favicon + title | Drives `popup.css` `--panel-*` tokens for `fit-content` framing, replaces Gecko's blurry `54x54` corner icon with a crisp `16x16` inline favicon + left-aligned title row |
 | **7. Top Header & Space Footer** | 3-tier contrast hierarchy (`pk 188` enabled, `125` disabled, `0.50x` unfocused dimming) | Calibrates `Library` / `+`, active SVG Space icons, Emoji `label.zen-workspace-icon` (`0.80`), inactive Space buttons (`0.30`), and unfocused window softening |
 | **8. Compact Mode & Viewport** | Single-layer floating sidebar shadow, `1px` web viewport card contour, Space polarity | Eliminates `12pt` right-edge double-shadow bleed and adapts dynamically to Light/Dark Space themes (`[zen-should-be-dark-mode]`) |

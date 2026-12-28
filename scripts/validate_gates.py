@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Arc Match 10-Gate CSS, Tooltip & Dynamic Inline-Style Anti-Regression Validator.
+"""Arc Match 12-Gate CSS, Tooltip, Inline-Style, Popup Corner, Peek Lifecycle & Metadata Validator.
 
 Enforces Standing Quality Gates 1..8, Gate 9 (Tooltip Host-to-Shield Coupling,
 Asymmetric 3px/14px Callout Corners, Inset-Only Rim & Zero-Clip Row-2 ::after
-Geometry), and Gate 10 (WebExtension Badge & Dynamic Inline-Style / Custom-Var
-Preservation + Compact Docked #urlbar Badge Geometry).
+Geometry), Gate 10 (WebExtension Badge & Dynamic Inline-Style / Custom-Var
+Preservation + Compact Docked #urlbar Badge Geometry), and Gate 11 (Non-Native
+<panel> & <menupopup> Rounded-Corner Floor, Zero-Spandrel Host/Inner Clipping,
+Folder-Preview Hidden Scrollbar & W3C :not(#id) Specificity-Bloat Ban).
 """
 import hashlib
 import json
 import pathlib
 import re
 import sys
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -164,6 +167,631 @@ def extract_prop(body: str, prop: str):
 
 
 
+def parse_rules_with_media(code_no_comments: str, media_ctx=()):
+    """Yield (media_ctx_tuple, selector_text, body_text) for all CSS rules."""
+    i, n = 0, len(code_no_comments)
+    while i < n:
+        while i < n and code_no_comments[i].isspace():
+            i += 1
+        if i >= n:
+            break
+        brace = code_no_comments.find("{", i)
+        semi = code_no_comments.find(";", i)
+        if semi != -1 and (brace == -1 or semi < brace):
+            i = semi + 1
+            continue
+        if brace < 0:
+            break
+        head = code_no_comments[i:brace].strip()
+        depth = 1
+        j = brace + 1
+        while j < n and depth > 0:
+            c = code_no_comments[j]
+            if c in ('"', "'"):
+                q = c
+                j += 1
+                while j < n and code_no_comments[j] != q:
+                    j += 2 if code_no_comments[j] == "\\" else 1
+            elif c == "{":
+                depth += 1
+            elif c == "}":
+                depth -= 1
+            j += 1
+        body = code_no_comments[brace + 1:j - 1]
+        if head.startswith("@media") or head.startswith("@supports"):
+            yield from parse_rules_with_media(body, media_ctx + (head,))
+        elif not head.startswith("@"):
+            yield media_ctx, head, body
+        i = j
+
+
+def _extract_balanced_parens(s: str, open_idx: int):
+    depth, quote, i, n = 0, None, open_idx, len(s)
+    while i < n:
+        ch = s[i]
+        if quote:
+            if ch == "\\" and i + 1 < n:
+                i += 1
+            elif ch == quote:
+                quote = None
+        else:
+            if ch in ('"', "'"):
+                quote = ch
+            elif ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    return s[open_idx + 1:i], i + 1
+        i += 1
+    return s[open_idx + 1:], n
+
+
+def w3c_specificity(selector: str):
+    """Exact W3C Selectors Level 4 (A, B, C) specificity."""
+    a = b = c = 0
+    i, n = 0, len(selector)
+    while i < n:
+        ch = selector[i]
+        if ch == "[":
+            end = selector.find("]", i + 1)
+            b += 1
+            i = n if end < 0 else end + 1
+            continue
+        if ch == "#":
+            m = re.match(r"#[A-Za-z0-9_-]+", selector[i:])
+            if m:
+                a += 1
+                i += len(m.group(0))
+                continue
+        if ch == ".":
+            m = re.match(r"\.[A-Za-z0-9_-]+", selector[i:])
+            if m:
+                b += 1
+                i += len(m.group(0))
+                continue
+        if ch == ":":
+            if selector.startswith("::", i):
+                m = re.match(r"::[A-Za-z0-9_-]+", selector[i:])
+                if m:
+                    c += 1
+                    i += len(m.group(0))
+                    continue
+            m = re.match(r":([A-Za-z0-9_-]+)", selector[i:])
+            if m:
+                pc = m.group(1).lower()
+                i += len(m.group(0))
+                if i < n and selector[i] == "(":
+                    inner, end = _extract_balanced_parens(selector, i)
+                    i = end
+                    if pc == "where":
+                        continue
+                    if pc in ("is", "not", "has"):
+                        alts = split_top_level_commas(inner)
+                        if alts:
+                            ba, bb, bc = max(w3c_specificity(alt) for alt in alts)
+                            a += ba
+                            b += bb
+                            c += bc
+                        continue
+                b += 1
+                continue
+        if ch.isalpha() or ch == "_":
+            m = re.match(r"[A-Za-z_][A-Za-z0-9_-]*", selector[i:])
+            if m:
+                c += 1
+                i += len(m.group(0))
+                continue
+        i += 1
+    return (a, b, c)
+
+
+def _strip_not_clauses(sel: str) -> str:
+    out, i, n = [], 0, len(sel)
+    while i < n:
+        if sel[i:].lower().startswith(":not("):
+            _, end = _extract_balanced_parens(sel, i + 4)
+            i = end
+            continue
+        out.append(sel[i])
+        i += 1
+    return "".join(out)
+
+
+def _split_combinators(sel: str):
+    parts, buf, p, b, q, i, n = [], [], 0, 0, None, 0, len(sel)
+    while i < n:
+        ch = sel[i]
+        if q:
+            buf.append(ch)
+            if ch == "\\" and i + 1 < n:
+                i += 1
+                buf.append(sel[i])
+            elif ch == q:
+                q = None
+        else:
+            if ch in ('"', "'"):
+                q = ch
+                buf.append(ch)
+            elif ch == "(":
+                p += 1
+                buf.append(ch)
+            elif ch == ")":
+                p = max(0, p - 1)
+                buf.append(ch)
+            elif ch == "[":
+                b += 1
+                buf.append(ch)
+            elif ch == "]":
+                b = max(0, b - 1)
+                buf.append(ch)
+            elif p == 0 and b == 0 and (ch.isspace() or ch in (">", "+", "~")):
+                tok = "".join(buf).strip()
+                if tok:
+                    parts.append(tok)
+                buf = []
+                while i + 1 < n and (sel[i + 1].isspace() or sel[i + 1] in (">", "+", "~")):
+                    i += 1
+                i += 1
+                continue
+            else:
+                buf.append(ch)
+        i += 1
+    tail = "".join(buf).strip()
+    if tail:
+        parts.append(tail)
+    return parts
+
+
+def _compound_matches(compound: str, token: str) -> bool:
+    cleaned = _strip_not_clauses(compound)
+    if "::" in cleaned:
+        return False
+    m = re.search(r":(?:is|where)\(", cleaned, flags=re.I)
+    if m:
+        inner, end_idx = _extract_balanced_parens(cleaned, m.end() - 1)
+        prefix, suffix = cleaned[:m.start()], cleaned[end_idx:]
+        for alt in split_top_level_commas(inner):
+            ac = _split_combinators(alt)
+            subj = ac[-1] if ac else alt
+            if _compound_matches(prefix + subj + suffix, token):
+                return True
+        return False
+    if token.startswith("#") or token.startswith("."):
+        return bool(re.search(rf"{re.escape(token)}(?![A-Za-z0-9_-])", cleaned))
+    if "[" in token:
+        tag, attr = token.split("[", 1)
+        attr = "[" + attr
+        tag_ok = bool(re.match(rf"^{re.escape(tag)}(?![A-Za-z0-9_-])", cleaned)) if tag else True
+        return tag_ok and (attr.lower() in cleaned.lower())
+    return bool(re.search(rf"(?:^|[^A-Za-z0-9_#.\-]){re.escape(token)}(?![A-Za-z0-9_-])", cleaned))
+
+
+def _subject_matches(selector: str, tokens) -> bool:
+    comps = _split_combinators(selector)
+    return bool(comps) and any(_compound_matches(comps[-1], tok) for tok in tokens)
+
+
+def _min_px_radius(val: str):
+    v = val.strip().lower()
+    if v in ("0", "0px", "none", "initial", "unset"):
+        return 0.0
+    if "var(" in v:
+        return None
+    v = v.split("/")[0].strip()
+    nums = re.findall(r"(-?\d*\.?\d+)(px)?", v)
+    if not nums:
+        return None
+    vals = []
+    for ns, unit in nums:
+        num = float(ns)
+        if num == 0.0 or unit == "px":
+            vals.append(num)
+        else:
+            return None
+    return min(vals) if vals else None
+
+
+def run_gate11_static(no_comments: str) -> dict:
+    """Gate 11A: True-W3C-specificity popup corner radius, spandrel, scrollbar & ID-bloat audit."""
+    popup_targets = {
+        "#zen-folder-tabs-popup": (12.0, True, True, ["panel[nonnative]"]),
+        "#zen-integrations-panel": (12.0, True, True, ["panel[nonnative]"]),
+        "#zen-split-view-actions": (12.0, True, True, ["panel[nonnative]"]),
+        "#tab-preview-panel": (12.0, True, True, ["panel[nonnative]"]),
+        "#PanelUI-zen-gradient-generator": (12.0, True, False, ['panel[type="arrow"]']),
+        "#PanelUI-zen-emojis-picker": (12.0, True, False, ['panel[type="arrow"]']),
+        "#downloadsPanel": (12.0, True, False, ['panel[type="arrow"]']),
+        "#appMenu-popup": (12.0, True, False, ['panel[type="arrow"]']),
+        "#unified-extensions-panel": (12.0, True, False, ['panel[type="arrow"]']),
+        "#zen-unified-site-data-panel": (12.0, True, False, ['panel[type="arrow"]']),
+        "#tabgroup-preview-panel": (12.0, True, False, ['panel[type="arrow"]']),
+        "#tab-note-preview-panel": (12.0, True, False, ['panel[type="arrow"]']),
+        "#identity-popup": (12.0, True, False, ['panel[type="arrow"]']),
+        "#permission-popup": (12.0, True, False, ['panel[type="arrow"]']),
+        "#protections-popup": (12.0, True, False, ['panel[type="arrow"]']),
+        "#zen-browser-toolbar-capture": (12.0, True, False, ['panel[type="arrow"]']),
+        "menupopup": (10.0, False, False, ["menupopup"]),
+    }
+
+    parsed_macos_rules = []
+    order = 0
+    for media_ctx, raw_sel, body in parse_rules_with_media(no_comments):
+        joined_media = " ".join(media_ctx).lower()
+        is_non_macos = "not (-moz-platform: macos)" in joined_media or (
+            "-moz-platform" in joined_media and "macos" not in joined_media
+        )
+        decls = []
+        for raw_d in body.split(";"):
+            if ":" not in raw_d:
+                continue
+            p, v = raw_d.split(":", 1)
+            p = p.strip().lower()
+            v = v.strip()
+            if not p or not v:
+                continue
+            imp = bool(re.search(r"!\s*important\s*$", v, flags=re.I))
+            vc = re.sub(r"\s*!\s*important\s*$", "", v, flags=re.I).strip()
+            decls.append((p, vc, imp))
+        if not decls:
+            continue
+        for sel in split_top_level_commas(raw_sel):
+            spec = w3c_specificity(sel)
+            mwd = sel.count("#main-window")
+            # Gate 11A-5: Ban hidden :not(#id) specificity bombs inflating W3C A > mwd + 5 or chaining :not(#id):not(#id)
+            if "#tabbrowser-tab-tooltip" not in sel and mwd >= 50:
+                assert spec[0] <= mwd + 5 and len(re.findall(r":not\(#[A-Za-z0-9_-]+\)", sel)) <= 2, (
+                    f"Gate 11A-5 FAIL: Hidden :not(#id) specificity bomb! Selector at {mwd}x has W3C ID count {spec[0]}: {sel[:140]}"
+                )
+            if not is_non_macos:
+                comps = _split_combinators(sel)
+                subj_comp = comps[-1] if comps else sel
+                parsed_macos_rules.append((order, sel, subj_comp, spec, mwd, dict((p, (vc, imp)) for p, vc, imp in decls)))
+            order += 1
+
+    def winner(tokens, prop, extra_pred=None):
+        fast_keys = [t.split("[", 1)[0] if "[" in t else t for t in tokens]
+        best = None
+        for ord_i, sel, subj_comp, spec, mwd, decl_map in parsed_macos_rules:
+            if prop not in decl_map:
+                continue
+            if not any(fk in subj_comp for fk in fast_keys):
+                continue
+            if extra_pred and not extra_pred(sel):
+                continue
+            if not any(_compound_matches(subj_comp, tok) for tok in tokens):
+                continue
+            vc, imp = decl_map[prop]
+            key = (1 if imp else 0, spec, ord_i)
+            if best is None or key > best[0]:
+                best = (key, sel, spec, mwd, vc)
+        return best
+
+    checked_targets = 0
+    for target, (min_px, is_panel, is_nonnative, generics) in popup_targets.items():
+        tokens = [target] + generics
+        w_app = winner(tokens, "appearance")
+        w_mapp = winner(tokens, "-moz-default-appearance")
+        none_specs = [w[2] for w in (w_app, w_mapp) if w and w[4].lower() == "none"]
+        assert none_specs, f"Gate 11A-1 FAIL: {target} missing winning appearance/-moz-default-appearance: none on macOS"
+        app_spec = max(none_specs)
+
+        for r_prop in (("--panel-border-radius", "--arrowpanel-border-radius", "border-radius") if is_panel else ("--panel-border-radius", "border-radius")):
+            w_r = winner(tokens, r_prop)
+            assert w_r is not None, f"Gate 11A-1 FAIL: {target} missing winning {r_prop}"
+            px = _min_px_radius(w_r[4])
+            assert px is not None and px >= min_px, (
+                f"Gate 11A-1 FAIL: {target} {r_prop} resolves to '{w_r[4]}' (< {min_px}px) via {w_r[2]}: {w_r[1][:120]}"
+            )
+            assert w_r[2] >= app_spec, (
+                f"Gate 11A-1 FAIL: {target} {r_prop} specificity {w_r[2]} < appearance:none specificity {app_spec}"
+            )
+
+        w_bgc = winner(tokens, "background-color")
+        w_bg = winner(tokens, "background")
+        bg_win = w_bgc if (w_bg is None or (w_bgc and w_bgc[0] >= w_bg[0])) else w_bg
+        assert bg_win is not None, f"Gate 11A-2 FAIL: {target} missing host background control"
+        bg_val = bg_win[4].lower()
+        if is_nonnative:
+            assert bg_val in ("transparent", "none", "rgba(0, 0, 0, 0)"), (
+                f"Gate 11A-2 FAIL: [nonnative] {target} host background '{bg_win[4]}' must be transparent so ::part(content) owns the 12px rounded card without square spandrels!"
+            )
+        elif bg_val not in ("transparent", "none", "rgba(0, 0, 0, 0)"):
+            w_ov = winner(tokens, "overflow")
+            w_br = winner(tokens, "border-radius")
+            assert w_ov and w_ov[4].lower() in ("clip", "hidden"), (
+                f"Gate 11A-2 FAIL: Opaque host {target} winning overflow is not clip/hidden (got {w_ov})"
+            )
+            assert w_br and (_min_px_radius(w_br[4]) or 0.0) >= min_px, (
+                f"Gate 11A-2 FAIL: Opaque host {target} winning border-radius < {min_px}px (got {w_br})"
+            )
+        checked_targets += 1
+
+    # Gate 11A-3 & 11A-4: Inner view containers & #zen-folder-tabs-popup scrollbars
+    for inner_tok in ("#zen-folder-tabs-list", ".zen-folder-tabs-list-scrollbox", "panelmultiview", "panelview", ".panel-viewcontainer", ".tab-preview-container"):
+        w_ibr = winner([inner_tok], "border-radius")
+        w_ibg = winner([inner_tok], "background-color")
+        w_ishd = winner([inner_tok], "box-shadow")
+        if w_ibr and _min_px_radius(w_ibr[4]) == 0.0 and w_ibg and w_ibg[4].lower() not in ("transparent", "none", "rgba(0, 0, 0, 0)"):
+            raise AssertionError(
+                f"Gate 11A-3 FAIL: Inner container {inner_tok} combines border-radius:0px ({w_ibr[2]}) with opaque background '{w_ibg[4]}' ({w_ibg[2]}) -> sharp corner bleed!"
+            )
+        if w_ishd and w_ishd[4].lower() != "none":
+            for m_ring in OPAQUE_RING_RE.finditer(w_ishd[4]):
+                if float(m_ring.group(1)) > 0 and is_opaque_cutout_color(m_ring.group(2)):
+                    raise AssertionError(
+                        f"Gate 11A-3 FAIL: Inner container {inner_tok} has opaque spread ring '{w_ishd[4]}' -> bleeds outside rounded corners!"
+                    )
+
+    for sb_tok in (".zen-folder-tabs-list-scrollbox", "#zen-folder-tabs-list"):
+        w_sw = winner([sb_tok], "scrollbar-width", extra_pred=lambda s: "#zen-folder-tabs-popup" in s)
+        w_sbg = winner([sb_tok], "background-color", extra_pred=lambda s: "#zen-folder-tabs-popup" in s)
+        assert w_sw and w_sw[4].lower() == "none" and w_sw[0][0] == 1, (
+            f"Gate 11A-4 FAIL: #zen-folder-tabs-popup {sb_tok} lacks winning scrollbar-width: none !important (got {w_sw})"
+        )
+        assert w_sbg and w_sbg[4].lower() in ("transparent", "none", "rgba(0, 0, 0, 0)"), (
+            f"Gate 11A-4 FAIL: #zen-folder-tabs-popup {sb_tok} background must be transparent (got {w_sbg})"
+        )
+
+    return {"targets_checked": checked_targets, "rules_evaluated": len(parsed_macos_rules)}
+
+
+
+def _split_decls_safe(block: str):
+    parts, buf, depth, quote = [], [], 0, None
+    i, n = 0, len(block)
+    while i < n:
+        ch = block[i]
+        if quote:
+            buf.append(ch)
+            if ch == "\\" and i + 1 < n:
+                i += 1
+                buf.append(block[i])
+            elif ch == quote:
+                quote = None
+        else:
+            if ch in ('"', "'"):
+                quote = ch
+                buf.append(ch)
+            elif ch == "(":
+                depth += 1
+                buf.append(ch)
+            elif ch == ")":
+                depth = max(0, depth - 1)
+                buf.append(ch)
+            elif ch == ";" and depth == 0:
+                s = "".join(buf).strip()
+                if ":" in s:
+                    parts.append(s)
+                buf = []
+            else:
+                buf.append(ch)
+        i += 1
+    tail = "".join(buf).strip()
+    if ":" in tail:
+        parts.append(tail)
+    return parts
+
+
+def _g12_matches_polarity(sel_lower: str, polarity: str) -> bool:
+    has_priv = (
+        '[privatebrowsingmode="temporary"]' in sel_lower
+        or '[zen-private-window="true"]' in sel_lower
+    )
+    forbids_priv = (
+        ':not([privatebrowsingmode="temporary"])' in sel_lower
+        or ':not([zen-private-window="true"])' in sel_lower
+    )
+    has_dark = '[zen-should-be-dark-mode="true"]' in sel_lower
+    has_light = '[zen-should-be-dark-mode="false"]' in sel_lower
+
+    if polarity == "light":
+        if has_dark or has_priv:
+            return False
+        return True
+    if polarity == "dark":
+        if has_light or (has_priv and not has_dark):
+            return False
+        return True
+    if polarity == "privInLight":
+        if forbids_priv or (has_dark and not has_priv):
+            return False
+        return True
+    return True
+
+
+def _g12_matches_probe(sel: str, probe_key: str, polarity: str) -> bool:
+    sl = sel.strip().lower()
+    if not _g12_matches_polarity(sl, polarity):
+        return False
+    # Exclude context-specific size overrides for Split-View, Essentials, or Collapsed Narrow-Rail
+    if "split-view-group" in sl or "[zen-essential]" in sl or ':not([zen-sidebar-expanded="true"])' in sl:
+        return False
+    if ":not([zen-glance-tab])" in sl or ":-moz-window-inactive" in sl:
+        return False
+    is_before = "::before" in sl or ":before" in sl
+    if is_before != (probe_key == "busy_throbber_before"):
+        return False
+    if probe_key in ("busy_throbber", "busy_throbber_before"):
+        if ".tab-throbber" not in sl:
+            return False
+    else:
+        if ".tab-icon-image" not in sl:
+            return False
+
+    # Does this rule match an expanded standard host tab > [zen-glance-tab]?
+    # Generic .tabbrowser-tab rules AND explicit [zen-glance-tab] rules both match in Gecko!
+    if "[zen-glance-tab]" not in sl and ".tabbrowser-tab" not in sl:
+        return False
+
+    is_busy = probe_key.startswith("busy_")
+    clean_no_not_busy = sl.replace(":not([busy])", "")
+    forbids_busy = ":not([busy])" in sl
+    requires_busy = "[busy" in clean_no_not_busy
+    if is_busy and forbids_busy:
+        return False
+    if (not is_busy) and requires_busy:
+        return False
+
+    if probe_key in ("busy_icon_no_src", "loaded_icon_no_src"):
+        if ".tab-icon-image[src]" in sl:
+            return False
+    elif probe_key == "busy_icon_with_src":
+        if ":not([src])" in sl:
+            return False
+    return True
+
+
+def run_gate12_static(no_comments: str) -> dict:
+    """Gate 12A: True-W3C-specificity Peek ([zen-glance-tab]) 3-phase favicon & spinner cascade audit."""
+    rules = []
+    order = 0
+    for media_ctx, raw_sel, body in parse_rules_with_media(no_comments):
+        joined_media = " ".join(media_ctx).lower()
+        if "prefers-reduced-motion" in joined_media or "-moz-pref(" in joined_media:
+            if not joined_media.strip().startswith("not (-moz-pref("):
+                continue
+        if "not (-moz-platform: macos)" in joined_media:
+            continue
+        decls = []
+        for raw_d in _split_decls_safe(body):
+            p, v = raw_d.split(":", 1)
+            p, v = p.strip().lower(), v.strip()
+            if not p or not v:
+                continue
+            imp = bool(re.search(r"!\s*important\s*$", v, flags=re.I))
+            vc = re.sub(r"\s*!\s*important\s*$", "", v, flags=re.I).strip()
+            decls.append((p, vc, imp))
+        if not decls:
+            continue
+        for sel in split_top_level_commas(raw_sel):
+            if ".tab-throbber" not in sel and ".tab-icon-image" not in sel:
+                continue
+            rules.append((order, sel, w3c_specificity(sel), decls))
+            order += 1
+
+    def resolve(probe_key: str, polarity: str):
+        winners = {}
+        for ord_i, sel, spec, decls in rules:
+            if not _g12_matches_probe(sel, probe_key, polarity):
+                continue
+            for p, vc, imp in decls:
+                key = (1 if imp else 0, spec, ord_i)
+                prev = winners.get(p)
+                if prev is None or key >= prev[0]:
+                    winners[p] = (key, sel, spec, vc)
+        return winners
+
+    for pol in ("light", "dark", "privInLight"):
+        # 12A-1: [busy] .tab-throbber & ::before spinning ring visible at >=81 IDs
+        th = resolve("busy_throbber", pol)
+        assert "display" in th and th["display"][3].lower() in ("block", "grid", "flex") and th["display"][2][0] >= 81, (
+            f"Gate 12A-1 FAIL [{pol}]: [zen-glance-tab][busy] .tab-throbber display winner invalid: {th.get('display')}"
+        )
+        assert "visibility" in th and th["visibility"][3].lower() == "visible", (
+            f"Gate 12A-1 FAIL [{pol}]: [zen-glance-tab][busy] .tab-throbber visibility != visible: {th.get('visibility')}"
+        )
+        assert "opacity" in th and th["opacity"][3] in ("1", "1.0"), (
+            f"Gate 12A-1 FAIL [{pol}]: [zen-glance-tab][busy] .tab-throbber opacity != 1: {th.get('opacity')}"
+        )
+        thb = resolve("busy_throbber_before", pol)
+        assert not ("display" in thb and thb["display"][3].lower() == "none"), (
+            f"Gate 12A-1 FAIL [{pol}]: [zen-glance-tab][busy] .tab-throbber::before is display:none!"
+        )
+        anim = thb.get("animation") or thb.get("animation-name")
+        assert anim and not anim[3].lower().startswith("none") and anim[2][0] >= 81, (
+            f"Gate 12A-1 FAIL [{pol}]: [zen-glance-tab][busy] .tab-throbber::before missing >=81x animation: {anim}"
+        )
+        assert "border-radius" in thb and thb["border-radius"][3].lower() == "999px", (
+            f"Gate 12A-1 FAIL [{pol}]: [zen-glance-tab][busy] .tab-throbber::before border-radius != 999px: {thb.get('border-radius')}"
+        )
+
+        # 12A-2: [busy] no-src blank square suppressed; [busy] real [src] preserved
+        bns = resolve("busy_icon_no_src", pol)
+        assert "opacity" in bns and bns["opacity"][3] in ("0", "0.0") and bns["opacity"][2][0] >= 81, (
+            f"Gate 12A-2 FAIL [{pol}]: [zen-glance-tab][busy] no-src .tab-icon-image opacity != 0: {bns.get('opacity')}"
+        )
+        bns_bg = bns.get("background-color") or bns.get("background")
+        assert bns_bg and bns_bg[3].lower() in ("transparent", "none", "rgba(0, 0, 0, 0)"), (
+            f"Gate 12A-2 FAIL [{pol}]: [zen-glance-tab][busy] no-src .tab-icon-image non-transparent bg: {bns_bg}"
+        )
+        bws = resolve("busy_icon_with_src", pol)
+        assert "opacity" in bws and bws["opacity"][3] in ("1", "1.0") and bws["opacity"][2][0] >= 81, (
+            f"Gate 12A-2 FAIL [{pol}]: [zen-glance-tab][busy] [src] .tab-icon-image hidden during load: {bws.get('opacity')}"
+        )
+        assert not ("display" in bws and bws["display"][3].lower() == "none"), (
+            f"Gate 12A-2 FAIL [{pol}]: [zen-glance-tab][busy] [src] .tab-icon-image is display:none!"
+        )
+
+        # 12A-3: :not([busy]) no-src renders wireframe globe SVG (<circle), never blank.svg / EmptyFavicon.svg
+        lns = resolve("loaded_icon_no_src", pol)
+        lns_bg = lns.get("background-color") or lns.get("background")
+        assert lns_bg and lns_bg[3].lower() in ("transparent", "none", "rgba(0, 0, 0, 0)") and lns_bg[2][0] >= 81, (
+            f"Gate 12A-3 FAIL [{pol}]: loaded no-src Peek icon non-transparent bg: {lns_bg}"
+        )
+        cnt = lns.get("content")
+        assert cnt and cnt[2][0] >= 81, f"Gate 12A-3 FAIL [{pol}]: loaded no-src Peek icon missing >=81x content SVG: {cnt}"
+        decoded = urllib.parse.unquote(cnt[3])
+        assert "data:image/svg+xml" in decoded.lower() and "<circle" in decoded.lower(), (
+            f"Gate 12A-3 FAIL [{pol}]: loaded no-src Peek icon lacks wireframe globe <circle: {decoded[:140]}"
+        )
+        for bad_svg in ("blank.svg", "emptyfavicon.svg", "m0 6c0 3.17157"):
+            assert bad_svg not in decoded.lower(), (
+                f"Gate 12A-3 FAIL [{pol}]: loaded no-src Peek icon leaked blank-square '{bad_svg}'!"
+            )
+
+    return {"polarities_checked": 3, "peek_rules_scanned": len(rules)}
+
+
+def run_gate12c_metadata() -> dict:
+    """Gate 12C: Official Zen Mods theme.json (<25/<100 chars) & user-friendly preferences copywriting audit."""
+    theme = json.loads((ROOT / "theme.json").read_text(encoding="utf-8"))
+    name = theme.get("name", "")
+    desc = theme.get("description", "")
+    assert 0 < len(name) < 25, f"Gate 12C FAIL: theme.json name '{name}' length {len(name)} must be < 25"
+    assert 0 < len(desc) < 100, f"Gate 12C FAIL: theme.json description length {len(desc)} must be < 100"
+
+    prefs_en_raw = (ROOT / "preferences.json").read_text(encoding="utf-8")
+    bad_en_ascii = [(i, ch, ord(ch)) for i, ch in enumerate(prefs_en_raw) if ord(ch) > 127]
+    assert not bad_en_ascii, f"Gate 12C FAIL: preferences.json non-ASCII chars: {bad_en_ascii[:3]}"
+
+    prefs_en = json.loads(prefs_en_raw)
+    prefs_zh = json.loads((ROOT / "preferences.zh-CN.json").read_text(encoding="utf-8"))
+    assert len(prefs_en) == 21 and len(prefs_zh) == 21, (
+        f"Gate 12C FAIL: preferences count mismatch ({len(prefs_en)} vs {len(prefs_zh)}, expected 21)"
+    )
+
+    forbidden_jargon = (
+        "1.178.2",
+        "256pt",
+        "764px",
+        "#1f2aff",
+        "5-row rhythm",
+        "suggest.topsites",
+        "browsersidebarcontainer",
+        "zen-essential",
+        "1:1 arc",
+    )
+    for tok in forbidden_jargon:
+        assert tok not in desc.lower(), f"Gate 12C FAIL: technical jargon '{tok}' leaked in theme.json description"
+
+    for idx, (pe, pz) in enumerate(zip(prefs_en, prefs_zh)):
+        for k in ("property", "type", "defaultValue"):
+            assert pe.get(k) == pz.get(k), f"Gate 12C FAIL: item {idx} '{k}' mismatch: {pe.get(k)} != {pz.get(k)}"
+        if pe.get("type") == "dropdown":
+            ve = [o["value"] for o in pe.get("options", [])]
+            vz = [o["value"] for o in pz.get("options", [])]
+            assert ve == vz and len(ve) >= 2, f"Gate 12C FAIL: item {idx} dropdown option values mismatch: {ve} vs {vz}"
+        texts = [pe.get("label", ""), pz.get("label", "")]
+        for o in pe.get("options", []) + pz.get("options", []):
+            texts.append(o.get("label", ""))
+        joined = " ".join(texts).lower()
+        for tok in forbidden_jargon:
+            assert tok not in joined, f"Gate 12C FAIL: technical jargon '{tok}' leaked in preference #{idx+1} ({pe.get('property')})"
+
+    return {"name_len": len(name), "description_len": len(desc), "preferences_count": len(prefs_en)}
+
+
 def run_live_mini_check() -> dict:
     """Gate 9D: Live Mac mini Marionette 3-polarity & 4-quadrant tooltip parity check."""
     import subprocess as sp
@@ -187,6 +815,8 @@ const syncScript = `
   const origPriv = root.getAttribute("privatebrowsingmode");
   const origZPriv = root.getAttribute("zen-private-window");
   const origRight = root.getAttribute("zen-right-side");
+  const aws = document.querySelector("zen-workspace[active]");
+  const awsHiddenSnap = aws ? [...aws.children].map(c => [c, c.getAttribute("hidden")]) : [];
   const tt = document.getElementById("tabbrowser-tab-tooltip");
   const origSide = tt.getAttribute("side");
   const lbl = tt.querySelector(".tooltip-label");
@@ -206,7 +836,21 @@ const syncScript = `
     ["fx_default_crimson", "5", "rgb(217, 0, 0)", "rgb(255, 255, 255)"],
     ["custom_amber_dark_fg", "12", "rgb(255, 214, 10)", "rgb(14, 15, 16)"],
   ];
-  const polarities = {}, quadrants = {}, gate10c = {};
+  const polarities = {}, quadrants = {}, gate10c = {}, gate11b = {}, gate12b = {};
+  const XUL_NS = "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
+  const HTML_NS = "http://www.w3.org/1999/xhtml";
+  const tabCont = document.getElementById("navigator-toolbox");
+  let g12Host = null;
+  const g11PopupIds = [
+    "zen-folder-tabs-popup",
+    "zen-integrations-panel",
+    "tab-preview-panel",
+    "PanelUI-zen-gradient-generator",
+    "downloadsPanel",
+    "appMenu-popup",
+    "zen-unified-site-data-panel",
+    "tabContextMenu"
+  ];
   try {
     for (const [name, dVal, pVal] of [["dark","true",null],["light","false",null],["privInLight","false","temporary"]]) {
       root.setAttribute("zen-should-be-dark-mode", dVal);
@@ -240,12 +884,121 @@ const syncScript = `
           });
         }
       }
+      gate11b[name] = {};
+      for (const pid of g11PopupIds) {
+        const pel = document.getElementById(pid);
+        if (!pel) continue;
+        const pcs = getComputedStyle(pel);
+        const part = pel.shadowRoot && pel.shadowRoot.querySelector('[part="content"]');
+        const kcs = part ? getComputedStyle(part) : null;
+        const entry = {
+          nonnative: pel.hasAttribute("nonnative"),
+          hostApp: pcs.appearance,
+          hostBg: pcs.backgroundColor,
+          hostRad: pcs.borderTopLeftRadius + "/" + pcs.borderTopRightRadius + "/" + pcs.borderBottomRightRadius + "/" + pcs.borderBottomLeftRadius,
+          hostOvf: pcs.overflow,
+          hostBdrCol: pcs.borderTopColor,
+          partBg: kcs ? kcs.backgroundColor : null,
+          partRad: kcs ? (kcs.borderTopLeftRadius + "/" + kcs.borderTopRightRadius + "/" + kcs.borderBottomRightRadius + "/" + kcs.borderBottomLeftRadius) : null,
+          partOvf: kcs ? kcs.overflow : null,
+          partBdrCol: kcs ? kcs.borderTopColor : null,
+        };
+        if (pid === "zen-folder-tabs-popup") {
+          const sb = pel.querySelector(".zen-folder-tabs-list-scrollbox");
+          const lst = pel.querySelector("#zen-folder-tabs-list");
+          entry.sbBg = sb ? getComputedStyle(sb).backgroundColor : null;
+          entry.sbSw = sb ? getComputedStyle(sb).scrollbarWidth : null;
+          entry.lstBg = lst ? getComputedStyle(lst).backgroundColor : null;
+          entry.lstSw = lst ? getComputedStyle(lst).scrollbarWidth : null;
+          entry.lstShd = lst ? getComputedStyle(lst).boxShadow : null;
+        } else {
+          const wasHidden = pel.getAttribute("hidden");
+          if (wasHidden !== null) pel.removeAttribute("hidden");
+          const pmv = pel.querySelector("panelmultiview, .tab-preview-container");
+          if (pmv) {
+            void pel.offsetHeight;
+            const mcs = getComputedStyle(pmv);
+            entry.innerRad = mcs.borderTopLeftRadius;
+            entry.innerShd = mcs.boxShadow;
+          }
+          if (wasHidden !== null) pel.setAttribute("hidden", wasHidden);
+        }
+        gate11b[name][pid] = entry;
+      }
+      if (tabCont) {
+        if (!g12Host) {
+          g12Host = document.createElementNS(XUL_NS, "hbox");
+          g12Host.className = "tabbrowser-tab";
+          g12Host.setAttribute("glance-id", "gate12b-probe");
+          g12Host.style.cssText = "position:fixed;left:-9999px;top:-9999px;pointer-events:none;";
+          const gt = document.createElementNS(XUL_NS, "hbox");
+          gt.className = "tabbrowser-tab";
+          gt.setAttribute("zen-glance-tab", "true");
+          const st = document.createElementNS(XUL_NS, "stack");
+          st.className = "tab-stack";
+          const tc = document.createElementNS(XUL_NS, "hbox");
+          tc.className = "tab-content";
+          const is = document.createElementNS(XUL_NS, "hbox");
+          is.className = "tab-icon-stack";
+          const th = document.createElementNS(XUL_NS, "hbox");
+          th.className = "tab-throbber";
+          const im = document.createElementNS(HTML_NS, "img");
+          im.className = "tab-icon-image";
+          is.appendChild(th);
+          is.appendChild(im);
+          tc.appendChild(is);
+          st.appendChild(tc);
+          gt.appendChild(st);
+          g12Host.appendChild(gt);
+          tabCont.appendChild(g12Host);
+        }
+        const gt = g12Host.querySelector(".tabbrowser-tab[zen-glance-tab]");
+        const th = gt.querySelector(".tab-throbber");
+        const im = gt.querySelector(".tab-icon-image");
+        // Phase 1: busy, no src
+        gt.setAttribute("busy", "true");
+        th.setAttribute("busy", "true");
+        im.removeAttribute("src");
+        void gt.offsetHeight;
+        const p1 = {
+          thDisp: getComputedStyle(th).display,
+          thOp: getComputedStyle(th).opacity,
+          thbRad: getComputedStyle(th, "::before").borderTopLeftRadius,
+          thbAnim: getComputedStyle(th, "::before").animationName,
+          imOp: getComputedStyle(im).opacity,
+          imBg: getComputedStyle(im).backgroundColor,
+        };
+        // Phase 2: busy, real src
+        im.setAttribute("src", "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='%2300aaff'/%3E%3C/svg%3E");
+        void gt.offsetHeight;
+        const p2 = {
+          thDisp: getComputedStyle(th).display,
+          imDisp: getComputedStyle(im).display,
+          imOp: getComputedStyle(im).opacity,
+        };
+        // Phase 3: loaded (:not([busy])), no src -> wireframe globe
+        gt.removeAttribute("busy");
+        th.removeAttribute("busy");
+        im.removeAttribute("src");
+        void gt.offsetHeight;
+        let decCnt = getComputedStyle(im).content || "";
+        try { decCnt = decodeURIComponent(decCnt); } catch (_e) {}
+        const p3 = {
+          thDisp: getComputedStyle(th).display,
+          imOp: getComputedStyle(im).opacity,
+          imBg: getComputedStyle(im).backgroundColor,
+          hasCircle: decCnt.toLowerCase().includes("<circle"),
+          hasBlank: decCnt.toLowerCase().includes("blank.svg") || decCnt.toLowerCase().includes("m0 6c0 3.17157"),
+        };
+        gate12b[name] = { p1, p2, p3 };
+      }
     }
     root.removeAttribute("zen-right-side"); tt.removeAttribute("side"); quadrants.lb = getComputedStyle(tt).borderRadius;
     root.setAttribute("zen-right-side","true"); tt.removeAttribute("side"); quadrants.rb = getComputedStyle(tt).borderRadius;
     root.removeAttribute("zen-right-side"); tt.setAttribute("side","top"); quadrants.lt = getComputedStyle(tt).borderRadius;
     root.setAttribute("zen-right-side","true"); tt.setAttribute("side","top"); quadrants.rt = getComputedStyle(tt).borderRadius;
   } finally {
+    if (g12Host && g12Host.parentNode) { g12Host.parentNode.removeChild(g12Host); }
     if (badgeHost && prevBadge) {
       if (prevBadge.style === null) badgeHost.removeAttribute("style"); else badgeHost.setAttribute("style", prevBadge.style);
       badgeHost.textContent = prevBadge.text;
@@ -257,8 +1010,11 @@ const syncScript = `
     if (origZPriv === null) root.removeAttribute("zen-private-window"); else root.setAttribute("zen-private-window", origZPriv);
     if (origRight === null) root.removeAttribute("zen-right-side"); else root.setAttribute("zen-right-side", origRight);
     if (origSide === null) tt.removeAttribute("side"); else tt.setAttribute("side", origSide);
+    for (const [el, hVal] of awsHiddenSnap) {
+      if (hVal === null) el.removeAttribute("hidden"); else el.setAttribute("hidden", hVal);
+    }
   }
-  return { polarities, quadrants, gate10c };
+  return { polarities, quadrants, gate10c, gate11b, gate12b };
 `;
 sock.on("data", chunk => {
   buf = Buffer.concat([buf, chunk]);
@@ -267,14 +1023,23 @@ sock.on("data", chunk => {
     if (step === 0) { step = 1; send(sock, [0, 1, "WebDriver:NewSession", {}]); }
     else if (step === 1) { step = 2; send(sock, [0, 2, "Marionette:SetContext", { value: "chrome" }]); }
     else if (step === 2) { step = 3; send(sock, [0, 3, "WebDriver:ExecuteScript", { script: syncScript, args: [] }]); }
-    else if (step === 3) { console.log(JSON.stringify(m[3])); step = 4; send(sock, [0, 4, "WebDriver:DeleteSession", {}]); }
+    else if (step === 3) { console.log(JSON.stringify({ err: m[2], res: m[3] })); step = 4; send(sock, [0, 4, "WebDriver:DeleteSession", {}]); }
     else { sock.end(); process.exit(0); }
   }
 });
 """;
-    res = sp.run(["ssh", "-o", "BatchMode=yes", "-o", "ControlMaster=no", "-o", "ControlPath=none", "mac-mini", "/Users/m2mini/.local/bin/node", "-"], input=js, text=True, capture_output=True, timeout=35)
-    assert res.returncode == 0, f"Gate 9D SSH failed: {res.stderr}"
-    val = json.loads(res.stdout)["value"]
+    res = None
+    for _attempt in range(4):
+        res = sp.run(
+            ["ssh", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=5", "-o", "BatchMode=yes", "-o", "ControlMaster=no", "-o", "ControlPath=none", "mac-mini", "/Users/m2mini/.local/bin/node", "-"],
+            input=js, text=True, capture_output=True, timeout=45
+        )
+        if res.returncode == 0:
+            break
+    assert res is not None and res.returncode == 0, f"Gate 9D/10C/11B SSH failed: {res.stderr if res else ''}"
+    pkt = json.loads(res.stdout)
+    assert pkt["err"] is None, f"Gate 9D/10C/11B/12B JS error: {pkt['err']}"
+    val = pkt["res"]["value"]
     for pol, expected_bg in (("light", "rgb(255, 255, 255)"), ("dark", "rgb(43, 43, 43)"), ("privInLight", "rgb(43, 43, 43)")):
         d = val["polarities"][pol]
         assert d["hostBg"] == expected_bg and d["afterBg"] == expected_bg, f"Gate 9D {pol} bg mismatch: {d}"
@@ -292,6 +1057,59 @@ sock.on("data", chunk => {
             assert "30, 32, 32" not in v["boxShadow"] and "242, 242, 245" not in v["boxShadow"], (
                 f"Gate 10C {pol} {v['vector']} opaque cutout ring leaked: {v}"
             )
+    for pol, exp_surf, exp_rim in (
+        ("light", "rgb(252, 252, 254)", "rgba(14, 15, 16, 0.12)"),
+        ("dark", "rgb(36, 38, 38)", "rgba(255, 255, 255, 0.14)"),
+        ("privInLight", "rgb(36, 38, 38)", "rgba(255, 255, 255, 0.14)"),
+    ):
+        g11 = val.get("gate11b", {}).get(pol, {})
+        fp = g11.get("zen-folder-tabs-popup")
+        assert fp is not None, f"Gate 11B missing #zen-folder-tabs-popup in {pol}"
+        assert fp["hostApp"] == "none" and fp["hostBg"] == "rgba(0, 0, 0, 0)" and fp["hostRad"] == "12px/12px/12px/12px", (
+            f"Gate 11B {pol} #zen-folder-tabs-popup host spandrel/radius regression: {fp}"
+        )
+        assert fp["partRad"] == "12px/12px/12px/12px" and fp["partOvf"] in ("clip", "hidden"), (
+            f"Gate 11B {pol} #zen-folder-tabs-popup ::part(content) sharp corner regression: {fp}"
+        )
+        assert fp["partBg"] == exp_surf and fp["partBdrCol"] == exp_rim, (
+            f"Gate 11B {pol} #zen-folder-tabs-popup 3-polarity surface/rim drift: {fp}"
+        )
+        assert fp["sbSw"] == "none" and fp["lstSw"] == "none" and fp["lstBg"] == "rgba(0, 0, 0, 0)" and fp["lstShd"] == "none", (
+            f"Gate 11B {pol} #zen-folder-tabs-popup scrollbar/list-bleed regression: {fp}"
+        )
+        for pid, pinfo in g11.items():
+            exp_r = "10px/10px/10px/10px" if pid == "tabContextMenu" else "12px/12px/12px/12px"
+            assert pinfo["hostApp"] == "none" and pinfo["hostRad"] == exp_r, (
+                f"Gate 11B {pol} {pid} sharp corner regression: {pinfo}"
+            )
+            if pinfo["nonnative"]:
+                assert pinfo["hostBg"] == "rgba(0, 0, 0, 0)" and pinfo["partRad"] == exp_r, (
+                    f"Gate 11B {pol} [nonnative] {pid} spandrel/part radius regression: {pinfo}"
+                )
+            else:
+                assert pinfo["hostBg"] == exp_surf and pinfo["hostOvf"] in ("clip", "hidden"), (
+                    f"Gate 11B {pol} {pid} opaque host surface/clip regression: {pinfo}"
+                )
+            if "innerRad" in pinfo:
+                assert pinfo["innerRad"] == "12px" and pinfo["innerShd"] == "none", (
+                    f"Gate 11B {pol} {pid} inner container radius/ring regression: {pinfo}"
+                )
+    for pol in ("light", "dark", "privInLight"):
+        g12 = val.get("gate12b", {}).get(pol)
+        assert g12 is not None, f"Gate 12B missing {pol} result"
+        p1, p2, p3 = g12["p1"], g12["p2"], g12["p3"]
+        assert p1["thDisp"] != "none" and p1["thOp"] == "1" and p1["thbRad"] == "999px" and p1["thbAnim"] != "none", (
+            f"Gate 12B {pol} Phase-1 spinner regression: {p1}"
+        )
+        assert p1["imOp"] == "0" and p1["imBg"] == "rgba(0, 0, 0, 0)", (
+            f"Gate 12B {pol} Phase-1 blank grey square leaked while loading: {p1}"
+        )
+        assert p2["thDisp"] != "none" and p2["imDisp"] != "none" and p2["imOp"] == "1", (
+            f"Gate 12B {pol} Phase-2 real favicon hidden during busy load: {p2}"
+        )
+        assert p3["thDisp"] == "none" and p3["imOp"] == "1" and p3["imBg"] == "rgba(0, 0, 0, 0)" and p3["hasCircle"] and not p3["hasBlank"], (
+            f"Gate 12B {pol} Phase-3 wireframe globe fallback regression: {p3}"
+        )
     return val
 
 
@@ -302,7 +1120,7 @@ def main() -> int:
     no_comments = strip_comments_keep_strings(css)
 
     # Gate 1: Pure ASCII in chrome.css, theme.json, readme.md, and top CHANGELOG section
-    for rel in ("chrome.css", "theme.json", "readme.md"):
+    for rel in ("chrome.css", "theme.json", "preferences.json", "readme.md"):
         txt = (ROOT / rel).read_text(encoding="utf-8")
         bad = [(idx, ch, ord(ch)) for idx, ch in enumerate(txt) if ord(ch) > 127]
         assert not bad, f"Gate 1 FAIL ({rel} non-ASCII): {bad[:3]}"
@@ -349,7 +1167,7 @@ def main() -> int:
     assert css.count("::part(") == 101, f"Gate 6 FAIL: raw ::part( = {css.count('::part(')} != 101"
 
     # Gate 7: Token expansion & logical-after-physical hygiene
-    for tok in ("#MW", "W75", "W76", "#main-window ["):
+    for tok in ("#MW", "W75", "W76", "W77", "W81", "#main-window ["):
         assert tok not in sb95_no_comments, f"Gate 7 FAIL: '{tok}' found in >=SB95 tail"
     assert not re.search(r"\bW\d{2}\b", sb95_no_comments), "Gate 7 FAIL: unexpanded W<NN> token in >=SB95 tail"
 
@@ -544,9 +1362,14 @@ def main() -> int:
                             )
     assert badge_rules_checked >= 6, f"Gate 10B FAIL: Expected >=6 checked badge geometry declarations, got {badge_rules_checked}"
 
+    # Gate 11A: Non-Native <panel> & <menupopup> Rounded-Corner, Spandrel, Scrollbar & :not(#id)-Bloat Audit
+    gate11_info = run_gate11_static(no_comments)
+    gate12a_info = run_gate12_static(no_comments)
+    gate12c_info = run_gate12c_metadata()
+
     sha16 = hashlib.sha256(css.encode("utf-8")).hexdigest()[:16]
     summary = {
-        "status": "ALL_10_GATES_GREEN",
+        "status": "ALL_12_GATES_GREEN",
         "lines": len(css.splitlines()),
         "bytes": len(css.encode("utf-8")),
         "sha256_16": sha16,
@@ -558,9 +1381,12 @@ def main() -> int:
         "tooltip_quadrants": sorted(radii_seen),
         "tooltip_bgs": host_bgs,
         "gate10_badge_decls_checked": badge_rules_checked,
+        "gate11_static": gate11_info,
+        "gate12a_peek_static": gate12a_info,
+        "gate12c_metadata": gate12c_info,
     }
     if "--live-mini" in sys.argv:
-        summary["live_mini_gate9d_10c"] = run_live_mini_check()
+        summary["live_mini_gate9d_10c_11b_12b"] = run_live_mini_check()
     print(json.dumps(summary, indent=2))
     return 0
 

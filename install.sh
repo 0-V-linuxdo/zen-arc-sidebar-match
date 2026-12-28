@@ -251,18 +251,26 @@ perl -MJSON::PP -MFile::Path=make_path -MFile::Copy=copy -e '
         }
       }
 
-      # Only update userChrome.css if the user explicitly installed Arc Match directly inside userChrome.css.
-      # Never touch a personal-overrides-only userChrome.css!
+      # Deduplicate any legacy embedded full-copy of Arc Match in userChrome.css when zen-themes is active,
+      # while strictly preserving personal-overrides-only userChrome.css files untouched!
       my $uc_css = "$prof/chrome/userChrome.css";
       my $p_marker = "/* === Personal Profile Overrides";
       if (-f $uc_css) {
         my $uc_old = read_file($uc_css);
         if (index($uc_old, "/* 0. Arc Match Foundation Layer") != -1) {
           my $p_idx = rindex($uc_old, $p_marker);
-          if ($p_idx != -1) {
-            write_file_atomic($uc_css, $mod_css . "\n\n" . substr($uc_old, $p_idx));
+          if ($profile_enabled) {
+            if ($p_idx != -1) {
+              write_file_atomic($uc_css, substr($uc_old, $p_idx));
+            } else {
+              unlink($uc_css);
+            }
           } else {
-            write_file_atomic($uc_css, $mod_css . "\n");
+            if ($p_idx != -1) {
+              write_file_atomic($uc_css, $mod_css . "\n\n" . substr($uc_old, $p_idx));
+            } else {
+              write_file_atomic($uc_css, $mod_css . "\n");
+            }
           }
         }
       }
@@ -271,7 +279,7 @@ perl -MJSON::PP -MFile::Path=make_path -MFile::Copy=copy -e '
       $updated++;
   }
   die "No Zen Browser profiles found.\n" if $updated == 0;
-  print "Tip: If Zen Browser is currently open, click \"Check for updates\" (\"检查更新\") in Settings -> Zen Mods to hot-reload CSS & version label immediately without restarting.\n";
+  print "Tip: If Zen Browser is open, click \"Check for updates\" in Settings -> Zen Mods to apply the update right away without restarting.\n";
 ' "$TMP_DIR" "$MOD_ID"
 
 if [ "${MODE}" = "--enable-auto-update" ]; then

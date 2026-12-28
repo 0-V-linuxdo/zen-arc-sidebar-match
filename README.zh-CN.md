@@ -1,15 +1,15 @@
-# Arc Match (Zen Browser 1:1 原生 Arc 视觉对齐模组)
+# Arc Match（为 Zen Browser 带来原生 Arc 浏览器体验）
 
 [English](readme.md) | **简体中文**
 
-[![Version](https://img.shields.io/badge/version-v1.0.297-5A67D8?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.0.298-5A67D8?style=flat-square)](CHANGELOG.md)
 [![Zen Browser](https://img.shields.io/badge/Zen_Browser-1.24b--1.28b%2B-1E1E2E?style=flat-square)](https://zen-browser.app)
 [![Arc Baseline](https://img.shields.io/badge/Arc_Baseline-1.178.2_%402x-3B82F6?style=flat-square)](https://arc.net)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)
 
-**Arc Match**（`zen-arc-sidebar-match`，Mod ID：`a94f327c-60d0-4a24-b070-2cfcad693f43`）是一款面向 **Zen Browser** 的纯 CSS 像素级对齐模组，以 `@2x` Retina 逐像素实测标准，将 Zen 的 8 大侧边栏分区、悬浮命令栏（`Cmd+T` / `Cmd+L`）、Peek（Zen Glance）预览徽章生命周期以及 `Ctrl+Tab` 可视化标签切换器 1:1 对齐原生 **macOS Arc 1.178.2（`Build 93916`）**。
+**Arc Match** 为 **Zen Browser** 带来干净、顺手的 **Arc 浏览器**界面体验，完整覆盖垂直侧边栏、居中命令栏（`Cmd+T` / `Cmd+L`）、顶部常用图标网格（Essentials）、3D 文件夹、Peek 网页预览图标、底部空间切换栏与 `Ctrl+Tab` 标签切换面板，并自动适配浅色空间、深色空间与隐私窗口。
 
-全程无需注入任何外部 JavaScript 或 `fx-autoconfig`，完全基于 Zen 原生 `chrome.css` / `userChrome.css` 样式引擎运行，并提供 20 项可视化偏好开关。
+无需注入任何外部 JavaScript 或加载器，纯原生 CSS 驱动，并在 **设置 -> Zen Mods** 中提供 **21 项直观的外观自定义选项**。
 
 ![Arc Match 预览横幅](https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/main/assets/preview-banner.png)
 
@@ -21,7 +21,7 @@
 | **2. 停靠地址栏与 `764px` 命令栏** | 单层磨砂地址胶囊；`Cmd+T` 居中 `764px` Spotlight 悬浮卡片与 `46px` 五行韵律 | 消除空标签悬停双层叠加泛白与扩展图标右侧渐变裁切；完整还原 `764px` 命令栏几何与 `Switch to Tab` 键帽徽章 |
 | **3. `4x3` Essentials 网格** | `47px` 圆角方块（`12px` 圆角）、激活态立体抬升、未加载图标保持清晰 | 四列网格外沿对齐 `8.0..264.0pt`，`18px` 居中图标在未加载态不发灰，并支持 `2px` 媒体播放高亮环 |
 | **4. 3D 文件夹（`zen-folder`）** | 左下共轴铰链翻盖动画（`FolderIconView`）、6 套配色预设、展开态标题零底框 | 内置电光蓝/石板灰/琥珀金/祖母绿/紫罗兰/跟随工作区原生色 6 套 3D 文件夹预设；展开态容器 100% 透明，折叠激活态悬停平滑递进提亮 |
-| **5. Peek / Glance 预览生命周期** | `t=0ms` 即时磨砂圆角占位徽章（`EmptyFavicon.svg`），解析头部即刻切换站点图标 | 打开 Peek 瞬间呈现磨砂占位块，无需等待子资源 `[busy]` 结束即可提前切换真实站点图标，宿主行统一 `0.162` 平面磨砂选中态 |
+| **5. Peek / Glance 预览生命周期** | 加载态圆环旋转指示器、头部解析即刻切换图标、无图标站点地球仪兜底 | 打开 Peek 加载时居中显示灵动旋转圆环（彻底消除空白灰方块），站点图标就绪即刻同心切换，无图标页面优雅回退为线性地球仪图标 |
 | **6. `Ctrl+Tab` 可视化切换面板** | 紧凑磨砂玻璃 HUD（`20px` 圆角）、激活卡片发光描边、`16x16` 行内高清图标+左对齐标题 | 通过 `popup.css` `--panel-*` 宿主变量驱动 `fit-content` 紧凑包裹，彻底移除原生 `1.25x` 宽大黑框与右下角 `54x54` 模糊放大图标，自适应浅色/深色模式 |
 | **7. 顶部控制栏与底部空间栏** | 聚焦/禁用/失焦三级亮度标定（启用峰值 `188`、禁用 `125`、失焦窗口 `0.50x` 柔化） | 精确标定底部 `Library` / `+`、SVG 空间图标、Emoji 空间图标（`0.80` 不刺眼）与非激活空间图标（`0.30`）对比度 |
 | **8. 紧凑悬浮侧栏与网页视口卡片** | 单层悬浮投影零右溢、`1px` 网页视口圆角描边、空间主题明暗极性联动 | 消除紧凑模式右侧 `12pt` 双重阴影溢出，支持跟随每个 Space 的深浅主题极性（`[zen-should-be-dark-mode]`）自动切换 |

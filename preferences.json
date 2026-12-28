@@ -1,7 +1,7 @@
 [
   {
     "property": "mod.arc-sidebar-match.search.height",
-    "label": "Search bar: Pill height (default 36px)",
+    "label": "Search bar height",
     "type": "dropdown",
     "placeholder": "Select height",
     "defaultValue": "36px",
@@ -11,57 +11,57 @@
         "value": "32px"
       },
       {
-        "label": "Arc Default (36px)",
+        "label": "Default (36px)",
         "value": "36px"
       },
       {
-        "label": "Relaxed (40px)",
+        "label": "Comfortable (40px)",
         "value": "40px"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.search.radius",
-    "label": "Search bar: Corner radius (default 12px)",
+    "label": "Search bar corner style",
     "type": "dropdown",
-    "placeholder": "Select radius",
+    "placeholder": "Select corner style",
     "defaultValue": "12px",
     "options": [
       {
-        "label": "Subtle (8px)",
+        "label": "Slightly Rounded (8px)",
         "value": "8px"
       },
       {
-        "label": "Arc Default (12px)",
+        "label": "Default (12px)",
         "value": "12px"
       },
       {
-        "label": "Full Capsule (18px)",
+        "label": "Pill Shape (18px)",
         "value": "18px"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.search.hover_reveal_tools",
-    "label": "Search bar: Reveal More Tools and pinned extensions on hover",
+    "label": "Show site controls and extensions when hovering the search bar",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.cmdbar.keep_sidebar_pill",
-    "label": "Command bar (Cmd+T): Keep persistent Search pill in sidebar",
+    "label": "Keep the search bar visible in the sidebar while Command Bar is open",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.cmdbar.arc_geometry",
-    "label": "Command bar (Cmd+T / floating): 1:1 Arc 764px geometry, 46px 5-row rhythm & Switch-to-Tab keycap",
+    "label": "Use Arc-style centered Command Bar layout and Switch-to-Tab badges",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.essentials.height",
-    "label": "Essentials grid: Tile height (default 47px)",
+    "label": "Essentials tile height",
     "type": "dropdown",
     "placeholder": "Select tile height",
     "defaultValue": "47px",
@@ -71,7 +71,7 @@
         "value": "40px"
       },
       {
-        "label": "Arc Default (47px)",
+        "label": "Default (47px)",
         "value": "47px"
       },
       {
@@ -82,40 +82,40 @@
   },
   {
     "property": "mod.arc-sidebar-match.essentials.radius",
-    "label": "Essentials grid: Tile corner radius (default 12px)",
+    "label": "Essentials tile corner style",
     "type": "dropdown",
-    "placeholder": "Select tile radius",
+    "placeholder": "Select corner style",
     "defaultValue": "12px",
     "options": [
       {
-        "label": "Subtle (8px)",
+        "label": "Slightly Rounded (8px)",
         "value": "8px"
       },
       {
-        "label": "Arc Default (12px)",
+        "label": "Default (12px)",
         "value": "12px"
       },
       {
-        "label": "Rounded (16px)",
+        "label": "Extra Rounded (16px)",
         "value": "16px"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.essentials.unloaded_icon_guard",
-    "label": "Essentials grid: Keep full icon clarity on unloaded tiles (uncheck to dim)",
+    "label": "Keep unloaded Essentials icons at full brightness instead of dimming them",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.folder.icon_preset",
-    "label": "Folders: 3D folder icon color preset (default Arc Electric Blue)",
+    "label": "Folder icon color",
     "type": "dropdown",
     "placeholder": "Select folder color",
     "defaultValue": "arc",
     "options": [
       {
-        "label": "Arc Electric Blue (#1f2aff)",
+        "label": "Arc Blue (Default)",
         "value": "arc"
       },
       {
@@ -135,16 +135,16 @@
         "value": "violet"
       },
       {
-        "label": "Native Zen Monochrome Folder",
+        "label": "Match Space Theme",
         "value": "native"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.folder.tree_indent",
-    "label": "Folders & child tabs: Tree indentation per level (default 16px)",
+    "label": "Folder indentation width",
     "type": "dropdown",
-    "placeholder": "Select indent step",
+    "placeholder": "Select indentation",
     "defaultValue": "16px",
     "options": [
       {
@@ -156,28 +156,28 @@
         "value": "12px"
       },
       {
-        "label": "Arc Default (16px)",
+        "label": "Default (16px)",
         "value": "16px"
       },
       {
-        "label": "Deep (20px)",
+        "label": "Wide (20px)",
         "value": "20px"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.tabs.pill_radius",
-    "label": "Tab & folder rows: Hover & active pill corner radius (default 12px)",
+    "label": "Tab and folder row corner style",
     "type": "dropdown",
-    "placeholder": "Select tab radius",
+    "placeholder": "Select corner style",
     "defaultValue": "12px",
     "options": [
       {
-        "label": "Sharp (6px)",
+        "label": "Crisp (6px)",
         "value": "6px"
       },
       {
-        "label": "Subtle (8px)",
+        "label": "Slightly Rounded (8px)",
         "value": "8px"
       },
       {
@@ -185,32 +185,32 @@
         "value": "10px"
       },
       {
-        "label": "Arc Default (12px)",
+        "label": "Default (12px)",
         "value": "12px"
       },
       {
-        "label": "Smooth (14px)",
+        "label": "Extra Rounded (14px)",
         "value": "14px"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.tabs.hide_expanded_tooltip",
-    "label": "Tabs: Hide hover title tooltip on expanded sidebar tabs (keep button & Essentials tooltips)",
+    "label": "Hide tab title tooltips when the sidebar is expanded",
     "type": "checkbox",
     "defaultValue": false
   },
   {
     "property": "mod.arc-sidebar-match.splitview.unified_pill",
-    "label": "Split View: Unified 36px dual-column Arc pill",
+    "label": "Combine Split View tabs into a single side-by-side row",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.footer.height",
-    "label": "Workspace footer: Bar height (default 32px)",
+    "label": "Bottom Space switcher height",
     "type": "dropdown",
-    "placeholder": "Select footer height",
+    "placeholder": "Select bar height",
     "defaultValue": "32px",
     "options": [
       {
@@ -218,54 +218,54 @@
         "value": "28px"
       },
       {
-        "label": "Arc Default (32px)",
+        "label": "Default (32px)",
         "value": "32px"
       },
       {
-        "label": "Standard (36px)",
+        "label": "Comfortable (36px)",
         "value": "36px"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.footer.compact_spacing",
-    "label": "Workspace footer: Tight Space icon spacing & 8px end-button inset",
+    "label": "Use compact spacing for Space icons in the bottom bar",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.visual.contrast_polish",
-    "label": "Visual polish: High-contrast SVG icons & Light Mode active card shadow",
+    "label": "Enhance toolbar icon contrast and add subtle active tab shadows in Light Mode",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.shell.follow_space_theme",
-    "label": "Window shell: Blend Zen Space theme color into translucent glass",
+    "label": "Tint the translucent sidebar background with your Space theme color",
     "type": "checkbox",
     "defaultValue": false
   },
   {
     "property": "mod.arc-sidebar-match.essentials.arc_active_elevation",
-    "label": "Essentials grid: Arc active tile elevation & 18px balanced icon",
+    "label": "Highlight active Essentials tiles with a raised card appearance",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.shell.viewport_card_border",
-    "label": "Web viewport: Subtle Arc 1px card contour & soft shadow",
+    "label": "Add a subtle border and soft shadow around the web page area",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.shell.inactive_dim_foreground",
-    "label": "Unfocused window: Dim sidebar text & controls (keep favicons crisp, Arc parity)",
+    "label": "Softly dim sidebar text and buttons when the browser window is unfocused",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.cmdbar.zero_query_clean",
-    "label": "Command bar: Hide zero-query suggestions before typing (pair with suggest.topsites=false)",
+    "label": "Hide default suggestions in Command Bar before you start typing",
     "type": "checkbox",
     "defaultValue": false
   }

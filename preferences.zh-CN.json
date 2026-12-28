@@ -1,7 +1,7 @@
 [
   {
     "property": "mod.arc-sidebar-match.search.height",
-    "label": "搜索栏：胶囊高度（默认 36px）",
+    "label": "侧边栏搜索框高度",
     "type": "dropdown",
     "placeholder": "选择高度",
     "defaultValue": "36px",
@@ -11,7 +11,7 @@
         "value": "32px"
       },
       {
-        "label": "Arc 默认 (36px)",
+        "label": "默认 (36px)",
         "value": "36px"
       },
       {
@@ -22,9 +22,9 @@
   },
   {
     "property": "mod.arc-sidebar-match.search.radius",
-    "label": "搜索栏：圆角半径（默认 12px）",
+    "label": "侧边栏搜索框圆角",
     "type": "dropdown",
-    "placeholder": "选择圆角",
+    "placeholder": "选择圆角样式",
     "defaultValue": "12px",
     "options": [
       {
@@ -32,38 +32,38 @@
         "value": "8px"
       },
       {
-        "label": "Arc 默认 (12px)",
+        "label": "默认 (12px)",
         "value": "12px"
       },
       {
-        "label": "全胶囊 (18px)",
+        "label": "胶囊圆角 (18px)",
         "value": "18px"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.search.hover_reveal_tools",
-    "label": "搜索栏：悬停显示右侧站点控制与固定扩展图标",
+    "label": "鼠标悬停搜索框时显示网站控制与扩展图标",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.cmdbar.keep_sidebar_pill",
-    "label": "Cmd+T 命令栏：弹出居中命令栏时保留侧边栏搜索框占位",
+    "label": "打开居中命令栏时，保留侧边栏顶部的搜索框",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.cmdbar.arc_geometry",
-    "label": "Cmd+T 浮动命令栏：1:1 Arc 764px 几何共线轴、46px 五行节律与独立跳转键帽",
+    "label": "使用 Arc 风格居中命令栏布局与「切换到标签页」按键提示",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.essentials.height",
-    "label": "顶部常用磁贴 (Essentials)：高度（默认 47px）",
+    "label": "顶部常用图标 (Essentials) 高度",
     "type": "dropdown",
-    "placeholder": "选择磁贴高度",
+    "placeholder": "选择高度",
     "defaultValue": "47px",
     "options": [
       {
@@ -71,28 +71,28 @@
         "value": "40px"
       },
       {
-        "label": "Arc 默认 (47px)",
+        "label": "默认 (47px)",
         "value": "47px"
       },
       {
-        "label": "高磁贴 (52px)",
+        "label": "较高 (52px)",
         "value": "52px"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.essentials.radius",
-    "label": "顶部常用磁贴 (Essentials)：圆角（默认 12px）",
+    "label": "顶部常用图标 (Essentials) 圆角",
     "type": "dropdown",
-    "placeholder": "选择磁贴圆角",
+    "placeholder": "选择圆角样式",
     "defaultValue": "12px",
     "options": [
       {
-        "label": "紧凑 (8px)",
+        "label": "微圆角 (8px)",
         "value": "8px"
       },
       {
-        "label": "Arc 默认 (12px)",
+        "label": "默认 (12px)",
         "value": "12px"
       },
       {
@@ -103,48 +103,48 @@
   },
   {
     "property": "mod.arc-sidebar-match.essentials.unloaded_icon_guard",
-    "label": "顶部常用磁贴：休眠或关闭后保持 100% 清晰图标（关闭则半透明）",
+    "label": "未加载的顶部常用图标保持清晰原色，不置灰半透明",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.folder.icon_preset",
-    "label": "文件夹：默认 3D 图标配色预设（保留自定义图标）",
+    "label": "文件夹图标配色",
     "type": "dropdown",
     "placeholder": "选择配色",
     "defaultValue": "arc",
     "options": [
       {
-        "label": "Arc 电光蓝（默认）",
+        "label": "Arc 经典蓝（默认）",
         "value": "arc"
       },
       {
-        "label": "石板灰 (Slate)",
+        "label": "石板灰",
         "value": "slate"
       },
       {
-        "label": "琥珀金 (Amber)",
+        "label": "琥珀金",
         "value": "amber"
       },
       {
-        "label": "祖母绿 (Emerald)",
+        "label": "祖母绿",
         "value": "emerald"
       },
       {
-        "label": "紫罗兰 (Violet)",
+        "label": "暮光紫",
         "value": "violet"
       },
       {
-        "label": "跟随工作区原生色",
+        "label": "跟随空间主题色",
         "value": "native"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.folder.tree_indent",
-    "label": "文件夹与子标签：每层递归缩进宽度（默认 16px）",
+    "label": "文件夹层级缩进宽度",
     "type": "dropdown",
-    "placeholder": "选择缩进",
+    "placeholder": "选择缩进宽度",
     "defaultValue": "16px",
     "options": [
       {
@@ -156,24 +156,24 @@
         "value": "12px"
       },
       {
-        "label": "Arc 默认 (16px)",
+        "label": "默认 (16px)",
         "value": "16px"
       },
       {
-        "label": "宽缩进 (20px)",
+        "label": "较宽 (20px)",
         "value": "20px"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.tabs.pill_radius",
-    "label": "标签与文件夹行：悬停与选中胶囊圆角（默认 12px）",
+    "label": "标签页与文件夹高亮圆角",
     "type": "dropdown",
-    "placeholder": "选择圆角",
+    "placeholder": "选择圆角样式",
     "defaultValue": "12px",
     "options": [
       {
-        "label": "紧凑直角 (6px)",
+        "label": "利落 (6px)",
         "value": "6px"
       },
       {
@@ -181,34 +181,34 @@
         "value": "8px"
       },
       {
-        "label": "适中圆角 (10px)",
+        "label": "适中 (10px)",
         "value": "10px"
       },
       {
-        "label": "Arc 默认 (12px)",
+        "label": "默认 (12px)",
         "value": "12px"
       },
       {
-        "label": "柔和圆角 (14px)",
+        "label": "柔和 (14px)",
         "value": "14px"
       }
     ]
   },
   {
     "property": "mod.arc-sidebar-match.tabs.hide_expanded_tooltip",
-    "label": "标签行：展开侧边栏时隐藏标签标题悬停提示（保留关闭/静音按钮与顶部收藏网格提示）",
+    "label": "侧边栏展开时隐藏标签页标题的悬停提示气泡",
     "type": "checkbox",
     "defaultValue": false
   },
   {
     "property": "mod.arc-sidebar-match.splitview.unified_pill",
-    "label": "分屏标签组 (Split View)：合并为 36px 双栏一体胶囊",
+    "label": "将分屏标签页合并为同一行并排显示",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.footer.height",
-    "label": "底部空间切换栏：栏高（默认 32px）",
+    "label": "底部空间切换栏高度",
     "type": "dropdown",
     "placeholder": "选择高度",
     "defaultValue": "32px",
@@ -218,7 +218,7 @@
         "value": "28px"
       },
       {
-        "label": "Arc 默认 (32px)",
+        "label": "默认 (32px)",
         "value": "32px"
       },
       {
@@ -229,43 +229,43 @@
   },
   {
     "property": "mod.arc-sidebar-match.footer.compact_spacing",
-    "label": "底部空间切换栏：Arc 紧凑空间图标间距与首尾 8px 内收",
+    "label": "使用紧凑的底部空间图标排列间距",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.visual.contrast_polish",
-    "label": "视觉精修：浅色模式选中卡片浮起阴影与深浅双色单色图标增强",
+    "label": "增强工具栏图标清晰度，并在浅色模式下为当前标签页添加柔和阴影",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.shell.follow_space_theme",
-    "label": "窗口外壳：将 Zen 工作区自定义主题色混入半透明毛玻璃",
+    "label": "让侧边栏半透明背景跟随当前空间的主题配色",
     "type": "checkbox",
     "defaultValue": false
   },
   {
     "property": "mod.arc-sidebar-match.essentials.arc_active_elevation",
-    "label": "顶部收藏网格：Arc 激活砖块高亮浮起与 18px 饱满图标",
+    "label": "为当前选中的顶部常用图标添加立体浮起卡片效果",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.shell.viewport_card_border",
-    "label": "网页视口卡片：Arc 1px 细腻描边与微投影层次",
+    "label": "为右侧网页区域添加细腻边框与柔和阴影",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.shell.inactive_dim_foreground",
-    "label": "失焦窗口：侧边栏文字与控件柔和降暗（保留网站图标原亮，对齐 Arc）",
+    "label": "浏览器窗口处于后台时，柔和调暗侧边栏文字与按钮",
     "type": "checkbox",
     "defaultValue": true
   },
   {
     "property": "mod.arc-sidebar-match.cmdbar.zero_query_clean",
-    "label": "命令栏：未输入时隐藏零查询建议列表（建议配合 suggest.topsites=false）",
+    "label": "在命令栏开始输入前隐藏默认推荐列表",
     "type": "checkbox",
     "defaultValue": false
   }
