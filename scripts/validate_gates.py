@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Arc Match 9-Gate CSS & Tooltip Anti-Regression Validator.
+"""Arc Match 10-Gate CSS, Tooltip & Dynamic Inline-Style Anti-Regression Validator.
 
-Enforces Standing Quality Gates 1..8 plus Gate 9 (Tooltip Host-to-Shield
-Coupling, Asymmetric 3px/14px Callout Corners, Inset-Only Rim & Zero-Clip
-Row-2 ::after Geometry) so future waves can never regress #tabbrowser-tab-tooltip.
+Enforces Standing Quality Gates 1..8, Gate 9 (Tooltip Host-to-Shield Coupling,
+Asymmetric 3px/14px Callout Corners, Inset-Only Rim & Zero-Clip Row-2 ::after
+Geometry), and Gate 10 (WebExtension Badge & Dynamic Inline-Style / Custom-Var
+Preservation + Compact Docked #urlbar Badge Geometry).
 """
 import hashlib
 import json
@@ -44,7 +45,79 @@ def strip_comments_and_strings(css: str) -> str:
 
 
 def strip_comments_keep_strings(css: str) -> str:
-    return re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    out = []
+    i, n = 0, len(css)
+    while i < n:
+        if css[i:i + 2] == "/*":
+            j = css.find("*/", i + 2)
+            if j < 0:
+                raise AssertionError("Unclosed CSS comment")
+            out.append("\n" * css[i:j + 2].count("\n"))
+            i = j + 2
+        elif css[i] in ('"', "'"):
+            q = css[i]
+            out.append(q)
+            i += 1
+            while i < n and css[i] != q:
+                if css[i] == "\\" and i + 1 < n:
+                    out.append(css[i:i + 2])
+                    i += 2
+                else:
+                    out.append(css[i])
+                    i += 1
+            if i < n:
+                out.append(css[i])
+                i += 1
+        else:
+            out.append(css[i])
+            i += 1
+    return "".join(out)
+
+
+def split_top_level_commas(selector_list: str):
+    parts, buf, depth = [], [], 0
+    for ch in selector_list:
+        if ch in "([":
+            depth += 1
+        elif ch in ")]":
+            depth = max(0, depth - 1)
+        if ch == "," and depth == 0:
+            parts.append("".join(buf).strip())
+            buf = []
+        else:
+            buf.append(ch)
+    if buf:
+        parts.append("".join(buf).strip())
+    return parts
+
+
+OPAQUE_RING_RE = re.compile(
+    r"(?<![\w-])(?:0(?:px|rem|em)?\s+){3}([0-9]*\.?[0-9]+)(?:px|rem|em)\s+"
+    r"(#[0-9a-fA-F]{3,8}|rgba?\([^)]+\)|light-dark\([^)]+\))",
+    re.IGNORECASE,
+)
+
+
+def is_opaque_cutout_color(token: str) -> bool:
+    t = token.strip().lower()
+    if t.startswith("light-dark("):
+        return True
+    if t.startswith("#"):
+        if len(t) in (4, 7):
+            return True
+        if len(t) == 5:
+            return int(t[4] * 2, 16) / 255.0 >= 0.85
+        if len(t) == 9:
+            return int(t[7:9], 16) / 255.0 >= 0.85
+    if t.startswith("rgb("):
+        return True
+    if t.startswith("rgba("):
+        parts = [p.strip() for p in t[5:-1].replace("/", ",").split(",") if p.strip()]
+        if len(parts) >= 4:
+            raw_a = parts[3]
+            a = float(raw_a.rstrip("%")) / (100.0 if raw_a.endswith("%") else 1.0)
+            return a >= 0.85
+    return False
 
 
 def parse_top_level_rules(code_no_comments: str):
@@ -98,7 +171,7 @@ def run_live_mini_check() -> dict:
 const net = require("net");
 function send(sock, obj) { const s = JSON.stringify(obj); sock.write(Buffer.byteLength(s) + ":" + s); }
 const sock = net.createConnection({ host: "127.0.0.1", port: 2828 });
-sock.setTimeout(12000, () => { sock.destroy(); process.exit(1); });
+sock.setTimeout(25000, () => { sock.destroy(); process.exit(1); });
 let buf = Buffer.alloc(0), step = 0;
 function nextMsg() {
   const colon = buf.indexOf(58); if (colon < 0) return null;
@@ -117,7 +190,23 @@ const syncScript = `
   const tt = document.getElementById("tabbrowser-tab-tooltip");
   const origSide = tt.getAttribute("side");
   const lbl = tt.querySelector(".tooltip-label");
-  const polarities = {}, quadrants = {};
+  const badgeHost =
+    document.querySelector("#urlbar .webextension-browser-action .toolbarbutton-badge") ||
+    document.querySelector(".unified-extensions-item-action-button .toolbarbutton-badge") ||
+    document.querySelector(".webextension-browser-action .toolbarbutton-badge");
+  const prevBadge = badgeHost ? {
+    style: badgeHost.getAttribute("style"),
+    text: badgeHost.textContent,
+    value: badgeHost.getAttribute("value"),
+    attention: badgeHost.getAttribute("attention"),
+  } : null;
+  const badgeVectors = [
+    ["vm_active_purple", "5", "rgb(136, 0, 136)", "rgb(255, 255, 255)"],
+    ["vm_blocked_grey", "0", "rgb(136, 136, 136)", "rgb(255, 255, 255)"],
+    ["fx_default_crimson", "5", "rgb(217, 0, 0)", "rgb(255, 255, 255)"],
+    ["custom_amber_dark_fg", "12", "rgb(255, 214, 10)", "rgb(14, 15, 16)"],
+  ];
+  const polarities = {}, quadrants = {}, gate10c = {};
   try {
     for (const [name, dVal, pVal] of [["dark","true",null],["light","false",null],["privInLight","false","temporary"]]) {
       root.setAttribute("zen-should-be-dark-mode", dVal);
@@ -130,19 +219,46 @@ const syncScript = `
         lblFw: lc.fontWeight, afterFw: af.fontWeight,
         xOrigin: parseFloat(af.left) + parseFloat(af.paddingLeft)
       };
+      gate10c[name] = [];
+      if (badgeHost) {
+        badgeHost.removeAttribute("attention");
+        for (const [vName, txt, bg, fg] of badgeVectors) {
+          badgeHost.textContent = txt;
+          badgeHost.setAttribute("value", txt);
+          badgeHost.setAttribute("style", "background-color: " + bg + "; color: " + fg + ";");
+          const bcs = getComputedStyle(badgeHost);
+          gate10c[name].push({
+            vector: vName,
+            expectedBg: bg,
+            computedBg: bcs.backgroundColor,
+            expectedFg: fg,
+            computedFg: bcs.color,
+            boxShadow: bcs.boxShadow,
+            fontSize: bcs.fontSize,
+            lineHeight: bcs.lineHeight,
+            borderRadius: bcs.borderRadius,
+          });
+        }
+      }
     }
     root.removeAttribute("zen-right-side"); tt.removeAttribute("side"); quadrants.lb = getComputedStyle(tt).borderRadius;
     root.setAttribute("zen-right-side","true"); tt.removeAttribute("side"); quadrants.rb = getComputedStyle(tt).borderRadius;
     root.removeAttribute("zen-right-side"); tt.setAttribute("side","top"); quadrants.lt = getComputedStyle(tt).borderRadius;
     root.setAttribute("zen-right-side","true"); tt.setAttribute("side","top"); quadrants.rt = getComputedStyle(tt).borderRadius;
   } finally {
+    if (badgeHost && prevBadge) {
+      if (prevBadge.style === null) badgeHost.removeAttribute("style"); else badgeHost.setAttribute("style", prevBadge.style);
+      badgeHost.textContent = prevBadge.text;
+      if (prevBadge.value === null) badgeHost.removeAttribute("value"); else badgeHost.setAttribute("value", prevBadge.value);
+      if (prevBadge.attention === null) badgeHost.removeAttribute("attention"); else badgeHost.setAttribute("attention", prevBadge.attention);
+    }
     if (origDark === null) root.removeAttribute("zen-should-be-dark-mode"); else root.setAttribute("zen-should-be-dark-mode", origDark);
     if (origPriv === null) root.removeAttribute("privatebrowsingmode"); else root.setAttribute("privatebrowsingmode", origPriv);
     if (origZPriv === null) root.removeAttribute("zen-private-window"); else root.setAttribute("zen-private-window", origZPriv);
     if (origRight === null) root.removeAttribute("zen-right-side"); else root.setAttribute("zen-right-side", origRight);
     if (origSide === null) tt.removeAttribute("side"); else tt.setAttribute("side", origSide);
   }
-  return { polarities, quadrants };
+  return { polarities, quadrants, gate10c };
 `;
 sock.on("data", chunk => {
   buf = Buffer.concat([buf, chunk]);
@@ -156,7 +272,7 @@ sock.on("data", chunk => {
   }
 });
 """;
-    res = sp.run(["ssh", "-o", "BatchMode=yes", "mac-mini", "/Users/m2mini/.local/bin/node", "-"], input=js, text=True, capture_output=True, timeout=20)
+    res = sp.run(["ssh", "-o", "BatchMode=yes", "-o", "ControlMaster=no", "-o", "ControlPath=none", "mac-mini", "/Users/m2mini/.local/bin/node", "-"], input=js, text=True, capture_output=True, timeout=35)
     assert res.returncode == 0, f"Gate 9D SSH failed: {res.stderr}"
     val = json.loads(res.stdout)["value"]
     for pol, expected_bg in (("light", "rgb(255, 255, 255)"), ("dark", "rgb(43, 43, 43)"), ("privInLight", "rgb(43, 43, 43)")):
@@ -167,6 +283,15 @@ sock.on("data", chunk => {
     q = val["quadrants"]
     assert q["lb"] in ("3px 14px 14px", "3px 14px 14px 14px") and q["rb"] == "14px 3px 14px 14px"
     assert q["lt"] == "14px 14px 14px 3px" and q["rt"] in ("14px 14px 3px", "14px 14px 3px 14px")
+    for pol in ("light", "dark", "privInLight"):
+        vecs = val.get("gate10c", {}).get(pol, [])
+        assert len(vecs) == 4, f"Gate 10C missing live badge vectors in {pol}: {vecs}"
+        for v in vecs:
+            assert v["computedBg"] == v["expectedBg"], f"Gate 10C {pol} {v['vector']} inline bg clobbered: {v}"
+            assert v["computedFg"] == v["expectedFg"], f"Gate 10C {pol} {v['vector']} inline color clobbered: {v}"
+            assert "30, 32, 32" not in v["boxShadow"] and "242, 242, 245" not in v["boxShadow"], (
+                f"Gate 10C {pol} {v['vector']} opaque cutout ring leaked: {v}"
+            )
     return val
 
 
@@ -224,8 +349,9 @@ def main() -> int:
     assert css.count("::part(") == 101, f"Gate 6 FAIL: raw ::part( = {css.count('::part(')} != 101"
 
     # Gate 7: Token expansion & logical-after-physical hygiene
-    for tok in ("#MW", "W75", "#main-window ["):
-        assert tok not in sb95_no_comments, f"Gate 7 FAIL: '{tok}' found in SB95"
+    for tok in ("#MW", "W75", "W76", "#main-window ["):
+        assert tok not in sb95_no_comments, f"Gate 7 FAIL: '{tok}' found in >=SB95 tail"
+    assert not re.search(r"\bW\d{2}\b", sb95_no_comments), "Gate 7 FAIL: unexpanded W<NN> token in >=SB95 tail"
 
     # Gate 8: 0 pseudo-elements (::) inside :is(), :where(), :not() across entire stylesheet
     for fn in (":is(", ":where(", ":not("):
@@ -359,9 +485,68 @@ def main() -> int:
             after_checked = True
     assert after_checked, "Gate 9C FAIL: Missing ::after geometry properties at max specificity"
 
+    # Gate 10A & 10B: Dynamic Inline-Style / Custom-Var Preservation & Compact Extension Badge Geometry
+    docked_max = {"font-size": 8.5, "line-height": 10.0, "min-width": 11.0, "height": 12.0}
+    toolbar_max = {"font-size": 9.0, "line-height": 11.0, "min-width": 12.0, "height": 13.0}
+    badge_rules_checked = 0
+    for raw_sel, body in parse_top_level_rules(no_comments):
+        decls = [x.strip() for x in body.split(";") if ":" in x]
+        for sel in split_top_level_commas(raw_sel):
+            sl = sel.lower()
+            is_badge = ".toolbarbutton-badge" in sl and ".toolbarbutton-badge-stack" not in sl
+            is_swatch = "box.no-squircles" in sl
+            is_dot = ".zen-theme-picker-dot" in sl and "-custom" not in sl and "-list" not in sl
+            for d in decls:
+                prop, val = [x.strip() for x in d.split(":", 1)]
+                pl = prop.lower()
+                vl = val.lower()
+                is_imp = "!important" in vl
+                v_clean = re.sub(r"!\s*important\s*$", "", val, flags=re.I).strip()
+
+                if is_badge or is_swatch or is_dot:
+                    if pl in ("background", "background-color") and is_imp:
+                        assert re.search(r':not\([^)]*\[style\*=["\']?background', sl), (
+                            f"Gate 10A FAIL: Unguarded !important '{pl}: {val}' on '{sel[:120]}' clobbers inline styles!"
+                        )
+                    if is_badge and pl == "color" and is_imp:
+                        assert re.search(r':not\([^)]*\[style\*=["\']?color', sl), (
+                            f"Gate 10A FAIL: Unguarded !important 'color: {val}' on '{sel[:120]}' clobbers WebExtension badge text color!"
+                        )
+                    if pl == "box-shadow":
+                        for m_ring in OPAQUE_RING_RE.finditer(v_clean):
+                            spread_v, col_tok = float(m_ring.group(1)), m_ring.group(2)
+                            assert not (spread_v > 0 and is_opaque_cutout_color(col_tok)), (
+                                f"Gate 10A FAIL: Opaque cutout ring box-shadow '{v_clean}' on '{sel[:120]}' creates dark/light halo over themed surfaces!"
+                            )
+
+                if ".tab-context-line" in sl and pl in ("background", "background-color", "--identity-tab-color") and is_imp:
+                    assert "--identity-" in vl or v_clean.lower() in ("transparent", "none"), (
+                        f"Gate 10A FAIL: Hardcoded '{pl}: {val}' on .tab-context-line clobbers container identity colors!"
+                    )
+
+                if "#downloads-indicator-progress-inner" in sl and pl in ("background", "background-image", "--download-progress-pcent") and is_imp:
+                    assert "--download-progress-pcent" in vl, (
+                        f"Gate 10A FAIL: '{pl}: {val}' on #downloads-indicator-progress-inner breaks dynamic conic-gradient download progress!"
+                    )
+
+                if is_badge and ":empty" not in sl or (is_badge and ":not(:empty)" in sl):
+                    if is_badge:
+                        limits = docked_max if "#urlbar" in sl else toolbar_max
+                        m_px = re.match(r"^([0-9]*\.?[0-9]+)px$", v_clean, flags=re.I)
+                        if pl in limits and m_px:
+                            badge_rules_checked += 1
+                            assert float(m_px.group(1)) <= limits[pl], (
+                                f"Gate 10B FAIL: '{pl}: {v_clean}' on '{sel[:120]}' exceeds max {limits[pl]}px and occludes 16x16 extension icons!"
+                            )
+                        if pl in ("min-width", "padding") and v_clean not in ("0", "0px"):
+                            assert ":not(:empty)" in sl, (
+                                f"Gate 10B FAIL: Badge sizing '{pl}: {v_clean}' on '{sel[:120]}' lacks :not(:empty) guard!"
+                            )
+    assert badge_rules_checked >= 6, f"Gate 10B FAIL: Expected >=6 checked badge geometry declarations, got {badge_rules_checked}"
+
     sha16 = hashlib.sha256(css.encode("utf-8")).hexdigest()[:16]
     summary = {
-        "status": "ALL_9_GATES_GREEN",
+        "status": "ALL_10_GATES_GREEN",
         "lines": len(css.splitlines()),
         "bytes": len(css.encode("utf-8")),
         "sha256_16": sha16,
@@ -372,9 +557,10 @@ def main() -> int:
         "max_tooltip_specificity": f"{max_host_d}x",
         "tooltip_quadrants": sorted(radii_seen),
         "tooltip_bgs": host_bgs,
+        "gate10_badge_decls_checked": badge_rules_checked,
     }
     if "--live-mini" in sys.argv:
-        summary["live_mini_gate9d"] = run_live_mini_check()
+        summary["live_mini_gate9d_10c"] = run_live_mini_check()
     print(json.dumps(summary, indent=2))
     return 0
 
