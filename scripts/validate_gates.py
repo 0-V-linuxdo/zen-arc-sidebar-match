@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arc Match 12-Gate CSS, Tooltip, Inline-Style, Popup Corner, Peek Lifecycle & Metadata Validator.
+"""Arc Match 13-Gate CSS, Tooltip, Inline-Style, Popup Corner, Peek Lifecycle & Metadata Validator.
 
 Enforces Standing Quality Gates 1..8, Gate 9 (Tooltip Host-to-Shield Coupling,
 Asymmetric 3px/14px Callout Corners, Inset-Only Rim & Zero-Clip Row-2 ::after
@@ -792,6 +792,65 @@ def run_gate12c_metadata() -> dict:
     return {"name_len": len(name), "description_len": len(desc), "preferences_count": len(prefs_en)}
 
 
+
+def run_gate13_static(no_comments: str) -> dict:
+    """Gate 13A: Static W3C-specificity audit for Compact Mode frosted card, docked #urlbar 13px/clip & 1px menuseparator."""
+    compact_checked = 0
+    urlbar_font_checked = 0
+    urlbar_clip_checked = 0
+    sep_checked = 0
+
+    for media_ctx, raw_sel, body in parse_rules_with_media(no_comments):
+        joined_media = " ".join(media_ctx).lower()
+        if "not (-moz-platform: macos)" in joined_media:
+            continue
+        dmap = {}
+        for raw_d in _split_decls_safe(body):
+            p, v = raw_d.split(":", 1)
+            p, v = p.strip().lower(), v.strip()
+            vc = re.sub(r"\s*!\s*important\s*$", "", v, flags=re.I).strip()
+            dmap[p] = vc
+        for sel in split_top_level_commas(raw_sel):
+            mwd = sel.count("#main-window")
+            if mwd < 82:
+                continue
+            sl = sel.lower()
+            if '[zen-compact-mode="true"]' in sl and sl.endswith("#navigator-toolbox"):
+                if "backdrop-filter" in dmap:
+                    assert "blur(" in dmap["backdrop-filter"].lower(), f"Gate 13A-1 FAIL: missing blur() on compact #navigator-toolbox: {dmap}"
+                    assert dmap.get("border-radius") == "12px", f"Gate 13A-1 FAIL: compact #navigator-toolbox radius != 12px: {dmap}"
+                    assert dmap.get("overflow") != "clip", "Gate 13A-1 FAIL: overflow:clip on #navigator-toolbox clips floating 764px #urlbar[open]!"
+                    compact_checked += 1
+                if "background-color" in dmap:
+                    assert dmap["background-color"].lower() not in ("transparent", "rgba(0, 0, 0, 0)", "none"), (
+                        f"Gate 13A-1 FAIL: transparent compact #navigator-toolbox: {dmap}"
+                    )
+            if "#urlbar-input" in sl and "::placeholder" not in sl and ":not([open])" in sl:
+                if "font-size" in dmap:
+                    assert dmap["font-size"] == "13px", f"Gate 13A-2 FAIL: docked #urlbar-input font-size != 13px: {dmap}"
+                    urlbar_font_checked += 1
+                if "text-overflow" in dmap:
+                    assert dmap["text-overflow"] == "clip" and dmap.get("mask-image") == "none", (
+                        f"Gate 13A-2 FAIL: docked #urlbar-input must use text-overflow:clip & mask-image:none: {dmap}"
+                    )
+                    urlbar_clip_checked += 1
+            if sl.endswith("menuseparator") and "menupopup" in sl:
+                if "height" in dmap:
+                    assert dmap["height"] == "1px" and dmap.get("border-top-width") in ("0", "0px"), (
+                        f"Gate 13A-3 FAIL: menuseparator double-bar regression (height/border-top): {dmap}"
+                    )
+                    sep_checked += 1
+
+    assert compact_checked >= 1, "Gate 13A-1 FAIL: missing >=82x compact #navigator-toolbox frosted card rule"
+    assert urlbar_font_checked >= 1 and urlbar_clip_checked >= 1, "Gate 13A-2 FAIL: missing >=82x docked #urlbar-input 13px/clip rule"
+    assert sep_checked >= 1, "Gate 13A-3 FAIL: missing >=82x single-layer 1px menuseparator rule"
+    return {
+        "compact_rules": compact_checked,
+        "urlbar_rules": urlbar_font_checked + urlbar_clip_checked,
+        "menuseparator_rules": sep_checked,
+    }
+
+
 def run_live_mini_check() -> dict:
     """Gate 9D: Live Mac mini Marionette 3-polarity & 4-quadrant tooltip parity check."""
     import subprocess as sp
@@ -836,7 +895,8 @@ const syncScript = `
     ["fx_default_crimson", "5", "rgb(217, 0, 0)", "rgb(255, 255, 255)"],
     ["custom_amber_dark_fg", "12", "rgb(255, 214, 10)", "rgb(14, 15, 16)"],
   ];
-  const polarities = {}, quadrants = {}, gate10c = {}, gate11b = {}, gate12b = {};
+  const polarities = {}, quadrants = {}, gate10c = {}, gate11b = {}, gate12b = {}, gate13b = {};
+  const origCompactAttr = root.getAttribute("zen-compact-mode");
   const XUL_NS = "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
   const HTML_NS = "http://www.w3.org/1999/xhtml";
   const tabCont = document.getElementById("navigator-toolbox");
@@ -992,12 +1052,49 @@ const syncScript = `
         };
         gate12b[name] = { p1, p2, p3 };
       }
+      // Gate 13B: Compact Mode frosted #navigator-toolbox, docked #urlbar-input 13px/clip/none, and 1px menuseparator
+      root.setAttribute("zen-compact-mode", "true");
+      const ntb = document.getElementById("navigator-toolbox");
+      void ntb.offsetHeight;
+      const ntbCs = getComputedStyle(ntb);
+      const cmpInfo = {
+        bg: ntbCs.backgroundColor,
+        rad: ntbCs.borderTopLeftRadius,
+        blur: ntbCs.backdropFilter,
+        shd: ntbCs.boxShadow,
+        ovf: ntbCs.overflow,
+      };
+      if (origCompactAttr === null) root.removeAttribute("zen-compact-mode");
+      else root.setAttribute("zen-compact-mode", origCompactAttr);
+      void ntb.offsetHeight;
+
+      const uin = document.getElementById("urlbar-input");
+      const uinCs = uin ? getComputedStyle(uin) : null;
+      const tcm = document.getElementById("tabContextMenu");
+      const tcmWasHidden = tcm ? tcm.getAttribute("hidden") : null;
+      if (tcm && tcmWasHidden !== null) tcm.removeAttribute("hidden");
+      const msep = tcm ? (document.getElementById("context_openAndOrganizeSeparator") || [...tcm.children].find(c => c.tagName === "menuseparator" && !c.hidden && getComputedStyle(c).height !== "")) : null;
+      const msepCs = msep ? getComputedStyle(msep) : null;
+      const sepInfo = msepCs ? {
+        minH: msepCs.minHeight,
+        maxH: msepCs.maxHeight,
+        bt: msepCs.borderTopWidth,
+        bb: msepCs.borderBottomWidth,
+        bg: msepCs.backgroundColor,
+      } : null;
+      if (tcm && tcmWasHidden !== null) tcm.setAttribute("hidden", tcmWasHidden);
+      gate13b[name] = {
+        compact: cmpInfo,
+        urlbarInput: uinCs ? { fs: uinCs.fontSize, to: uinCs.textOverflow, mask: uinCs.maskImage } : null,
+        menuseparator: sepInfo,
+      };
     }
     root.removeAttribute("zen-right-side"); tt.removeAttribute("side"); quadrants.lb = getComputedStyle(tt).borderRadius;
     root.setAttribute("zen-right-side","true"); tt.removeAttribute("side"); quadrants.rb = getComputedStyle(tt).borderRadius;
     root.removeAttribute("zen-right-side"); tt.setAttribute("side","top"); quadrants.lt = getComputedStyle(tt).borderRadius;
     root.setAttribute("zen-right-side","true"); tt.setAttribute("side","top"); quadrants.rt = getComputedStyle(tt).borderRadius;
   } finally {
+    if (origCompactAttr === null) root.removeAttribute("zen-compact-mode"); else root.setAttribute("zen-compact-mode", origCompactAttr);
     if (g12Host && g12Host.parentNode) { g12Host.parentNode.removeChild(g12Host); }
     if (badgeHost && prevBadge) {
       if (prevBadge.style === null) badgeHost.removeAttribute("style"); else badgeHost.setAttribute("style", prevBadge.style);
@@ -1014,7 +1111,7 @@ const syncScript = `
       if (hVal === null) el.removeAttribute("hidden"); else el.setAttribute("hidden", hVal);
     }
   }
-  return { polarities, quadrants, gate10c, gate11b, gate12b };
+  return { polarities, quadrants, gate10c, gate11b, gate12b, gate13b };
 `;
 sock.on("data", chunk => {
   buf = Buffer.concat([buf, chunk]);
@@ -1110,6 +1207,22 @@ sock.on("data", chunk => {
         assert p3["thDisp"] == "none" and p3["imOp"] == "1" and p3["imBg"] == "rgba(0, 0, 0, 0)" and p3["hasCircle"] and not p3["hasBlank"], (
             f"Gate 12B {pol} Phase-3 wireframe globe fallback regression: {p3}"
         )
+    for pol in ("light", "dark", "privInLight"):
+        g13 = val.get("gate13b", {}).get(pol)
+        assert g13 is not None, f"Gate 13B missing {pol}"
+        cmp_i = g13["compact"]
+        assert cmp_i["bg"] != "rgba(0, 0, 0, 0)" and cmp_i["rad"] == "12px" and "blur(" in cmp_i["blur"] and cmp_i["shd"] != "none", (
+            f"Gate 13B {pol} Compact Mode frosted card regression: {cmp_i}"
+        )
+        assert cmp_i["ovf"] != "clip", f"Gate 13B {pol} Compact Mode #navigator-toolbox overflow:clip clips floating #urlbar: {cmp_i}"
+        ui_i = g13["urlbarInput"]
+        assert ui_i and ui_i["fs"] == "13px" and ui_i["to"] == "clip" and ui_i["mask"] == "none", (
+            f"Gate 13B {pol} docked #urlbar-input typography/ellipsis/mask regression: {ui_i}"
+        )
+        sp_i = g13["menuseparator"]
+        assert sp_i and sp_i["minH"] == "1px" and sp_i["maxH"] == "1px" and sp_i["bt"] == "0px" and sp_i["bb"] == "0px" and sp_i["bg"] != "rgba(0, 0, 0, 0)", (
+            f"Gate 13B {pol} menuseparator 2px double-bar regression: {sp_i}"
+        )
     return val
 
 
@@ -1167,7 +1280,7 @@ def main() -> int:
     assert css.count("::part(") == 101, f"Gate 6 FAIL: raw ::part( = {css.count('::part(')} != 101"
 
     # Gate 7: Token expansion & logical-after-physical hygiene
-    for tok in ("#MW", "W75", "W76", "W77", "W81", "#main-window ["):
+    for tok in ("#MW", "W75", "W76", "W77", "W81", "W82", "#main-window ["):
         assert tok not in sb95_no_comments, f"Gate 7 FAIL: '{tok}' found in >=SB95 tail"
     assert not re.search(r"\bW\d{2}\b", sb95_no_comments), "Gate 7 FAIL: unexpanded W<NN> token in >=SB95 tail"
 
@@ -1366,10 +1479,11 @@ def main() -> int:
     gate11_info = run_gate11_static(no_comments)
     gate12a_info = run_gate12_static(no_comments)
     gate12c_info = run_gate12c_metadata()
+    gate13a_info = run_gate13_static(no_comments)
 
     sha16 = hashlib.sha256(css.encode("utf-8")).hexdigest()[:16]
     summary = {
-        "status": "ALL_12_GATES_GREEN",
+        "status": "ALL_13_GATES_GREEN",
         "lines": len(css.splitlines()),
         "bytes": len(css.encode("utf-8")),
         "sha256_16": sha16,
@@ -1384,9 +1498,10 @@ def main() -> int:
         "gate11_static": gate11_info,
         "gate12a_peek_static": gate12a_info,
         "gate12c_metadata": gate12c_info,
+        "gate13a_round30_static": gate13a_info,
     }
     if "--live-mini" in sys.argv:
-        summary["live_mini_gate9d_10c_11b_12b"] = run_live_mini_check()
+        summary["live_mini_gate9d_10c_11b_12b_13b"] = run_live_mini_check()
     print(json.dumps(summary, indent=2))
     return 0
 
