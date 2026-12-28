@@ -3,6 +3,13 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.296] - 2026-12-27
+
+### Fixed (Wave-16 SB95 - 75x #main-window)
+- **SB95-01 & SB95-02 (`ArcTooltip` Variant 0 Surface, Inset Contour & 4-Quadrant `3px / 14px` Callout Corners)**: Fixed the `v1.0.292` (`SB91-01`) tooltip regression across `tooltip`, `#tabbrowser-tab-tooltip`, `#dynamic-shortcut-tooltip`, `#aHTMLTooltip`, `#bhTooltip`, and `.places-tooltip` by restoring decompiled `Arc.app 1.178.2` `FUN_100de71d8` opaque Variant 0 surfaces (`#ffffff` Light / `#2b2b2b` Dark & Private), borderless `1px` inset contours (`rgba(0,0,0,0.08)` / `rgba(255,255,255,0.10)`), native macOS WindowServer `-moz-window-shadow: default`, and `FUN_100ddafa0` asymmetric `3px / 14px` speech-bubble callout corners (`3px 14px 14px 14px` default, `14px 3px 14px 14px` `[zen-right-side="true"]`, `14px 14px 14px 3px` / `14px 14px 3px 14px` above-anchor & maximized footer hover).
+- **SB95-03 (`#tabbrowser-tab-tooltip` Host-to-Shield Coupling, Zero-Clip `"D"` Geometry & `12px/600` Title Hierarchy)**: Eliminated the lighter-grey `#2b2b2b`-on-`#242626` inner pill box and capital `"D"` bottom-left arc clipping on `"Double-click to rename"` by locking `#tabbrowser-tab-tooltip:not([data-l10n-id])::after` 1:1 to the `#ffffff` / `#2b2b2b` 3-polarity host surface at `75x`, clearing `::after` `border-radius` from `0 0 11px 11px` to `0px` (`inset-inline: 10px; bottom: 4px; padding-left: 1px`, keeping `+2.23px` Euclidean clearance inside the `14px` outer curve and exact `11.0px` Line-1/Line-2 x-origin alignment), and restoring `FUN_100ddc03c` `12px / 600` `#000000`/`#ffffff` title + `11px / 400` `0.66` subtitle contrast.
+- **SB95-04 & Gate 9 (`zen-workspace-creation` Controls & Permanent Tooltip Coupling Validator)**: Upgraded `zen-workspace-creation .zen-workspace-creation-cancel-button` (`0px` `2px`-outset raw button -> `8px` 3-polarity secondary pill) and de-purpled `.zen-workspace-creation-name` (`10px` radius, neutral border, `#3139fb`/`#8589ff` focus ring), and added `scripts/validate_gates.py` enforcing Gates 1-9 (including Gate 9A host-shield specificity/surface lock, Gate 9B 4-quadrant `3px/14px` + inset-only shadow invariant, and Gate 9C zero-clip `::after` x-alignment & corner clearance).
+
 ## [1.0.295] - 2026-12-27
 
 ### Fixed (Wave-16 SB94 - 74x #main-window)
