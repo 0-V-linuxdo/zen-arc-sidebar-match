@@ -399,6 +399,7 @@ def run_gate11_static(no_comments: str) -> dict:
         "#zen-integrations-panel": (12.0, True, True, ["panel[nonnative]"]),
         "#zen-split-view-actions": (12.0, True, True, ["panel[nonnative]"]),
         "#tab-preview-panel": (12.0, True, True, ["panel[nonnative]"]),
+        "#ctrlTab-panel": (16.0, True, True, ["panel[nonnative]"]),
         "#PanelUI-zen-gradient-generator": (12.0, True, False, ['panel[type="arrow"]']),
         "#PanelUI-zen-emojis-picker": (12.0, True, False, ['panel[type="arrow"]']),
         "#downloadsPanel": (12.0, True, False, ['panel[type="arrow"]']),
@@ -1157,6 +1158,83 @@ def run_gate17_static(no_comments: str) -> dict:
     return checks
 
 
+def run_gate18_static(no_comments: str) -> dict:
+    """Gate 18A: Static verification of Round 36 (SB103-00..06) at >= 87x #main-window."""
+    checks = {
+        "SB103-00_ctrltab_host_transparent": False,
+        "SB103-00_ctrltab_panel_bg_vars": 0,
+        "SB103-00_ctrltab_active_ring_3pol": 0,
+        "SB103-01_ws_chevron_hidden": False,
+        "SB103-01_ws_name_13px": False,
+        "SB103-01_ws_name_3pol": 0,
+        "SB103-01_ws_actions_rest_hidden": False,
+        "SB103-02_tab_label_13px": False,
+        "SB103-02_folder_label_13px": False,
+        "SB103-02_newtab_label_13px": False,
+        "SB103-03_findbar_abs_top10_3pol": 0,
+        "SB103-03_findbar_container_no_collapse": False,
+        "SB103-03_findbar_close_order10": False,
+        "SB103-04_switchtab_keycap_24px_3pol": 0,
+        "SB103-04_searchmode_pill_22px_3pol": 0,
+        "SB103-05_split_actions_999px_3pol": 0,
+        "SB103-05_split_remove_coral_3pol": 0,
+        "SB103-06_tab_preview_title_13px_3pol": 0,
+        "SB103-06_tab_note_12_5px_3pol": 0,
+        "SB103-06_zen_toast_12_5px_3pol": 0,
+    }
+    for _media_ctx, raw_sel, body in parse_rules_with_media(no_comments):
+        for sel in split_top_level_commas(raw_sel):
+            if sel.count("#main-window") < 87:
+                continue
+            if sel.endswith("#mainPopupSet #ctrlTab-panel"):
+                if "background-color: transparent" in body and "backdrop-filter: none" in body and "box-shadow: none" in body:
+                    checks["SB103-00_ctrltab_host_transparent"] = True
+                if "--panel-background: #fcfcfe" in body or "--panel-background: #242626" in body:
+                    checks["SB103-00_ctrltab_panel_bg_vars"] += 1
+            if ".ctrlTab-preview:is(:focus" in sel and "> .ctrlTab-preview-inner" in sel and "box-shadow:" in body:
+                checks["SB103-00_ctrltab_active_ring_3pol"] += 1
+            if ".zen-current-workspace-indicator-chevron" in sel and ":hover" not in sel and "opacity: 0" in body and "visibility: hidden" in body:
+                checks["SB103-01_ws_chevron_hidden"] = True
+            if sel.endswith(".zen-current-workspace-indicator-name") and "font-size: 13px" in body:
+                checks["SB103-01_ws_name_13px"] = True
+            if sel.endswith(".zen-current-workspace-indicator-name") and ":hover" not in sel and "color:" in body:
+                checks["SB103-01_ws_name_3pol"] += 1
+            if sel.endswith(".zen-workspaces-actions") and "opacity: 0" in body:
+                checks["SB103-01_ws_actions_rest_hidden"] = True
+            if ".tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]) :is(.tab-label, .tab-text)" in sel and "font-size: 13px" in body:
+                checks["SB103-02_tab_label_13px"] = True
+            if "zen-folder:not([split-view-group]) > .tab-group-label-container .tab-group-label" in sel and "font-size: 13px" in body:
+                checks["SB103-02_folder_label_13px"] = True
+            if "#tabs-newtab-button" in sel and "> .toolbarbutton-text" in sel and "font-size: 13px" in body:
+                checks["SB103-02_newtab_label_13px"] = True
+            if "> findbar:not([hidden])" in sel and "background-color:" in body:
+                checks["SB103-03_findbar_abs_top10_3pol"] += 1
+            if "> findbar > .findbar-container" in sel and "flex: 0 1 auto" in body and "overflow: visible" in body:
+                checks["SB103-03_findbar_container_no_collapse"] = True
+            if "> findbar > .findbar-closebutton" in sel and "order: 10" in body:
+                checks["SB103-03_findbar_close_order10"] = True
+            if ".urlbarView-action:not(:empty)" in sel and ":hover" not in sel and "background-color:" in body:
+                checks["SB103-04_switchtab_keycap_24px_3pol"] += 1
+            if "#urlbar[open][searchmode] #urlbar-search-mode-indicator" in sel and "background-color:" in body:
+                checks["SB103-04_searchmode_pill_22px_3pol"] += 1
+            if "#zen-split-view-actions .zen-split-view-actions" in sel and "background-color:" in body:
+                checks["SB103-05_split_actions_999px_3pol"] += 1
+            if ".zen-split-view-actions-remove:not([disabled]):hover" in sel and "background-color:" in body:
+                checks["SB103-05_split_remove_coral_3pol"] += 1
+            if "#tab-preview-panel .tab-preview-title" in sel and "color:" in body:
+                checks["SB103-06_tab_preview_title_13px_3pol"] += 1
+            if "#tab-note-preview-panel .tab-note-preview-text" in sel and "color:" in body:
+                checks["SB103-06_tab_note_12_5px_3pol"] += 1
+            if "#zen-toast-container .zen-toast" in sel and "background-color:" in body:
+                checks["SB103-06_zen_toast_12_5px_3pol"] += 1
+    failed = [
+        k for k, v in checks.items()
+        if (v is False if isinstance(v, bool) else (v < 3 if k == "SB103-00_ctrltab_panel_bg_vars" else v < 4))
+    ]
+    assert not failed, f"Gate 18A FAIL: missing >=87x SB103 rules: {failed} ({checks})"
+    return checks
+
+
 def run_live_mini_check() -> dict:
     """Gate 9D: Live Mac mini Marionette 3-polarity & 4-quadrant tooltip parity check."""
     import subprocess as sp
@@ -1207,10 +1285,13 @@ const syncScript = `
   const HTML_NS = "http://www.w3.org/1999/xhtml";
   const tabCont = document.getElementById("navigator-toolbox");
   let g12Host = null;
+  const gate18b = {};
+  if (window.ctrlTab) { try { void window.ctrlTab.panel; } catch (e) {} }
   const g11PopupIds = [
     "zen-folder-tabs-popup",
     "zen-integrations-panel",
     "tab-preview-panel",
+    "ctrlTab-panel",
     "PanelUI-zen-gradient-generator",
     "downloadsPanel",
     "appMenu-popup",
@@ -1478,7 +1559,7 @@ const syncScript = `
       const ctrl14 = (window.ctrlTab && window.ctrlTab.panel) || document.getElementById("ctrlTab-panel");
       if (ctrl14) {
         const cCS = getComputedStyle(ctrl14);
-        g14.sb99_06 = { shd: cCS.boxShadow, blur: cCS.backdropFilter, rad: cCS.borderTopLeftRadius };
+        g14.sb99_06 = { bg: cCS.backgroundColor, shd: cCS.boxShadow, blur: cCS.backdropFilter, rad: cCS.borderTopLeftRadius };
       }
       const spEl14 = document.getElementById("zen-sidebar-splitter");
       if (spEl14) {
@@ -1760,12 +1841,16 @@ const syncScript = `
             hostInlineStyleOverridden: cCS16.width !== "542.5px",
             hostRad: cCS16.borderTopLeftRadius,
             hostBlur: cCS16.backdropFilter,
+            hostShd: cCS16.boxShadow,
             hostBg: cCS16.backgroundColor,
             panelBgVar: cCS16.getPropertyValue("--panel-background").trim(),
             panelBdrVar: cCS16.getPropertyValue("--panel-border-color").trim(),
             panelPadVar: cCS16.getPropertyValue("--panel-padding").trim(),
             partBg: pCS16 ? pCS16.backgroundColor : null,
             partBdrCol: pCS16 ? pCS16.borderTopColor : null,
+            partBlur: pCS16 ? pCS16.backdropFilter : null,
+            partShd: pCS16 ? pCS16.boxShadow : null,
+            partRad: pCS16 ? pCS16.borderTopLeftRadius : null,
           };
         } finally {
           ctrl14.style.width = prevInlineW;
@@ -1907,6 +1992,173 @@ const syncScript = `
         };
       }
       gate17b[name] = g17;
+      // Gate 18B: SB103-00..06 live 3-polarity verification
+      const g18 = {};
+      if (ctrl14) {
+        const cCS18 = getComputedStyle(ctrl14);
+        const part18 = ctrl14.shadowRoot ? ctrl14.shadowRoot.querySelector("[part='content']") : null;
+        const pCS18 = part18 ? getComputedStyle(part18) : null;
+        g18.sb103_00 = {
+          nonnative: ctrl14.getAttribute("nonnative") === "true",
+          hostBg: cCS18.backgroundColor,
+          hostBlur: cCS18.backdropFilter,
+          hostShd: cCS18.boxShadow,
+          hostBdrW: cCS18.borderTopWidth,
+          partBg: pCS18 ? pCS18.backgroundColor : null,
+          partBlur: pCS18 ? pCS18.backdropFilter : null,
+          partShd: pCS18 ? pCS18.boxShadow : null,
+          partRad: pCS18 ? pCS18.borderTopLeftRadius : null,
+        };
+      }
+      const wsInd18 = document.querySelector("#navigator-toolbox .zen-current-workspace-indicator");
+      if (wsInd18) {
+        const chv18 = wsInd18.querySelector(".zen-current-workspace-indicator-chevron");
+        const nm18 = wsInd18.querySelector(".zen-current-workspace-indicator-name");
+        const act18 = wsInd18.querySelector(".zen-workspaces-actions");
+        g18.sb103_01 = {
+          chvOp: chv18 ? getComputedStyle(chv18).opacity : "0",
+          chvVis: chv18 ? getComputedStyle(chv18).visibility : "hidden",
+          nmFs: nm18 ? getComputedStyle(nm18).fontSize : null,
+          actOp: act18 ? getComputedStyle(act18).opacity : "0",
+        };
+      }
+      const prevExp18 = root.getAttribute("zen-sidebar-expanded");
+      root.setAttribute("zen-sidebar-expanded", "true");
+      try {
+        const tabLbl18 = document.querySelector("#navigator-toolbox .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]) .tab-label");
+        const ntTxt18 = document.querySelector("#navigator-toolbox :is(#tabs-newtab-button, .tabs-newtab-button, #vertical-tabs-newtab-button) > .toolbarbutton-text");
+        const urlIn18 = document.getElementById("urlbar-input");
+        g18.sb103_02 = {
+          tabFs: tabLbl18 ? getComputedStyle(tabLbl18).fontSize : null,
+          ntFs: ntTxt18 ? getComputedStyle(ntTxt18).fontSize : null,
+          urlFs: urlIn18 ? getComputedStyle(urlIn18).fontSize : null,
+        };
+      } finally {
+        if (prevExp18 === null) root.removeAttribute("zen-sidebar-expanded"); else root.setAttribute("zen-sidebar-expanded", prevExp18);
+      }
+      if (window.gBrowser && typeof gBrowser.getFindBar === "function") {
+        // Test findbar geometry if already instantiated, or create/probe synchronously
+        const bc18 = (window.gBrowser && gBrowser.selectedBrowser && gBrowser.selectedBrowser.closest(".browserContainer")) || document.querySelector("#tabbrowser-tabpanels .browserSidebarContainer.deck-selected .browserContainer") || document.querySelector("#tabbrowser-tabpanels .browserContainer");
+        let fb18 = bc18 ? bc18.querySelector("findbar") : null;
+        if (fb18) {
+          const wasHid18 = fb18.hasAttribute("hidden");
+          const prevTr18 = fb18.style.transition;
+          fb18.style.setProperty("transition", "none", "important");
+          fb18.removeAttribute("hidden");
+          try {
+            void fb18.offsetHeight;
+            const fbCS18 = getComputedStyle(fb18);
+            const fbR18 = fb18.getBoundingClientRect();
+            const cnt18 = fb18.querySelector(".findbar-container");
+            const cntR18 = cnt18 ? cnt18.getBoundingClientRect() : { width: 0 };
+            const tb18 = fb18.querySelector(".findbar-textbox");
+            const cls18 = fb18.querySelector(".findbar-closebutton");
+            const tbR18 = tb18 ? tb18.getBoundingClientRect() : { right: 0 };
+            const clsR18 = cls18 ? cls18.getBoundingClientRect() : { left: 0 };
+            g18.sb103_03 = {
+              pos: fbCS18.position,
+              top: fbCS18.top,
+              rad: fbCS18.borderTopLeftRadius,
+              fbW: Math.round(fbR18.width),
+              cntW: Math.round(cntR18.width),
+              noOverlap: clsR18.left >= tbR18.right - 1,
+            };
+          } finally {
+            if (wasHid18) fb18.setAttribute("hidden", "true");
+            fb18.style.transition = prevTr18;
+          }
+        } else if (bc18) {
+          const pFb18 = document.createElementNS(XUL_NS, "findbar");
+          const pCnt18 = document.createElementNS(XUL_NS, "hbox"); pCnt18.className = "findbar-container";
+          const pTb18 = document.createElementNS(HTML_NS, "input"); pTb18.className = "findbar-textbox";
+          const pCls18 = document.createElementNS(XUL_NS, "toolbarbutton"); pCls18.className = "findbar-closebutton close-icon";
+          pCnt18.appendChild(pTb18);
+          pFb18.appendChild(pCnt18);
+          pFb18.appendChild(pCls18);
+          bc18.appendChild(pFb18);
+          try {
+            void pFb18.offsetHeight;
+            const fbCS18 = getComputedStyle(pFb18);
+            const fbR18 = pFb18.getBoundingClientRect();
+            const cntR18 = pCnt18.getBoundingClientRect();
+            const tbR18 = pTb18.getBoundingClientRect();
+            const clsR18 = pCls18.getBoundingClientRect();
+            g18.sb103_03 = {
+              pos: fbCS18.position,
+              top: fbCS18.top,
+              rad: fbCS18.borderTopLeftRadius,
+              fbW: Math.round(fbR18.width),
+              cntW: Math.round(cntR18.width),
+              noOverlap: clsR18.left >= tbR18.right - 1,
+            };
+          } finally {
+            pFb18.remove();
+          }
+        }
+      }
+      const ub18 = document.getElementById("urlbar");
+      const ubRes18 = document.querySelector("#urlbar .urlbarView-results");
+      if (ub18 && ubRes18) {
+        const hadOpen18 = ub18.hasAttribute("open");
+        ub18.setAttribute("open", "true");
+        const row18 = document.createElementNS(HTML_NS, "div"); row18.className = "urlbarView-row"; row18.setAttribute("type", "switchtab");
+        const rin18 = document.createElementNS(HTML_NS, "span"); rin18.className = "urlbarView-row-inner";
+        const nw18 = document.createElementNS(HTML_NS, "span"); nw18.className = "urlbarView-no-wrap";
+        const sep18 = document.createElementNS(HTML_NS, "span"); sep18.className = "urlbarView-title-separator";
+        const act18 = document.createElementNS(HTML_NS, "span"); act18.className = "urlbarView-action"; act18.textContent = "Switch to Tab";
+        nw18.appendChild(sep18);
+        rin18.appendChild(nw18);
+        rin18.appendChild(act18);
+        row18.appendChild(rin18);
+        ubRes18.appendChild(row18);
+        try {
+          const aCS18 = getComputedStyle(act18);
+          g18.sb103_04 = {
+            actH: aCS18.height,
+            actRad: aCS18.borderTopLeftRadius,
+            sepDisp: getComputedStyle(sep18).display,
+            actBg: aCS18.backgroundColor,
+          };
+        } finally {
+          row18.remove();
+          if (!hadOpen18) ub18.removeAttribute("open");
+        }
+      }
+      const sva18 = document.getElementById("zen-split-view-actions");
+      if (sva18) {
+        let btn18 = sva18.querySelector("toolbarbutton");
+        let tmpBtn18 = false;
+        if (!btn18) {
+          btn18 = document.createElementNS(XUL_NS, "toolbarbutton");
+          sva18.appendChild(btn18);
+          tmpBtn18 = true;
+        }
+        try {
+          const bCS18 = getComputedStyle(btn18);
+          g18.sb103_05 = { fs: bCS18.fontSize, rad: bCS18.borderTopLeftRadius };
+        } finally {
+          if (tmpBtn18) btn18.remove();
+        }
+      }
+      let tc18 = document.getElementById("zen-toast-container");
+      let tmpTc18 = false;
+      if (!tc18) {
+        tc18 = document.createElementNS(XUL_NS, "vbox");
+        tc18.id = "zen-toast-container";
+        document.documentElement.appendChild(tc18);
+        tmpTc18 = true;
+      }
+      const tst18 = document.createElementNS(XUL_NS, "hbox");
+      tst18.className = "zen-toast";
+      tc18.appendChild(tst18);
+      try {
+        const tCS18 = getComputedStyle(tst18);
+        g18.sb103_06 = { fs: tCS18.fontSize, rad: tCS18.borderTopLeftRadius, bg: tCS18.backgroundColor };
+      } finally {
+        tst18.remove();
+        if (tmpTc18) tc18.remove();
+      }
+      gate18b[name] = g18;
     }
     root.removeAttribute("zen-right-side"); tt.removeAttribute("side"); quadrants.lb = getComputedStyle(tt).borderRadius;
     root.setAttribute("zen-right-side","true"); tt.removeAttribute("side"); quadrants.rb = getComputedStyle(tt).borderRadius;
@@ -1930,7 +2182,7 @@ const syncScript = `
       if (hVal === null) el.removeAttribute("hidden"); else el.setAttribute("hidden", hVal);
     }
   }
-  return { polarities, quadrants, gate10c, gate11b, gate12b, gate13b, gate14b, gate15b, gate16b, gate17b };
+  return { polarities, quadrants, gate10c, gate11b, gate12b, gate13b, gate14b, gate15b, gate16b, gate17b, gate18b };
 `;
 sock.on("data", chunk => {
   buf = Buffer.concat([buf, chunk]);
@@ -1994,7 +2246,7 @@ sock.on("data", chunk => {
             f"Gate 11B {pol} #zen-folder-tabs-popup scrollbar/list-bleed regression: {fp}"
         )
         for pid, pinfo in g11.items():
-            exp_r = "10px/10px/10px/10px" if pid == "tabContextMenu" else "12px/12px/12px/12px"
+            exp_r = "10px/10px/10px/10px" if pid == "tabContextMenu" else ("16px/16px/16px/16px" if pid == "ctrlTab-panel" else "12px/12px/12px/12px")
             assert pinfo["hostApp"] == "none" and pinfo["hostRad"] == exp_r, (
                 f"Gate 11B {pol} {pid} sharp corner regression: {pinfo}"
             )
@@ -2056,7 +2308,7 @@ sock.on("data", chunk => {
         c14 = g14.get("sb99_05")
         assert c14 and c14["disp"] == "block" and c14["bg"] == "rgb(55, 173, 255)", f"Gate 14B {pol} SB99-05 fail: {c14}"
         ct14 = g14.get("sb99_06")
-        assert ct14 and ct14["shd"] != "none" and "blur(" in ct14["blur"], f"Gate 14B {pol} SB99-06 fail: {ct14}"
+        assert ct14 and ct14["bg"] == "rgba(0, 0, 0, 0)" and ct14["shd"] == "none" and ct14["blur"] == "none" and ct14["rad"] == "16px", f"Gate 14B {pol} SB99-06/SB103-00 anti-spandrel fail: {ct14}"
         sp14 = g14.get("sb99_07")
         assert sp14 and sp14["w"] == "2px" and sp14["bg"] != "rgba(0, 0, 0, 0)", f"Gate 14B {pol} SB99-07 fail: {sp14}"
 
@@ -2118,17 +2370,21 @@ sock.on("data", chunk => {
             f"Gate 16B {pol} Vector 16-4 real-image single-indicator Arc handoff fail: {v4}"
         )
         ct16 = g16.get("sb101_02")
+        exp_ct_var = "#fcfcfe" if pol == "light" else "#242626"
+        exp_ct_rgb = "rgb(252, 252, 254)" if pol == "light" else "rgb(36, 38, 38)"
         assert (
             ct16
             and ct16["hostInlineStyleOverridden"] is True
             and ct16["hostRad"] == "16px"
-            and "blur(28px)" in ct16["hostBlur"]
-            and ct16["panelBgVar"] == "transparent"
-            and ct16["panelBdrVar"] == "transparent"
+            and ct16["hostBg"] == "rgba(0, 0, 0, 0)"
+            and ct16["hostBlur"] == "none"
+            and ct16["hostShd"] == "none"
+            and ct16["panelBgVar"] == exp_ct_var
             and ct16["panelPadVar"] == "12px"
-            and (ct16["partBg"] is None or ct16["partBg"] == "rgba(0, 0, 0, 0)")
-            and (ct16["partBdrCol"] is None or ct16["partBdrCol"] == "rgba(0, 0, 0, 0)")
-        ), f"Gate 16B {pol} SB101-02 #ctrlTab-panel right-side blank area / double-box fail: {ct16}"
+            and (ct16["partBg"] is None or ct16["partBg"] == exp_ct_rgb)
+            and (ct16["partBlur"] is None or ct16["partBlur"] == "none")
+            and (ct16["partShd"] is None or ct16["partShd"] == "none")
+        ), f"Gate 16B {pol} SB101-02/SB103-00 #ctrlTab-panel tight-fit & anti-spandrel fail: {ct16}"
         gr16 = g16.get("sb101_03")
         assert (
             gr16
@@ -2167,6 +2423,48 @@ sock.on("data", chunk => {
         assert sd17 and sd17["fs"] == "12.5px" and sd17["rad"] == "8px", f"Gate 17B {pol} SB102-03 site-data fail: {sd17}"
         sh17 = g17.get("sb102_04")
         assert sh17 and sh17["bbw"] == "0.5px" and sh17["clsW"] == "24px" and sh17["clsRad"] == "6px", f"Gate 17B {pol} SB102-04 sidebar-header fail: {sh17}"
+
+    for pol in ("light", "dark", "privInLight"):
+        g18 = val.get("gate18b", {}).get(pol)
+        assert g18 is not None, f"Gate 18B missing {pol}"
+        exp_ct_rgb = "rgb(252, 252, 254)" if pol == "light" else "rgb(36, 38, 38)"
+        c18 = g18.get("sb103_00")
+        assert (
+            c18
+            and c18["nonnative"] is True
+            and c18["hostBg"] == "rgba(0, 0, 0, 0)"
+            and c18["hostBlur"] == "none"
+            and c18["hostShd"] == "none"
+            and c18["hostBdrW"] == "0px"
+            and (c18["partBg"] is None or c18["partBg"] == exp_ct_rgb)
+            and (c18["partBlur"] is None or c18["partBlur"] == "none")
+            and (c18["partShd"] is None or c18["partShd"] == "none")
+            and (c18["partRad"] is None or c18["partRad"] == "16px")
+        ), f"Gate 18B {pol} SB103-00 #ctrlTab-panel 4-corner spandrel fail: {c18}"
+        w18 = g18.get("sb103_01")
+        assert w18 and w18["chvOp"] == "0" and w18["chvVis"] == "hidden" and w18["nmFs"] == "13px" and w18["actOp"] == "0", (
+            f"Gate 18B {pol} SB103-01 workspace header de-collision fail: {w18}"
+        )
+        t18 = g18.get("sb103_02")
+        assert t18 and t18["tabFs"] == "13px" and t18["ntFs"] == "13px" and t18["urlFs"] == "13px", (
+            f"Gate 18B {pol} SB103-02 unified 13px sidebar rhythm fail: {t18}"
+        )
+        fb18 = g18.get("sb103_03")
+        assert fb18 and fb18["pos"] == "absolute" and fb18["top"] == "10px" and fb18["rad"] == "12px" and fb18["fbW"] >= 300 and fb18["cntW"] >= 200 and fb18["noOverlap"] is True, (
+            f"Gate 18B {pol} SB103-03 findbar collapse/overlap fail: {fb18}"
+        )
+        ub18 = g18.get("sb103_04")
+        assert ub18 and ub18["actH"] == "24px" and ub18["actRad"] == "6px" and ub18["sepDisp"] == "none" and ub18["actBg"] != "rgba(0, 0, 0, 0)", (
+            f"Gate 18B {pol} SB103-04 switchtab keycap fail: {ub18}"
+        )
+        sv18 = g18.get("sb103_05")
+        assert sv18 and sv18["fs"] == "12.5px" and sv18["rad"] == "999px", (
+            f"Gate 18B {pol} SB103-05 split-view actions fail: {sv18}"
+        )
+        ts18 = g18.get("sb103_06")
+        assert ts18 and ts18["fs"] == "12.5px" and ts18["rad"] == "10px" and ts18["bg"] != "rgba(0, 0, 0, 0)", (
+            f"Gate 18B {pol} SB103-06 zen-toast fail: {ts18}"
+        )
     return val
 
 
@@ -2428,10 +2726,11 @@ def main() -> int:
     gate15a_info = run_gate15_static(no_comments)
     gate16a_info = run_gate16_static(no_comments)
     gate17a_info = run_gate17_static(no_comments)
+    gate18a_info = run_gate18_static(no_comments)
 
     sha16 = hashlib.sha256(css.encode("utf-8")).hexdigest()[:16]
     summary = {
-        "status": "ALL_17_GATES_GREEN",
+        "status": "ALL_18_GATES_GREEN",
         "lines": len(css.splitlines()),
         "bytes": len(css.encode("utf-8")),
         "sha256_16": sha16,
@@ -2451,9 +2750,10 @@ def main() -> int:
         "gate15a_round33_static": gate15a_info,
         "gate16a_round34_static": gate16a_info,
         "gate17a_round35_static": gate17a_info,
+        "gate18a_round36_static": gate18a_info,
     }
     if "--live-mini" in sys.argv:
-        summary["live_mini_gate9d_10c_11b_12b_13b_14b_15b_16b_17b"] = run_live_mini_check()
+        summary["live_mini_gate9d_10c_11b_12b_13b_14b_15b_16b_17b_18b"] = run_live_mini_check()
     print(json.dumps(summary, indent=2))
     return 0
 
