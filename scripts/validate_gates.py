@@ -624,10 +624,27 @@ def _g12_matches_probe(sel: str, probe_key: str, polarity: str) -> bool:
     if "[zen-glance-tab]" not in sl and ".tabbrowser-tab" not in sl:
         return False
 
+    # Gate 12A probes have NO [image] attribute on [zen-glance-tab], NO [pendingicon], NO [progress], NO [linkedpanel]
+    if "[zen-glance-tab][image]" in sl:
+        return False
+
     is_busy = probe_key.startswith("busy_")
-    clean_no_not_busy = sl.replace(":not([busy])", "")
+    clean_no_not_busy = (
+        sl.replace(":not([busy])", "")
+        .replace(":not([progress])", "")
+        .replace(":not([pendingicon])", "")
+        .replace(":not([linkedpanel]:not([bursting]))", "")
+    )
     forbids_busy = ":not([busy])" in sl
-    requires_busy = "[busy" in clean_no_not_busy
+    has_loading_is = ":is([busy], [progress], [pendingicon], [linkedpanel]:not([bursting]))" in sl
+    requires_busy = ("[busy" in clean_no_not_busy) or has_loading_is
+    requires_only_other_loading = (
+        not has_loading_is
+        and "[busy" not in clean_no_not_busy
+        and any(tok in clean_no_not_busy for tok in ("[pendingicon", "[progress", "[linkedpanel]"))
+    )
+    if requires_only_other_loading:
+        return False
     if is_busy and forbids_busy:
         return False
     if (not is_busy) and requires_busy:
@@ -637,7 +654,8 @@ def _g12_matches_probe(sel: str, probe_key: str, polarity: str) -> bool:
         if ".tab-icon-image[src]" in sl:
             return False
     elif probe_key == "busy_icon_with_src":
-        if ":not([src])" in sl:
+        # busy_icon_with_src has a real data:image/svg+xml site icon (not empty, broken, defaultFavicon, blank.svg, or globe)
+        if ":not([src])" in sl or '[src*="defaultfavicon"]' in sl:
             return False
     return True
 
@@ -1006,6 +1024,81 @@ def run_gate15_static(no_comments: str) -> dict:
     return checks
 
 
+def run_gate16_static(no_comments: str) -> dict:
+    """Gate 16A: Static verification of Round 34 (SB101-01..06) at >= 85x #main-window."""
+    checks = {
+        "SB101-01_peek_loading_union_spinner": False,
+        "SB101-01_peek_loading_spinner_3pol": 0,
+        "SB101-01_peek_loading_suppress_default_globe": False,
+        "SB101-01_peek_real_image_hide_throbber": False,
+        "SB101-01_peek_real_image_full_16px": False,
+        "SB101-01_peek_settled_globe_guard_3pol": 0,
+        "SB101-02_ctrltab_fit_content": False,
+        "SB101-02_ctrltab_part_transparent_tokens": False,
+        "SB101-02_ctrltab_3pol": 0,
+        "SB101-03_glance_rail_int_6px": False,
+        "SB101-03_glance_rail_frosted_3pol": 0,
+        "SB101-04_statuspanel_10px_anchor": False,
+        "SB101-04_statuspanel_mirror": False,
+        "SB101-04_statuspanel_frosted_3pol": 0,
+        "SB101-05_pref_pill_radius_85x": 0,
+        "SB101-05_pref_footer_height_85x": 0,
+        "SB101-05_inactive_dim_85x": 0,
+        "SB101-06_right_compact_shadow_3pol": 0,
+        "SB101-06_narrow_folder_zero_indent": False,
+    }
+    for media_ctx, raw_sel, body in parse_rules_with_media(no_comments):
+        joined_media = " ".join(media_ctx)
+        for sel in split_top_level_commas(raw_sel):
+            if sel.count("#main-window") < 85:
+                continue
+            if "mod.arc-sidebar-match.tabs.pill_radius" in joined_media and "border-radius:" in body:
+                checks["SB101-05_pref_pill_radius_85x"] += 1
+            if "mod.arc-sidebar-match.footer.height" in joined_media and "height:" in body:
+                checks["SB101-05_pref_footer_height_85x"] += 1
+            if "mod.arc-sidebar-match.shell.inactive_dim_foreground" in joined_media and ":-moz-window-inactive" in sel:
+                checks["SB101-05_inactive_dim_85x"] += 1
+            if "[zen-glance-tab]:is([busy], [progress], [pendingicon], [linkedpanel]:not([bursting]))" in sel:
+                if sel.endswith(".tab-throbber") and "display: grid" in body and "opacity: 1" in body:
+                    checks["SB101-01_peek_loading_union_spinner"] = True
+                if sel.endswith(".tab-throbber::before") and "background-image:" in body and "prefers-reduced-motion" not in joined_media:
+                    checks["SB101-01_peek_loading_spinner_3pol"] += 1
+                if ".tab-icon-image" in sel and '[src*="defaultFavicon"]' in sel and "content: none" in body and "opacity: 0" in body:
+                    checks["SB101-01_peek_loading_suppress_default_globe"] = True
+            if '[zen-glance-tab][image]:not([image=""])' in sel:
+                if sel.endswith(".tab-throbber") and "display: none" in body:
+                    checks["SB101-01_peek_real_image_hide_throbber"] = True
+                if ".tab-icon-image" in sel and "width: 16px" in body and "height: 16px" in body:
+                    checks["SB101-01_peek_real_image_full_16px"] = True
+            if "[zen-glance-tab]:not([busy]):not([progress]):not([pendingicon]):not([linkedpanel]:not([bursting]))" in sel:
+                if "split-view-group" not in sel and "[zen-essential]" not in sel and ':not([zen-sidebar-expanded="true"])' not in sel and "content:" in body:
+                    checks["SB101-01_peek_settled_globe_guard_3pol"] += 1
+            if sel.endswith("#ctrlTab-panel"):
+                if "width: fit-content" in body and "--panel-width: fit-content" in body:
+                    checks["SB101-02_ctrltab_fit_content"] = True
+                if "--panel-background: transparent" in body and "--panel-border-color: transparent" in body:
+                    checks["SB101-02_ctrltab_part_transparent_tokens"] = True
+                if "background-color:" in body:
+                    checks["SB101-02_ctrltab_3pol"] += 1
+            if ".zen-glance-sidebar-container)" in sel and "margin: 6px" in body:
+                checks["SB101-03_glance_rail_int_6px"] = True
+            if ".zen-glance-sidebar-container)" in sel and "toolbarbutton" in sel and ":hover" not in sel and "background-color:" in body:
+                checks["SB101-03_glance_rail_frosted_3pol"] += 1
+            if sel.endswith("#statuspanel") and "inset-inline-start: 10px" in body and "bottom: 10px" in body:
+                checks["SB101-04_statuspanel_10px_anchor"] = True
+            if sel.endswith("#statuspanel[mirror]") and "inset-inline-end: 10px" in body:
+                checks["SB101-04_statuspanel_mirror"] = True
+            if "#statuspanel-label)" in sel and "background-color:" in body:
+                checks["SB101-04_statuspanel_frosted_3pol"] += 1
+            if '[zen-compact-mode="true"][zen-right-side="true"] #navigator-toolbox' in sel and "-10px 0 32px" in body:
+                checks["SB101-06_right_compact_shadow_3pol"] += 1
+            if ':not([zen-sidebar-expanded="true"]) #navigator-toolbox zen-folder' in sel and "--zen-folder-indent: 0px" in body:
+                checks["SB101-06_narrow_folder_zero_indent"] = True
+    failed = [k for k, v in checks.items() if (v is False if isinstance(v, bool) else v < 4)]
+    assert not failed, f"Gate 16A FAIL: missing >=85x SB101 rules: {failed} ({checks})"
+    return checks
+
+
 def run_live_mini_check() -> dict:
     """Gate 9D: Live Mac mini Marionette 3-polarity & 4-quadrant tooltip parity check."""
     import subprocess as sp
@@ -1050,7 +1143,7 @@ const syncScript = `
     ["fx_default_crimson", "5", "rgb(217, 0, 0)", "rgb(255, 255, 255)"],
     ["custom_amber_dark_fg", "12", "rgb(255, 214, 10)", "rgb(14, 15, 16)"],
   ];
-  const polarities = {}, quadrants = {}, gate10c = {}, gate11b = {}, gate12b = {}, gate13b = {}, gate14b = {}, gate15b = {};
+  const polarities = {}, quadrants = {}, gate10c = {}, gate11b = {}, gate12b = {}, gate13b = {}, gate14b = {}, gate15b = {}, gate16b = {};
   const origCompactAttr = root.getAttribute("zen-compact-mode");
   const XUL_NS = "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
   const HTML_NS = "http://www.w3.org/1999/xhtml";
@@ -1324,7 +1417,7 @@ const syncScript = `
           void nav14.offsetHeight;
         }
       }
-      const ctrl14 = document.getElementById("ctrlTab-panel");
+      const ctrl14 = (window.ctrlTab && window.ctrlTab.panel) || document.getElementById("ctrlTab-panel");
       if (ctrl14) {
         const cCS = getComputedStyle(ctrl14);
         g14.sb99_06 = { shd: cCS.boxShadow, blur: cCS.backdropFilter, rad: cCS.borderTopLeftRadius };
@@ -1507,6 +1600,192 @@ const syncScript = `
         }
       }
       gate15b[name] = g15;
+
+      // Gate 16B: Round-34 SB101-01..06 synchronous live verification
+      const g16 = {};
+      if (tabsBox14) {
+        const prevExp16 = root.getAttribute("zen-sidebar-expanded");
+        root.setAttribute("zen-sidebar-expanded", "true");
+        const host16 = document.createElementNS(XUL_NS, "hbox"); host16.className = "tabbrowser-tab"; host16.setAttribute("glance-id", "g16-sb101-01");
+        const hst16 = document.createElementNS(XUL_NS, "stack"); hst16.className = "tab-stack";
+        const hbg16 = document.createElementNS(XUL_NS, "vbox"); hbg16.className = "tab-background";
+        const hct16 = document.createElementNS(XUL_NS, "hbox"); hct16.className = "tab-content";
+        const gt16 = document.createElementNS(XUL_NS, "hbox"); gt16.className = "tabbrowser-tab"; gt16.setAttribute("zen-glance-tab", "true");
+        const gst16 = document.createElementNS(XUL_NS, "stack"); gst16.className = "tab-stack";
+        const gbg16 = document.createElementNS(XUL_NS, "vbox"); gbg16.className = "tab-background";
+        const gct16 = document.createElementNS(XUL_NS, "hbox"); gct16.className = "tab-content";
+        const gis16 = document.createElementNS(XUL_NS, "hbox"); gis16.className = "tab-icon-stack";
+        const gth16 = document.createElementNS(XUL_NS, "hbox"); gth16.className = "tab-throbber";
+        const gim16 = document.createElementNS(HTML_NS, "img"); gim16.className = "tab-icon-image";
+        gis16.appendChild(gth16); gis16.appendChild(gim16); gct16.appendChild(gis16);
+        gst16.appendChild(gbg16); gst16.appendChild(gct16); gt16.appendChild(gst16);
+        hct16.appendChild(gt16); hst16.appendChild(hbg16); hst16.appendChild(hct16); host16.appendChild(hst16);
+        tabsBox14.appendChild(host16);
+        try {
+          // Vector 16-1: t=0..250ms pre-busy [linkedpanel]:not([bursting]), label pre-filled with URL
+          gt16.setAttribute("linkedpanel", "tabpanel-g16");
+          gt16.setAttribute("label", "bilibili.com/");
+          void host16.offsetHeight;
+          const v1_preBusy = {
+            thDisp: getComputedStyle(gth16).display,
+            thOp: getComputedStyle(gth16).opacity,
+            imOp: getComputedStyle(gim16).opacity,
+            imCnt: getComputedStyle(gim16).content,
+          };
+          // Vector 16-2: mid-busy with Firefox defaultFavicon.svg globe src
+          gt16.setAttribute("busy", "true");
+          gim16.setAttribute("src", "chrome://global/skin/icons/defaultFavicon.svg");
+          void host16.offsetHeight;
+          const v2_busyDefaultGlobe = {
+            thDisp: getComputedStyle(gth16).display,
+            thOp: getComputedStyle(gth16).opacity,
+            imOp: getComputedStyle(gim16).opacity,
+            imVis: getComputedStyle(gim16).visibility,
+          };
+          // Vector 16-3: post-busy (STATE_STOP added bursting="true" & removed busy), pendingicon="true" still fetching site favicon
+          gt16.removeAttribute("busy");
+          gt16.setAttribute("bursting", "true");
+          gt16.setAttribute("pendingicon", "true");
+          gim16.removeAttribute("src");
+          void host16.offsetHeight;
+          const v3_postBusyPendingIcon = {
+            thDisp: getComputedStyle(gth16).display,
+            thOp: getComputedStyle(gth16).opacity,
+            imOp: getComputedStyle(gim16).opacity,
+            imCnt: getComputedStyle(gim16).content,
+          };
+          // Vector 16-4: real site favicon [image] resolved (even while busy="true") -> instant Arc single-indicator handoff
+          const realSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='%2300aaff'/%3E%3C/svg%3E";
+          gt16.removeAttribute("pendingicon");
+          gt16.setAttribute("busy", "true");
+          gt16.setAttribute("image", realSvg);
+          gim16.setAttribute("src", realSvg);
+          void host16.offsetHeight;
+          const v4_realImageHandoff = {
+            thDisp: getComputedStyle(gth16).display,
+            thOp: getComputedStyle(gth16).opacity,
+            imDisp: getComputedStyle(gim16).display,
+            imOp: getComputedStyle(gim16).opacity,
+            imW: getComputedStyle(gim16).width,
+            imH: getComputedStyle(gim16).height,
+            imRad: getComputedStyle(gim16).borderTopLeftRadius,
+          };
+          g16.sb101_01 = { v1_preBusy, v2_busyDefaultGlobe, v3_postBusyPendingIcon, v4_realImageHandoff };
+        } finally {
+          host16.remove();
+          if (prevExp16 === null) root.removeAttribute("zen-sidebar-expanded"); else root.setAttribute("zen-sidebar-expanded", prevExp16);
+        }
+
+        // SB101-06b: narrow-rail zen-folder --zen-folder-indent: 0px
+        const prevExp16b = root.getAttribute("zen-sidebar-expanded");
+        const zf16 = document.createElementNS(XUL_NS, "zen-folder");
+        tabsBox14.appendChild(zf16);
+        try {
+          root.removeAttribute("zen-sidebar-expanded");
+          void zf16.offsetHeight;
+          g16.sb101_06_indent = getComputedStyle(zf16).getPropertyValue("--zen-folder-indent").trim();
+        } finally {
+          zf16.remove();
+          if (prevExp16b === null) root.removeAttribute("zen-sidebar-expanded"); else root.setAttribute("zen-sidebar-expanded", prevExp16b);
+        }
+      }
+
+      // SB101-02: #ctrlTab-panel tight-fit width & transparent ::part(content) (zero double-nested box / zero right-side blank area)
+      if (ctrl14) {
+        const prevInlineW = ctrl14.style.width;
+        ctrl14.style.width = "542.5px";
+        try {
+          const cCS16 = getComputedStyle(ctrl14);
+          const part16 = ctrl14.shadowRoot ? ctrl14.shadowRoot.querySelector("[part='content']") : null;
+          const pCS16 = part16 ? getComputedStyle(part16) : null;
+          g16.sb101_02 = {
+            hostInlineStyleOverridden: cCS16.width !== "542.5px",
+            hostRad: cCS16.borderTopLeftRadius,
+            hostBlur: cCS16.backdropFilter,
+            hostBg: cCS16.backgroundColor,
+            panelBgVar: cCS16.getPropertyValue("--panel-background").trim(),
+            panelBdrVar: cCS16.getPropertyValue("--panel-border-color").trim(),
+            panelPadVar: cCS16.getPropertyValue("--panel-padding").trim(),
+            partBg: pCS16 ? pCS16.backgroundColor : null,
+            partBdrCol: pCS16 ? pCS16.borderTopColor : null,
+          };
+        } finally {
+          ctrl14.style.width = prevInlineW;
+        }
+      }
+
+      // SB101-03: .zen-glance-sidebar-container integer 6px margin & 32x32 0.5px-rim blur(20px) translucent pill
+      let gsc16 = document.querySelector(".zen-glance-sidebar-container");
+      let tempGsc16 = false;
+      if (!gsc16) {
+        gsc16 = document.createElementNS(XUL_NS, "vbox");
+        gsc16.className = "zen-glance-sidebar-container";
+        const gbtn16 = document.createElementNS(XUL_NS, "toolbarbutton");
+        gbtn16.id = "zen-glance-sidebar-close";
+        gsc16.appendChild(gbtn16);
+        document.documentElement.appendChild(gsc16);
+        tempGsc16 = true;
+      }
+      try {
+        const gbtn16 = gsc16.querySelector("toolbarbutton:not([hidden])") || gsc16.querySelector("toolbarbutton");
+        const gscCS = getComputedStyle(gsc16);
+        const gbCS = gbtn16 ? getComputedStyle(gbtn16) : null;
+        g16.sb101_03 = {
+          marT: gscCS.marginTop,
+          marL: gscCS.marginLeft,
+          btnW: gbCS ? gbCS.width : null,
+          btnH: gbCS ? gbCS.height : null,
+          btnBdrW: gbCS ? gbCS.borderTopWidth : null,
+          btnBlur: gbCS ? gbCS.backdropFilter : null,
+          btnBg: gbCS ? gbCS.backgroundColor : null,
+        };
+      } finally {
+        if (tempGsc16) gsc16.remove();
+      }
+
+      // SB101-04: #statuspanel 10px anchor & #statuspanel-label 7px 0.5px-rim blur(20px) pill
+      let sp16 = document.getElementById("statuspanel");
+      let tempSp16 = false;
+      if (!sp16) {
+        sp16 = document.createElementNS(XUL_NS, "hbox"); sp16.id = "statuspanel";
+        const spl16 = document.createElementNS(XUL_NS, "label"); spl16.id = "statuspanel-label";
+        sp16.appendChild(spl16);
+        document.documentElement.appendChild(sp16);
+        tempSp16 = true;
+      }
+      try {
+        const spl16 = document.getElementById("statuspanel-label") || sp16.querySelector("#statuspanel-label");
+        const spCS = getComputedStyle(sp16);
+        const splCS = spl16 ? getComputedStyle(spl16) : null;
+        g16.sb101_04 = {
+          inS: spCS.insetInlineStart,
+          bot: spCS.bottom,
+          padT: spCS.paddingTop,
+          lblRad: splCS ? splCS.borderTopLeftRadius : null,
+          lblBdrW: splCS ? splCS.borderTopWidth : null,
+          lblBlur: splCS ? splCS.backdropFilter : null,
+          lblBg: splCS ? splCS.backgroundColor : null,
+        };
+      } finally {
+        if (tempSp16) sp16.remove();
+      }
+
+      // SB101-06a: [zen-compact-mode="true"][zen-right-side="true"] #navigator-toolbox -10px inward shadow
+      if (nav14) {
+        const prevRS16 = root.getAttribute("zen-right-side");
+        const prevCM16 = root.getAttribute("zen-compact-mode");
+        try {
+          root.setAttribute("zen-compact-mode", "true");
+          root.setAttribute("zen-right-side", "true");
+          void nav14.offsetHeight;
+          g16.sb101_06_shd = getComputedStyle(nav14).boxShadow;
+        } finally {
+          if (prevRS16 === null) root.removeAttribute("zen-right-side"); else root.setAttribute("zen-right-side", prevRS16);
+          if (prevCM16 === null) root.removeAttribute("zen-compact-mode"); else root.setAttribute("zen-compact-mode", prevCM16);
+          void nav14.offsetHeight;
+        }
+      }
+      gate16b[name] = g16;
     }
     root.removeAttribute("zen-right-side"); tt.removeAttribute("side"); quadrants.lb = getComputedStyle(tt).borderRadius;
     root.setAttribute("zen-right-side","true"); tt.removeAttribute("side"); quadrants.rb = getComputedStyle(tt).borderRadius;
@@ -1530,7 +1809,7 @@ const syncScript = `
       if (hVal === null) el.removeAttribute("hidden"); else el.setAttribute("hidden", hVal);
     }
   }
-  return { polarities, quadrants, gate10c, gate11b, gate12b, gate13b, gate14b, gate15b };
+  return { polarities, quadrants, gate10c, gate11b, gate12b, gate13b, gate14b, gate15b, gate16b };
 `;
 sock.on("data", chunk => {
   buf = Buffer.concat([buf, chunk]);
@@ -1697,7 +1976,62 @@ sock.on("data", chunk => {
             and abs(s08["dy"]) <= 0.25
             and "stroke-linecap='round'" in s08["thbBgImg"]
             and exp_svg_hex in s08["thbBgImg"]
-        ), f"Gate 15B {pol} SB100-08 Peek spinner/badge parity fail: {s08}" 
+        ), f"Gate 15B {pol} SB100-08 Peek spinner/badge parity fail: {s08}"
+
+    for pol in ("light", "dark", "privInLight"):
+        g16 = val.get("gate16b", {}).get(pol)
+        assert g16 is not None, f"Gate 16B missing {pol}"
+        p16 = g16.get("sb101_01")
+        assert p16 is not None, f"Gate 16B {pol} missing sb101_01"
+        v1, v2, v3, v4 = p16["v1_preBusy"], p16["v2_busyDefaultGlobe"], p16["v3_postBusyPendingIcon"], p16["v4_realImageHandoff"]
+        assert v1["thDisp"] == "grid" and v1["thOp"] == "1" and v1["imOp"] == "0" and v1["imCnt"] in ("none", "normal"), (
+            f"Gate 16B {pol} Vector 16-1 pre-busy globe leak: {v1}"
+        )
+        assert v2["thDisp"] == "grid" and v2["thOp"] == "1" and v2["imOp"] == "0" and v2["imVis"] == "hidden", (
+            f"Gate 16B {pol} Vector 16-2 mid-busy defaultFavicon globe leak: {v2}"
+        )
+        assert v3["thDisp"] == "grid" and v3["thOp"] == "1" and v3["imOp"] == "0" and v3["imCnt"] in ("none", "normal"), (
+            f"Gate 16B {pol} Vector 16-3 post-busy pendingicon globe leak: {v3}"
+        )
+        assert v4["thDisp"] == "none" and v4["imDisp"] == "block" and v4["imOp"] == "1" and v4["imW"] == "16px" and v4["imH"] == "16px" and v4["imRad"] == "4px", (
+            f"Gate 16B {pol} Vector 16-4 real-image single-indicator Arc handoff fail: {v4}"
+        )
+        ct16 = g16.get("sb101_02")
+        assert (
+            ct16
+            and ct16["hostInlineStyleOverridden"] is True
+            and ct16["hostRad"] == "16px"
+            and "blur(28px)" in ct16["hostBlur"]
+            and ct16["panelBgVar"] == "transparent"
+            and ct16["panelBdrVar"] == "transparent"
+            and ct16["panelPadVar"] == "12px"
+            and (ct16["partBg"] is None or ct16["partBg"] == "rgba(0, 0, 0, 0)")
+            and (ct16["partBdrCol"] is None or ct16["partBdrCol"] == "rgba(0, 0, 0, 0)")
+        ), f"Gate 16B {pol} SB101-02 #ctrlTab-panel right-side blank area / double-box fail: {ct16}"
+        gr16 = g16.get("sb101_03")
+        assert (
+            gr16
+            and gr16["marT"] == "6px"
+            and gr16["marL"] == "6px"
+            and gr16["btnW"] == "32px"
+            and gr16["btnH"] == "32px"
+            and gr16["btnBdrW"] == "0.5px"
+            and "blur(20px)" in gr16["btnBlur"]
+            and gr16["btnBg"].startswith("rgba(")
+        ), f"Gate 16B {pol} SB101-03 .zen-glance-sidebar-container fail: {gr16}"
+        sp16 = g16.get("sb101_04")
+        assert (
+            sp16
+            and sp16["inS"] == "10px"
+            and sp16["bot"] == "10px"
+            and sp16["padT"] == "0px"
+            and sp16["lblRad"] == "7px"
+            and sp16["lblBdrW"] == "0.5px"
+            and "blur(20px)" in sp16["lblBlur"]
+            and sp16["lblBg"].startswith("rgba(")
+        ), f"Gate 16B {pol} SB101-04 #statuspanel fail: {sp16}"
+        assert g16.get("sb101_06_indent") == "0px", f"Gate 16B {pol} SB101-06 narrow folder indent fail: {g16}"
+        assert "-10px" in (g16.get("sb101_06_shd") or ""), f"Gate 16B {pol} SB101-06 right-compact shadow fail: {g16}"
     return val
 
 
@@ -1957,10 +2291,11 @@ def main() -> int:
     gate13a_info = run_gate13_static(no_comments)
     gate14a_info = run_gate14_static(no_comments)
     gate15a_info = run_gate15_static(no_comments)
+    gate16a_info = run_gate16_static(no_comments)
 
     sha16 = hashlib.sha256(css.encode("utf-8")).hexdigest()[:16]
     summary = {
-        "status": "ALL_15_GATES_GREEN",
+        "status": "ALL_16_GATES_GREEN",
         "lines": len(css.splitlines()),
         "bytes": len(css.encode("utf-8")),
         "sha256_16": sha16,
@@ -1978,9 +2313,10 @@ def main() -> int:
         "gate13a_round30_static": gate13a_info,
         "gate14a_round31_32_static": gate14a_info,
         "gate15a_round33_static": gate15a_info,
+        "gate16a_round34_static": gate16a_info,
     }
     if "--live-mini" in sys.argv:
-        summary["live_mini_gate9d_10c_11b_12b_13b_14b_15b"] = run_live_mini_check()
+        summary["live_mini_gate9d_10c_11b_12b_13b_14b_15b_16b"] = run_live_mini_check()
     print(json.dumps(summary, indent=2))
     return 0
 
