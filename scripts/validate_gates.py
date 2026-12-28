@@ -912,6 +912,100 @@ def run_gate14_static(no_comments: str) -> dict:
     return checks
 
 
+
+
+def run_gate15_static(no_comments: str) -> dict:
+    """Gate 15A: Static verification of Round 33 (SB100-01..07) at >= 84x #main-window."""
+    checks = {
+        "SB100-00_splitter_abs_out_of_flow": False,
+        "SB100-00_footer_bottom_pin": False,
+        "SB100-01_label_clip": False,
+        "SB100-01_resting_fade_16px": False,
+        "SB100-01_split_fade_12px": False,
+        "SB100-02_drop_indicator_geo": False,
+        "SB100-02_drop_indicator_3pol": 0,
+        "SB100-03_clear_can_close_guard": False,
+        "SB100-03_clear_can_close_reveal": False,
+        "SB100-04_media_hover_expand": False,
+        "SB100-04_media_rest_close_hide": False,
+        "SB100-04_media_title_clip_fade": False,
+        "SB100-05_collapsed_urlbar_center": False,
+        "SB100-05_download_list_zero_pad": False,
+        "SB100-06_multisel_ring_base": False,
+        "SB100-06_multisel_ring_light": False,
+        "SB100-06_multisel_ring_dark": False,
+        "SB100-06_multisel_ring_priv": False,
+        "SB100-07_docked_focus_ring_3pol": 0,
+        "SB100-08_peek_badge_borderless": False,
+        "SB100-08_peek_badge_borderless_3pol": 0,
+        "SB100-08_peek_spinner_centered": False,
+        "SB100-08_peek_spinner_round_svg_3pol": 0,
+    }
+    for _media_ctx, raw_sel, body in parse_rules_with_media(no_comments):
+        for sel in split_top_level_commas(raw_sel):
+            if "#zen-sidebar-splitter" in sel and "::before" not in sel and "::after" not in sel:
+                assert not re.search(r"position\s*:\s*(?:relative|static)\b", body), (
+                    f"Gate 15A FAIL: #zen-sidebar-splitter must stay position:absolute out-of-flow (never relative/static, which halves #titlebar and floats #zen-sidebar-foot-buttons!): {sel}"
+                )
+                if sel.count("#main-window") >= 84 and re.search(r"position\s*:\s*absolute\b", body):
+                    checks["SB100-00_splitter_abs_out_of_flow"] = True
+            if sel.count("#main-window") >= 84 and "#zen-sidebar-foot-buttons" in sel and "margin-block-start: auto" in body:
+                checks["SB100-00_footer_bottom_pin"] = True
+            if sel.count("#main-window") < 84:
+                continue
+            if ".tab-label" in sel and re.search(r"text-overflow\s*:\s*clip", body):
+                checks["SB100-01_label_clip"] = True
+            if ".tab-label-container" in sel and ":not(:hover)" in sel and "16px" in body and "mask-image" in body:
+                checks["SB100-01_resting_fade_16px"] = True
+            if "tab-group[split-view-group]" in sel and ".tab-label-container" in sel and "12px" in body and "mask-image" in body:
+                checks["SB100-01_split_fade_12px"] = True
+            if ".tab-drop-indicator" in sel and "::before" not in sel:
+                if re.search(r"width\s*:\s*calc\(100%\s*-\s*12px\)", body) and re.search(r"margin-inline\s*:\s*6px", body):
+                    checks["SB100-02_drop_indicator_geo"] = True
+                if "box-shadow" in body:
+                    checks["SB100-02_drop_indicator_3pol"] += 1
+            if ".zen-workspace-close-unpinned-tabs-button:not([can-close])" in sel and "max-width: 0px" in body:
+                checks["SB100-03_clear_can_close_guard"] = True
+            if '.zen-workspace-close-unpinned-tabs-button:is([can-close="true"], [can-close])' in sel and "margin-inline-start: 6px" in body:
+                checks["SB100-03_clear_can_close_reveal"] = True
+            if '[zen-sidebar-expanded="true"]' in sel and "#zen-media-controls-toolbar" in sel and ".show-on-hover" in sel and "max-height: 56px" in body:
+                checks["SB100-04_media_hover_expand"] = True
+            if "#zen-media-controls-toolbar" in sel and ".zen-media-close-button" in sel and "opacity: 0" in body:
+                checks["SB100-04_media_rest_close_hide"] = True
+            if ".zen-media-title" in sel and "text-overflow: clip" in body and "mask-image" in body:
+                checks["SB100-04_media_title_clip_fade"] = True
+            if ':not([zen-sidebar-expanded="true"])' in sel and ".urlbar-input-container" in sel and "padding-inline: 0px" in body:
+                checks["SB100-05_collapsed_urlbar_center"] = True
+            if "#zen-library-download-list" in sel and ">" not in sel and "padding: 0px" in body:
+                checks["SB100-05_download_list_zero_pad"] = True
+            if "multiselected" in sel and ":not([selected])" in sel and ":not(:hover)" in sel and ".tab-background" in sel and ".tabbrowser-tab:not([zen-essential])" in sel:
+                if "light-dark(" in body and "inset 0 0 0 1px" in body:
+                    checks["SB100-06_multisel_ring_base"] = True
+                if '[zen-should-be-dark-mode="false"]' in sel:
+                    checks["SB100-06_multisel_ring_light"] = True
+                if '[zen-should-be-dark-mode="true"]' in sel:
+                    checks["SB100-06_multisel_ring_dark"] = True
+                if 'privatebrowsingmode="temporary"' in sel:
+                    checks["SB100-06_multisel_ring_priv"] = True
+            if "#urlbar:is([focused]" in sel and ".urlbar-background" in sel and "inset 0 0 0 1.5px" in body:
+                checks["SB100-07_docked_focus_ring_3pol"] += 1
+            if "[zen-glance-tab]" in sel and ".tab-background" in sel and ":hover" not in sel and ":active" not in sel:
+                if "border-width: 0px" in body and "box-shadow: none" in body:
+                    checks["SB100-08_peek_badge_borderless"] = True
+                if "background-color:" in body:
+                    checks["SB100-08_peek_badge_borderless_3pol"] += 1
+            if "[zen-glance-tab]" in sel and ".tab-throbber" in sel and "::before" in sel:
+                if "position: static" in body and "border-width: 0px" in body:
+                    checks["SB100-08_peek_spinner_centered"] = True
+                if "background-image:" in body and "stroke-linecap" in urllib.parse.unquote(body):
+                    checks["SB100-08_peek_spinner_round_svg_3pol"] += 1
+    assert checks["SB100-02_drop_indicator_3pol"] >= 4, f"Gate 15A FAIL: SB100-02 3-polarity incomplete: {checks}"
+    assert checks["SB100-07_docked_focus_ring_3pol"] >= 4, f"Gate 15A FAIL: SB100-07 3-polarity incomplete: {checks}"
+    failed = [k for k, v in checks.items() if (v is False if isinstance(v, bool) else v < 4)]
+    assert not failed, f"Gate 15A FAIL: missing >=84x SB100 rules: {failed}"
+    return checks
+
+
 def run_live_mini_check() -> dict:
     """Gate 9D: Live Mac mini Marionette 3-polarity & 4-quadrant tooltip parity check."""
     import subprocess as sp
@@ -956,7 +1050,7 @@ const syncScript = `
     ["fx_default_crimson", "5", "rgb(217, 0, 0)", "rgb(255, 255, 255)"],
     ["custom_amber_dark_fg", "12", "rgb(255, 214, 10)", "rgb(14, 15, 16)"],
   ];
-  const polarities = {}, quadrants = {}, gate10c = {}, gate11b = {}, gate12b = {}, gate13b = {}, gate14b = {};
+  const polarities = {}, quadrants = {}, gate10c = {}, gate11b = {}, gate12b = {}, gate13b = {}, gate14b = {}, gate15b = {};
   const origCompactAttr = root.getAttribute("zen-compact-mode");
   const XUL_NS = "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
   const HTML_NS = "http://www.w3.org/1999/xhtml";
@@ -1241,6 +1335,178 @@ const syncScript = `
         g14.sb99_07 = { w: spB14.width, bg: spB14.backgroundColor };
       }
       gate14b[name] = g14;
+      // Gate 15B: SB100-01..07 synchronous live verification
+      const g15 = {};
+      if (tabsBox14) {
+        // SB100-01 & SB100-06: tab label clip + unconditional resting 16px mask + multiselected ring
+        const t15 = document.createElementNS(XUL_NS, "hbox"); t15.className = "tabbrowser-tab"; t15.setAttribute("multiselected", "true");
+        const st15 = document.createElementNS(XUL_NS, "stack"); st15.className = "tab-stack";
+        const bg15 = document.createElementNS(XUL_NS, "vbox"); bg15.className = "tab-background";
+        bg15.style.setProperty("transition", "none", "important");
+        const ct15 = document.createElementNS(XUL_NS, "hbox"); ct15.className = "tab-content";
+        const lc15 = document.createElementNS(XUL_NS, "vbox"); lc15.className = "tab-label-container";
+        const lb15 = document.createElementNS(XUL_NS, "label"); lb15.className = "tab-text tab-label"; lb15.textContent = "Long Tab Title Overflow Test";
+        lc15.appendChild(lb15); ct15.appendChild(lc15); st15.appendChild(bg15); st15.appendChild(ct15); t15.appendChild(st15);
+        tabsBox14.appendChild(t15);
+        try {
+          g15.sb100_01 = { lblTO: getComputedStyle(lb15).textOverflow, restMask: getComputedStyle(lc15).maskImage };
+          g15.sb100_06 = { bg: getComputedStyle(bg15).backgroundColor, shd: getComputedStyle(bg15).boxShadow };
+        } finally {
+          t15.remove();
+        }
+        // SB100-02: .tab-drop-indicator
+        const di15 = tabsBox14.querySelector(".tab-drop-indicator") || document.querySelector("#navigator-toolbox .tab-drop-indicator");
+        if (di15) {
+          const diCS = getComputedStyle(di15);
+          g15.sb100_02 = { mS: diCS.marginInlineStart, mE: diCS.marginInlineEnd, shd: diCS.boxShadow, bg: diCS.backgroundColor };
+        }
+      }
+      // SB100-03: .pinned-tabs-container-separator [can-close] guard
+      const pSep15 = document.querySelector("#navigator-toolbox .pinned-tabs-container-separator");
+      const clr15 = pSep15 ? pSep15.querySelector(".zen-workspace-close-unpinned-tabs-button") : null;
+      if (pSep15 && clr15) {
+        const hadCanClose = clr15.hasAttribute("can-close");
+        const prevCanClose = clr15.getAttribute("can-close");
+        try {
+          clr15.removeAttribute("can-close");
+          InspectorUtils.addPseudoClassLock(pSep15, ":hover");
+          const noCloseMaxW = getComputedStyle(clr15).maxWidth;
+          const noCloseOp = getComputedStyle(clr15).opacity;
+          clr15.setAttribute("can-close", "true");
+          const canCloseMaxW = getComputedStyle(clr15).maxWidth;
+          const canCloseOp = getComputedStyle(clr15).opacity;
+          const canCloseMS = getComputedStyle(clr15).marginInlineStart;
+          g15.sb100_03 = { noCloseMaxW, noCloseOp, canCloseMaxW, canCloseOp, canCloseMS };
+        } finally {
+          InspectorUtils.removePseudoClassLock(pSep15, ":hover");
+          if (hadCanClose) clr15.setAttribute("can-close", prevCanClose); else clr15.removeAttribute("can-close");
+        }
+      }
+      // SB100-04: #zen-media-controls-toolbar .zen-media-card hover expansion & rest close-button suppression
+      const mtb15 = document.getElementById("zen-media-controls-toolbar");
+      const mtpl15 = document.getElementById("zen-media-card-template");
+      if (mtb15 && mtpl15) {
+        const frag15 = mtpl15.content.cloneNode(true);
+        const card15 = frag15.querySelector(".zen-media-card");
+        mtb15.appendChild(card15);
+        try {
+          const soh15 = card15.querySelector(".show-on-hover");
+          const cls15 = card15.querySelector(".zen-media-close-button");
+          const ttl15 = card15.querySelector(".zen-media-title");
+          soh15.style.setProperty("transition", "none", "important");
+          cls15.style.setProperty("transition", "none", "important");
+          const restMaxH = getComputedStyle(soh15).maxHeight;
+          const restCloseOp = getComputedStyle(cls15).opacity;
+          InspectorUtils.addPseudoClassLock(mtb15, ":hover");
+          InspectorUtils.addPseudoClassLock(card15, ":hover");
+          const hovMaxH = getComputedStyle(soh15).maxHeight;
+          const hovCloseOp = getComputedStyle(cls15).opacity;
+          const ttlTO = getComputedStyle(ttl15).textOverflow;
+          const ttlMask = getComputedStyle(ttl15).maskImage;
+          g15.sb100_04 = { restMaxH, restCloseOp, hovMaxH, hovCloseOp, ttlTO, ttlMask };
+        } finally {
+          InspectorUtils.removePseudoClassLock(card15, ":hover");
+          InspectorUtils.removePseudoClassLock(mtb15, ":hover");
+          card15.remove();
+        }
+      }
+      // SB100-05 & SB100-07: collapsed narrow-rail #urlbar 0px centering, #zen-library-download-list 0px pad & docked [focused] 1.5px ring
+      if (ub14 && ubc14) {
+        const prevExp15 = root.getAttribute("zen-sidebar-expanded");
+        try {
+          root.removeAttribute("zen-sidebar-expanded");
+          const cPadS = getComputedStyle(ubc14).paddingInlineStart;
+          const cPadE = getComputedStyle(ubc14).paddingInlineEnd;
+          const dl15 = document.getElementById("zen-library-download-list");
+          const dlPadT = dl15 ? getComputedStyle(dl15).paddingTop : "0px";
+          g15.sb100_05 = { cPadS, cPadE, dlPadT };
+        } finally {
+          if (prevExp15 === null) root.removeAttribute("zen-sidebar-expanded"); else root.setAttribute("zen-sidebar-expanded", prevExp15);
+        }
+        const ubg15 = ub14.querySelector(".urlbar-background");
+        if (ubg15) {
+          const prevFoc15 = ub14.getAttribute("focused");
+          try {
+            ub14.setAttribute("focused", "true");
+            g15.sb100_07 = { focShd: getComputedStyle(ubg15).boxShadow };
+          } finally {
+            if (prevFoc15 === null) ub14.removeAttribute("focused"); else ub14.setAttribute("focused", prevFoc15);
+          }
+        }
+      }
+
+      // SB100-00: Live #zen-sidebar-foot-buttons bottom-pinning & #zen-sidebar-splitter out-of-flow position check
+      const foot15 = document.getElementById("zen-sidebar-foot-buttons");
+      if (nav14 && foot15 && spEl14) {
+        const prevCmp15 = root.getAttribute("zen-compact-mode");
+        try {
+          root.removeAttribute("zen-compact-mode");
+          void nav14.offsetHeight;
+          const navRect15 = nav14.getBoundingClientRect();
+          const footRect15 = foot15.getBoundingClientRect();
+          const spRect15 = spEl14.getBoundingClientRect();
+          g15.sb100_00 = {
+            spPos: getComputedStyle(spEl14).position,
+            navH: Math.round(navRect15.height * 10) / 10,
+            spH: Math.round(spRect15.height * 10) / 10,
+            footBottomGap: Math.round((navRect15.bottom - footRect15.bottom) * 10) / 10
+          };
+        } finally {
+          if (prevCmp15 === null) root.removeAttribute("zen-compact-mode"); else root.setAttribute("zen-compact-mode", prevCmp15);
+          void nav14.offsetHeight;
+        }
+      }
+      // SB100-08: Live Peek [zen-glance-tab][busy] borderless GrayA4 badge (x=234..258pt) & dead-centered round-cap monochrome SVG spinner
+      if (tabsBox14) {
+        const prevExp08 = root.getAttribute("zen-sidebar-expanded");
+        root.setAttribute("zen-sidebar-expanded", "true");
+        const host08 = document.createElementNS(XUL_NS, "hbox"); host08.className = "tabbrowser-tab"; host08.setAttribute("glance-id", "g15-sb100-08");
+        const hst08 = document.createElementNS(XUL_NS, "stack"); hst08.className = "tab-stack";
+        const hbg08 = document.createElementNS(XUL_NS, "vbox"); hbg08.className = "tab-background";
+        const hct08 = document.createElementNS(XUL_NS, "hbox"); hct08.className = "tab-content";
+        const hlc08 = document.createElementNS(XUL_NS, "vbox"); hlc08.className = "tab-label-container";
+        const hlb08 = document.createElementNS(XUL_NS, "label"); hlb08.className = "tab-text tab-label"; hlb08.textContent = "Peek Host";
+        hlc08.appendChild(hlb08); hct08.appendChild(hlc08);
+        const gt08 = document.createElementNS(XUL_NS, "hbox"); gt08.className = "tabbrowser-tab"; gt08.setAttribute("zen-glance-tab", "true"); gt08.setAttribute("busy", "true");
+        const gst08 = document.createElementNS(XUL_NS, "stack"); gst08.className = "tab-stack";
+        const gbg08 = document.createElementNS(XUL_NS, "vbox"); gbg08.className = "tab-background";
+        const gct08 = document.createElementNS(XUL_NS, "hbox"); gct08.className = "tab-content";
+        const gis08 = document.createElementNS(XUL_NS, "hbox"); gis08.className = "tab-icon-stack";
+        const gth08 = document.createElementNS(XUL_NS, "hbox"); gth08.className = "tab-throbber"; gth08.setAttribute("busy", "true");
+        const gim08 = document.createElementNS(HTML_NS, "img"); gim08.className = "tab-icon-image";
+        gis08.appendChild(gth08); gis08.appendChild(gim08); gct08.appendChild(gis08);
+        gst08.appendChild(gbg08); gst08.appendChild(gct08); gt08.appendChild(gst08);
+        hct08.appendChild(gt08); hst08.appendChild(hbg08); hst08.appendChild(hct08); host08.appendChild(hst08);
+        tabsBox14.appendChild(host08);
+        try {
+          void host08.offsetHeight;
+          const gbgR = gbg08.getBoundingClientRect();
+          const gthR = gth08.getBoundingClientRect();
+          const gtCS = getComputedStyle(gt08);
+          const gbgCS = getComputedStyle(gbg08);
+          const thbCS = getComputedStyle(gth08, "::before");
+          const dx = Math.round(((gthR.left + gthR.width / 2) - (gbgR.left + gbgR.width / 2)) * 100) / 100;
+          const dy = Math.round(((gthR.top + gthR.height / 2) - (gbgR.top + gbgR.height / 2)) * 100) / 100;
+          g15.sb100_08 = {
+            mS: gtCS.marginInlineStart,
+            mE: gtCS.marginInlineEnd,
+            bdrW: gbgCS.borderTopWidth,
+            shd: gbgCS.boxShadow,
+            bg: gbgCS.backgroundColor,
+            thbPos: thbCS.position,
+            thbBdrW: thbCS.borderTopWidth,
+            thbW: thbCS.width,
+            thbH: thbCS.height,
+            thbBgImg: decodeURIComponent(thbCS.backgroundImage || ""),
+            dx,
+            dy,
+          };
+        } finally {
+          host08.remove();
+          if (prevExp08 === null) root.removeAttribute("zen-sidebar-expanded"); else root.setAttribute("zen-sidebar-expanded", prevExp08);
+        }
+      }
+      gate15b[name] = g15;
     }
     root.removeAttribute("zen-right-side"); tt.removeAttribute("side"); quadrants.lb = getComputedStyle(tt).borderRadius;
     root.setAttribute("zen-right-side","true"); tt.removeAttribute("side"); quadrants.rb = getComputedStyle(tt).borderRadius;
@@ -1264,7 +1530,7 @@ const syncScript = `
       if (hVal === null) el.removeAttribute("hidden"); else el.setAttribute("hidden", hVal);
     }
   }
-  return { polarities, quadrants, gate10c, gate11b, gate12b, gate13b, gate14b };
+  return { polarities, quadrants, gate10c, gate11b, gate12b, gate13b, gate14b, gate15b };
 `;
 sock.on("data", chunk => {
   buf = Buffer.concat([buf, chunk]);
@@ -1393,6 +1659,45 @@ sock.on("data", chunk => {
         assert ct14 and ct14["shd"] != "none" and "blur(" in ct14["blur"], f"Gate 14B {pol} SB99-06 fail: {ct14}"
         sp14 = g14.get("sb99_07")
         assert sp14 and sp14["w"] == "2px" and sp14["bg"] != "rgba(0, 0, 0, 0)", f"Gate 14B {pol} SB99-07 fail: {sp14}"
+
+    for pol, exp_ring_rgb in (("light", "rgb(49, 57, 251)"), ("dark", "rgb(133, 137, 255)"), ("privInLight", "rgb(133, 137, 255)")):
+        g15 = val.get("gate15b", {}).get(pol)
+        assert g15 is not None, f"Gate 15B missing {pol}"
+        s00 = g15.get("sb100_00")
+        assert s00 and s00["spPos"] == "absolute" and 0 <= s00["footBottomGap"] <= 24 and s00["spH"] >= s00["navH"] - 20, (
+            f"Gate 15B {pol} SB100-00 footer bottom-pin / splitter out-of-flow regression: {s00}"
+        )
+        s01 = g15.get("sb100_01")
+        assert s01 and s01["lblTO"] == "clip" and "16px" in s01["restMask"], f"Gate 15B {pol} SB100-01 fail: {s01}"
+        s02 = g15.get("sb100_02")
+        assert s02 and s02["mS"] == "6px" and s02["mE"] == "6px" and s02["shd"] != "none", f"Gate 15B {pol} SB100-02 fail: {s02}"
+        s03 = g15.get("sb100_03")
+        assert s03 and s03["noCloseMaxW"] == "0px" and s03["noCloseOp"] == "0" and s03["canCloseMaxW"] == "72px" and s03["canCloseOp"] == "1" and s03["canCloseMS"] == "6px", f"Gate 15B {pol} SB100-03 fail: {s03}"
+        s04 = g15.get("sb100_04")
+        assert s04 and s04["restMaxH"] == "0px" and s04["restCloseOp"] == "0" and s04["hovMaxH"] == "56px" and s04["hovCloseOp"] == "1" and s04["ttlTO"] == "clip" and "14px" in s04["ttlMask"], f"Gate 15B {pol} SB100-04 fail: {s04}"
+        s05 = g15.get("sb100_05")
+        assert s05 and s05["cPadS"] == "0px" and s05["cPadE"] == "0px" and s05["dlPadT"] == "0px", f"Gate 15B {pol} SB100-05 fail: {s05}"
+        s06 = g15.get("sb100_06")
+        assert s06 and s06["shd"] != "none" and "1px" in s06["shd"], f"Gate 15B {pol} SB100-06 fail: {s06}"
+        s07 = g15.get("sb100_07")
+        assert s07 and exp_ring_rgb in s07["focShd"] and "1.5px" in s07["focShd"], f"Gate 15B {pol} SB100-07 fail: {s07}"
+        s08 = g15.get("sb100_08")
+        exp_svg_hex = "#0e0f10" if pol == "light" else "#ffffff"
+        assert (
+            s08
+            and s08["mS"] == "6px"
+            and s08["mE"] == "2px"
+            and s08["bdrW"] == "0px"
+            and s08["shd"] == "none"
+            and s08["thbPos"] == "static"
+            and s08["thbBdrW"] == "0px"
+            and s08["thbW"] == "16px"
+            and s08["thbH"] == "16px"
+            and abs(s08["dx"]) <= 0.25
+            and abs(s08["dy"]) <= 0.25
+            and "stroke-linecap='round'" in s08["thbBgImg"]
+            and exp_svg_hex in s08["thbBgImg"]
+        ), f"Gate 15B {pol} SB100-08 Peek spinner/badge parity fail: {s08}" 
     return val
 
 
@@ -1651,10 +1956,11 @@ def main() -> int:
     gate12c_info = run_gate12c_metadata()
     gate13a_info = run_gate13_static(no_comments)
     gate14a_info = run_gate14_static(no_comments)
+    gate15a_info = run_gate15_static(no_comments)
 
     sha16 = hashlib.sha256(css.encode("utf-8")).hexdigest()[:16]
     summary = {
-        "status": "ALL_14_GATES_GREEN",
+        "status": "ALL_15_GATES_GREEN",
         "lines": len(css.splitlines()),
         "bytes": len(css.encode("utf-8")),
         "sha256_16": sha16,
@@ -1671,9 +1977,10 @@ def main() -> int:
         "gate12c_metadata": gate12c_info,
         "gate13a_round30_static": gate13a_info,
         "gate14a_round31_32_static": gate14a_info,
+        "gate15a_round33_static": gate15a_info,
     }
     if "--live-mini" in sys.argv:
-        summary["live_mini_gate9d_10c_11b_12b_13b_14b"] = run_live_mini_check()
+        summary["live_mini_gate9d_10c_11b_12b_13b_14b_15b"] = run_live_mini_check()
     print(json.dumps(summary, indent=2))
     return 0
 
