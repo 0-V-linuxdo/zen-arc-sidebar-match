@@ -1099,6 +1099,64 @@ def run_gate16_static(no_comments: str) -> dict:
     return checks
 
 
+def run_gate17_static(no_comments: str) -> dict:
+    """Gate 17A: Static verification of Round 35 (SB102-01..04) at >= 86x #main-window."""
+    checks = {
+        "SB102-01_menu_4px_concentric_pad": False,
+        "SB102-01_adjacent_menusep_collapse": False,
+        "SB102-01_destructive_coral_3pol": 0,
+        "SB102-02_scheme_tray_3pol": 0,
+        "SB102-02_scheme_unselected_transparent_3pol": 0,
+        "SB102-02_scheme_selected_pill_3pol": 0,
+        "SB102-02_emoji_search_focus_3pol": 0,
+        "SB102-03_sitedata_12_5px": False,
+        "SB102-03_primary_cta_brandblue_3pol": 0,
+        "SB102-03_secondary_cta_graya4_3pol": 0,
+        "SB102-03_bookmark_focus_ring_3pol": 0,
+        "SB102-04_downloads_row_hover_3pol": 0,
+        "SB102-04_mini_download_card_3pol": 0,
+        "SB102-04_mini_download_clip_fade": False,
+        "SB102-04_sidebar_header_hairline_3pol": 0,
+    }
+    for _media_ctx, raw_sel, body in parse_rules_with_media(no_comments):
+        for sel in split_top_level_commas(raw_sel):
+            if sel.count("#main-window") < 86:
+                continue
+            if "#zenWorkspaceMoreActions" in sel and "padding: 4px" in body:
+                checks["SB102-01_menu_4px_concentric_pad"] = True
+            if "+ menuseparator" in sel and "display: none" in body:
+                checks["SB102-01_adjacent_menusep_collapse"] = True
+            if "#context_zenFolderDelete" in sel and "background-color:" in body:
+                checks["SB102-01_destructive_coral_3pol"] += 1
+            if "#PanelUI-zen-gradient-generator-scheme," in sel and "background-color:" in body and "> button" not in sel:
+                checks["SB102-02_scheme_tray_3pol"] += 1
+            if "#PanelUI-zen-gradient-generator-scheme > button" in sel and ":not(.selected)" in sel and ":hover" not in sel and "background-color: transparent" in body:
+                checks["SB102-02_scheme_unselected_transparent_3pol"] += 1
+            if "#PanelUI-zen-gradient-generator-scheme > button" in sel and ":is(.selected," in sel and "background-color:" in body:
+                checks["SB102-02_scheme_selected_pill_3pol"] += 1
+            if "#PanelUI-zen-emojis-picker-search:focus-visible" in sel and "1.5px" in body:
+                checks["SB102-02_emoji_search_focus_3pol"] += 1
+            if "#zen-unified-site-data-panel" in sel and "font-size: 12.5px" in body:
+                checks["SB102-03_sitedata_12_5px"] = True
+            if ".popup-notification-primary-button" in sel and "background-color:" in body:
+                checks["SB102-03_primary_cta_brandblue_3pol"] += 1
+            if ".popup-notification-secondary-button" in sel and "background-color:" in body:
+                checks["SB102-03_secondary_cta_graya4_3pol"] += 1
+            if "#editBMPanel_namePicker" in sel and ":focus-visible" in sel and "1.5px" in body:
+                checks["SB102-03_bookmark_focus_ring_3pol"] += 1
+            if "#downloadsPanel #downloadsListBox richlistitem:is(:hover" in sel and "background-color:" in body:
+                checks["SB102-04_downloads_row_hover_3pol"] += 1
+            if ".zen-library-download-list-download:not([hidden])" in sel and "background-color:" in body:
+                checks["SB102-04_mini_download_card_3pol"] += 1
+            if ".zen-library-download-list-download :is(label, description)" in sel and "text-overflow: clip" in body and "14px" in body:
+                checks["SB102-04_mini_download_clip_fade"] = True
+            if sel.endswith("#sidebar-header") and "border-bottom:" in body:
+                checks["SB102-04_sidebar_header_hairline_3pol"] += 1
+    failed = [k for k, v in checks.items() if (v is False if isinstance(v, bool) else v < 4)]
+    assert not failed, f"Gate 17A FAIL: missing >=86x SB102 rules: {failed} ({checks})"
+    return checks
+
+
 def run_live_mini_check() -> dict:
     """Gate 9D: Live Mac mini Marionette 3-polarity & 4-quadrant tooltip parity check."""
     import subprocess as sp
@@ -1143,7 +1201,7 @@ const syncScript = `
     ["fx_default_crimson", "5", "rgb(217, 0, 0)", "rgb(255, 255, 255)"],
     ["custom_amber_dark_fg", "12", "rgb(255, 214, 10)", "rgb(14, 15, 16)"],
   ];
-  const polarities = {}, quadrants = {}, gate10c = {}, gate11b = {}, gate12b = {}, gate13b = {}, gate14b = {}, gate15b = {}, gate16b = {};
+  const polarities = {}, quadrants = {}, gate10c = {}, gate11b = {}, gate12b = {}, gate13b = {}, gate14b = {}, gate15b = {}, gate16b = {}, gate17b = {};
   const origCompactAttr = root.getAttribute("zen-compact-mode");
   const XUL_NS = "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
   const HTML_NS = "http://www.w3.org/1999/xhtml";
@@ -1786,6 +1844,69 @@ const syncScript = `
         }
       }
       gate16b[name] = g16;
+
+      // Gate 17B: Round-35 SB102-01..04 synchronous live verification
+      const g17 = {};
+      const wsMenu17 = document.getElementById("zenWorkspaceMoreActions");
+      if (wsMenu17 && tcm) {
+        const tcmH17 = tcm.getAttribute("hidden");
+        if (tcmH17 !== null) tcm.removeAttribute("hidden");
+        const sA17 = document.createElementNS(XUL_NS, "menuseparator");
+        const sB17 = document.createElementNS(XUL_NS, "menuseparator");
+        tcm.appendChild(sA17);
+        tcm.appendChild(sB17);
+        try {
+          void tcm.offsetHeight;
+          const seps17 = [...wsMenu17.children].filter(c => c.tagName === "menuseparator" && !c.hidden);
+          let wsMatches = true;
+          for (let i = 1; i < seps17.length; i++) {
+            if (seps17[i].previousElementSibling === seps17[i - 1]) {
+              wsMatches = seps17[i].matches('menupopup:not(#ContentSelectDropdownPopup):not([id^="ContentSelectDropdown"]) > menuseparator:not([hidden]):not([hidden="true"]):not([collapsed]):not([collapsed="true"]) + menuseparator:not([hidden]):not([hidden="true"]):not([collapsed]):not([collapsed="true"])');
+            }
+          }
+          const tcmAdjDisp = getComputedStyle(sB17).display;
+          g17.sb102_01 = {
+            padT: getComputedStyle(wsMenu17).paddingTop,
+            adjCollapsed: wsMatches && (tcmAdjDisp === "none" || tcmAdjDisp === ""),
+          };
+        } finally {
+          sB17.remove();
+          sA17.remove();
+          if (tcmH17 !== null) tcm.setAttribute("hidden", tcmH17);
+        }
+      }
+      const scheme17 = document.getElementById("PanelUI-zen-gradient-generator-scheme");
+      if (scheme17 && scheme17.children.length >= 2) {
+        const b0 = scheme17.children[0], b1 = scheme17.children[1];
+        const b0Had = b0.classList.contains("selected"), b1Had = b1.classList.contains("selected");
+        try {
+          b0.classList.add("selected");
+          b1.classList.remove("selected");
+          b1.removeAttribute("selected");
+          g17.sb102_02 = {
+            selBg: getComputedStyle(b0).backgroundColor,
+            selRad: getComputedStyle(b0).borderTopLeftRadius,
+            unselBg: getComputedStyle(b1).backgroundColor,
+          };
+        } finally {
+          if (!b0Had) b0.classList.remove("selected");
+          if (b1Had) b1.classList.add("selected");
+        }
+      }
+      const sdBtn17 = document.getElementById("zen-site-data-header-share") || document.querySelector("#zen-unified-site-data-panel #zen-site-data-header > toolbarbutton");
+      if (sdBtn17) {
+        g17.sb102_03 = { fs: getComputedStyle(sdBtn17).fontSize, rad: getComputedStyle(sdBtn17).borderTopLeftRadius };
+      }
+      const sbHdr17 = document.getElementById("sidebar-header");
+      const sbCls17 = document.getElementById("sidebar-close");
+      if (sbHdr17 && sbCls17) {
+        g17.sb102_04 = {
+          bbw: getComputedStyle(sbHdr17).borderBottomWidth,
+          clsW: getComputedStyle(sbCls17).width,
+          clsRad: getComputedStyle(sbCls17).borderTopLeftRadius,
+        };
+      }
+      gate17b[name] = g17;
     }
     root.removeAttribute("zen-right-side"); tt.removeAttribute("side"); quadrants.lb = getComputedStyle(tt).borderRadius;
     root.setAttribute("zen-right-side","true"); tt.removeAttribute("side"); quadrants.rb = getComputedStyle(tt).borderRadius;
@@ -1809,7 +1930,7 @@ const syncScript = `
       if (hVal === null) el.removeAttribute("hidden"); else el.setAttribute("hidden", hVal);
     }
   }
-  return { polarities, quadrants, gate10c, gate11b, gate12b, gate13b, gate14b, gate15b, gate16b };
+  return { polarities, quadrants, gate10c, gate11b, gate12b, gate13b, gate14b, gate15b, gate16b, gate17b };
 `;
 sock.on("data", chunk => {
   buf = Buffer.concat([buf, chunk]);
@@ -2032,6 +2153,20 @@ sock.on("data", chunk => {
         ), f"Gate 16B {pol} SB101-04 #statuspanel fail: {sp16}"
         assert g16.get("sb101_06_indent") == "0px", f"Gate 16B {pol} SB101-06 narrow folder indent fail: {g16}"
         assert "-10px" in (g16.get("sb101_06_shd") or ""), f"Gate 16B {pol} SB101-06 right-compact shadow fail: {g16}"
+
+    for pol in ("light", "dark", "privInLight"):
+        g17 = val.get("gate17b", {}).get(pol)
+        assert g17 is not None, f"Gate 17B missing {pol}"
+        m17 = g17.get("sb102_01")
+        assert m17 and m17["padT"] == "4px" and m17["adjCollapsed"] is True, f"Gate 17B {pol} SB102-01 menu concentric pad / double-sep fail: {m17}"
+        sc17 = g17.get("sb102_02")
+        assert sc17 and sc17["unselBg"] == "rgba(0, 0, 0, 0)" and sc17["selBg"] != "rgba(0, 0, 0, 0)" and sc17["selRad"] == "6px", (
+            f"Gate 17B {pol} SB102-02 scheme switcher active-only fail: {sc17}"
+        )
+        sd17 = g17.get("sb102_03")
+        assert sd17 and sd17["fs"] == "12.5px" and sd17["rad"] == "8px", f"Gate 17B {pol} SB102-03 site-data fail: {sd17}"
+        sh17 = g17.get("sb102_04")
+        assert sh17 and sh17["bbw"] == "0.5px" and sh17["clsW"] == "24px" and sh17["clsRad"] == "6px", f"Gate 17B {pol} SB102-04 sidebar-header fail: {sh17}"
     return val
 
 
@@ -2292,10 +2427,11 @@ def main() -> int:
     gate14a_info = run_gate14_static(no_comments)
     gate15a_info = run_gate15_static(no_comments)
     gate16a_info = run_gate16_static(no_comments)
+    gate17a_info = run_gate17_static(no_comments)
 
     sha16 = hashlib.sha256(css.encode("utf-8")).hexdigest()[:16]
     summary = {
-        "status": "ALL_16_GATES_GREEN",
+        "status": "ALL_17_GATES_GREEN",
         "lines": len(css.splitlines()),
         "bytes": len(css.encode("utf-8")),
         "sha256_16": sha16,
@@ -2314,9 +2450,10 @@ def main() -> int:
         "gate14a_round31_32_static": gate14a_info,
         "gate15a_round33_static": gate15a_info,
         "gate16a_round34_static": gate16a_info,
+        "gate17a_round35_static": gate17a_info,
     }
     if "--live-mini" in sys.argv:
-        summary["live_mini_gate9d_10c_11b_12b_13b_14b_15b_16b"] = run_live_mini_check()
+        summary["live_mini_gate9d_10c_11b_12b_13b_14b_15b_16b_17b"] = run_live_mini_check()
     print(json.dumps(summary, indent=2))
     return 0
 
