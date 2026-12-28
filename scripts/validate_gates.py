@@ -851,6 +851,67 @@ def run_gate13_static(no_comments: str) -> dict:
     }
 
 
+
+
+def run_gate14_static(no_comments: str) -> dict:
+    """Gate 14A: Static verification of Rounds 31 & 32 (SB99-01..07) at >= 83x #main-window."""
+    checks = {
+        "SB99-01_urlbar_padding": False,
+        "SB99-01_urlbar_hover_mask": False,
+        "SB99-02_tab_hover_fade_14px": False,
+        "SB99-03_split_group_outer": False,
+        "SB99-03_split_group_inner_radius": False,
+        "SB99-04_right_side_border_reset": False,
+        "SB99-04_right_side_buttons_hidden": False,
+        "SB99-05_container_fallback_var": False,
+        "SB99-05_container_context_line": False,
+        "SB99-06_ctrltab_blur": False,
+        "SB99-06_ctrltab_shadow_light_dark": False,
+        "SB99-06_ctrltab_shadow_light": False,
+        "SB99-06_ctrltab_shadow_dark": False,
+        "SB99-06_ctrltab_shadow_private": False,
+        "SB99-07_splitter_guide": False,
+    }
+    for _media_ctx, raw_sel, body in parse_rules_with_media(no_comments):
+        for sel in split_top_level_commas(raw_sel):
+            if sel.count("#main-window") < 83:
+                continue
+            if ".urlbar-input-container" in sel and re.search(r"padding-inline\s*:\s*12px\s+6px", body):
+                checks["SB99-01_urlbar_padding"] = True
+            if ".urlbar-input-box" in sel and ":hover" in sel and "--zen-arc-pill-mask-start" in body and "--zen-arc-pill-mask-end" in body and "mask-image" in body:
+                checks["SB99-01_urlbar_hover_mask"] = True
+            if ".tabbrowser-tab" in sel and ":hover" in sel and ".tab-label-container" in sel and "mask-image" in body and "14px" in body:
+                checks["SB99-02_tab_hover_fade_14px"] = True
+            if "tab-group[split-view-group]" in sel and ".tab-background" not in sel and re.search(r"width\s*:\s*calc\(100%\s*-\s*4px\)", body) and re.search(r"height\s*:\s*36px", body) and re.search(r"border-radius\s*:\s*10px", body):
+                checks["SB99-03_split_group_outer"] = True
+            if "tab-group[split-view-group]" in sel and ".tab-background" in sel and re.search(r"border-radius\s*:\s*8px", body):
+                checks["SB99-03_split_group_inner_radius"] = True
+            if '[zen-right-side="true"]' in sel and "#navigator-toolbox" in sel and re.search(r"border(?:-inline-start)?\s*:\s*0(?:\s|;|!|$)", body):
+                checks["SB99-04_right_side_border_reset"] = True
+            if '[zen-right-side="true"]' in sel and "#zen-sidebar-top-buttons" in sel and ".titlebar-buttonbox-container" in sel and re.search(r"display\s*:\s*none", body):
+                checks["SB99-04_right_side_buttons_hidden"] = True
+            if '.tabbrowser-tab[usercontextid="1"]' in sel and "--identity-tab-color" in body:
+                checks["SB99-05_container_fallback_var"] = True
+            if ".tab-context-line" in sel and ':not([usercontextid="0"])' in sel and re.search(r"var\(\s*--identity-tab-color\s*,", body):
+                checks["SB99-05_container_context_line"] = True
+            if "#ctrlTab-panel" in sel and ".ctrlTab-" not in sel:
+                if re.search(r"backdrop-filter\s*:\s*[^;]*blur\(", body):
+                    checks["SB99-06_ctrltab_blur"] = True
+                if "[zen-should-be-dark-mode=" not in sel and "privatebrowsingmode" not in sel and re.search(r"box-shadow\s*:\s*(?!none\b)[^;]*light-dark\(", body):
+                    checks["SB99-06_ctrltab_shadow_light_dark"] = True
+                if '[zen-should-be-dark-mode="false"]' in sel and re.search(r"box-shadow\s*:\s*(?!none\b)", body):
+                    checks["SB99-06_ctrltab_shadow_light"] = True
+                if '[zen-should-be-dark-mode="true"]' in sel and re.search(r"box-shadow\s*:\s*(?!none\b)", body):
+                    checks["SB99-06_ctrltab_shadow_dark"] = True
+                if 'privatebrowsingmode="temporary"' in sel and 'zen-private-window="true"' in sel and re.search(r"box-shadow\s*:\s*(?!none\b)", body):
+                    checks["SB99-06_ctrltab_shadow_private"] = True
+            if "#zen-sidebar-splitter::before" in sel and "width: 2px" in body:
+                checks["SB99-07_splitter_guide"] = True
+    failed = [k for k, v in checks.items() if not v]
+    assert not failed, f"Gate 14A FAIL: missing >=83x SB99 rules: {failed}"
+    return checks
+
+
 def run_live_mini_check() -> dict:
     """Gate 9D: Live Mac mini Marionette 3-polarity & 4-quadrant tooltip parity check."""
     import subprocess as sp
@@ -895,7 +956,7 @@ const syncScript = `
     ["fx_default_crimson", "5", "rgb(217, 0, 0)", "rgb(255, 255, 255)"],
     ["custom_amber_dark_fg", "12", "rgb(255, 214, 10)", "rgb(14, 15, 16)"],
   ];
-  const polarities = {}, quadrants = {}, gate10c = {}, gate11b = {}, gate12b = {}, gate13b = {};
+  const polarities = {}, quadrants = {}, gate10c = {}, gate11b = {}, gate12b = {}, gate13b = {}, gate14b = {};
   const origCompactAttr = root.getAttribute("zen-compact-mode");
   const XUL_NS = "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
   const HTML_NS = "http://www.w3.org/1999/xhtml";
@@ -1088,6 +1149,98 @@ const syncScript = `
         urlbarInput: uinCs ? { fs: uinCs.fontSize, to: uinCs.textOverflow, mask: uinCs.maskImage } : null,
         menuseparator: sepInfo,
       };
+      // Gate 14B: SB99-01..07 synchronous live verification
+      const g14 = {};
+      const ub14 = document.getElementById("urlbar");
+      const ubc14 = ub14 ? ub14.querySelector(".urlbar-input-container") : null;
+      const ubb14 = ub14 ? ub14.querySelector(".urlbar-input-box") : null;
+      if (ub14 && ubc14 && ubb14) {
+        const hadEmp14 = root.hasAttribute("zen-has-empty-tab");
+        const prevEmp14 = root.getAttribute("zen-has-empty-tab");
+        const prevPps14 = ub14.getAttribute("pageproxystate");
+        try {
+          if (hadEmp14) root.removeAttribute("zen-has-empty-tab");
+          ub14.setAttribute("pageproxystate", "valid");
+          InspectorUtils.addPseudoClassLock(ub14, ":hover");
+          const cCS14 = getComputedStyle(ubc14);
+          const bCS14 = getComputedStyle(ubb14);
+          g14.sb99_01 = { padS: cCS14.paddingInlineStart, padE: cCS14.paddingInlineEnd, mask: bCS14.maskImage };
+        } finally {
+          InspectorUtils.removePseudoClassLock(ub14, ":hover");
+          if (prevPps14 === null) ub14.removeAttribute("pageproxystate");
+          else ub14.setAttribute("pageproxystate", prevPps14);
+          if (hadEmp14) root.setAttribute("zen-has-empty-tab", prevEmp14);
+        }
+      }
+      const tabsBox14 = document.getElementById("tabbrowser-tabs");
+      if (tabsBox14) {
+        const tHov = document.createElementNS(XUL_NS, "hbox"); tHov.className = "tabbrowser-tab";
+        const tSt = document.createElementNS(XUL_NS, "stack"); tSt.className = "tab-stack";
+        const tCt = document.createElementNS(XUL_NS, "hbox"); tCt.className = "tab-content";
+        const tLb = document.createElementNS(XUL_NS, "hbox"); tLb.className = "tab-label-container"; tLb.setAttribute("textoverflow", "true");
+        const tCl = document.createElementNS(XUL_NS, "hbox"); tCl.className = "tab-close-button";
+        tCt.appendChild(tLb); tCt.appendChild(tCl); tSt.appendChild(tCt); tHov.appendChild(tSt);
+        tabsBox14.appendChild(tHov);
+        try {
+          InspectorUtils.addPseudoClassLock(tHov, ":hover");
+          g14.sb99_02 = { mask: getComputedStyle(tLb).maskImage, closeRad: getComputedStyle(tCl).borderTopLeftRadius };
+        } finally {
+          InspectorUtils.removePseudoClassLock(tHov, ":hover");
+          tHov.remove();
+        }
+        const tg14 = document.createElementNS(HTML_NS, "tab-group");
+        tg14.setAttribute("split-view-group", "true");
+        const spT = document.createElementNS(XUL_NS, "hbox"); spT.className = "tabbrowser-tab"; spT.setAttribute("visuallyselected", "true");
+        const spS = document.createElementNS(XUL_NS, "stack"); spS.className = "tab-stack";
+        const spB = document.createElementNS(XUL_NS, "vbox"); spB.className = "tab-background";
+        spB.style.setProperty("transition", "none", "important");
+        spS.appendChild(spB); spT.appendChild(spS); tg14.appendChild(spT);
+        tabsBox14.appendChild(tg14);
+        try {
+          const tgCS = getComputedStyle(tg14), bgCS = getComputedStyle(spB);
+          g14.sb99_03 = { h: tgCS.height, rad: tgCS.borderTopLeftRadius, inRad: bgCS.borderTopLeftRadius, inBg: bgCS.backgroundColor };
+        } finally {
+          tg14.remove();
+        }
+        const cTab14 = document.createElementNS(XUL_NS, "hbox"); cTab14.className = "tabbrowser-tab"; cTab14.setAttribute("usercontextid", "1");
+        const cSt = document.createElementNS(XUL_NS, "stack"); cSt.className = "tab-stack";
+        const cBg = document.createElementNS(XUL_NS, "vbox"); cBg.className = "tab-background";
+        const cLn = document.createElementNS(XUL_NS, "hbox"); cLn.className = "tab-context-line";
+        cBg.appendChild(cLn); cSt.appendChild(cBg); cTab14.appendChild(cSt);
+        tabsBox14.appendChild(cTab14);
+        try {
+          const lnCS = getComputedStyle(cLn);
+          g14.sb99_05 = { disp: lnCS.display, w: lnCS.minWidth || lnCS.width, h: lnCS.minHeight || lnCS.height, bg: lnCS.backgroundColor };
+        } finally {
+          cTab14.remove();
+        }
+      }
+      const nav14 = document.getElementById("navigator-toolbox");
+      const tbBox14 = document.querySelector("#zen-sidebar-top-buttons .titlebar-buttonbox-container");
+      if (nav14) {
+        const prevRS14 = root.getAttribute("zen-right-side");
+        try {
+          root.removeAttribute("zen-compact-mode");
+          root.setAttribute("zen-right-side", "true");
+          void nav14.offsetHeight;
+          g14.sb99_04 = { blw: getComputedStyle(nav14).borderLeftWidth, tbDisp: tbBox14 ? getComputedStyle(tbBox14).display : "none" };
+        } finally {
+          if (prevRS14 === null) root.removeAttribute("zen-right-side"); else root.setAttribute("zen-right-side", prevRS14);
+          if (origCompactAttr === null) root.removeAttribute("zen-compact-mode"); else root.setAttribute("zen-compact-mode", origCompactAttr);
+          void nav14.offsetHeight;
+        }
+      }
+      const ctrl14 = document.getElementById("ctrlTab-panel");
+      if (ctrl14) {
+        const cCS = getComputedStyle(ctrl14);
+        g14.sb99_06 = { shd: cCS.boxShadow, blur: cCS.backdropFilter, rad: cCS.borderTopLeftRadius };
+      }
+      const spEl14 = document.getElementById("zen-sidebar-splitter");
+      if (spEl14) {
+        const spB14 = getComputedStyle(spEl14, "::before");
+        g14.sb99_07 = { w: spB14.width, bg: spB14.backgroundColor };
+      }
+      gate14b[name] = g14;
     }
     root.removeAttribute("zen-right-side"); tt.removeAttribute("side"); quadrants.lb = getComputedStyle(tt).borderRadius;
     root.setAttribute("zen-right-side","true"); tt.removeAttribute("side"); quadrants.rb = getComputedStyle(tt).borderRadius;
@@ -1111,7 +1264,7 @@ const syncScript = `
       if (hVal === null) el.removeAttribute("hidden"); else el.setAttribute("hidden", hVal);
     }
   }
-  return { polarities, quadrants, gate10c, gate11b, gate12b, gate13b };
+  return { polarities, quadrants, gate10c, gate11b, gate12b, gate13b, gate14b };
 `;
 sock.on("data", chunk => {
   buf = Buffer.concat([buf, chunk]);
@@ -1223,6 +1376,23 @@ sock.on("data", chunk => {
         assert sp_i and sp_i["minH"] == "1px" and sp_i["maxH"] == "1px" and sp_i["bt"] == "0px" and sp_i["bb"] == "0px" and sp_i["bg"] != "rgba(0, 0, 0, 0)", (
             f"Gate 13B {pol} menuseparator 2px double-bar regression: {sp_i}"
         )
+    for pol in ("light", "dark", "privInLight"):
+        g14 = val.get("gate14b", {}).get(pol)
+        assert g14 is not None, f"Gate 14B missing {pol}"
+        u14 = g14.get("sb99_01")
+        assert u14 and u14["padS"] == "12px" and u14["padE"] == "6px" and u14["mask"] != "none", f"Gate 14B {pol} SB99-01 fail: {u14}"
+        t14 = g14.get("sb99_02")
+        assert t14 and "14px" in t14["mask"] and t14["closeRad"] == "6px", f"Gate 14B {pol} SB99-02 fail: {t14}"
+        s14 = g14.get("sb99_03")
+        assert s14 and s14["h"] == "36px" and s14["rad"] == "10px" and s14["inRad"] == "8px" and s14["inBg"] != "rgba(0, 0, 0, 0)", f"Gate 14B {pol} SB99-03 fail: {s14}"
+        r14 = g14.get("sb99_04")
+        assert r14 and r14["blw"] == "0px" and r14["tbDisp"] == "none", f"Gate 14B {pol} SB99-04 fail: {r14}"
+        c14 = g14.get("sb99_05")
+        assert c14 and c14["disp"] == "block" and c14["bg"] == "rgb(55, 173, 255)", f"Gate 14B {pol} SB99-05 fail: {c14}"
+        ct14 = g14.get("sb99_06")
+        assert ct14 and ct14["shd"] != "none" and "blur(" in ct14["blur"], f"Gate 14B {pol} SB99-06 fail: {ct14}"
+        sp14 = g14.get("sb99_07")
+        assert sp14 and sp14["w"] == "2px" and sp14["bg"] != "rgba(0, 0, 0, 0)", f"Gate 14B {pol} SB99-07 fail: {sp14}"
     return val
 
 
@@ -1480,10 +1650,11 @@ def main() -> int:
     gate12a_info = run_gate12_static(no_comments)
     gate12c_info = run_gate12c_metadata()
     gate13a_info = run_gate13_static(no_comments)
+    gate14a_info = run_gate14_static(no_comments)
 
     sha16 = hashlib.sha256(css.encode("utf-8")).hexdigest()[:16]
     summary = {
-        "status": "ALL_13_GATES_GREEN",
+        "status": "ALL_14_GATES_GREEN",
         "lines": len(css.splitlines()),
         "bytes": len(css.encode("utf-8")),
         "sha256_16": sha16,
@@ -1499,9 +1670,10 @@ def main() -> int:
         "gate12a_peek_static": gate12a_info,
         "gate12c_metadata": gate12c_info,
         "gate13a_round30_static": gate13a_info,
+        "gate14a_round31_32_static": gate14a_info,
     }
     if "--live-mini" in sys.argv:
-        summary["live_mini_gate9d_10c_11b_12b_13b"] = run_live_mini_check()
+        summary["live_mini_gate9d_10c_11b_12b_13b_14b"] = run_live_mini_check()
     print(json.dumps(summary, indent=2))
     return 0
 
