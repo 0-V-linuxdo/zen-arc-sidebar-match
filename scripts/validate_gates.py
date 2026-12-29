@@ -4356,22 +4356,34 @@ const syncScript = `
                 const imgRest = getComputedStyle(rpbImg);
                 const stkEl = pinChgTab.querySelector(".tab-icon-stack");
                 const stkRest = getComputedStyle(stkEl);
+                const rpbRect = rpb.getBoundingClientRect();
                 const lblX = +pinChgTab.querySelector(".tab-label-container").getBoundingClientRect().x.toFixed(2);
                 const normLblX = +orphTab.querySelector(".tab-label-container").getBoundingClientRect().x.toFixed(2);
                 const stkHovEl = pinHovTab.querySelector(".tab-icon-stack");
                 const aftHovOp = getComputedStyle(rpbHov, "::after").opacity;
                 const imgHovOp = getComputedStyle(rpbHovImg).opacity;
                 const stkHovOp = getComputedStyle(stkHovEl).opacity;
+                const rpbHovBg = getComputedStyle(rpbHov).backgroundColor;
+                const lblHovTf = getComputedStyle(pinHovTab.querySelector(".tab-label")).transform;
                 g19.pinnedChangedSlash113 = {
                   aftDisp: aftRest.display,
                   aftOp: aftRest.opacity,
                   aftBg: aftRest.backgroundColor,
+                  aftW: aftRest.width,
+                  aftH: aftRest.height,
+                  aftTf: aftRest.transform,
+                  aftMask: aftRest.maskImage.slice(0, 40),
+                  btnW: +rpbRect.width.toFixed(1),
+                  btnH: +rpbRect.height.toFixed(1),
+                  imgFilter: imgRest.filter,
                   imgRestOp: imgRest.opacity,
                   stkRestOp: stkRest.opacity,
                   aftHovOp,
                   imgHovOp,
                   stkHovOp,
-                  lblDelta: +Math.abs(lblX - normLblX).toFixed(2),
+                  rpbHovBg,
+                  lblHovTf,
+                  lblDelta: +(lblX - normLblX).toFixed(2),
                 };
               } finally {
                 InspectorUtils.clearPseudoClassLocks(rpbHov);
@@ -4725,7 +4737,7 @@ sock.on("data", chunk => {
         ct14 = g14.get("sb99_06")
         assert ct14 and ct14["bg"] == "rgba(0, 0, 0, 0)" and ct14["shd"] == "none" and ct14["blur"] == "none" and ct14["rad"] == "16px", f"Gate 14B {pol} SB99-06/SB103-00 anti-spandrel fail: {ct14}"
         sp14 = g14.get("sb99_07")
-        assert sp14 and sp14["w"] == "2px" and sp14["bg"] != "rgba(0, 0, 0, 0)", f"Gate 14B {pol} SB99-07 fail: {sp14}"
+        assert sp14 and sp14["w"] == "4px" and sp14["bg"] != "rgba(0, 0, 0, 0)", f"Gate 14B {pol} SB116-B Arc 4px splitter pill fail: {sp14}"
 
     for pol, exp_ring_rgb in (("light", "rgb(49, 57, 251)"), ("dark", "rgb(133, 137, 255)"), ("privInLight", "rgb(133, 137, 255)")):
         g15 = val.get("gate15b", {}).get(pol)
@@ -5207,18 +5219,28 @@ sock.on("data", chunk => {
         ), f"Gate 19B {pol} SB113-B Peek single-rim & inactive-deck zero-shadow fail: {gl113}"
         pc113 = g19.get("pinnedChangedSlash113")
         exp_slash_bg = "rgba(0, 0, 0, 0.3)" if pol == "light" else "rgba(255, 255, 255, 0.3)"
+        exp_rpb_hov = "rgba(14, 15, 16, 0.05)" if pol == "light" else "rgba(250, 251, 255, 0.1)"
         assert (
             pc113
             and pc113["aftDisp"] == "block"
             and pc113["aftOp"] == "1"
             and pc113["aftBg"] == exp_slash_bg
+            and pc113["aftW"] == "4px"
+            and pc113["aftH"] == "15px"
+            and pc113["aftTf"] == "matrix(1, 0, 0, 1, 0, -7.5)"
+            and "data:image/svg+xml" in pc113["aftMask"]
+            and pc113["btnW"] == 36.0
+            and pc113["btnH"] == 36.0
+            and pc113["imgFilter"] == "none"
             and pc113["imgRestOp"] == "0"
             and pc113["stkRestOp"] == "1"
             and pc113["aftHovOp"] == "0"
             and pc113["imgHovOp"] == "1"
             and pc113["stkHovOp"] == "0"
-            and pc113["lblDelta"] <= 0.5
-        ), f"Gate 19B {pol} SB115-A [zen-pinned-changed] Arc TabCellSlash & hover swap fail: {pc113}"
+            and pc113["rpbHovBg"] == exp_rpb_hov
+            and pc113["lblHovTf"] == "matrix(1, 0, 0, 1, 0, -6.5)"
+            and 3.5 <= pc113["lblDelta"] <= 4.5
+        ), f"Gate 19B {pol} SB116-A [zen-pinned-changed] Arc SlashView & 36x36 region0 fail: {pc113}"
         cf113 = g19.get("collapsedActiveFolder113")
         exp_fld_hov113 = "rgba(14, 15, 16, 0.05)" if pol == "light" else "rgba(250, 251, 255, 0.1)"
         exp_fld_col113 = "rgba(14, 15, 16, 0.85)" if pol == "light" else "rgba(255, 255, 255, 0.8)"

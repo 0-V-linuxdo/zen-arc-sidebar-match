@@ -3,6 +3,12 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.309] - 2026-12-29
+
+### Fixed
+- **SB116-A (`100x #main-window`)**: Fixed the warped spindle-shaped `/` slash on URL-changed pinned tabs (`[zen-pinned-changed="true"]` and split-view `[had-zen-pinned-changed="true"]`) by rendering Arc's exact unrotated `4x15` `SlashView` SVG `mask-image` (`stroke-width="2" stroke-linecap="round"`, `4px` icon/title clearance) instead of squishing/double-rotating `SB28-06`'s inherited mask. Restored Arc's full-height `36x36` left-flush `region0` hover capsule (`12px` radius unselected / `12px 0 0 12px` selected, `0.05` light / `0.10` dark hover, `0.065` press), filter-free instant `16x16` coaxial original-favicon swap, and non-colliding `-6.5px` hover title + `"Back to Pinned URL"` sublabel.
+- **SB116-B (`100x #main-window`)**: Aligned sidebar resizing and scaling 1:1 with Arc (`164px..500px` min/max width, responsive `4 -> 3 -> 2` column Essentials/Favorites grid via `@container` at `212px` and `157px`, and neutral `4px` `SidebarResizeRegionView` hover/drag pill at `rgba(0,0,0,0.50)` light / `rgba(255,255,255,0.50)` dark).
+
 ## [1.0.308] - 2026-12-29
 
 ### Fixed
