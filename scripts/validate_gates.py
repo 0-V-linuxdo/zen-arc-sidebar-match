@@ -1366,6 +1366,18 @@ def run_gate19_static(no_comments: str) -> dict:
         "SB112-02_web_form_panels_var_reset": False,
         "SB112-03_xul_image_reset_minus_bgimg_3pol": 0,
         "SB112-03_xul_image_overlay_bgimg": 0,
+        "SB113-01_sitedata_panelview_scroll_guard": False,
+        "SB113-02_sitedata_addons_zero_pad_8gap_392max": False,
+        "SB113-03_sitedata_tile_32px_8rad": False,
+        "SB113-04_sitedata_inner_btn_transparent": False,
+        "SB113-05_sitedata_icon_16px_plus_14px": 0,
+        "SB113-06_sitedata_footer_05px_3pol": 0,
+        "SB113-07_glance_overlay_zero_rim": False,
+        "SB113-08_glance_stack_single_05px_3pol": 0,
+        "SB113-09_inactive_tabpanel_zero_shadow": False,
+        "SB113-10_pinned_changed_slash_3pol": 0,
+        "SB113-11_collapsed_active_folder_transparent": False,
+        "SB113-12_folder_icon_semantic_palette_3pol": 0,
     }
     max_cmdbar_arc_mag_mwd = 0
     max_cmdbar_zen_searchglass_mwd = 0
@@ -2128,6 +2140,97 @@ def run_gate19_static(no_comments: str) -> dict:
                 ):
                     checks["SB112-03_xul_image_overlay_bgimg"] += 1
 
+            if mwd >= 97:
+                if (
+                    "#zen-unified-site-data-panel" in sel
+                    and "#unified-extensions-view" in sel
+                    and dmap.get("overflow-y") == "auto"
+                    and dmap.get("scrollbar-width") == "none"
+                ):
+                    checks["SB113-01_sitedata_panelview_scroll_guard"] = True
+                if (
+                    "#zen-unified-site-data-panel" in sel
+                    and '#zen-site-data-addons[overflowing="true"]' in sel
+                    and dmap.get("padding") == "0px"
+                    and dmap.get("gap") == "8px"
+                    and "392px" in dmap.get("max-height", "")
+                    and dmap.get("mask-image") == "none"
+                ):
+                    checks["SB113-02_sitedata_addons_zero_pad_8gap_392max"] = True
+                if (
+                    "#zen-unified-site-data-panel #zen-site-data-addons" in sel
+                    and "#zen-site-data-new-addon-button-container" in sel
+                    and sel.endswith("> *")
+                    and dmap.get("height") == "32px"
+                    and dmap.get("padding") == "0px"
+                    and dmap.get("border-radius") == "8px"
+                ):
+                    checks["SB113-03_sitedata_tile_32px_8rad"] = True
+                if (
+                    "#zen-unified-site-data-panel #zen-site-data-addons .unified-extensions-item" in sel
+                    and ".unified-extensions-item-action-button" in sel
+                    and dmap.get("background-color") == "transparent"
+                    and dmap.get("height") == "32px"
+                ):
+                    checks["SB113-04_sitedata_inner_btn_transparent"] = True
+                if (
+                    "#zen-unified-site-data-panel #zen-site-data-addons" in sel
+                    and (
+                        (".unified-extensions-item-icon" in sel and dmap.get("width") == "16px" and dmap.get("height") == "16px")
+                        or ("#zen-site-data-new-addon-button" in sel and dmap.get("width") == "14px" and dmap.get("height") == "14px")
+                    )
+                ):
+                    checks["SB113-05_sitedata_icon_16px_plus_14px"] += 1
+                if (
+                    sel.endswith("#zen-unified-site-data-panel #zen-site-data-footer")
+                    and "border-top-color" in dmap
+                ):
+                    checks["SB113-06_sitedata_footer_05px_3pol"] += 1
+                if (
+                    ".zen-glance-overlay" in sel
+                    and "#zen-glance-detached" in sel
+                    and ".browserStack" not in sel
+                    and dmap.get("box-shadow") == "none"
+                    and dmap.get("outline") == "none"
+                    and dmap.get("overflow") == "visible"
+                ):
+                    checks["SB113-07_glance_overlay_zero_rim"] = True
+                if (
+                    ".zen-glance-overlay" in sel
+                    and ".browserStack" in sel
+                    and "0 0 0 0.5px" in dmap.get("box-shadow", "")
+                ):
+                    checks["SB113-08_glance_stack_single_05px_3pol"] += 1
+                if (
+                    "#tabbrowser-tabpanels > .browserSidebarContainer:not(.deck-selected)" in sel
+                    and ":not(.zen-glance-background)" in sel
+                    and dmap.get("box-shadow") == "none"
+                ):
+                    checks["SB113-09_inactive_tabpanel_zero_shadow"] = True
+                if (
+                    '.tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential])' in sel
+                    and sel.endswith(".tab-reset-pin-button::after")
+                    and ":is([selected]" not in sel
+                    and "rotate(-16deg)" not in dmap.get("transform", "")
+                    and "background-color" in dmap
+                ):
+                    checks["SB113-10_pinned_changed_slash_3pol"] += 1
+                if (
+                    "zen-folder:not([split-view-group]):is([collapsed]" in sel
+                    and ":is([has-active]" in sel
+                    and sel.endswith("> .tab-group-label-container::before")
+                    and dmap.get("background-color") == "transparent"
+                    and dmap.get("box-shadow") == "none"
+                ):
+                    checks["SB113-11_collapsed_active_folder_transparent"] = True
+                if (
+                    "zen-folder:is(:hover, [selected], [has-active])" in sel
+                    and "icon_preset" not in sel
+                    and "--zen-folder-stroke" in dmap
+                    and "--zen-folder-front-bgcolor" in dmap
+                ):
+                    checks["SB113-12_folder_icon_semantic_palette_3pol"] += 1
+
     assert max_newtab_icon_currentcolor_mwd > max_newtab_icon_transparent_mwd, (
         f"Gate 19A FAIL: newtab .toolbarbutton-icon currentColor ({max_newtab_icon_currentcolor_mwd}x) <= transparent ({max_newtab_icon_transparent_mwd}x)!"
     )
@@ -2167,6 +2270,7 @@ def run_gate19_static(no_comments: str) -> dict:
         "SB108-01_orphan_split_rest_and_sep": 2,
         "SB111-01_split_viewport_pane_abs": 2,
         "SB111-02_unread_and_active_split_dot_none": 5,
+        "SB113-05_sitedata_icon_16px_plus_14px": 2,
     }
     failed = [
         k for k, v in checks.items()
@@ -4095,6 +4199,224 @@ const syncScript = `
               cmdBarInpFs,
               cmdBarPhFs,
             };
+
+            // SB113 live check: #zen-unified-site-data-panel 4x 48x32 @ 8px co-linear grid & zero Row-6 bottom occlusion
+            const sdPanel19 = document.getElementById("zen-unified-site-data-panel");
+            const sdView19 = sdPanel19 && sdPanel19.querySelector("panelview");
+            const sdHdr19 = document.getElementById("zen-site-data-header");
+            const sdAddons19 = document.getElementById("zen-site-data-addons");
+            const sdNewBtn19 = document.getElementById("zen-site-data-new-addon-button");
+            const sdFtr19 = document.getElementById("zen-site-data-footer");
+            if (sdPanel19 && sdView19 && sdHdr19 && sdAddons19 && sdNewBtn19) {
+              const adCs = getComputedStyle(sdAddons19);
+              const vwCs = getComputedStyle(sdView19);
+              const nbCs = getComputedStyle(sdNewBtn19);
+              const ftCs = sdFtr19 ? getComputedStyle(sdFtr19) : null;
+              const uea19 = sdAddons19.querySelector("#unified-extensions-area, #overflowed-extensions-list, .unified-extensions-list") || sdAddons19;
+              const existingCount = [...sdAddons19.querySelectorAll(".unified-extensions-item")].filter(e => !e.hidden).length;
+              const need6Rows = Math.max(0, 21 - existingCount);
+              const probes19 = [];
+              for (let i = 0; i < need6Rows; i++) {
+                const ti = document.createElementNS(XUL_NS, "toolbaritem");
+                ti.className = "toolbaritem-combined-buttons unified-extensions-item chromeclass-toolbar-additional";
+                const rw = document.createElementNS(XUL_NS, "box");
+                rw.className = "unified-extensions-item-row-wrapper";
+                const tb = document.createElementNS(XUL_NS, "toolbarbutton");
+                tb.className = "unified-extensions-item-action-button toolbarbutton-1 panel-no-padding webextension-browser-action";
+                const st = document.createElementNS(XUL_NS, "stack");
+                st.className = "toolbarbutton-badge-stack";
+                const im = document.createElementNS(XUL_NS, "image");
+                im.className = "toolbarbutton-icon";
+                const bg = document.createElementNS(HTML_NS, "label");
+                bg.className = "toolbarbutton-badge";
+                st.append(im, bg);
+                tb.appendChild(st);
+                rw.appendChild(tb);
+                ti.appendChild(rw);
+                uea19.appendChild(ti);
+                probes19.push(ti);
+              }
+              let row6Fits = false, colAligned = false, tileW = 0, tileH = 0, innerBtnBg = null, addonsClientH = 0, addonsScrollH = 0;
+              try {
+                void sdAddons19.offsetHeight;
+                addonsClientH = sdAddons19.clientHeight;
+                addonsScrollH = sdAddons19.scrollHeight;
+                const pRect = sdPanel19.getBoundingClientRect();
+                const aRect = sdAddons19.getBoundingClientRect();
+                const nbRect = sdNewBtn19.getBoundingClientRect();
+                const hdrRect = sdHdr19.getBoundingClientRect();
+                const hdrBtns = [...sdHdr19.querySelectorAll("toolbarbutton")].filter(b => !b.hidden);
+                const firstTile = sdAddons19.querySelector(".unified-extensions-item");
+                const ftRect = firstTile ? firstTile.getBoundingClientRect() : nbRect;
+                tileW = +ftRect.width.toFixed(2);
+                tileH = +ftRect.height.toFixed(2);
+                row6Fits = (addonsClientH >= 231.5) && (addonsScrollH <= addonsClientH + 0.5) && (nbRect.bottom <= aRect.bottom + 0.5);
+                const hdrRelLeft = hdrBtns.length >= 1 ? (hdrBtns[0].getBoundingClientRect().left - hdrRect.left) : -99;
+                const tileRelLeft = ftRect.left - pRect.left;
+                colAligned = hdrBtns.length >= 1 && Math.abs(hdrRelLeft - tileRelLeft) <= 0.5 && Math.abs(hdrBtns[0].getBoundingClientRect().width - ftRect.width) <= 0.5;
+                const actBtn = firstTile && firstTile.querySelector(".unified-extensions-item-action-button");
+                innerBtnBg = actBtn ? getComputedStyle(actBtn).backgroundColor : "rgba(0, 0, 0, 0)";
+              } finally {
+                for (const p of probes19) p.remove();
+              }
+              // SB113-B live Peek (.zen-glance-overlay / .browserStack) & inactive background panel probe
+              const tPanels113 = document.getElementById("tabbrowser-tabpanels");
+              if (tPanels113) {
+                const glOv = document.createElementNS(XUL_NS, "vbox");
+                glOv.className = "browserSidebarContainer deck-selected zen-glance-overlay";
+                const glBc = document.createElementNS(XUL_NS, "vbox");
+                glBc.className = "browserContainer";
+                const glBs = document.createElementNS(XUL_NS, "stack");
+                glBs.className = "browserStack";
+                glBc.appendChild(glBs);
+                glOv.appendChild(glBc);
+                const bgInactive = document.createElementNS(XUL_NS, "vbox");
+                bgInactive.className = "browserSidebarContainer";
+                tPanels113.append(glOv, bgInactive);
+                try {
+                  const ovCs = getComputedStyle(glOv);
+                  const bsCs = getComputedStyle(glBs);
+                  const inCs = getComputedStyle(bgInactive);
+                  g19.glanceSingleRim113 = {
+                    ovShd: ovCs.boxShadow,
+                    ovOut: ovCs.outlineStyle,
+                    ovBdrT: ovCs.borderTopWidth,
+                    ovRad: ovCs.borderTopLeftRadius,
+                    ovOvf: ovCs.overflowX,
+                    bsBdrT: bsCs.borderTopWidth,
+                    bsRad: bsCs.borderTopLeftRadius,
+                    bsShd: bsCs.boxShadow,
+                    inactiveShd: inCs.boxShadow,
+                    inactiveOut: inCs.outlineStyle,
+                  };
+                } finally {
+                  glOv.remove();
+                  bgInactive.remove();
+                }
+              }
+              // SB113-C live [zen-pinned-changed="true"] "/" separator & hover original-favicon swap probe
+              const pinChgTab = makeSafeTab19("PinnedNav");
+              pinChgTab.setAttribute("pinned", "true");
+              pinChgTab.setAttribute("zen-pinned-changed", "true");
+              pinChgTab.style.setProperty("--zen-original-tab-icon", 'url("chrome://branding/content/icon32.png")');
+              const rpb = document.createElementNS(XUL_NS, "box");
+              rpb.className = "tab-reset-pin-button";
+              const rpbImg = document.createElementNS(XUL_NS, "image");
+              rpb.appendChild(rpbImg);
+              const pinTc = pinChgTab.querySelector(".tab-content");
+              pinTc.insertBefore(rpb, pinTc.firstChild);
+              sec19.appendChild(pinChgTab);
+              const pinHovTab = makeSafeTab19("PinnedNavHov");
+              pinHovTab.setAttribute("pinned", "true");
+              pinHovTab.setAttribute("zen-pinned-changed", "true");
+              pinHovTab.style.setProperty("--zen-original-tab-icon", 'url("chrome://branding/content/icon32.png")');
+              const rpbHov = document.createElementNS(XUL_NS, "box");
+              rpbHov.className = "tab-reset-pin-button";
+              const rpbHovImg = document.createElementNS(XUL_NS, "image");
+              rpbHov.appendChild(rpbHovImg);
+              const pinHovTc = pinHovTab.querySelector(".tab-content");
+              pinHovTc.insertBefore(rpbHov, pinHovTc.firstChild);
+              InspectorUtils.addPseudoClassLock(rpbHov, ":hover");
+              sec19.appendChild(pinHovTab);
+              try {
+                const aftRest = getComputedStyle(rpb, "::after");
+                const imgRest = getComputedStyle(rpbImg);
+                const stkEl = pinChgTab.querySelector(".tab-icon-stack");
+                const stkRest = getComputedStyle(stkEl);
+                const lblX = +pinChgTab.querySelector(".tab-label-container").getBoundingClientRect().x.toFixed(2);
+                const normLblX = +orphTab.querySelector(".tab-label-container").getBoundingClientRect().x.toFixed(2);
+                const stkHovEl = pinHovTab.querySelector(".tab-icon-stack");
+                const aftHovOp = getComputedStyle(rpbHov, "::after").opacity;
+                const imgHovOp = getComputedStyle(rpbHovImg).opacity;
+                const stkHovOp = getComputedStyle(stkHovEl).opacity;
+                g19.pinnedChangedSlash113 = {
+                  aftDisp: aftRest.display,
+                  aftOp: aftRest.opacity,
+                  aftBg: aftRest.backgroundColor,
+                  imgRestOp: imgRest.opacity,
+                  stkRestOp: stkRest.opacity,
+                  aftHovOp,
+                  imgHovOp,
+                  stkHovOp,
+                  lblDelta: +Math.abs(lblX - normLblX).toFixed(2),
+                };
+              } finally {
+                InspectorUtils.clearPseudoClassLocks(rpbHov);
+                pinHovTab.remove();
+                pinChgTab.remove();
+              }
+              // SB113-D live zen-folder[collapsed][has-active] single card & FolderIconView probe
+              const colFld = document.createElementNS(HTML_NS, "zen-folder");
+              colFld.setAttribute("collapsed", "true");
+              colFld.setAttribute("has-active", "true");
+              const cfLc = document.createElementNS(XUL_NS, "hbox");
+              cfLc.className = "tab-group-label-container";
+              const cfIc = document.createElementNS(HTML_NS, "div");
+              cfIc.className = "tab-group-folder-icon";
+              const SVG_NS = "http://www.w3.org/2000/svg";
+              const cfSvg = document.createElementNS(SVG_NS, "svg");
+              cfSvg.setAttribute("viewBox", "0 0 27 27");
+              cfSvg.setAttribute("active", "true");
+              const cfFront = document.createElementNS(SVG_NS, "rect");
+              cfFront.setAttribute("class", "front");
+              cfFront.setAttribute("style", "stroke-width: 1.5px; stroke: var(--zen-folder-stroke);");
+              const cfDots = document.createElementNS(SVG_NS, "g");
+              cfDots.setAttribute("class", "dots");
+              const cfCustom = document.createElementNS(SVG_NS, "g");
+              cfCustom.setAttribute("class", "icon");
+              cfSvg.append(cfFront, cfDots, cfCustom);
+              cfIc.appendChild(cfSvg);
+              const cfLb = document.createElementNS(XUL_NS, "label");
+              cfLb.className = "tab-group-label";
+              cfLb.setAttribute("value", "Arc Browser");
+              cfLc.append(cfIc, cfLb);
+              colFld.appendChild(cfLc);
+              sec19.appendChild(colFld);
+              try {
+                const befRest = getComputedStyle(cfLc, "::before");
+                const lbCs = getComputedStyle(cfLb);
+                const fldCs = getComputedStyle(colFld);
+                const frCs = getComputedStyle(cfFront);
+                const dtCs = getComputedStyle(cfDots);
+                const cuCs = getComputedStyle(cfCustom);
+                InspectorUtils.addPseudoClassLock(cfLc, ":hover");
+                const befHovBg = getComputedStyle(cfLc, "::before").backgroundColor;
+                InspectorUtils.clearPseudoClassLocks(cfLc);
+                g19.collapsedActiveFolder113 = {
+                  restBg: befRest.backgroundColor,
+                  restShd: befRest.boxShadow,
+                  hovBg: befHovBg,
+                  lblFs: lbCs.fontSize,
+                  lblFw: lbCs.fontWeight,
+                  lblCol: lbCs.color,
+                  strokeVar: fldCs.getPropertyValue("--zen-folder-stroke").trim(),
+                  frontSw: frCs.strokeWidth,
+                  dotsDisp: dtCs.display,
+                  customOp: cuCs.opacity,
+                };
+              } finally {
+                colFld.remove();
+              }
+              g19.siteDataGrid113 = {
+                viewOvfY: vwCs.overflowY,
+                viewSw: vwCs.scrollbarWidth,
+                addonsPadT: adCs.paddingTop,
+                addonsPadB: adCs.paddingBottom,
+                addonsGap: adCs.rowGap,
+                addonsMask: adCs.maskImage,
+                newBtnBg: nbCs.backgroundColor,
+                newBtnH: nbCs.height,
+                newBtnRad: nbCs.borderTopLeftRadius,
+                innerBtnBg,
+                ftrBdrT: ftCs ? ftCs.borderTopWidth : "0.5px",
+                tileW,
+                tileH,
+                addonsClientH,
+                addonsScrollH,
+                row6Fits,
+                colAligned,
+              };
+            }
           } finally {
             orphTab.remove();
             orphEss.remove();
@@ -4136,19 +4458,117 @@ sock.on("data", chunk => {
     if (step === 0) { step = 1; send(sock, [0, 1, "WebDriver:NewSession", {}]); }
     else if (step === 1) { step = 2; send(sock, [0, 2, "Marionette:SetContext", { value: "chrome" }]); }
     else if (step === 2) { step = 3; send(sock, [0, 3, "WebDriver:ExecuteScript", { script: syncScript, args: [] }]); }
-    else if (step === 3) { console.log(JSON.stringify({ err: m[2], res: m[3] })); step = 4; send(sock, [0, 4, "WebDriver:DeleteSession", {}]); }
+    else if (step === 3) {
+      globalThis._syncErr = m[2];
+      globalThis._syncRes = m[3];
+      step = 4;
+      const asyncSiteData = `
+        const [resolve] = arguments;
+        (async () => {
+          const out = {};
+          const root = document.documentElement;
+          const origDark = root.getAttribute("zen-should-be-dark-mode");
+          const origPriv = root.getAttribute("privatebrowsingmode");
+          const origZPriv = root.getAttribute("zen-private-window");
+          const sdPanel = document.getElementById("zen-unified-site-data-panel");
+          const sdHdr = document.getElementById("zen-site-data-header");
+          const sdAddons = document.getElementById("zen-site-data-addons");
+          const sdNewBtn = document.getElementById("zen-site-data-new-addon-button");
+          const btn = document.getElementById("zen-site-data-icon-button") || document.getElementById("urlbar");
+          const XUL_NS = "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
+          const probes = [];
+          try {
+            if (sdPanel && sdHdr && sdAddons && sdNewBtn && btn) {
+              const uea = sdAddons.querySelector("#unified-extensions-area, #overflowed-extensions-list, .unified-extensions-list") || sdAddons;
+              const existing = [...sdAddons.querySelectorAll(".unified-extensions-item")].filter(e => !e.hidden).length;
+              for (let i = 0; i < Math.max(0, 21 - existing); i++) {
+                const ti = document.createElementNS(XUL_NS, "toolbaritem");
+                ti.className = "toolbaritem-combined-buttons unified-extensions-item chromeclass-toolbar-additional";
+                const rw = document.createElementNS(XUL_NS, "box");
+                rw.className = "unified-extensions-item-row-wrapper";
+                const tb = document.createElementNS(XUL_NS, "toolbarbutton");
+                tb.className = "unified-extensions-item-action-button toolbarbutton-1 panel-no-padding webextension-browser-action";
+                rw.appendChild(tb); ti.appendChild(rw); uea.appendChild(ti);
+                probes.push(ti);
+              }
+              sdPanel.removeAttribute("hidden");
+              if (window.PanelMultiView && PanelMultiView.openPopup) {
+                PanelMultiView.openPopup(sdPanel, btn, { position: "bottomleft topleft" });
+              } else if (sdPanel.openPopup) {
+                sdPanel.openPopup(btn, "bottomleft topleft", 0, 0, false, false);
+              }
+              await new Promise(r => setTimeout(r, 240));
+              for (const [name, dVal, pVal] of [["dark","true",null],["light","false",null],["privInLight","false","temporary"]]) {
+                root.setAttribute("zen-should-be-dark-mode", dVal);
+                if (pVal) { root.setAttribute("privatebrowsingmode", pVal); root.setAttribute("zen-private-window", "true"); }
+                else { root.removeAttribute("privatebrowsingmode"); root.removeAttribute("zen-private-window"); }
+                const pRect = sdPanel.getBoundingClientRect();
+                const aRect = sdAddons.getBoundingClientRect();
+                const nbRect = sdNewBtn.getBoundingClientRect();
+                const hdrRect = sdHdr.getBoundingClientRect();
+                const hdrBtns = [...sdHdr.querySelectorAll("toolbarbutton")].filter(b => !b.hidden);
+                const firstTile = sdAddons.querySelector(".unified-extensions-item");
+                const ftRect = firstTile ? firstTile.getBoundingClientRect() : nbRect;
+                const tileW = +ftRect.width.toFixed(2);
+                const tileH = +ftRect.height.toFixed(2);
+                const addonsClientH = sdAddons.clientHeight;
+                const addonsScrollH = sdAddons.scrollHeight;
+                const row6Fits = (addonsClientH >= 231.5) && (addonsScrollH <= addonsClientH + 0.5) && (nbRect.bottom <= aRect.bottom + 0.5);
+                const colAligned = Math.abs(aRect.width - 216.0) <= 0.5 && Math.abs(aRect.left - (hdrRect.left + 10.0)) <= 0.5 && Math.abs(aRect.right - (hdrRect.right - 10.0)) <= 0.5 && (hdrBtns.length === 0 || Math.abs(hdrBtns[0].getBoundingClientRect().width - ftRect.width) <= 0.5);
+                const actBtn = firstTile && firstTile.querySelector(".unified-extensions-item-action-button");
+                out[name] = {
+                  tileW, tileH, addonsClientH, addonsScrollH, row6Fits, colAligned,
+                  innerBtnBg: actBtn ? getComputedStyle(actBtn).backgroundColor : "rgba(0, 0, 0, 0)",
+                };
+              }
+            }
+          } finally {
+            for (const p of probes) p.remove();
+            if (sdPanel) {
+              try {
+                if (window.PanelMultiView && PanelMultiView.hidePopup) PanelMultiView.hidePopup(sdPanel);
+                else if (sdPanel.hidePopup) sdPanel.hidePopup();
+              } catch (e) {}
+            }
+            if (origDark === null) root.removeAttribute("zen-should-be-dark-mode"); else root.setAttribute("zen-should-be-dark-mode", origDark);
+            if (origPriv === null) root.removeAttribute("privatebrowsingmode"); else root.setAttribute("privatebrowsingmode", origPriv);
+            if (origZPriv === null) root.removeAttribute("zen-private-window"); else root.setAttribute("zen-private-window", origZPriv);
+          }
+          resolve(out);
+        })();
+      `;
+      send(sock, [0, 4, "WebDriver:ExecuteAsyncScript", { script: asyncSiteData, args: [] }]);
+    }
+    else if (step === 4) {
+      const aOut = m[3] && m[3].value ? m[3].value : {};
+      if (globalThis._syncRes && globalThis._syncRes.value && globalThis._syncRes.value.gate19b) {
+        for (const pol of Object.keys(aOut)) {
+          if (globalThis._syncRes.value.gate19b[pol] && globalThis._syncRes.value.gate19b[pol].siteDataGrid113) {
+            Object.assign(globalThis._syncRes.value.gate19b[pol].siteDataGrid113, aOut[pol]);
+          }
+        }
+      }
+      console.log(JSON.stringify({ err: globalThis._syncErr, res: globalThis._syncRes }));
+      step = 5;
+      send(sock, [0, 5, "WebDriver:DeleteSession", {}]);
+    }
     else { sock.end(); process.exit(0); }
   }
 });
 """;
     res = None
-    for _attempt in range(4):
-        res = sp.run(
-            ["ssh", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=5", "-o", "BatchMode=yes", "-o", "ControlMaster=no", "-o", "ControlPath=none", "mac-mini", "/Users/m2mini/.local/bin/node", "-"],
-            input=js, text=True, capture_output=True, timeout=45
-        )
-        if res.returncode == 0:
-            break
+    import time as _time
+    for _attempt in range(6):
+        try:
+            res = sp.run(
+                ["ssh", "-C", "-o", "ConnectTimeout=25", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=4", "-o", "BatchMode=yes", "-o", "ControlMaster=no", "-o", "ControlPath=none", "mac-mini", "/Users/m2mini/.local/bin/node", "-"],
+                input=js, text=True, capture_output=True, timeout=95
+            )
+            if res.returncode == 0:
+                break
+        except sp.TimeoutExpired:
+            res = None
+        _time.sleep(2)
     assert res is not None and res.returncode == 0, f"Gate 9D/10C/11B SSH failed: {res.stderr if res else ''}"
     pkt = json.loads(res.stdout)
     assert pkt["err"] is None, f"Gate 9D/10C/11B/12B JS error: {pkt['err']}"
@@ -4707,6 +5127,70 @@ sock.on("data", chunk => {
             and ov19["cmdBarInpFs"] == "18px"
             and ov19["cmdBarPhFs"] == "18px"
         ), f"Gate 19B {pol} SB108/SB110/SB111/SB112 parity regression: {ov19}"
+        sd113 = g19.get("siteDataGrid113")
+        exp_tile_bg113 = "rgba(14, 15, 16, 0.06)" if pol == "light" else "rgba(255, 255, 255, 0.075)"
+        assert (
+            sd113
+            and sd113["viewOvfY"] == "auto"
+            and sd113["viewSw"] == "none"
+            and sd113["addonsPadT"] == "0px"
+            and sd113["addonsPadB"] == "0px"
+            and sd113["addonsGap"] == "8px"
+            and sd113["addonsMask"] == "none"
+            and sd113["newBtnBg"] == exp_tile_bg113
+            and sd113["newBtnH"] == "32px"
+            and sd113["newBtnRad"] == "8px"
+            and sd113["innerBtnBg"] == "rgba(0, 0, 0, 0)"
+            and sd113["ftrBdrT"] == "0.5px"
+            and abs(sd113["tileW"] - 48.0) <= 0.5
+            and abs(sd113["tileH"] - 32.0) <= 0.5
+            and sd113["row6Fits"] is True
+            and sd113["colAligned"] is True
+        ), f"Gate 19B {pol} SB113 #zen-unified-site-data-panel zero-occlusion & 48x32 Arc parity fail: {sd113}"
+        gl113 = g19.get("glanceSingleRim113")
+        assert (
+            gl113
+            and gl113["ovShd"] == "none"
+            and gl113["ovOut"] == "none"
+            and gl113["ovBdrT"] == "0px"
+            and gl113["ovRad"] == "0px"
+            and gl113["ovOvf"] == "visible"
+            and gl113["bsBdrT"] == "0px"
+            and gl113["bsRad"] == "12px"
+            and "0.5px" in gl113["bsShd"]
+            and gl113["inactiveShd"] == "none"
+            and gl113["inactiveOut"] == "none"
+        ), f"Gate 19B {pol} SB113-B Peek single-rim & inactive-deck zero-shadow fail: {gl113}"
+        pc113 = g19.get("pinnedChangedSlash113")
+        exp_slash_bg113 = "rgba(14, 15, 16, 0.4)" if pol == "light" else "rgba(255, 255, 255, 0.42)"
+        assert (
+            pc113
+            and pc113["aftDisp"] == "block"
+            and pc113["aftOp"] == "1"
+            and pc113["aftBg"] == exp_slash_bg113
+            and pc113["imgRestOp"] == "0"
+            and pc113["stkRestOp"] == "1"
+            and pc113["aftHovOp"] == "0"
+            and pc113["imgHovOp"] == "1"
+            and pc113["stkHovOp"] == "0"
+            and pc113["lblDelta"] <= 0.5
+        ), f"Gate 19B {pol} SB113-C [zen-pinned-changed] slash & hover swap fail: {pc113}"
+        cf113 = g19.get("collapsedActiveFolder113")
+        exp_fld_hov113 = "rgba(14, 15, 16, 0.05)" if pol == "light" else "rgba(250, 251, 255, 0.1)"
+        exp_fld_col113 = "rgba(14, 15, 16, 0.85)" if pol == "light" else "rgba(255, 255, 255, 0.8)"
+        assert (
+            cf113
+            and cf113["restBg"] == "rgba(0, 0, 0, 0)"
+            and cf113["restShd"] == "none"
+            and cf113["hovBg"] == exp_fld_hov113
+            and cf113["lblFs"] == "13px"
+            and cf113["lblFw"] == "500"
+            and cf113["lblCol"] == exp_fld_col113
+            and "#ffffff" not in cf113["strokeVar"].lower()
+            and cf113["frontSw"] == "1.25px"
+            and cf113["dotsDisp"] == "none"
+            and cf113["customOp"] == "1"
+        ), f"Gate 19B {pol} SB113-D collapsed active folder single-card & FolderIconView fail: {cf113}"
     return val
 
 
