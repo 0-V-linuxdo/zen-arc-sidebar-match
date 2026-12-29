@@ -3402,7 +3402,7 @@ const syncScript = `
 
               g19.todayDivider = {
                 dxLeftPlumb: +(lineR19.left - tbIcoR19.left).toFixed(2),
-                rightInset: +((ntbR19.right - ((() => { const asb19 = pSep19.closest("arrowscrollbox"); const sb19 = asb19 && (asb19.scrollbox || (asb19.shadowRoot && asb19.shadowRoot.querySelector("scrollbox")) || asb19); return sb19 ? Math.max(0, Math.round(sb19.getBoundingClientRect().width - sb19.clientWidth)) : 0; })())) - btnR19.right).toFixed(2),
+                rightInset: +(ntbR19.right - btnR19.right).toFixed(2),
                 sepH: +sepR19.height.toFixed(2),
                 lineH: +lineR19.height.toFixed(2),
                 lineBg: lineCS19.backgroundColor,
@@ -5206,15 +5206,19 @@ sock.on("data", chunk => {
             and gl113["inactiveOut"] == "none"
         ), f"Gate 19B {pol} SB113-B Peek single-rim & inactive-deck zero-shadow fail: {gl113}"
         pc113 = g19.get("pinnedChangedSlash113")
+        exp_slash_bg = "rgba(0, 0, 0, 0.3)" if pol == "light" else "rgba(255, 255, 255, 0.3)"
         assert (
             pc113
-            and pc113["aftDisp"] == "none"
+            and pc113["aftDisp"] == "block"
+            and pc113["aftOp"] == "1"
+            and pc113["aftBg"] == exp_slash_bg
             and pc113["imgRestOp"] == "0"
             and pc113["stkRestOp"] == "1"
+            and pc113["aftHovOp"] == "0"
             and pc113["imgHovOp"] == "1"
             and pc113["stkHovOp"] == "0"
             and pc113["lblDelta"] <= 0.5
-        ), f"Gate 19B {pol} SB114-B [zen-pinned-changed] slash suppression & hover swap fail: {pc113}"
+        ), f"Gate 19B {pol} SB115-A [zen-pinned-changed] Arc TabCellSlash & hover swap fail: {pc113}"
         cf113 = g19.get("collapsedActiveFolder113")
         exp_fld_hov113 = "rgba(14, 15, 16, 0.05)" if pol == "light" else "rgba(250, 251, 255, 0.1)"
         exp_fld_col113 = "rgba(14, 15, 16, 0.85)" if pol == "light" else "rgba(255, 255, 255, 0.8)"

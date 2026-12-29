@@ -3,6 +3,13 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.308] - 2026-12-29
+
+### Fixed
+- **SB115-A (`99x #main-window`)**: Restored Arc 1:1 `TabCellSlash` (`/` at `rgba(0,0,0,0.30)` light / `rgba(255,255,255,0.30)` dark, `1.5px x 14px`, `rotate(16deg)`) strictly on URL-changed pinned tabs (`[zen-pinned-changed="true"]` and split-view `[had-zen-pinned-changed="true"]`), fading out on icon hover while keeping unchanged pinned tabs slash-free.
+- **SB115-B (`99x #main-window`)**: Eliminated the 12px classic-scrollbar sidebar content shrink on macOS (`AppleShowScrollBars=Always`) by docking the thin scrollbar into the outer 6px rail gutter (`calc(100% + 6px)` / `-6px`) and restoring exact `18.0px` Today Divider right alignment.
+- **SB115-C (`99x #main-window`)**: Prevented Zen's `scale(0.97)` inset and frame on `.browserSidebarContainer.zen-glance-background` during Peek (`transform: none; scale: 1; box-shadow: none; border-width: 0px;`), eliminating the thick outer border around the dimmed background webpage.
+
 ## [1.0.307] - 2026-12-29
 
 ### Fixed
