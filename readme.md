@@ -2,7 +2,7 @@
 
 **English** | [Simplified Chinese (zh-CN)](README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/version-v1.0.304-5A67D8?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.0.305-5A67D8?style=flat-square)](CHANGELOG.md)
 [![Zen Browser](https://img.shields.io/badge/Zen_Browser-1.24b--1.28b%2B-1E1E2E?style=flat-square)](https://zen-browser.app)
 [![Arc Baseline](https://img.shields.io/badge/Arc_Baseline-1.178.2_%402x-3B82F6?style=flat-square)](https://arc.net)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)
@@ -38,11 +38,11 @@ It runs as a pure CSS mod inside Zen's native stylesheet engine with **21 custom
 
 ## Installation
 
-> **Note on Zen Mods Marketplace:** Because the official `zen-browser/theme-store` repository was archived in July 2026, **Arc Match** ships a one-line cross-platform installer, full **Sine** compatibility, and standard `zen-themes` / `userChrome.css` support so all 20 UI preferences remain editable inside Zen Settings (`about:preferences` -> **Zen Mods**).
+> **Note on Zen Mods Marketplace:** Because the official `zen-browser/theme-store` repository was archived in July 2026, **Arc Match** ships a one-line cross-platform installer, full **Sine** compatibility, and standard `zen-themes` / `userChrome.css` support so all 21 UI preferences remain editable inside Zen Settings (`about:preferences` -> **Zen Mods**).
 
 ### Option 1: One-Line Terminal Installer (macOS & Linux, Recommended)
 
-Automatically locates your Zen Browser profile(s), installs `Arc Match` into `chrome/zen-themes/a94f327c-60d0-4a24-b070-2cfcad693f43/`, registers `preferences.json` (`20` toggleable options in Zen Mods Settings), and preserves any existing Zen Mods (such as *Transparent Zen*) and personal `userChrome.css` overrides:
+Automatically locates your Zen Browser profile(s), installs `Arc Match` into `chrome/zen-themes/a94f327c-60d0-4a24-b070-2cfcad693f43/`, registers `preferences.json` (`21` toggleable options in Zen Mods Settings), and preserves any existing Zen Mods (such as *Transparent Zen*) and personal `userChrome.css` overrides:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/main/install.sh | bash
@@ -58,7 +58,7 @@ cd zen-arc-sidebar-match
 ./install.sh --local
 ```
 
-Restart Zen Browser once after first-time installation so `zen-themes.json` and mod preferences initialize cleanly. For subsequent updates while Zen is open, run the command above and click **Check for updates** inside `about:preferences` -> **Zen Mods** to hot-reload the new stylesheet and version badge without restarting. On macOS, pass `--enable-auto-update` (or `--disable-auto-update`) to toggle background GitHub release sync via `launchd`:
+Restart Zen Browser once after first-time installation so `zen-themes.json` and mod preferences initialize cleanly. Because Zen's built-in **Check for updates** button only refreshes local files and cannot pull from GitHub itself, update while Zen is open by running the command above first and then clicking **Check for updates** inside `about:preferences` -> **Zen Mods** to hot-reload the new stylesheet and version badge without restarting. On macOS, pass `--enable-auto-update` (or `--disable-auto-update`) to toggle background GitHub release sync via `launchd`:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/main/install.sh | bash -s -- --enable-auto-update
@@ -132,8 +132,8 @@ When installed via `install.sh`, Sine, or `chrome/zen-themes/`, all **21 prefere
 zen-arc-sidebar-match/
 |-- chrome.css              # Core 1:1 Arc 1.178.2 stylesheet (100% 7-bit ASCII, 0 nested :has())
 |-- theme.json              # Zen Mods manifest (UUID a94f327c-60d0-4a24-b070-2cfcad693f43)
-|-- preferences.json        # 20 customizable Zen Mod preferences (English)
-|-- preferences.zh-CN.json  # 20 customizable Zen Mod preferences (Simplified Chinese)
+|-- preferences.json        # 21 customizable Zen Mod preferences (English)
+|-- preferences.zh-CN.json  # 21 customizable Zen Mod preferences (Simplified Chinese)
 |-- install.sh              # Cross-platform non-destructive profile installer & updater
 |-- image.png               # 600x400 Zen Mods cover preview
 |-- assets/                 # Real @2x Retina verification screenshots & banner

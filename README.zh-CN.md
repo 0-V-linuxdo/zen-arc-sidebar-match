@@ -2,7 +2,7 @@
 
 [English](readme.md) | **简体中文**
 
-[![Version](https://img.shields.io/badge/version-v1.0.304-5A67D8?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.0.305-5A67D8?style=flat-square)](CHANGELOG.md)
 [![Zen Browser](https://img.shields.io/badge/Zen_Browser-1.24b--1.28b%2B-1E1E2E?style=flat-square)](https://zen-browser.app)
 [![Arc Baseline](https://img.shields.io/badge/Arc_Baseline-1.178.2_%402x-3B82F6?style=flat-square)](https://arc.net)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)
@@ -38,11 +38,11 @@
 
 ## 安装方式
 
-> **说明：** 鉴于官方 `zen-browser/theme-store` 仓库已于 2026 年 7 月归档只读，本仓库提供一键无损安装脚本、**Sine** 模组管理器直装以及原生 `zen-themes` / `userChrome.css` 安装方式，完整保留 Zen 设置页内的 20 项可视化开关。
+> **说明：** 鉴于官方 `zen-browser/theme-store` 仓库已于 2026 年 7 月归档只读，本仓库提供一键无损安装脚本、**Sine** 模组管理器直装以及原生 `zen-themes` / `userChrome.css` 安装方式，完整保留 Zen 设置页内的 21 项可视化开关。
 
 ### 方式一：终端一键安装 / 更新（macOS & Linux，推荐）
 
-自动识别本机所有 Zen Browser 配置文件，将 **Arc Match** 写入 `chrome/zen-themes/a94f327c-60d0-4a24-b070-2cfcad693f43/`，注册 20 项偏好设置，并完整保留您原有的其他 Zen Mods（如 *Transparent Zen*）与个人 `userChrome.css` 自定义规则：
+自动识别本机所有 Zen Browser 配置文件，将 **Arc Match** 写入 `chrome/zen-themes/a94f327c-60d0-4a24-b070-2cfcad693f43/`，注册 21 项偏好设置，并完整保留您原有的其他 Zen Mods（如 *Transparent Zen*）与个人 `userChrome.css` 自定义规则：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/main/install.sh | bash
@@ -58,7 +58,7 @@ cd zen-arc-sidebar-match
 ./install.sh --local
 ```
 
-首次安装完成后重启一次 Zen Browser，即可在设置 -> **Zen Mods** 中看到 **Arc Match** 及其偏好开关。后续升级无需重启浏览器：运行上方一键脚本后，在 Zen 设置 -> **Zen Mods** 页面点击一次 **检查更新（Check for updates）** 即可触发本地热重载并刷新版本号。macOS 用户还可附加 `--enable-auto-update`（或 `--disable-auto-update`）开启 `launchd` 后台自动同步：
+首次安装完成后重启一次 Zen Browser，即可在设置 -> **Zen Mods** 中看到 **Arc Match** 及其偏好开关。由于 Zen 内置的「检查更新（Check for updates）」按钮仅用于重新读取本机文件（无法直接从 GitHub 拉取新版本），后续升级时请先运行上方一键脚本更新本地文件，再在 Zen 设置 -> **Zen Mods** 页面点击一次 **检查更新（Check for updates）** 即可无重启热重载并刷新版本号。macOS 用户还可附加 `--enable-auto-update`（或 `--disable-auto-update`）开启 `launchd` 后台自动同步：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/0-V-linuxdo/zen-arc-sidebar-match/main/install.sh | bash -s -- --enable-auto-update

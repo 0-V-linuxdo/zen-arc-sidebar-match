@@ -279,8 +279,33 @@ perl -MJSON::PP -MFile::Path=make_path -MFile::Copy=copy -e '
       $updated++;
   }
   die "No Zen Browser profiles found.\n" if $updated == 0;
-  print "Tip: If Zen Browser is open, click \"Check for updates\" in Settings -> Zen Mods to apply the update right away without restarting.\n";
+  print "Tip: Zen\x27s built-in \"Check for updates\" button only hot-reloads local files (it cannot fetch from GitHub). If Zen is open, click \"Check for updates\" in Settings -> Zen Mods now to apply v$theme_meta->{version} live without restarting.\n";
 ' "$TMP_DIR" "$MOD_ID"
+
+mkdir -p "${AUTO_SCRIPT_DIR}"
+INSTALL_MODE_TAG="remote"
+if [ "${MODE}" = "--local" ]; then
+  INSTALL_MODE_TAG="local"
+fi
+INSTALLED_VER="$(perl -MJSON::PP -0777 -ne 'my $d = eval { decode_json($_) }; print $d->{version} // "" if $d' "${TMP_DIR}/theme.json" || true)"
+CHROME_SHA="$(shasum -a 256 "${TMP_DIR}/chrome.css" 2>/dev/null | awk '{print $1}' || sha256sum "${TMP_DIR}/chrome.css" 2>/dev/null | awk '{print $1}' || true)"
+perl -MJSON::PP -e '
+  use strict;
+  use warnings;
+  my ($p, $mode, $ver, $ref, $sha) = @ARGV;
+  my $j = JSON::PP->new->utf8->pretty->canonical->encode({
+    mode => $mode,
+    version => $ver,
+    resolved_ref => $ref,
+    chrome_sha256 => $sha,
+    updated_at_epoch => time(),
+  });
+  my $tmp = "$p.tmp.$$";
+  open(my $fh, ">:raw", $tmp) or die "Cannot write $tmp: $!\n";
+  print {$fh} $j or die "Print failed: $!\n";
+  close($fh) or die "Close failed: $!\n";
+  rename($tmp, $p) or die "Rename failed: $!\n";
+' "${AUTO_SCRIPT_DIR}/install-state.json" "${INSTALL_MODE_TAG}" "${INSTALLED_VER}" "${RESOLVED_REF}" "${CHROME_SHA}"
 
 if [ "${MODE}" = "--enable-auto-update" ]; then
   if [ "$(uname -s)" != "Darwin" ]; then
@@ -294,6 +319,15 @@ set -euo pipefail
 export PATH="/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/usr/local/bin"
 REPO_SLUG="0-V-linuxdo/zen-arc-sidebar-match"
 MOD_ID="a94f327c-60d0-4a24-b070-2cfcad693f43"
+STATE_FILE="${HOME}/.local/share/zen-arc-sidebar-match/install-state.json"
+if [ -f "${STATE_FILE}" ] && [ "${ARC_SIDEBAR_FORCE_REMOTE:-0}" != "1" ]; then
+  INST_MODE="$(/usr/bin/perl -MJSON::PP -0777 -ne 'my $d = eval { decode_json($_) }; print $d->{mode} // "" if $d' "${STATE_FILE}" 2>/dev/null || true)"
+  [ "${INST_MODE}" = "local" ] && exit 0
+fi
+LAST_REF=""
+if [ -f "${STATE_FILE}" ]; then
+  LAST_REF="$(/usr/bin/perl -MJSON::PP -0777 -ne 'my $d = eval { decode_json($_) }; print $d->{resolved_ref} // "" if $d' "${STATE_FILE}" 2>/dev/null || true)"
+fi
 SHA="$(curl -fsSL --connect-timeout 4 --max-time 6 -H "Accept: application/vnd.github.sha" "https://api.github.com/repos/${REPO_SLUG}/commits/main" 2>/dev/null | tr -d '[:space:]' || true)"
 if [[ ! "${SHA}" =~ ^[0-9a-f]{40}$ ]]; then
   JSD_VER="$(curl -fsSL --connect-timeout 4 --max-time 6 "https://data.jsdelivr.com/v1/packages/gh/${REPO_SLUG}/resolved?specifier=latest" 2>/dev/null | /usr/bin/perl -MJSON::PP -0777 -ne 'my $d = eval { decode_json($_) }; print $d->{version} // "" if $d' || true)"
@@ -310,7 +344,24 @@ NEED_UPDATE=0
 for ZT in "${HOME}/Library/Application Support/zen/Profiles"/*/zen-themes.json; do
   [ -f "${ZT}" ] || continue
   LOCAL_VER="$(/usr/bin/perl -MJSON::PP -0777 -ne 'my $d = eval { decode_json($_) }; print $d->{"'"${MOD_ID}"'"}{version} // "" if $d' "${ZT}" || true)"
-  if [ -n "${LOCAL_VER}" ] && [ "${LOCAL_VER}" != "${REMOTE_VER}" ]; then
+  [ -z "${LOCAL_VER}" ] && continue
+  CMP="$(/usr/bin/perl -e '
+    my ($r, $l) = @ARGV;
+    my @rv = map { int($_) } split(/\./, $r);
+    my @lv = map { int($_) } split(/\./, $l);
+    my $n = @rv > @lv ? scalar(@rv) : scalar(@lv);
+    my $c = 0;
+    for (my $i = 0; $i < $n; $i++) {
+      my $a = $rv[$i] // 0;
+      my $b = $lv[$i] // 0;
+      if ($a != $b) { $c = ($a > $b) ? 1 : -1; last; }
+    }
+    print $c;
+  ' "${REMOTE_VER}" "${LOCAL_VER}" 2>/dev/null || echo 0)"
+  if [ "${CMP}" = "1" ]; then
+    NEED_UPDATE=1
+    break
+  elif [ "${CMP}" = "0" ] && [[ "${SHA}" =~ ^[0-9a-f]{40}$ ]] && [ -n "${LAST_REF}" ] && [ "${LAST_REF}" != "${SHA}" ]; then
     NEED_UPDATE=1
     break
   fi

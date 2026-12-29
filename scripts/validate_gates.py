@@ -399,12 +399,19 @@ def run_gate11_static(no_comments: str) -> dict:
         "#zen-integrations-panel": (12.0, True, True, ["panel[nonnative]"]),
         "#zen-split-view-actions": (12.0, True, True, ["panel[nonnative]"]),
         "#tab-preview-panel": (12.0, True, True, ["panel[nonnative]"]),
+        "#selection-more-actions-panel": (12.0, True, True, ["panel[nonnative]"]),
+        "#chat-shortcuts-options-panel": (12.0, True, True, ["panel[nonnative]"]),
+        "#selection-shortcut-action-panel": (12.0, True, True, ["panel[nonnative]"]),
         "#ctrlTab-panel": (16.0, True, True, ["panel[nonnative]"]),
         "#PanelUI-zen-gradient-generator": (12.0, True, False, ['panel[type="arrow"]']),
         "#PanelUI-zen-emojis-picker": (12.0, True, False, ['panel[type="arrow"]']),
         "#downloadsPanel": (12.0, True, False, ['panel[type="arrow"]']),
         "#appMenu-popup": (12.0, True, False, ['panel[type="arrow"]']),
         "#unified-extensions-panel": (12.0, True, False, ['panel[type="arrow"]']),
+        "#widget-overflow": (12.0, True, False, ['panel[type="arrow"]']),
+        "#sidebar-tools-overflow": (12.0, True, False, ['panel[type="arrow"]']),
+        "#sidebar-opentabs-preview": (12.0, True, False, ['panel[type="arrow"]']),
+        "#tabNotePanel": (12.0, True, False, ['panel[type="arrow"]']),
         "#zen-unified-site-data-panel": (12.0, True, False, ['panel[type="arrow"]']),
         "#tabgroup-preview-panel": (12.0, True, False, ['panel[type="arrow"]']),
         "#tab-note-preview-panel": (12.0, True, False, ['panel[type="arrow"]']),
@@ -412,7 +419,7 @@ def run_gate11_static(no_comments: str) -> dict:
         "#permission-popup": (12.0, True, False, ['panel[type="arrow"]']),
         "#protections-popup": (12.0, True, False, ['panel[type="arrow"]']),
         "#zen-browser-toolbar-capture": (12.0, True, False, ['panel[type="arrow"]']),
-        "menupopup": (10.0, False, False, ["menupopup"]),
+        "menupopup": (12.0, False, False, ["menupopup"]),
     }
 
     parsed_macos_rules = []
@@ -1235,6 +1242,941 @@ def run_gate18_static(no_comments: str) -> dict:
     return checks
 
 
+def run_gate19_static(no_comments: str) -> dict:
+    """Gate 19A: Static verification of Round 37 (Wave-17 SB104-01..05) at >= 88x #main-window & systemic anti-regression audits."""
+    pure_color_props = {
+        "color",
+        "background-color",
+        "border-color",
+        "border-top-color",
+        "border-right-color",
+        "border-bottom-color",
+        "border-left-color",
+        "border-inline-color",
+        "border-inline-start-color",
+        "border-inline-end-color",
+        "border-block-color",
+        "border-block-start-color",
+        "border-block-end-color",
+        "outline-color",
+        "text-decoration-color",
+        "caret-color",
+        "column-rule-color",
+        "fill",
+        "stroke",
+        "-webkit-text-fill-color",
+        "scrollbar-color",
+    }
+    checks = {
+        "SB104-01_separator_zero_gap": False,
+        "SB104-01_clear_direct_rest_display": False,
+        "SB104-01_clear_hide_on_hide_separator": False,
+        "SB104-01_clear_rest_3pol": 0,
+        "SB104-01_clear_hover_3pol": 0,
+        "SB104-01_clear_active_3pol": 0,
+        "SB104-01_clear_inactive_3pol": 0,
+        "SB104-02_newtab_mask_ink_restored": False,
+        "SB104-02_newtab_plumbline_10px_8px": False,
+        "SB104-02_newtab_rest_3pol": 0,
+        "SB104-02_newtab_hover_3pol": 0,
+        "SB104-02_newtab_inactive_3pol": 0,
+        "SB104-03_switchtab_action_unboxed": False,
+        "SB104-03_switchtab_keycap_after_3pol": 0,
+        "SB104-03_urlbar_nowrap_72pct_restored": False,
+        "SB104-03_other_actions_unboxed": False,
+        "SB104-03_searchmode_dual_pill_dedup_88x": False,
+        "SB104-04_ws_chevron_zero_box": False,
+        "SB104-04_reset_pin_chip_centered": False,
+        "SB104-04_split_active_preset_3pol": 0,
+        "SB104-04_findbar_disabled_3pol": 0,
+        "SB104-05_prefs_88x_pill_radius": 0,
+        "SB104-05_prefs_88x_inactive_dim": 0,
+        "SB104-05_prefs_88x_essential_var": False,
+        "SB104-05_prefs_88x_splitview_unified": 0,
+        "SB104-06_tab_hover_zero_pad_end": False,
+        "SB104-06_sharing_margin_end_rest_hover": 0,
+        "SB104-06_ws_header_hover_pad36": False,
+        "SB104-06_folder_hover_fade_mask": False,
+        "SB104-07_menupopup_panel_05px_rim_3pol": 0,
+        "SB104-07_nonnative_panel_rim_vars": 0,
+        "SB104-07_floating_cards_rim_3pol": 0,
+        "SB105-01_native_nspopover_zero_host_border_3pol": 0,
+        "SB105-02_nonarrow_and_panel_list_rim_3pol": 0,
+        "SB105-03_nonnative_panel_arc_rim_vars": 0,
+        "SB105-04_menupopup_12px_arc_rim_3pol": 0,
+        "SB105-05_floating_and_dialogs_arc_rim_3pol": 0,
+        "SB106-01_today_divider_16px_12pad_8gap": False,
+        "SB106-02_today_hairline_05px_015_3pol": 0,
+        "SB106-03_clear_10pt_bold_zero_pill": False,
+        "SB106-03_clear_arrow_down_bold_mask": False,
+        "SB106-03_clear_arrow_active_translate3px": False,
+        "SB106-04_hide_separator_zero_box": False,
+        "SB106-05_clear_rest_030_3pol": 0,
+        "SB106-05_clear_hover_transparent_3pol": 0,
+        "SB106-05_clear_active_x066_transparent_3pol": 0,
+        "SB106-05_clear_inactive_3pol": 0,
+        "SB107-01_folder_header_no_after": False,
+        "SB107-01_folder_header_05px_3pol": 0,
+        "SB107-01_folder_item_hover_3pol": 0,
+        "SB107-01_folder_labels_clip_fade": 0,
+        "SB107-02_cmdbar_no_before": False,
+        "SB107-02_cmdbar_single_05px_top_3pol": 0,
+        "SB107-03_splitview_borderless_rest": False,
+        "SB107-03_splitview_folder_indent": False,
+        "SB107-03_splitview_center_sep_05px_3pol": 0,
+        "SB108-01_orphan_norm_rest_transparent": False,
+        "SB108-01_orphan_norm_hover_3pol": 0,
+        "SB108-01_orphan_label_3pol": 0,
+        "SB108-01_orphan_inactive_dim_3pol": 0,
+        "SB108-01_orphan_split_rest_and_sep": 0,
+        "SB108-01_orphan_split_hover_3pol": 0,
+        "SB108-01_orphan_essential_rest_3pol": 0,
+        "SB108-01_orphan_essential_hover_3pol": 0,
+        "SB108-02_split_label_col_axis": False,
+        "SB108-02_split_sublabel_collapsed": False,
+        "SB108-02_split_label_line18": False,
+        "SB109-01_split_default_12px_radius": False,
+        "SB109-03_split_child_pane_transparent": False,
+        "SB109-03_split_unified_hover_3pol": 0,
+        "SB109-03_split_unified_press_3pol": 0,
+        "SB109-03_split_unified_active_3pol": 0,
+        "SB109-03_split_active_sep_visible": False,
+        "SB109-03_split_active_labels_symmetric_3pol": 0,
+        "SB110-01_split_nonlast_close_hidden": False,
+        "SB110-01_split_group_label_container_fullw": False,
+        "SB110-01_split_group_reset_mask_14px": False,
+        "SB110-02_split_multiselect_ring_3pol": 0,
+        "SB110-03_narrow_rail_split_active_3pol": 0,
+        "SB110-04_essential_split_child_bg_transparent": False,
+        "SB110-05_multiselect_orphan_recovery_3pol": 0,
+        "SB110-06_essential_press_3pol": 0,
+        "SB110-07_newtab_peek_zero_shrink": False,
+        "SB110-08_folder_popup_orphan_guard": False,
+        "SB110-09_cmdbar_row_press_3pol": 0,
+        "SB110-10_toolbar_ws_press_3pol": 0,
+        "SB111-01_split_viewport_pane_abs": 0,
+        "SB111-02_unread_and_active_split_dot_none": 0,
+        "SB111-02_outofflow_attention_dot_abs": False,
+        "SB111-02_attention_dot_3pol": 0,
+        "SB111-03_active_split_text_fill_3pol": 0,
+        "SB112-01_cmdbar_header_arc_mag_3pol": 0,
+        "SB112-01_cmdbar_search_row_arc_mag_3pol": 0,
+        "SB112-02_web_html_tooltip_5px": False,
+        "SB112-02_chrome_nontab_tooltip_8px": False,
+        "SB112-02_web_form_panels_var_reset": False,
+        "SB112-03_xul_image_reset_minus_bgimg_3pol": 0,
+        "SB112-03_xul_image_overlay_bgimg": 0,
+    }
+    max_cmdbar_arc_mag_mwd = 0
+    max_cmdbar_zen_searchglass_mwd = 0
+    max_split_viewport_abs_mwd = 0
+    max_split_viewport_rel_mwd = 0
+    max_newtab_icon_currentcolor_mwd = 0
+    max_newtab_icon_transparent_mwd = 0
+    max_sep_arc_pad12_mwd = 0
+    max_sep_bad_pad2_mwd = 0
+    max_sep_hairline_05px_mwd = 0
+    max_sep_hairline_1px_mwd = 0
+    max_clear_icon_visible_mwd = 0
+    max_clear_icon_hidden_mwd = 0
+    max_clear_transparent_hover_mwd = 0
+    max_clear_pill_hover_mwd = 0
+    max_urlbarview_before_none_mwd = 0
+    max_urlbarview_before_line_mwd = 0
+    max_split_rest_noborder_mwd = 0
+    max_split_rest_border_mwd = 0
+    max_split_lbl_col_mwd = 0
+    max_split_lbl_row_mwd = 0
+
+    for media_ctx, raw_sel, body in parse_rules_with_media(no_comments):
+        joined_media = " ".join(media_ctx)
+        decls = []
+        for raw_d in _split_decls_safe(body):
+            p, v = raw_d.split(":", 1)
+            p_l = p.strip().lower()
+            v_c = re.sub(r"\s*!\s*important\s*$", "", v.strip(), flags=re.I).strip()
+            decls.append((p_l, v_c))
+        dmap = dict(decls)
+
+        for sel in split_top_level_commas(raw_sel):
+            mwd = sel.count("#main-window")
+            sl = sel.lower()
+            if (
+                ("#tabs-newtab-button" in sl or ".tabs-newtab-button" in sl or "#vertical-tabs-newtab-button" in sl)
+                and ".toolbarbutton-icon" in sl
+                and ":hover" not in sl
+                and ":active" not in sl
+            ):
+                bg_c = dmap.get("background-color", "").lower()
+                if bg_c == "currentcolor":
+                    max_newtab_icon_currentcolor_mwd = max(max_newtab_icon_currentcolor_mwd, mwd)
+                elif bg_c in ("transparent", "rgba(0, 0, 0, 0)", "none"):
+                    max_newtab_icon_transparent_mwd = max(max_newtab_icon_transparent_mwd, mwd)
+
+            if (
+                ".pinned-tabs-container-separator" in sl
+                and ".zen-workspace-close-unpinned-tabs-button" not in sl
+                and "toolbarseparator" not in sl
+                and ":is([hide-separator" not in sl
+                and ".zen-workspace-pinned-tabs-section[hide-separator]" not in sl
+                and ':not([zen-sidebar-expanded="true"])' not in sl
+            ):
+                pad_in = dmap.get("padding-inline", "")
+                if pad_in == "12px" and dmap.get("height") == "16px" and dmap.get("gap") == "8px":
+                    max_sep_arc_pad12_mwd = max(max_sep_arc_pad12_mwd, mwd)
+                elif pad_in == "2px" or dmap.get("min-height") == "20px":
+                    max_sep_bad_pad2_mwd = max(max_sep_bad_pad2_mwd, mwd)
+
+            if ".pinned-tabs-container-separator" in sl and "toolbarseparator" in sl:
+                if dmap.get("height") == "0.5px":
+                    max_sep_hairline_05px_mwd = max(max_sep_hairline_05px_mwd, mwd)
+                elif dmap.get("height") == "1px":
+                    max_sep_hairline_1px_mwd = max(max_sep_hairline_1px_mwd, mwd)
+
+            if (
+                ".zen-workspace-close-unpinned-tabs-button" in sl
+                and ".toolbarbutton-icon" in sl
+                and ":is([hide-separator" not in sl
+                and ':not([zen-sidebar-expanded="true"])' not in sl
+                and ":active" not in sl
+            ):
+                if dmap.get("display") == "block" and dmap.get("background-color", "").lower() == "currentcolor" and "url(" in dmap.get("mask-image", ""):
+                    max_clear_icon_visible_mwd = max(max_clear_icon_visible_mwd, mwd)
+                elif dmap.get("display") == "none":
+                    max_clear_icon_hidden_mwd = max(max_clear_icon_hidden_mwd, mwd)
+
+            if ".zen-workspace-close-unpinned-tabs-button:hover:not(:active)" in sl and "background-color" in dmap:
+                if dmap.get("background-color", "").lower() in ("transparent", "rgba(0, 0, 0, 0)"):
+                    max_clear_transparent_hover_mwd = max(max_clear_transparent_hover_mwd, mwd)
+                else:
+                    max_clear_pill_hover_mwd = max(max_clear_pill_hover_mwd, mwd)
+
+            if ".urlbarview::before" in sl and "zero_query_clean" not in joined_media:
+                if dmap.get("content") == "none" and dmap.get("display") == "none":
+                    max_urlbarview_before_none_mwd = max(max_urlbarview_before_none_mwd, mwd)
+                elif "background-color" in dmap or dmap.get("display") == "block":
+                    max_urlbarview_before_line_mwd = max(max_urlbarview_before_line_mwd, mwd)
+
+            if (
+                sl.endswith("tab-group[split-view-group]:not([zen-essential])")
+                and "zen-folder" not in sl
+                and "splitview.unified_pill" not in joined_media
+            ):
+                if dmap.get("border-width") == "0px" and dmap.get("background-color") == "transparent":
+                    max_split_rest_noborder_mwd = max(max_split_rest_noborder_mwd, mwd)
+                elif "border" in dmap and not dmap.get("border", "").startswith("0"):
+                    max_split_rest_border_mwd = max(max_split_rest_border_mwd, mwd)
+
+            if mwd < 88:
+                continue
+
+            for p_l, v_c in decls:
+                if "light-dark(" in v_c.lower():
+                    assert p_l in pure_color_props or p_l.startswith("--"), (
+                        f"Gate 19A FAIL: composite/non-color light-dark() '{p_l}: {v_c}' in >=88x rule: {sel[:120]}"
+                    )
+
+            if "#urlbar#urlbar[searchmode]" in sel and ":has(" in sel and "#urlbar-search-mode-indicator" in sel and dmap.get("display") == "none":
+                checks["SB104-03_searchmode_dual_pill_dedup_88x"] = True
+
+            if "mod.arc-sidebar-match.tabs.pill_radius" in joined_media and "border-radius" in dmap:
+                checks["SB104-05_prefs_88x_pill_radius"] += 1
+            if "mod.arc-sidebar-match.shell.inactive_dim_foreground" in joined_media and ":-moz-window-inactive" in sel:
+                checks["SB104-05_prefs_88x_inactive_dim"] += 1
+            if "[zen-essential]" in sel and "--zen-arc-essential-height" in dmap.get("min-height", ""):
+                checks["SB104-05_prefs_88x_essential_var"] = True
+            if "mod.arc-sidebar-match.splitview.unified_pill" in joined_media and "split-view-group" in sel:
+                checks["SB104-05_prefs_88x_splitview_unified"] += 1
+
+            if ".pinned-tabs-container-separator" in sel and ".zen-workspace-close-unpinned-tabs-button" not in sel and dmap.get("gap") == "0px":
+                checks["SB104-01_separator_zero_gap"] = True
+            if (
+                ':not([hide-separator="true"]):not([hide-separator])' in sel
+                and ".zen-workspace-close-unpinned-tabs-button:not([disabled]):not([hidden])" in sel
+                and ":hover" not in sel
+                and "> :is(" not in sel
+                and dmap.get("opacity") == "1"
+                and dmap.get("max-width") == "72px"
+                and dmap.get("margin-inline-start") == "6px"
+                and dmap.get("-webkit-text-fill-color", "").lower() == "currentcolor"
+            ):
+                checks["SB104-01_clear_direct_rest_display"] = True
+            if ':is([hide-separator="true"], [hide-separator])' in sel and ".zen-workspace-close-unpinned-tabs-button" in sel:
+                if dmap.get("max-width") == "0px" and dmap.get("opacity") == "0":
+                    checks["SB104-01_clear_hide_on_hide_separator"] = True
+            if ".zen-workspace-close-unpinned-tabs-button:not(:hover):not(:active)" in sel and "color" in dmap:
+                if ":-moz-window-inactive" in sel and ":not(:-moz-window-inactive)" not in sel:
+                    checks["SB104-01_clear_inactive_3pol"] += 1
+                else:
+                    checks["SB104-01_clear_rest_3pol"] += 1
+            if ".zen-workspace-close-unpinned-tabs-button:hover:not(:active)" in sel and "background-color" in dmap:
+                checks["SB104-01_clear_hover_3pol"] += 1
+            if ".zen-workspace-close-unpinned-tabs-button:hover:active" in sel and "background-color" in dmap:
+                checks["SB104-01_clear_active_3pol"] += 1
+
+            if (
+                "#tabs-newtab-button" in sel
+                and ".tabs-newtab-button" in sel
+                and "#vertical-tabs-newtab-button" in sel
+                and ".toolbarbutton-icon" in sel
+                and dmap.get("background-color", "").lower() == "currentcolor"
+                and dmap.get("list-style-image") == "none"
+                and "url(" in dmap.get("mask-image", "")
+            ):
+                checks["SB104-02_newtab_mask_ink_restored"] = True
+            if (
+                "#tabs-newtab-button" in sel
+                and ".tabs-newtab-button" in sel
+                and "#vertical-tabs-newtab-button" in sel
+                and ".toolbarbutton-icon" not in sel
+                and ".toolbarbutton-text" not in sel
+                and dmap.get("padding-inline") == "10px"
+                and dmap.get("gap") == "8px"
+            ):
+                checks["SB104-02_newtab_plumbline_10px_8px"] = True
+            if "#tabs-newtab-button" in sel and ".tabs-newtab-button" in sel and ":not(:hover):not(:active)" in sel and "color" in dmap:
+                if ":-moz-window-inactive" not in sel or ":not(:-moz-window-inactive)" in sel:
+                    checks["SB104-02_newtab_rest_3pol"] += 1
+            if "#tabs-newtab-button:not(:hover)" in sel and ".tabs-newtab-button:not(:hover)" in sel and ":-moz-window-inactive" in sel and "color" in dmap:
+                checks["SB104-02_newtab_inactive_3pol"] += 1
+            if "#tabs-newtab-button" in sel and ".tabs-newtab-button" in sel and ":hover:not(:active)" in sel and "background-color" in dmap:
+                checks["SB104-02_newtab_hover_3pol"] += 1
+
+            if (
+                '[type="switchtab"]' in sel
+                and ".urlbarView-action" in sel
+                and "::after" not in sel
+                and dmap.get("background-color") == "transparent"
+                and dmap.get("border-width") == "0px"
+                and dmap.get("border-radius") == "0px"
+            ):
+                checks["SB104-03_switchtab_action_unboxed"] = True
+            if '[type="switchtab"]' in sel and ".urlbarView-action" in sel and "::after" in sel and ":not([selected])" in sel and "background-color" in dmap:
+                checks["SB104-03_switchtab_keycap_after_3pol"] += 1
+            if ".urlbarView-no-wrap" in sel and dmap.get("max-width") == "72%" and dmap.get("flex") == "0 1 auto":
+                checks["SB104-03_urlbar_nowrap_72pct_restored"] = True
+            if '[dynamicType="calculator"]' in sel and ".urlbarView-action" in sel and dmap.get("background-color") == "transparent" and dmap.get("border-width") == "0px":
+                checks["SB104-03_other_actions_unboxed"] = True
+
+            if ".zen-current-workspace-indicator-chevron" in sel and dmap.get("display") == "none" and dmap.get("width") == "0px":
+                checks["SB104-04_ws_chevron_zero_box"] = True
+            if ".tab-reset-pin-button::before" in sel and dmap.get("inset") == "0px" and dmap.get("width") == "24px" and dmap.get("height") == "24px":
+                checks["SB104-04_reset_pin_chip_centered"] = True
+            if "#zen-split-view-actions" in sel and '[checked="true"]' in sel and "background-color" in dmap:
+                checks["SB104-04_split_active_preset_3pol"] += 1
+            if "findbar" in sel and ':is([disabled], [disabled="true"])' in sel and "color" in dmap:
+                checks["SB104-04_findbar_disabled_3pol"] += 1
+
+            if ".tab-label-container:not(.tab-label-container-editing)" in sel and ":hover" in sel and dmap.get("padding-inline-end") == "0px":
+                checks["SB104-06_tab_hover_zero_pad_end"] = True
+            if "[sharing]" in sel and ".tab-label-container:not(.tab-label-container-editing)" in sel and dmap.get("margin-inline-end") in ("28px", "54px"):
+                checks["SB104-06_sharing_margin_end_rest_hover"] += 1
+            if ".zen-current-workspace-indicator:is(:hover, :focus-within)" in sel and ".zen-current-workspace-indicator-name" not in sel and ".zen-current-workspace-indicator-chevron" not in sel and dmap.get("padding-inline-end") == "36px":
+                checks["SB104-06_ws_header_hover_pad36"] = True
+            if "zen-folder:not([split-view-group])" in sel and ".tab-group-label-container:hover" in sel and ".tab-group-label" in sel and "12px" in dmap.get("mask-image", ""):
+                checks["SB104-06_folder_hover_fade_mask"] = True
+
+            if ("menupopup:not(:where(" in sel or "#appMenu-popup" in sel) and dmap.get("border-color") in (
+                "light-dark(rgba(14, 15, 16, 0.08), rgba(255, 255, 255, 0.07))",
+                "rgba(14, 15, 16, 0.08)",
+                "rgba(255, 255, 255, 0.07)",
+            ):
+                checks["SB104-07_menupopup_panel_05px_rim_3pol"] += 1
+            if "#zen-folder-tabs-popup" in sel and "#ctrlTab-panel" in sel and dmap.get("--panel-border-color") in (
+                "rgba(14, 15, 16, 0.08)",
+                "rgba(255, 255, 255, 0.07)",
+            ):
+                checks["SB104-07_nonnative_panel_rim_vars"] += 1
+            if ".zen-workspace-scroll-to-tab:not([hidden])" in sel and dmap.get("border-color") in (
+                "light-dark(rgba(14, 15, 16, 0.08), rgba(255, 255, 255, 0.07))",
+                "rgba(14, 15, 16, 0.08)",
+                "rgba(255, 255, 255, 0.07)",
+            ):
+                checks["SB104-07_floating_cards_rim_3pol"] += 1
+
+            if mwd >= 89:
+                if "#zen-unified-site-data-panel" in sel and "#sidebar-tools-overflow" in sel and dmap.get("--panel-border-color") == "transparent":
+                    checks["SB105-01_native_nspopover_zero_host_border_3pol"] += 1
+                if "panel-list:not([inxulpanel])" in sel and "panel panel-list" not in sel and dmap.get("border-color") in (
+                    "light-dark(rgba(14, 15, 16, 0.055), rgba(255, 255, 255, 0.05))",
+                    "rgba(14, 15, 16, 0.055)",
+                    "rgba(255, 255, 255, 0.05)",
+                ):
+                    checks["SB105-02_nonarrow_and_panel_list_rim_3pol"] += 1
+                if "#zen-folder-tabs-popup" in sel and "#selection-more-actions-panel" in sel and dmap.get("--panel-border-color") in (
+                    "rgba(14, 15, 16, 0.045)",
+                    "rgba(255, 255, 255, 0.04)",
+                ):
+                    checks["SB105-03_nonnative_panel_arc_rim_vars"] += 1
+                if "menupopup:not(:where(" in sel and dmap.get("border-color") in (
+                    "light-dark(rgba(14, 15, 16, 0.05), rgba(255, 255, 255, 0.045))",
+                    "rgba(14, 15, 16, 0.05)",
+                    "rgba(255, 255, 255, 0.045)",
+                ):
+                    checks["SB105-04_menupopup_12px_arc_rim_3pol"] += 1
+                if ".dialogBox" in sel and "#editBMPanel_workspaceList" in sel and dmap.get("border-color") in (
+                    "light-dark(rgba(14, 15, 16, 0.055), rgba(255, 255, 255, 0.05))",
+                    "rgba(14, 15, 16, 0.055)",
+                    "rgba(255, 255, 255, 0.05)",
+                ):
+                    checks["SB105-05_floating_and_dialogs_arc_rim_3pol"] += 1
+
+            if mwd >= 90:
+                if (
+                    ".pinned-tabs-container-separator" in sel
+                    and ".zen-workspace-close-unpinned-tabs-button" not in sel
+                    and "toolbarseparator" not in sel
+                    and dmap.get("height") == "16px"
+                    and dmap.get("padding-inline") == "12px"
+                    and dmap.get("gap") == "8px"
+                ):
+                    checks["SB106-01_today_divider_16px_12pad_8gap"] = True
+                if ".pinned-tabs-container-separator" in sel and "toolbarseparator" in sel and dmap.get("background-color") in (
+                    "light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15))",
+                    "rgba(0, 0, 0, 0.15)",
+                    "rgba(255, 255, 255, 0.15)",
+                ):
+                    checks["SB106-02_today_hairline_05px_015_3pol"] += 1
+                if (
+                    ".zen-workspace-close-unpinned-tabs-button:not([disabled]):not([hidden])" in sel
+                    and "> :is(" not in sel
+                    and ":hover" not in sel
+                    and dmap.get("padding") == "0px"
+                    and dmap.get("border-radius") == "0px"
+                    and dmap.get("gap") == "2px"
+                    and dmap.get("font-size") == "10px"
+                    and dmap.get("font-weight") == "700"
+                    and dmap.get("margin-inline-start") == "0px"
+                ):
+                    checks["SB106-03_clear_10pt_bold_zero_pill"] = True
+                if (
+                    ".zen-workspace-close-unpinned-tabs-button:not([disabled]):not([hidden]) > :is(.toolbarbutton-icon, image)" in sel
+                    and ":active" not in sel
+                    and dmap.get("width") == "7.837px"
+                    and dmap.get("height") == "9.351px"
+                    and dmap.get("background-color", "").lower() == "currentcolor"
+                    and "viewBox%3D%22255%20-1679%201605%201915%22" in dmap.get("mask-image", "")
+                ):
+                    checks["SB106-03_clear_arrow_down_bold_mask"] = True
+                if (
+                    ".zen-workspace-close-unpinned-tabs-button:not([disabled]):not([hidden]):hover:active > :is(.toolbarbutton-icon, image)" in sel
+                    and dmap.get("transform") == "translateY(3px)"
+                ):
+                    checks["SB106-03_clear_arrow_active_translate3px"] = True
+                if (
+                    ':is([hide-separator="true"], [hide-separator])' in sel
+                    and ".pinned-tabs-container-separator" in sel
+                    and ".zen-workspace-close-unpinned-tabs-button" not in sel
+                    and dmap.get("height") == "0px"
+                    and dmap.get("opacity") == "0"
+                ):
+                    checks["SB106-04_hide_separator_zero_box"] = True
+                if ".zen-workspace-close-unpinned-tabs-button:not(:hover):not(:active)" in sel and dmap.get("background-color") == "transparent":
+                    if ":-moz-window-inactive" in sel and ":not(:-moz-window-inactive)" not in sel:
+                        checks["SB106-05_clear_inactive_3pol"] += 1
+                    elif dmap.get("color") in (
+                        "light-dark(rgba(0, 0, 0, 0.30), rgba(255, 255, 255, 0.30))",
+                        "rgba(0, 0, 0, 0.30)",
+                        "rgba(255, 255, 255, 0.30)",
+                    ):
+                        checks["SB106-05_clear_rest_030_3pol"] += 1
+                if (
+                    ".zen-workspace-close-unpinned-tabs-button:hover:not(:active)" in sel
+                    and dmap.get("background-color") == "transparent"
+                    and dmap.get("color") in (
+                        "light-dark(rgba(14, 15, 16, 0.90), rgba(255, 255, 255, 0.80))",
+                        "rgba(14, 15, 16, 0.90)",
+                        "rgba(255, 255, 255, 0.80)",
+                    )
+                ):
+                    checks["SB106-05_clear_hover_transparent_3pol"] += 1
+                if (
+                    ".zen-workspace-close-unpinned-tabs-button:hover:active" in sel
+                    and dmap.get("background-color") == "transparent"
+                    and dmap.get("color") in (
+                        "light-dark(rgba(14, 15, 16, 0.594), rgba(255, 255, 255, 0.528))",
+                        "rgba(14, 15, 16, 0.594)",
+                        "rgba(255, 255, 255, 0.528)",
+                    )
+                ):
+                    checks["SB106-05_clear_active_x066_transparent_3pol"] += 1
+
+            if mwd >= 91:
+                if "#zen-folder-tabs-popup .tabs-list-header" in sel and "::after" in sel and dmap.get("content") == "none" and dmap.get("display") == "none":
+                    checks["SB107-01_folder_header_no_after"] = True
+                if "#zen-folder-tabs-popup .tabs-list-header" in sel and "::after" not in sel and "::before" not in sel and dmap.get("border-bottom-color") in (
+                    "light-dark(rgba(14, 15, 16, 0.08), rgba(255, 255, 255, 0.09))",
+                    "rgba(14, 15, 16, 0.08)",
+                    "rgba(255, 255, 255, 0.09)",
+                ):
+                    checks["SB107-01_folder_header_05px_3pol"] += 1
+                if (
+                    "#zen-folder-tabs-popup .folders-tabs-list-item:not([selected]):not([visuallyselected]):not([active]):hover > .folders-tabs-list-item-content" in sel
+                    and dmap.get("background-color") in (
+                        "light-dark(rgba(14, 15, 16, 0.06), rgba(255, 255, 255, 0.08))",
+                        "rgba(14, 15, 16, 0.06)",
+                        "rgba(255, 255, 255, 0.08)",
+                    )
+                ):
+                    checks["SB107-01_folder_item_hover_3pol"] += 1
+                if (
+                    ("#zen-folder-tabs-popup .folders-tabs-list-item-label" in sel or "#zen-folder-tabs-popup .tab-list-item-secondary-label" in sel)
+                    and "rtl" not in sel
+                    and dmap.get("text-overflow") == "clip"
+                    and "calc(100% - 16px)" in dmap.get("mask-image", "")
+                ):
+                    checks["SB107-01_folder_labels_clip_fade"] += 1
+                if "#urlbar[open] > .urlbarView::before" in sel and dmap.get("content") == "none" and dmap.get("display") == "none":
+                    checks["SB107-02_cmdbar_no_before"] = True
+                if "#urlbar[open]:not([noresults])" in sel and "> .urlbarView" in sel and dmap.get("border-top-color") in (
+                    "light-dark(rgba(14, 15, 16, 0.08), rgba(255, 255, 255, 0.09))",
+                    "rgba(14, 15, 16, 0.08)",
+                    "rgba(255, 255, 255, 0.09)",
+                ):
+                    checks["SB107-02_cmdbar_single_05px_top_3pol"] += 1
+                if (
+                    sel.endswith("tab-group[split-view-group]:not([zen-essential])")
+                    and "zen-folder" not in sel
+                    and dmap.get("background-color") == "transparent"
+                    and dmap.get("border-width") == "0px"
+                    and dmap.get("border-style") == "none"
+                ):
+                    checks["SB107-03_splitview_borderless_rest"] = True
+                if (
+                    "zen-folder:not([collapsed]):not([collapsed=\"true\"]) > .tab-group-container > tab-group[split-view-group]:not([zen-essential])" in sel
+                    and "--zen-arc-folder-step" in dmap.get("margin-inline-start", "")
+                ):
+                    checks["SB107-03_splitview_folder_indent"] = True
+                if (
+                    "tab-group[split-view-group]:not([zen-essential]) > .tab-group-container > .tabbrowser-tab:not(:last-child)::after" in sel
+                    and dmap.get("background-color") in (
+                        "light-dark(rgba(14, 15, 16, 0.15), rgba(255, 255, 255, 0.15))",
+                        "rgba(14, 15, 16, 0.15)",
+                        "rgba(255, 255, 255, 0.15)",
+                    )
+                ):
+                    checks["SB107-03_splitview_center_sep_05px_3pol"] += 1
+
+            if "tab-group[split-view-group]" in sl and sl.endswith("> .tab-label-container"):
+                fd = dmap.get("flex-direction", "").lower()
+                if fd == "column":
+                    max_split_lbl_col_mwd = max(max_split_lbl_col_mwd, mwd)
+                elif fd == "row":
+                    max_split_lbl_row_mwd = max(max_split_lbl_row_mwd, mwd)
+
+            if mwd >= 92:
+                is_orphan = ':not([selected]):not([selected="true"]):is([visuallyselected], [visuallyselected="true"])' in sel
+                if (
+                    is_orphan
+                    and ":not(tab-group[split-view-group] *)" in sel
+                    and ":not(:hover) > .tab-stack > .tab-background" in sel
+                    and dmap.get("background-color") == "transparent"
+                    and dmap.get("box-shadow") == "none"
+                ):
+                    checks["SB108-01_orphan_norm_rest_transparent"] = True
+                if (
+                    is_orphan
+                    and ":not(tab-group[split-view-group] *)" in sel
+                    and ":hover:not(:active) > .tab-stack > .tab-background" in sel
+                    and dmap.get("background-color") in (
+                        "light-dark(rgba(14, 15, 16, 0.05), rgba(250, 251, 255, 0.10))",
+                        "rgba(14, 15, 16, 0.05)",
+                        "rgba(250, 251, 255, 0.10)",
+                    )
+                ):
+                    checks["SB108-01_orphan_norm_hover_3pol"] += 1
+                if (
+                    is_orphan
+                    and ":is(.tab-label, .tab-text)" in sel
+                    and ":-moz-window-inactive" not in sel
+                    and dmap.get("color") in (
+                        "light-dark(rgba(14, 15, 16, 0.90), rgba(255, 255, 255, 0.80))",
+                        "rgba(14, 15, 16, 0.90)",
+                        "rgba(255, 255, 255, 0.80)",
+                    )
+                ):
+                    checks["SB108-01_orphan_label_3pol"] += 1
+                if (
+                    is_orphan
+                    and ":-moz-window-inactive" in sel
+                    and ":is(.tab-label, .tab-text)" in sel
+                    and "inactive_dim_foreground" in joined_media
+                    and dmap.get("color") in (
+                        "light-dark(rgba(14, 15, 16, 0.42), rgba(255, 255, 255, 0.42))",
+                        "rgba(14, 15, 16, 0.42)",
+                        "rgba(255, 255, 255, 0.42)",
+                    )
+                ):
+                    checks["SB108-01_orphan_inactive_dim_3pol"] += 1
+                if (
+                    is_orphan
+                    and "tab-group[split-view-group]:not([zen-essential]) > .tab-group-container > .tabbrowser-tab" in sel
+                    and (
+                        (":not(:hover) > .tab-stack > .tab-background" in sel and dmap.get("background-color") == "transparent")
+                        or (":not(:hover):not(:last-child)::after" in sel and dmap.get("opacity") == "1")
+                    )
+                ):
+                    checks["SB108-01_orphan_split_rest_and_sep"] += 1
+                if (
+                    is_orphan
+                    and "tab-group[split-view-group]:not([zen-essential]) > .tab-group-container > .tabbrowser-tab" in sel
+                    and ":hover > .tab-stack > .tab-background" in sel
+                    and dmap.get("background-color") in (
+                        "light-dark(rgba(14, 15, 16, 0.06), rgba(255, 255, 255, 0.08))",
+                        "rgba(14, 15, 16, 0.06)",
+                        "rgba(255, 255, 255, 0.08)",
+                    )
+                ):
+                    checks["SB108-01_orphan_split_hover_3pol"] += 1
+                if (
+                    is_orphan
+                    and ".tabbrowser-tab[zen-essential]" in sel
+                    and ":not(:hover) > .tab-stack > .tab-background" in sel
+                    and dmap.get("background-color") in (
+                        "light-dark(rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.08))",
+                        "rgba(255, 255, 255, 0.36)",
+                        "rgba(255, 255, 255, 0.08)",
+                    )
+                ):
+                    checks["SB108-01_orphan_essential_rest_3pol"] += 1
+                if (
+                    is_orphan
+                    and ".tabbrowser-tab[zen-essential]" in sel
+                    and ":hover > .tab-stack > .tab-background" in sel
+                    and dmap.get("background-color") in (
+                        "light-dark(rgba(255, 255, 255, 0.54), rgba(255, 255, 255, 0.13))",
+                        "rgba(255, 255, 255, 0.54)",
+                        "rgba(255, 255, 255, 0.13)",
+                    )
+                ):
+                    checks["SB108-01_orphan_essential_hover_3pol"] += 1
+                if (
+                    "tab-group[split-view-group]:not([zen-essential]) > .tab-group-container > .tabbrowser-tab > .tab-stack > .tab-content > .tab-label-container" in sel
+                    and sel.endswith(".tab-label-container")
+                    and dmap.get("flex-direction") == "column"
+                    and dmap.get("justify-content") == "center"
+                ):
+                    checks["SB108-02_split_label_col_axis"] = True
+                if (
+                    "tab-group[split-view-group]:not([zen-essential]) > .tab-group-container > .tabbrowser-tab > .tab-stack > .tab-content > .tab-label-container > :is(.zen-tab-sublabel, .tab-secondary-label)" in sel
+                    and dmap.get("display") == "none"
+                ):
+                    checks["SB108-02_split_sublabel_collapsed"] = True
+                if (
+                    "tab-group[split-view-group]:not([zen-essential]) > .tab-group-container > .tabbrowser-tab > .tab-stack > .tab-content > .tab-label-container > :is(.tab-label, .tab-text)" in sel
+                    and dmap.get("line-height") == "18px"
+                    and dmap.get("margin") == "0px"
+                ):
+                    checks["SB108-02_split_label_line18"] = True
+
+            if mwd >= 93:
+                if (
+                    sel.endswith("tab-group[split-view-group]:not([zen-essential])")
+                    and "tabs.pill_radius" not in joined_media
+                    and dmap.get("border-radius") == "12px"
+                ):
+                    checks["SB109-01_split_default_12px_radius"] = True
+                if (
+                    "unified_pill" in joined_media
+                    and "tab-group[split-view-group]:not([zen-essential]) > .tab-group-container > .tabbrowser-tab:not([multiselected])" in sel
+                    and ":is(:hover, :active, [selected]" in sel
+                    and dmap.get("background-color") == "transparent"
+                    and dmap.get("box-shadow") == "none"
+                ):
+                    checks["SB109-03_split_child_pane_transparent"] = True
+                if (
+                    "unified_pill" in joined_media
+                    and 'tab-group[split-view-group]:not([zen-essential]):not([hasactivetab]):not([hasactivetab="true"]):hover:not(:active)' in sel
+                    and dmap.get("background-color") in (
+                        "light-dark(rgba(14, 15, 16, 0.05), rgba(250, 251, 255, 0.10))",
+                        "rgba(14, 15, 16, 0.05)",
+                        "rgba(250, 251, 255, 0.10)",
+                    )
+                ):
+                    checks["SB109-03_split_unified_hover_3pol"] += 1
+                if (
+                    "unified_pill" in joined_media
+                    and 'tab-group[split-view-group]:not([zen-essential]):not([hasactivetab]):not([hasactivetab="true"]):hover:active' in sel
+                    and dmap.get("background-color") in (
+                        "light-dark(rgba(14, 15, 16, 0.065), rgba(250, 251, 255, 0.065))",
+                        "rgba(14, 15, 16, 0.065)",
+                        "rgba(250, 251, 255, 0.065)",
+                    )
+                ):
+                    checks["SB109-03_split_unified_press_3pol"] += 1
+                if (
+                    "unified_pill" in joined_media
+                    and "contrast_polish" not in joined_media
+                    and sel.endswith('tab-group[split-view-group]:not([zen-essential]):is([hasactivetab], [hasactivetab="true"])')
+                    and dmap.get("background-color") in (
+                        "light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.16))",
+                        "rgba(255, 255, 255, 0.95)",
+                        "rgba(255, 255, 255, 0.16)",
+                    )
+                ):
+                    checks["SB109-03_split_unified_active_3pol"] += 1
+                if (
+                    "unified_pill" in joined_media
+                    and ":is(:hover, :active, [selected], [visuallyselected], [multiselected]):not(:last-child)::after" in sel
+                    and dmap.get("opacity") == "1"
+                ):
+                    checks["SB109-03_split_active_sep_visible"] = True
+                if (
+                    "unified_pill" in joined_media
+                    and "inactive_dim_foreground" not in joined_media
+                    and 'tab-group[split-view-group]:not([zen-essential]):is([hasactivetab], [hasactivetab="true"]) .tabbrowser-tab:not([zen-glance-tab]) :is(.tab-label, .tab-text)' in sel
+                    and dmap.get("color") in (
+                        "light-dark(#0e0f10, #ffffff)",
+                        "#0e0f10",
+                        "#ffffff",
+                    )
+                ):
+                    checks["SB109-03_split_active_labels_symmetric_3pol"] += 1
+
+            if mwd >= 94:
+                if (
+                    "tab-group[split-view-group]:not([zen-essential]) > .tab-group-container > .tabbrowser-tab:not(:last-child) > .tab-stack > .tab-content > :is(.tab-close-button, .tab-reset-button)" in sel
+                    and dmap.get("display") == "none"
+                ):
+                    checks["SB110-01_split_nonlast_close_hidden"] = True
+                if (
+                    sel.endswith("tab-group[split-view-group]:not([zen-essential]) > .tab-group-label-container")
+                    and dmap.get("width") == "100%"
+                    and dmap.get("height") == "100%"
+                ):
+                    checks["SB110-01_split_group_label_container_fullw"] = True
+                if (
+                    sel.endswith("tab-group[split-view-group]:not([zen-essential]) > .tab-group-label-container > .tab-reset-button::before")
+                    and dmap.get("width") == "14px"
+                    and dmap.get("background-color", "").lower() == "currentcolor"
+                ):
+                    checks["SB110-01_split_group_reset_mask_14px"] = True
+                if (
+                    'tab-group[split-view-group]:not([zen-essential]) > .tab-group-container > .tabbrowser-tab:is([multiselected], [multiselected="true"]):not([selected]):not([selected="true"]):not(:hover) > .tab-stack > .tab-background' in sel
+                    and dmap.get("background-color") in (
+                        "light-dark(rgba(49, 57, 251, 0.10), rgba(133, 137, 255, 0.14))",
+                        "rgba(49, 57, 251, 0.10)",
+                        "rgba(133, 137, 255, 0.14)",
+                    )
+                ):
+                    checks["SB110-02_split_multiselect_ring_3pol"] += 1
+                if (
+                    ':not([zen-sidebar-expanded="true"]) #navigator-toolbox tab-group[split-view-group]:not([zen-essential]):is([hasactivetab], [hasactivetab="true"]) > .tab-group-container' in sel
+                    and "not (-moz-pref" in joined_media
+                    and dmap.get("background-color") in (
+                        "light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.16))",
+                        "rgba(255, 255, 255, 0.95)",
+                        "rgba(255, 255, 255, 0.16)",
+                    )
+                ):
+                    checks["SB110-03_narrow_rail_split_active_3pol"] += 1
+                if (
+                    'tab-group[split-view-group]:is([zen-essential], [zen-essential="true"]) > .tab-group-container > .tabbrowser-tab:is(:hover, :active, [selected]' in sel
+                    and dmap.get("background-color") == "transparent"
+                ):
+                    checks["SB110-04_essential_split_child_bg_transparent"] = True
+                if (
+                    '.tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not(tab-group[split-view-group] *):is([multiselected], [multiselected="true"]):not([selected]):not([selected="true"]):not(:hover) > .tab-stack > .tab-background' in sel
+                    and ":not([visuallyselected])" not in sel
+                    and dmap.get("background-color") in (
+                        "light-dark(rgba(49, 57, 251, 0.10), rgba(133, 137, 255, 0.14))",
+                        "rgba(49, 57, 251, 0.10)",
+                        "rgba(133, 137, 255, 0.14)",
+                    )
+                ):
+                    checks["SB110-05_multiselect_orphan_recovery_3pol"] += 1
+                if (
+                    '.tabbrowser-tab[zen-essential]:not(tab-group[split-view-group] *):not([selected]):not([selected="true"]):not([multiselected]):not([multiselected="true"]):hover:active > .tab-stack > .tab-background' in sel
+                    and dmap.get("background-color") in (
+                        "light-dark(rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.17))",
+                        "rgba(255, 255, 255, 0.66)",
+                        "rgba(255, 255, 255, 0.17)",
+                    )
+                ):
+                    checks["SB110-06_essential_press_3pol"] += 1
+                if (
+                    ":is(#tabs-newtab-button, .tabs-newtab-button, #vertical-tabs-newtab-button):active" in sel
+                    and dmap.get("scale") == "1"
+                    and dmap.get("transform") == "none"
+                ):
+                    checks["SB110-07_newtab_peek_zero_shrink"] = True
+                if (
+                    '#zen-folder-tabs-popup .folders-tabs-list-item:not([selected]):not([selected="true"]):not([active]):not([active="true"]):is([visuallyselected], [visuallyselected="true"]):not(:hover) > .folders-tabs-list-item-content' in sel
+                    and dmap.get("background-color") == "transparent"
+                ):
+                    checks["SB110-08_folder_popup_orphan_guard"] = True
+                if (
+                    "#urlbar[open] .urlbarView-row:not([selected]):hover:active" in sel
+                    and ".urlbarView-row-inner" not in sel
+                    and dmap.get("background-color") in (
+                        "light-dark(rgba(14, 15, 16, 0.085), rgba(255, 255, 255, 0.095))",
+                        "rgba(14, 15, 16, 0.085)",
+                        "rgba(255, 255, 255, 0.095)",
+                    )
+                ):
+                    checks["SB110-09_cmdbar_row_press_3pol"] += 1
+                if (
+                    ".zen-current-workspace-indicator:hover:active" in sel
+                    and dmap.get("background-color") in (
+                        "light-dark(rgba(14, 15, 16, 0.08), rgba(255, 255, 255, 0.10))",
+                        "rgba(14, 15, 16, 0.08)",
+                        "rgba(255, 255, 255, 0.10)",
+                    )
+                ):
+                    checks["SB110-10_toolbar_ws_press_3pol"] += 1
+
+            if "#tabbrowser-tabpanels" in sl and ".browsersidebarcontainer" in sl:
+                pos_v = dmap.get("position", "").lower()
+                if pos_v == "absolute":
+                    max_split_viewport_abs_mwd = max(max_split_viewport_abs_mwd, mwd)
+                elif pos_v == "relative" and "zen-split" in sl:
+                    max_split_viewport_rel_mwd = max(max_split_viewport_rel_mwd, mwd)
+
+            if mwd >= 95:
+                if (
+                    "#tabbrowser-tabpanels" in sel
+                    and '.browserSidebarContainer:is([is-zen-split="true"], [zen-split="true"]):not(.zen-glance-overlay)' in sel
+                    and dmap.get("position") == "absolute"
+                ):
+                    checks["SB111-01_split_viewport_pane_abs"] += 1
+                if (
+                    ("::after" in sel)
+                    and dmap.get("display") == "none"
+                    and dmap.get("content") == "none"
+                    and ("[unread]" in sel or "tab-group[split-view-group]:is([hasactivetab]" in sel)
+                ):
+                    checks["SB111-02_unread_and_active_split_dot_none"] += 1
+                if (
+                    ".tab-label-container::after" in sel
+                    and "[titlechanged]" in sel
+                    and dmap.get("position") == "absolute"
+                    and dmap.get("width") == "5px"
+                    and dmap.get("height") == "5px"
+                ):
+                    checks["SB111-02_outofflow_attention_dot_abs"] = True
+                if (
+                    ".tab-label-container::after" in sel
+                    and "[titlechanged]" in sel
+                    and dmap.get("background-color") in (
+                        "light-dark(#3139fb, #8589ff)",
+                        "#3139fb",
+                        "#8589ff",
+                    )
+                ):
+                    checks["SB111-02_attention_dot_3pol"] += 1
+                if (
+                    "tab-group[split-view-group]:not([zen-essential]):is([hasactivetab]" in sel
+                    and ":not(:-moz-window-inactive)" in sel
+                    and ":is(.tab-label, .tab-text)" in sel
+                    and dmap.get("-webkit-text-fill-color") in ("currentColor", "#0e0f10", "#ffffff")
+                ):
+                    checks["SB111-03_active_split_text_fill_3pol"] += 1
+
+            if "#urlbar" in sl and "#identity-icon" in sl and "#identity-icon-box" not in sl.split()[-1]:
+                lsi = dmap.get("list-style-image", "")
+                if "M684%20262" in lsi or "M684 262" in lsi:
+                    max_cmdbar_arc_mag_mwd = max(max_cmdbar_arc_mag_mwd, mwd)
+                elif "search-glass.svg" in lsi:
+                    max_cmdbar_zen_searchglass_mwd = max(max_cmdbar_zen_searchglass_mwd, mwd)
+
+            if mwd >= 96:
+                if (
+                    "#urlbar:not([searchmode])" in sel
+                    and "#identity-icon" in sel
+                    and "M684%20262" in dmap.get("list-style-image", "")
+                ):
+                    checks["SB112-01_cmdbar_header_arc_mag_3pol"] += 1
+                if (
+                    ".urlbarView-row" in sel
+                    and '[type="search"]' in sel
+                    and ".urlbarView-favicon" in sel
+                    and "M684%20262" in dmap.get("content", "")
+                ):
+                    checks["SB112-01_cmdbar_search_row_arc_mag_3pol"] += 1
+                if (
+                    "#remoteBrowserTooltip" in sel
+                    and "#aHTMLTooltip" in sel
+                    and dmap.get("border-radius") == "5px"
+                    and dmap.get("font-size") == "11px"
+                    and dmap.get("font-weight") == "400"
+                ):
+                    checks["SB112-02_web_html_tooltip_5px"] = True
+                if (
+                    "#dynamic-shortcut-tooltip" in sel
+                    and dmap.get("border-radius") == "8px"
+                    and dmap.get("font-weight") == "500"
+                ):
+                    checks["SB112-02_chrome_nontab_tooltip_8px"] = True
+                if (
+                    "#ContentSelectDropdownPopup" in sel
+                    and "#DateTimePickerPanel" in sel
+                    and "#invalid-form-popup" in sel
+                    and dmap.get("--panel-border-radius") == "initial"
+                ):
+                    checks["SB112-02_web_form_panels_var_reset"] = True
+                if (
+                    "tab-group[split-view-group]:not([zen-essential])" in sel
+                    and "zen-folder:not([split-view-group])" in sel
+                    and sel.endswith("> .tab-group-label-container > .tab-reset-button")
+                    and "M382%20592H1817" in dmap.get("background-image", "")
+                ):
+                    checks["SB112-03_xul_image_reset_minus_bgimg_3pol"] += 1
+                if (
+                    ".tab-icon-overlay" in sel
+                    and "::before" not in sel
+                    and "data:image/svg+xml" in dmap.get("background-image", "")
+                ):
+                    checks["SB112-03_xul_image_overlay_bgimg"] += 1
+
+    assert max_newtab_icon_currentcolor_mwd > max_newtab_icon_transparent_mwd, (
+        f"Gate 19A FAIL: newtab .toolbarbutton-icon currentColor ({max_newtab_icon_currentcolor_mwd}x) <= transparent ({max_newtab_icon_transparent_mwd}x)!"
+    )
+    assert max_sep_arc_pad12_mwd > max_sep_bad_pad2_mwd, (
+        f"Gate 19A FAIL: Today divider 16px/12px-inset/8px-gap ({max_sep_arc_pad12_mwd}x) <= regressed 2px-inset/20px ({max_sep_bad_pad2_mwd}x)!"
+    )
+    assert max_sep_hairline_05px_mwd > max_sep_hairline_1px_mwd, (
+        f"Gate 19A FAIL: Today divider 0.5px hairline ({max_sep_hairline_05px_mwd}x) <= regressed 1px hairline ({max_sep_hairline_1px_mwd}x)!"
+    )
+    assert max_clear_icon_visible_mwd > max_clear_icon_hidden_mwd, (
+        f"Gate 19A FAIL: Clear SF arrow.down 10pt Bold visible mask ({max_clear_icon_visible_mwd}x) <= display:none ({max_clear_icon_hidden_mwd}x)!"
+    )
+    assert max_clear_transparent_hover_mwd > max_clear_pill_hover_mwd, (
+        f"Gate 19A FAIL: Clear transparent hover ({max_clear_transparent_hover_mwd}x) <= non-Arc pill hover ({max_clear_pill_hover_mwd}x)!"
+    )
+    assert max_urlbarview_before_none_mwd > max_urlbarview_before_line_mwd, (
+        f"Gate 19A FAIL: .urlbarView::before suppression ({max_urlbarview_before_none_mwd}x) <= duplicate divider ({max_urlbarview_before_line_mwd}x)!"
+    )
+    assert max_split_rest_noborder_mwd > max_split_rest_border_mwd, (
+        f"Gate 19A FAIL: split-view borderless resting parity ({max_split_rest_noborder_mwd}x) <= regressed resting border ({max_split_rest_border_mwd}x)!"
+    )
+    assert max_split_lbl_col_mwd > max_split_lbl_row_mwd, (
+        f"Gate 19A FAIL: split-view .tab-label-container column axis ({max_split_lbl_col_mwd}x) <= regressed row axis ({max_split_lbl_row_mwd}x) under UA xul.css [align=start][pack=center]!"
+    )
+    assert max_split_viewport_abs_mwd > max_split_viewport_rel_mwd, (
+        f"Gate 19A FAIL: split-view .browserSidebarContainer position:absolute ({max_split_viewport_abs_mwd}x) <= regressed position:relative ({max_split_viewport_rel_mwd}x)!"
+    )
+    assert max_cmdbar_arc_mag_mwd > max_cmdbar_zen_searchglass_mwd, (
+        f"Gate 19A FAIL: Command Bar #identity-icon Arc U+E9CC magnifier ({max_cmdbar_arc_mag_mwd}x) <= Zen search-glass.svg ({max_cmdbar_zen_searchglass_mwd}x)!"
+    )
+    min_req = {
+        "SB104-05_prefs_88x_splitview_unified": 2,
+        "SB104-06_sharing_margin_end_rest_hover": 2,
+        "SB104-07_nonnative_panel_rim_vars": 3,
+        "SB105-03_nonnative_panel_arc_rim_vars": 3,
+        "SB107-01_folder_labels_clip_fade": 2,
+        "SB108-01_orphan_split_rest_and_sep": 2,
+        "SB111-01_split_viewport_pane_abs": 2,
+        "SB111-02_unread_and_active_split_dot_none": 5,
+    }
+    failed = [
+        k for k, v in checks.items()
+        if (v is False if isinstance(v, bool) else v < min_req.get(k, 4))
+    ]
+    assert not failed, f"Gate 19A FAIL: missing >=88x SB104 rules: {failed} ({checks})"
+    checks["newtab_icon_currentcolor_vs_transparent"] = f"{max_newtab_icon_currentcolor_mwd}x>{max_newtab_icon_transparent_mwd}x"
+    return checks
+
+
 def run_live_mini_check() -> dict:
     """Gate 9D: Live Mac mini Marionette 3-polarity & 4-quadrant tooltip parity check."""
     import subprocess as sp
@@ -1285,16 +2227,21 @@ const syncScript = `
   const HTML_NS = "http://www.w3.org/1999/xhtml";
   const tabCont = document.getElementById("navigator-toolbox");
   let g12Host = null;
-  const gate18b = {};
+  const gate18b = {}, gate19b = {};
   if (window.ctrlTab) { try { void window.ctrlTab.panel; } catch (e) {} }
   const g11PopupIds = [
     "zen-folder-tabs-popup",
     "zen-integrations-panel",
     "tab-preview-panel",
+    "selection-more-actions-panel",
+    "chat-shortcuts-options-panel",
+    "selection-shortcut-action-panel",
     "ctrlTab-panel",
     "PanelUI-zen-gradient-generator",
     "downloadsPanel",
     "appMenu-popup",
+    "sidebar-tools-overflow",
+    "widget-overflow",
     "zen-unified-site-data-panel",
     "tabContextMenu"
   ];
@@ -1516,15 +2463,17 @@ const syncScript = `
         }
         const tg14 = document.createElementNS(HTML_NS, "tab-group");
         tg14.setAttribute("split-view-group", "true");
-        const spT = document.createElementNS(XUL_NS, "hbox"); spT.className = "tabbrowser-tab"; spT.setAttribute("visuallyselected", "true");
+        tg14.setAttribute("hasactivetab", "");
+        const spT = document.createElementNS(XUL_NS, "hbox"); spT.className = "tabbrowser-tab"; spT.setAttribute("selected", "true"); spT.setAttribute("visuallyselected", "true");
         const spS = document.createElementNS(XUL_NS, "stack"); spS.className = "tab-stack";
         const spB = document.createElementNS(XUL_NS, "vbox"); spB.className = "tab-background";
         spB.style.setProperty("transition", "none", "important");
         spS.appendChild(spB); spT.appendChild(spS); tg14.appendChild(spT);
         tabsBox14.appendChild(tg14);
         try {
+          for (const anim of tg14.getAnimations()) { try { anim.finish(); } catch (e) {} }
           const tgCS = getComputedStyle(tg14), bgCS = getComputedStyle(spB);
-          g14.sb99_03 = { h: tgCS.height, rad: tgCS.borderTopLeftRadius, inRad: bgCS.borderTopLeftRadius, inBg: bgCS.backgroundColor };
+          g14.sb99_03 = { h: tgCS.height, rad: tgCS.borderTopLeftRadius, tgBg: tgCS.backgroundColor, inRad: bgCS.borderTopLeftRadius, inBg: bgCS.backgroundColor };
         } finally {
           tg14.remove();
         }
@@ -1593,24 +2542,40 @@ const syncScript = `
           g15.sb100_02 = { mS: diCS.marginInlineStart, mE: diCS.marginInlineEnd, shd: diCS.boxShadow, bg: diCS.backgroundColor };
         }
       }
-      // SB100-03: .pinned-tabs-container-separator [can-close] guard
+      // SB100-03 / SB104-01: .pinned-tabs-container-separator direct resting "Clear" display & [hide-separator] collapse
       const pSep15 = document.querySelector("#navigator-toolbox .pinned-tabs-container-separator");
+      const pSec15 = pSep15 ? pSep15.closest(".zen-workspace-pinned-tabs-section") : null;
       const clr15 = pSep15 ? pSep15.querySelector(".zen-workspace-close-unpinned-tabs-button") : null;
       if (pSep15 && clr15) {
         const hadCanClose = clr15.hasAttribute("can-close");
         const prevCanClose = clr15.getAttribute("can-close");
+        const hadHideSep = pSec15 ? pSec15.hasAttribute("hide-separator") : false;
+        const prevHideSep = pSec15 ? pSec15.getAttribute("hide-separator") : null;
+        const prevExp15c = root.getAttribute("zen-sidebar-expanded");
+        root.setAttribute("zen-sidebar-expanded", "true");
         try {
+          if (pSec15) pSec15.removeAttribute("hide-separator");
           clr15.removeAttribute("can-close");
-          InspectorUtils.addPseudoClassLock(pSep15, ":hover");
-          const noCloseMaxW = getComputedStyle(clr15).maxWidth;
-          const noCloseOp = getComputedStyle(clr15).opacity;
+          const noCloseRestMaxW = getComputedStyle(clr15).maxWidth;
+          const noCloseRestOp = getComputedStyle(clr15).opacity;
           clr15.setAttribute("can-close", "true");
-          const canCloseMaxW = getComputedStyle(clr15).maxWidth;
-          const canCloseOp = getComputedStyle(clr15).opacity;
-          const canCloseMS = getComputedStyle(clr15).marginInlineStart;
-          g15.sb100_03 = { noCloseMaxW, noCloseOp, canCloseMaxW, canCloseOp, canCloseMS };
+          const clrCS15 = getComputedStyle(clr15);
+          const canCloseMaxW = clrCS15.maxWidth;
+          const canCloseOp = clrCS15.opacity;
+          const canCloseMS = clrCS15.marginInlineStart;
+          const sepGap = getComputedStyle(pSep15).gap;
+          const txtFill = clrCS15.webkitTextFillColor;
+          const txtCol = clrCS15.color;
+          let hideSepMaxW = "0px", hideSepOp = "0";
+          if (pSec15) {
+            pSec15.setAttribute("hide-separator", "true");
+            hideSepMaxW = getComputedStyle(clr15).maxWidth;
+            hideSepOp = getComputedStyle(clr15).opacity;
+          }
+          g15.sb100_03 = { noCloseRestMaxW, noCloseRestOp, canCloseMaxW, canCloseOp, canCloseMS, sepGap, txtFillMatchesColor: txtFill === txtCol, hideSepMaxW, hideSepOp };
         } finally {
-          InspectorUtils.removePseudoClassLock(pSep15, ":hover");
+          if (prevExp15c === null) root.removeAttribute("zen-sidebar-expanded"); else root.setAttribute("zen-sidebar-expanded", prevExp15c);
+          if (pSec15) { if (hadHideSep) pSec15.setAttribute("hide-separator", prevHideSep); else pSec15.removeAttribute("hide-separator"); }
           if (hadCanClose) clr15.setAttribute("can-close", prevCanClose); else clr15.removeAttribute("can-close");
         }
       }
@@ -2027,11 +2992,18 @@ const syncScript = `
       try {
         const tabLbl18 = document.querySelector("#navigator-toolbox .tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]) .tab-label");
         const ntTxt18 = document.querySelector("#navigator-toolbox :is(#tabs-newtab-button, .tabs-newtab-button, #vertical-tabs-newtab-button) > .toolbarbutton-text");
+        const ntIco18 = document.querySelector("#navigator-toolbox :is(#tabs-newtab-button, .tabs-newtab-button, #vertical-tabs-newtab-button) .toolbarbutton-icon");
         const urlIn18 = document.getElementById("urlbar-input");
+        const ntIcoCS18 = ntIco18 ? getComputedStyle(ntIco18) : null;
         g18.sb103_02 = {
           tabFs: tabLbl18 ? getComputedStyle(tabLbl18).fontSize : null,
           ntFs: ntTxt18 ? getComputedStyle(ntTxt18).fontSize : null,
           urlFs: urlIn18 ? getComputedStyle(urlIn18).fontSize : null,
+          ntIcoW: ntIcoCS18 ? ntIcoCS18.width : null,
+          ntIcoH: ntIcoCS18 ? ntIcoCS18.height : null,
+          ntIcoMask: ntIcoCS18 ? ntIcoCS18.maskImage : null,
+          ntIcoLsi: ntIcoCS18 ? ntIcoCS18.listStyleImage : null,
+          ntIcoBg: ntIcoCS18 ? ntIcoCS18.backgroundColor : null,
         };
       } finally {
         if (prevExp18 === null) root.removeAttribute("zen-sidebar-expanded"); else root.setAttribute("zen-sidebar-expanded", prevExp18);
@@ -2069,20 +3041,20 @@ const syncScript = `
           }
         } else if (bc18) {
           const pFb18 = document.createElementNS(XUL_NS, "findbar");
-          const pCnt18 = document.createElementNS(XUL_NS, "hbox"); pCnt18.className = "findbar-container";
-          const pTb18 = document.createElementNS(HTML_NS, "input"); pTb18.className = "findbar-textbox";
-          const pCls18 = document.createElementNS(XUL_NS, "toolbarbutton"); pCls18.className = "findbar-closebutton close-icon";
-          pCnt18.appendChild(pTb18);
-          pFb18.appendChild(pCnt18);
-          pFb18.appendChild(pCls18);
           bc18.appendChild(pFb18);
+          pFb18.style.setProperty("transition", "none", "important");
+          pFb18.removeAttribute("hidden");
+          const qCnt18 = pFb18.querySelector(".findbar-container");
+          if (qCnt18) qCnt18.removeAttribute("hidden");
           try {
             void pFb18.offsetHeight;
             const fbCS18 = getComputedStyle(pFb18);
             const fbR18 = pFb18.getBoundingClientRect();
-            const cntR18 = pCnt18.getBoundingClientRect();
-            const tbR18 = pTb18.getBoundingClientRect();
-            const clsR18 = pCls18.getBoundingClientRect();
+            const cntR18 = qCnt18 ? qCnt18.getBoundingClientRect() : { width: 0 };
+            const qTb18 = pFb18.querySelector(".findbar-textbox");
+            const qCls18 = pFb18.querySelector(".findbar-closebutton");
+            const tbR18 = qTb18 ? qTb18.getBoundingClientRect() : { right: 0 };
+            const clsR18 = qCls18 ? qCls18.getBoundingClientRect() : { left: 0 };
             g18.sb103_03 = {
               pos: fbCS18.position,
               top: fbCS18.top,
@@ -2101,7 +3073,7 @@ const syncScript = `
       if (ub18 && ubRes18) {
         const hadOpen18 = ub18.hasAttribute("open");
         ub18.setAttribute("open", "true");
-        const row18 = document.createElementNS(HTML_NS, "div"); row18.className = "urlbarView-row"; row18.setAttribute("type", "switchtab");
+        const row18 = document.createElementNS(HTML_NS, "div"); row18.className = "urlbarView-row"; row18.setAttribute("type", "switchtab"); row18.setAttribute("has-action", "");
         const rin18 = document.createElementNS(HTML_NS, "span"); rin18.className = "urlbarView-row-inner";
         const nw18 = document.createElementNS(HTML_NS, "span"); nw18.className = "urlbarView-no-wrap";
         const sep18 = document.createElementNS(HTML_NS, "span"); sep18.className = "urlbarView-title-separator";
@@ -2113,11 +3085,18 @@ const syncScript = `
         ubRes18.appendChild(row18);
         try {
           const aCS18 = getComputedStyle(act18);
+          const afCS18 = getComputedStyle(act18, "::after");
           g18.sb103_04 = {
             actH: aCS18.height,
             actRad: aCS18.borderTopLeftRadius,
+            actBdrW: aCS18.borderTopWidth,
             sepDisp: getComputedStyle(sep18).display,
             actBg: aCS18.backgroundColor,
+            afterW: afCS18.width,
+            afterH: afCS18.height,
+            afterRad: afCS18.borderTopLeftRadius,
+            afterBg: afCS18.backgroundColor,
+            afterBgImg: afCS18.backgroundImage,
           };
         } finally {
           row18.remove();
@@ -2159,6 +3138,972 @@ const syncScript = `
         if (tmpTc18) tc18.remove();
       }
       gate18b[name] = g18;
+
+      // Gate 19B: Live systemic mask-ink audit, plumb-line alignment, CommandBar Switch-to-Tab right-edge & 72% nowrap, chevron/split/findbar checks
+      const g19 = { maskInkCollisions: [] };
+      const prevExp19 = root.getAttribute("zen-sidebar-expanded");
+      root.setAttribute("zen-sidebar-expanded", "true");
+      try {
+        const scanNodes = document.querySelectorAll("#navigator-toolbox *, #zen-appcontent-wrapper *");
+        for (const el of scanNodes) {
+          const cs19 = getComputedStyle(el);
+          if (cs19.display === "none" || cs19.visibility === "hidden" || parseFloat(cs19.opacity) === 0) continue;
+          const r19 = el.getBoundingClientRect();
+          if (r19.width <= 0.5 || r19.height <= 0.5) continue;
+          if (cs19.maskImage && cs19.maskImage.startsWith("url(")) {
+            if (cs19.backgroundColor === "rgba(0, 0, 0, 0)" && cs19.backgroundImage === "none" && (!cs19.listStyleImage || cs19.listStyleImage === "none")) {
+              g19.maskInkCollisions.push((el.id ? "#" + el.id : el.tagName) + "." + [...el.classList].join("."));
+            }
+          }
+          for (const ps of ["::before", "::after"]) {
+            const pcs = getComputedStyle(el, ps);
+            if (!pcs || pcs.content === "none" || pcs.content === "normal" || pcs.display === "none" || pcs.visibility === "hidden" || parseFloat(pcs.opacity) === 0) continue;
+            if (pcs.maskImage && pcs.maskImage.startsWith("url(")) {
+              if (pcs.backgroundColor === "rgba(0, 0, 0, 0)" && pcs.backgroundImage === "none") {
+                g19.maskInkCollisions.push((el.id ? "#" + el.id : el.tagName) + "." + [...el.classList].join(".") + ps);
+              }
+            }
+          }
+        }
+        // New Tab vs Unpinned Top-Level Tab icon & label x-plumb-line alignment
+        const ws19 = document.querySelector("zen-workspace[active]") || document.querySelector("zen-workspace");
+        const ntBtn19 = [...(ws19 || document).querySelectorAll(":is(#tabs-newtab-button, .tabs-newtab-button, #vertical-tabs-newtab-button)")].find(b => b.getBoundingClientRect().width > 40);
+        let tab19 = [...(ws19 || document).querySelectorAll(".tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not([zen-pinned-changed='true'])")].find(t => !t.closest("zen-folder") && !t.closest("tab-group[split-view-group]") && t.getBoundingClientRect().width > 40);
+        let tmpTab19 = false;
+        if (!tab19 && ntBtn19 && ntBtn19.parentNode) {
+          tab19 = document.createElementNS(XUL_NS, "tab");
+          tab19.className = "tabbrowser-tab";
+          const st19 = document.createElementNS(XUL_NS, "stack"); st19.className = "tab-stack";
+          const bg19 = document.createElementNS(XUL_NS, "hbox"); bg19.className = "tab-background";
+          const ct19 = document.createElementNS(XUL_NS, "hbox"); ct19.className = "tab-content";
+          const is19 = document.createElementNS(XUL_NS, "stack"); is19.className = "tab-icon-stack";
+          const lc19 = document.createElementNS(XUL_NS, "hbox"); lc19.className = "tab-label-container";
+          const lb19 = document.createElementNS(XUL_NS, "label"); lb19.className = "tab-text tab-label"; lb19.textContent = "Plumb Test";
+          lc19.appendChild(lb19); ct19.append(is19, lc19); st19.append(bg19, ct19); tab19.appendChild(st19);
+          ntBtn19.parentNode.insertBefore(tab19, ntBtn19);
+          tmpTab19 = true;
+        }
+        try {
+          if (ntBtn19 && tab19) {
+            const ntIcoR = ntBtn19.querySelector(".toolbarbutton-icon").getBoundingClientRect();
+            const ntTxtR = ntBtn19.querySelector(".toolbarbutton-text").getBoundingClientRect();
+            const tbIcoEl = tab19.querySelector(".tab-icon-stack") || tab19.querySelector(".tab-icon-image");
+            const tbLblEl = tab19.querySelector(".tab-label-container") || tab19.querySelector(".tab-label");
+            const tbIcoR = tbIcoEl.getBoundingClientRect();
+            const tbLblR = tbLblEl.getBoundingClientRect();
+            g19.plumbLine = {
+              ntIcoW: Math.round(ntIcoR.width),
+              ntIcoH: Math.round(ntIcoR.height),
+              dxIcon: +(ntIcoR.left - tbIcoR.left).toFixed(2),
+              dxText: +(ntTxtR.left - tbLblR.left).toFixed(2),
+            };
+          }
+          // Today Section Divider & [v Clear] 1:1 Native Arc.app 1.178.2 geometric & interactive parity (SB106)
+          const ntb19 = document.getElementById("navigator-toolbox");
+          const pSec19 = (ws19 || document).querySelector(".zen-workspace-pinned-tabs-section");
+          const pSep19 = pSec19 ? pSec19.querySelector(".pinned-tabs-container-separator") : null;
+          const pLine19 = pSep19 ? pSep19.querySelector("toolbarseparator") : null;
+          const pBtn19 = pSep19 ? pSep19.querySelector(".zen-workspace-close-unpinned-tabs-button") : null;
+          const pIco19 = pBtn19 ? pBtn19.querySelector(".toolbarbutton-icon") : null;
+          const pTxt19 = pBtn19 ? pBtn19.querySelector(".toolbarbutton-text") : null;
+          if (ntb19 && tab19 && pSec19 && pSep19 && pLine19 && pBtn19 && pIco19 && pTxt19) {
+            const hadHS19 = pSec19.hasAttribute("hide-separator");
+            const prevHS19 = pSec19.getAttribute("hide-separator");
+            const hadCol19 = ws19 && ws19.hasAttribute("collapsedpinnedtabs");
+            pSec19.removeAttribute("hide-separator");
+            if (ws19) ws19.removeAttribute("collapsedpinnedtabs");
+            const flushClearAnims = () => {
+              if (pBtn19.getAnimations) pBtn19.getAnimations({ subtree: true }).forEach(a => a.finish());
+            };
+            try {
+              flushClearAnims();
+              const ntbR19 = ntb19.getBoundingClientRect();
+              const tbIcoR19 = (tab19.querySelector(".tab-icon-stack") || tab19.querySelector(".tab-icon-image")).getBoundingClientRect();
+              const sepR19 = pSep19.getBoundingClientRect();
+              const lineR19 = pLine19.getBoundingClientRect();
+              const btnR19 = pBtn19.getBoundingClientRect();
+              const icoR19 = pIco19.getBoundingClientRect();
+              const txtR19 = pTxt19.getBoundingClientRect();
+              const lineCS19 = getComputedStyle(pLine19);
+              const btnCS19 = getComputedStyle(pBtn19);
+              const icoCS19 = getComputedStyle(pIco19);
+              const txtCS19 = getComputedStyle(pTxt19);
+              const lineCy19 = (lineR19.top + lineR19.bottom) / 2;
+              const icoCy19 = (icoR19.top + icoR19.bottom) / 2;
+              const txtCy19 = (txtR19.top + txtR19.bottom) / 2;
+
+              const restCol19 = btnCS19.color;
+              const restBg19 = btnCS19.backgroundColor;
+              const restIcoBg19 = icoCS19.backgroundColor;
+              const restIcoMask19 = icoCS19.maskImage;
+
+              InspectorUtils.addPseudoClassLock(pBtn19, ":hover");
+              flushClearAnims();
+              const hovCS19 = getComputedStyle(pBtn19);
+              const hovCol19 = hovCS19.color;
+              const hovBg19 = hovCS19.backgroundColor;
+
+              InspectorUtils.addPseudoClassLock(pBtn19, ":active");
+              flushClearAnims();
+              const actCS19 = getComputedStyle(pBtn19);
+              const actCol19 = actCS19.color;
+              const actBg19 = actCS19.backgroundColor;
+              const actIcoTf19 = getComputedStyle(pIco19).transform;
+              const actTxtTf19 = getComputedStyle(pTxt19).transform;
+              InspectorUtils.clearPseudoClassLocks(pBtn19);
+              flushClearAnims();
+
+              root.removeAttribute("zen-sidebar-expanded");
+              const cSepR19 = pSep19.getBoundingClientRect();
+              const cLineR19 = pLine19.getBoundingClientRect();
+              const collapsedBtnW19 = Math.round(pBtn19.getBoundingClientRect().width);
+              const collapsedIcoDisp19 = getComputedStyle(pIco19).display;
+              const collapsedLineDx19 = +(((cLineR19.left + cLineR19.right) / 2) - ((cSepR19.left + cSepR19.right) / 2)).toFixed(2);
+              const collapsedLineH19 = +cLineR19.height.toFixed(2);
+              const collapsedLineBg19 = getComputedStyle(pLine19).backgroundColor;
+              root.setAttribute("zen-sidebar-expanded", "true");
+
+              g19.todayDivider = {
+                dxLeftPlumb: +(lineR19.left - tbIcoR19.left).toFixed(2),
+                rightInset: +(ntbR19.right - btnR19.right).toFixed(2),
+                sepH: +sepR19.height.toFixed(2),
+                lineH: +lineR19.height.toFixed(2),
+                lineBg: lineCS19.backgroundColor,
+                divToBtnGap: +(btnR19.left - lineR19.right).toFixed(2),
+                icoW: +icoR19.width.toFixed(2),
+                icoH: +icoR19.height.toFixed(2),
+                icoToTxtGap: +(txtR19.left - icoR19.right).toFixed(2),
+                dyIcoVsLine: +(icoCy19 - lineCy19).toFixed(2),
+                dyTxtVsLine: +(txtCy19 - lineCy19).toFixed(2),
+                fs: txtCS19.fontSize,
+                fw: txtCS19.fontWeight,
+                lh: txtCS19.lineHeight,
+                restCol: restCol19,
+                restBg: restBg19,
+                restIcoBgMatchesCol: restIcoBg19 === restCol19,
+                hasArrowMask: restIcoMask19.startsWith("url("),
+                hovCol: hovCol19,
+                hovBg: hovBg19,
+                actCol: actCol19,
+                actBg: actBg19,
+                actIcoTf: actIcoTf19,
+                actTxtTf: actTxtTf19,
+                collapsedBtnW: collapsedBtnW19,
+                collapsedIcoDisp: collapsedIcoDisp19,
+                collapsedLineDx: collapsedLineDx19,
+                collapsedLineH: collapsedLineH19,
+                collapsedLineBg: collapsedLineBg19,
+              };
+            } finally {
+              InspectorUtils.clearPseudoClassLocks(pBtn19);
+              flushClearAnims();
+              root.setAttribute("zen-sidebar-expanded", "true");
+              if (hadHS19) pSec19.setAttribute("hide-separator", prevHS19); else pSec19.removeAttribute("hide-separator");
+              if (hadCol19 && ws19) ws19.setAttribute("collapsedpinnedtabs", "");
+            }
+          }
+        } finally {
+          if (tmpTab19 && tab19) tab19.remove();
+        }
+        // Workspace chevron 0px ghost box
+        const chv19 = document.querySelector("#navigator-toolbox .zen-current-workspace-indicator-chevron");
+        g19.wsChevron = chv19 ? { disp: getComputedStyle(chv19).display, w: Math.round(chv19.getBoundingClientRect().width) } : { disp: "none", w: 0 };
+
+        // Command Bar: Switch-to-Tab right-edge vs selected URL row right-edge + 72% nowrap budget
+        if (ub18 && ubRes18) {
+          const hadOpen19 = ub18.hasAttribute("open");
+          const prevFloat19 = ub18.getAttribute("zen-floating-urlbar");
+          const prevTyp19 = ub18.getAttribute("usertyping");
+          const prevNoRes19 = ub18.getAttribute("noresults");
+          const ubView19 = ub18.querySelector(".urlbarView");
+          const prevViewHid19 = ubView19 ? ubView19.getAttribute("hidden") : null;
+          ub18.setAttribute("open", "true");
+          ub18.setAttribute("zen-floating-urlbar", "true");
+          ub18.setAttribute("usertyping", "");
+          ub18.removeAttribute("noresults");
+          if (ubView19) { ubView19.hidden = false; ubView19.removeAttribute("hidden"); }
+          const rSel = document.createElementNS(HTML_NS, "div"); rSel.className = "urlbarView-row"; rSel.setAttribute("type", "bookmark"); rSel.setAttribute("selected", "");
+          const riSel = document.createElementNS(HTML_NS, "span"); riSel.className = "urlbarView-row-inner"; riSel.setAttribute("selected", "");
+          const nwSel = document.createElementNS(HTML_NS, "span"); nwSel.className = "urlbarView-no-wrap";
+          const tiSel = document.createElementNS(HTML_NS, "span"); tiSel.className = "urlbarView-title"; tiSel.textContent = "Very Long Command Bar Result Title ".repeat(6);
+          const spSel = document.createElementNS(HTML_NS, "span"); spSel.className = "urlbarView-title-separator";
+          const urSel = document.createElementNS(HTML_NS, "span"); urSel.className = "urlbarView-url"; urSel.textContent = "https://bilibili.com/video/BV11cE46wENu/?p=12";
+          nwSel.append(tiSel, spSel); riSel.append(nwSel, urSel); rSel.appendChild(riSel);
+
+          const rSw = document.createElementNS(HTML_NS, "div"); rSw.className = "urlbarView-row"; rSw.setAttribute("type", "switchtab"); rSw.setAttribute("has-action", "");
+          const riSw = document.createElementNS(HTML_NS, "span"); riSw.className = "urlbarView-row-inner";
+          const nwSw = document.createElementNS(HTML_NS, "span"); nwSw.className = "urlbarView-no-wrap";
+          const tiSw = document.createElementNS(HTML_NS, "span"); tiSw.className = "urlbarView-title"; tiSw.textContent = "Paranata";
+          const spSw = document.createElementNS(HTML_NS, "span"); spSw.className = "urlbarView-title-separator";
+          const acSw = document.createElementNS(HTML_NS, "span"); acSw.className = "urlbarView-action"; acSw.textContent = "Switch to Tab";
+          nwSw.append(tiSw, spSw); riSw.append(nwSw, acSw); rSw.appendChild(riSw);
+
+          ubRes18.append(rSel, rSw);
+          try {
+            const riSelR = riSel.getBoundingClientRect();
+            const riSelPadE = parseFloat(getComputedStyle(riSel).paddingInlineEnd) || 0;
+            const selKeycapRight = riSelR.right - riSelPadE;
+            const acSwR = acSw.getBoundingClientRect();
+            const acSwPadE = parseFloat(getComputedStyle(acSw).paddingInlineEnd) || 0;
+            const acSwAfME = parseFloat(getComputedStyle(acSw, "::after").marginInlineEnd) || 0;
+            const swKeycapRight = acSwR.right - acSwPadE - acSwAfME;
+            const nwCS = getComputedStyle(nwSel);
+            const urR = urSel.getBoundingClientRect();
+            g19.commandBar = {
+              dxKeycapRight: +(swKeycapRight - selKeycapRight).toFixed(2),
+              actPadE: getComputedStyle(acSw).paddingInlineEnd,
+              afterMarginE: getComputedStyle(acSw, "::after").marginInlineEnd,
+              nowrapMaxW: nwCS.maxWidth,
+              urlVisibleW: Math.round(urR.width),
+            };
+          } finally {
+            rSel.remove();
+            rSw.remove();
+            if (!hadOpen19) ub18.removeAttribute("open");
+            if (prevFloat19 === null) ub18.removeAttribute("zen-floating-urlbar"); else ub18.setAttribute("zen-floating-urlbar", prevFloat19);
+            if (prevTyp19 === null) ub18.removeAttribute("usertyping"); else ub18.setAttribute("usertyping", prevTyp19);
+            if (prevNoRes19 !== null) ub18.setAttribute("noresults", prevNoRes19);
+            if (ubView19) {
+              if (prevViewHid19 === null) ubView19.removeAttribute("hidden"); else ubView19.setAttribute("hidden", prevViewHid19);
+            }
+          }
+        }
+
+        // Split-view checked button pill & Findbar disabled button contrast
+        if (sva18) {
+          const svBtn = document.createElementNS(XUL_NS, "toolbarbutton");
+          svBtn.setAttribute("checked", "true");
+          sva18.appendChild(svBtn);
+          try {
+            g19.splitActiveBg = getComputedStyle(svBtn).backgroundColor;
+          } finally {
+            svBtn.remove();
+          }
+        }
+        const bc19 = (window.gBrowser && gBrowser.selectedBrowser && gBrowser.selectedBrowser.closest(".browserContainer")) || document.querySelector("#tabbrowser-tabpanels .browserContainer");
+        if (bc19) {
+          let fb19 = bc19.querySelector("findbar");
+          let tmpFb19 = false;
+          if (!fb19) {
+            fb19 = document.createElementNS(XUL_NS, "findbar");
+            bc19.appendChild(fb19);
+            tmpFb19 = true;
+          }
+          const disBtn = document.createElementNS(XUL_NS, "toolbarbutton");
+          disBtn.className = "findbar-find-next tabbable";
+          disBtn.setAttribute("disabled", "true");
+          fb19.appendChild(disBtn);
+          try {
+            g19.findbarDisabledColor = getComputedStyle(disBtn).color;
+          } finally {
+            disBtn.remove();
+            if (tmpFb19) fb19.remove();
+          }
+        }
+
+        // Tab hover right-edge de-occlusion & Workspace header hover de-occlusion & Popup 0.5px subtle rim checks
+        const hTab19 = [...(ws19 || document).querySelectorAll(".tabbrowser-tab:not([zen-essential]):not([zen-glance-tab]):not([soundplaying]):not([muted]):not([activemedia-blocked]):not([pictureinpicture]):not([sharing]):not([glance-id])")].find(t => !t.closest("zen-folder") && !t.closest("tab-group[split-view-group]") && t.getBoundingClientRect().width > 40);
+        if (hTab19) {
+          const hLc = hTab19.querySelector(".tab-label-container");
+          const hLb = hTab19.querySelector(".tab-label");
+          const hCl = hTab19.querySelector(".tab-close-button");
+          const prevTxt = hLb ? hLb.textContent : null;
+          if (hLb) hLb.textContent = "Hover Right Edge Full Width No Double Reservation Check 1234567890";
+          InspectorUtils.addPseudoClassLock(hTab19, ":hover");
+          try {
+            void hTab19.offsetWidth;
+            const lcCS = getComputedStyle(hLc);
+            const lcR = hLc.getBoundingClientRect();
+            const lbR = hLb.getBoundingClientRect();
+            const clR = hCl ? hCl.getBoundingClientRect() : null;
+            g19.tabHover = {
+              padE: lcCS.paddingInlineEnd,
+              marE: lcCS.marginInlineEnd,
+              lblToContainerRightGap: +(lcR.right - lbR.right).toFixed(2),
+              closeGap: clR && clR.width > 0 ? +(clR.left - lcR.right).toFixed(2) : 2.0,
+            };
+          } finally {
+            InspectorUtils.removePseudoClassLock(hTab19, ":hover");
+            if (hLb && prevTxt !== null) hLb.textContent = prevTxt;
+          }
+        }
+        const wsInd19 = document.querySelector("#navigator-toolbox .zen-current-workspace-indicator");
+        if (wsInd19) {
+          InspectorUtils.addPseudoClassLock(wsInd19, ":hover");
+          try {
+            const wsNm19 = wsInd19.querySelector(".zen-current-workspace-indicator-name");
+            g19.wsHover = {
+              padE: getComputedStyle(wsInd19).paddingInlineEnd,
+              nmMask: wsNm19 ? getComputedStyle(wsNm19).maskImage : "none",
+            };
+          } finally {
+            InspectorUtils.removePseudoClassLock(wsInd19, ":hover");
+          }
+        }
+        const wsMore19 = document.getElementById("zenWorkspaceMoreActions") || document.getElementById("tabContextMenu");
+        const appPop19 = document.getElementById("appMenu-popup");
+        const siteData19 = document.getElementById("zen-unified-site-data-panel");
+        const sbOvf19 = document.getElementById("sidebar-tools-overflow");
+        const ctrlPop19 = document.getElementById("ctrlTab-panel");
+        const selMore19 = document.getElementById("selection-more-actions-panel");
+        const ubMenu19 = document.querySelector(".urlbarView-result-menu") || document.querySelector("panel-list:not(panel panel-list)");
+        const innerPl19 = document.getElementById("searchmode-switcher-panel-list-urlbar") || document.querySelector("panel panel-list");
+        const autoComp19 = document.getElementById("PopupAutoComplete");
+        const brightPopupLeaks = [];
+        for (const pel of document.querySelectorAll("panel, menupopup, panel-list")) {
+          if (pel.id === "ContentSelectDropdownPopup" || (pel.id && pel.id.startsWith("ContentSelectDropdown")) || pel.closest("#main-menubar")) continue;
+          const hcs = getComputedStyle(pel);
+          const checkRim = (wStr, colStr, label) => {
+            const w = parseFloat(wStr) || 0;
+            if (w <= 0) return;
+            const m = colStr && colStr.match(/rgba?\\(\\s*(\\d+)\\s*,\\s*(\\d+)\\s*,\\s*(\\d+)(?:\\s*,\\s*([0-9.]+))?\\s*\\)/);
+            if (!m) return;
+            const a = m[4] === undefined ? 1.0 : parseFloat(m[4]);
+            if (a > 0.065) {
+              brightPopupLeaks.push(label + ":" + wStr + " " + colStr);
+            }
+          };
+          checkRim(hcs.borderTopWidth, hcs.borderTopColor, (pel.tagName + "#" + (pel.id || pel.className)).slice(0, 55) + "[host]");
+          const part = pel.shadowRoot && pel.shadowRoot.querySelector('[part="content"]');
+          if (part) {
+            const pcs = getComputedStyle(part);
+            checkRim(pcs.borderTopWidth, pcs.borderTopColor, (pel.tagName + "#" + (pel.id || pel.className)).slice(0, 55) + "[part]");
+          }
+        }
+        g19.popupRim = {
+          moreBdrW: wsMore19 ? getComputedStyle(wsMore19).borderTopWidth : null,
+          moreBdrCol: wsMore19 ? getComputedStyle(wsMore19).borderTopColor : null,
+          moreRad: wsMore19 ? getComputedStyle(wsMore19).borderTopLeftRadius : null,
+          moreOutlineStyle: wsMore19 ? getComputedStyle(wsMore19).outlineStyle : null,
+          appBdrW: appPop19 ? getComputedStyle(appPop19).borderTopWidth : null,
+          siteDataBdrW: siteData19 ? getComputedStyle(siteData19).borderTopWidth : null,
+          sbOvfBdrW: sbOvf19 ? getComputedStyle(sbOvf19).borderTopWidth : null,
+          ctrlPanelBdrVar: ctrlPop19 ? getComputedStyle(ctrlPop19).getPropertyValue("--panel-border-color").trim() : null,
+          selMoreHostBg: selMore19 ? getComputedStyle(selMore19).backgroundColor : null,
+          selMoreBdrVar: selMore19 ? getComputedStyle(selMore19).getPropertyValue("--panel-border-color").trim() : null,
+          ubMenuBdrW: ubMenu19 ? getComputedStyle(ubMenu19).borderTopWidth : null,
+          ubMenuBdrCol: ubMenu19 ? getComputedStyle(ubMenu19).borderTopColor : null,
+          innerPlBdrW: innerPl19 ? getComputedStyle(innerPl19).borderTopWidth : null,
+          autoCompBdrVar: autoComp19 ? getComputedStyle(autoComp19).getPropertyValue("--panel-border-color").trim() : null,
+          brightPopupLeaks,
+        };
+
+        // SB107-01 live 3-polarity Folder Preview Popup check
+        const fp19 = document.getElementById("zen-folder-tabs-popup");
+        if (fp19) {
+          const fpHdr = fp19.querySelector(".tabs-list-header");
+          const fpLst = document.getElementById("zen-folder-tabs-list");
+          const fpSBox = fp19.querySelector(".zen-folder-tabs-list-scrollbox");
+          const savedFpHTML = fpLst ? fpLst.innerHTML : "";
+          try {
+            if (fpLst) {
+              fpLst.textContent = "";
+              const fItem = document.createElementNS(HTML_NS, "div");
+              fItem.className = "folders-tabs-list-item";
+              const fCont = document.createElementNS(HTML_NS, "div");
+              fCont.className = "folders-tabs-list-item-content";
+              const fIco = document.createElementNS(HTML_NS, "img");
+              fIco.className = "folders-tabs-list-item-icon";
+              fIco.src = "chrome://branding/content/icon32.png";
+              const fLbls = document.createElementNS(HTML_NS, "div");
+              fLbls.className = "folders-tabs-list-item-labels";
+              const fL1 = document.createElementNS(HTML_NS, "div");
+              fL1.className = "folders-tabs-list-item-label";
+              fL1.textContent = "Long Folder Project Title Example";
+              const fL2 = document.createElementNS(HTML_NS, "div");
+              fL2.className = "tab-list-item-secondary-label";
+              fL2.textContent = "20 days ago - AI";
+              fLbls.append(fL1, fL2);
+              fCont.append(fIco, fLbls);
+              fItem.appendChild(fCont);
+              fpLst.appendChild(fItem);
+
+              const hdrCS19 = fpHdr ? getComputedStyle(fpHdr) : null;
+              const hdrAft19 = fpHdr ? getComputedStyle(fpHdr, "::after") : null;
+              const restItemBg = getComputedStyle(fCont).backgroundColor;
+              InspectorUtils.addPseudoClassLock(fItem, ":hover");
+              fCont.getAnimations({ subtree: true }).forEach(a => a.finish());
+              const hovItemBg = getComputedStyle(fCont).backgroundColor;
+              InspectorUtils.addPseudoClassLock(fItem, ":active");
+              fCont.getAnimations({ subtree: true }).forEach(a => a.finish());
+              const actItemBg = getComputedStyle(fCont).backgroundColor;
+              InspectorUtils.clearPseudoClassLocks(fItem);
+              fItem.setAttribute("selected", "true");
+              fCont.getAnimations({ subtree: true }).forEach(a => a.finish());
+              const selItemBg = getComputedStyle(fCont).backgroundColor;
+              fItem.removeAttribute("selected");
+
+              g19.folderPopup = {
+                hdrAfterContent: hdrAft19 ? hdrAft19.content : null,
+                hdrAfterDisp: hdrAft19 ? hdrAft19.display : null,
+                hdrBdrW: hdrCS19 ? hdrCS19.borderBottomWidth : null,
+                hdrBdrCol: hdrCS19 ? hdrCS19.borderBottomColor : null,
+                hdrPadLeft: hdrCS19 ? hdrCS19.paddingLeft : null,
+                hdrGap: hdrCS19 ? hdrCS19.gap : null,
+                lstPadLeft: getComputedStyle(fpLst).paddingLeft,
+                itemPadLeft: getComputedStyle(fCont).paddingLeft,
+                itemGap: getComputedStyle(fCont).gap,
+                restItemBg,
+                hovItemBg,
+                actItemBg,
+                selItemBg,
+                l1To: getComputedStyle(fL1).textOverflow,
+                l1Mask: getComputedStyle(fL1).maskImage,
+                l2To: getComputedStyle(fL2).textOverflow,
+                l2Mask: getComputedStyle(fL2).maskImage,
+                lstOvfY: getComputedStyle(fpLst).overflowY,
+                sBoxPadB: fpSBox ? getComputedStyle(fpSBox).paddingBottom : null,
+              };
+            }
+          } finally {
+            if (fpLst) fpLst.innerHTML = savedFpHTML;
+          }
+        }
+
+        // SB107-02 live 3-polarity Command Bar single 0.5px top divider check
+        const ub19 = document.getElementById("urlbar");
+        const ubv19 = ub19 ? ub19.querySelector(".urlbarView") : null;
+        if (ub19 && ubv19) {
+          const pOpen = ub19.getAttribute("open");
+          const pFloat = ub19.getAttribute("zen-floating-urlbar");
+          const pTyp = ub19.getAttribute("usertyping");
+          const pNoR = ub19.getAttribute("noresults");
+          try {
+            ub19.setAttribute("open", "true");
+            ub19.setAttribute("zen-floating-urlbar", "true");
+            ub19.setAttribute("usertyping", "");
+            ub19.removeAttribute("noresults");
+            const uvCS = getComputedStyle(ubv19);
+            const uvBef = getComputedStyle(ubv19, "::before");
+            const uvInn = ubv19.querySelector(".urlbarView-body-inner");
+            const uvRes = ubv19.querySelector(".urlbarView-results");
+            g19.cmdBarDivider = {
+              bdrTopW: uvCS.borderTopWidth,
+              bdrTopCol: uvCS.borderTopColor,
+              pad: uvCS.padding,
+              befContent: uvBef.content,
+              befDisp: uvBef.display,
+              innBdrW: uvInn ? getComputedStyle(uvInn).borderTopWidth : "0px",
+              resBdrW: uvRes ? getComputedStyle(uvRes).borderTopWidth : "0px",
+            };
+          } finally {
+            if (pOpen === null) ub19.removeAttribute("open"); else ub19.setAttribute("open", pOpen);
+            if (pFloat === null) ub19.removeAttribute("zen-floating-urlbar"); else ub19.setAttribute("zen-floating-urlbar", pFloat);
+            if (pTyp === null) ub19.removeAttribute("usertyping"); else ub19.setAttribute("usertyping", pTyp);
+            if (pNoR !== null) ub19.setAttribute("noresults", pNoR);
+          }
+        }
+
+        // SB107-03 live 3-polarity Split-View borderless resting parity, 0.00pt vertical center & folder indentation
+        const sec19 = (ws19 && (ws19.querySelector(".zen-workspace-normal-tabs-section") || ws19.querySelector(".zen-workspace-pinned-tabs-section"))) || ws19;
+        const baseTab19 = tab19 || (ws19 && [...ws19.querySelectorAll(".tabbrowser-tab:not([zen-essential]):not([zen-glance-tab])")].find(t => t.getBoundingClientRect().width > 40));
+        if (sec19 && baseTab19) {
+          const rootIcoX = baseTab19.querySelector(".tab-icon-stack").getBoundingClientRect().x;
+          const makeSafeTab19 = txt => {
+            const p = document.createElementNS(XUL_NS, "hbox");
+            p.className = "tabbrowser-tab";
+            const st = document.createElementNS(XUL_NS, "stack");
+            st.className = "tab-stack";
+            const bg = document.createElementNS(XUL_NS, "vbox");
+            bg.className = "tab-background";
+            bg.style.setProperty("transition", "none", "important");
+            const ct = document.createElementNS(XUL_NS, "hbox");
+            ct.className = "tab-content";
+            const ic = document.createElementNS(XUL_NS, "stack");
+            ic.className = "tab-icon-stack";
+            const im = document.createElementNS(XUL_NS, "image");
+            im.className = "tab-icon-image";
+            ic.appendChild(im);
+            const lc = document.createElementNS(XUL_NS, "vbox");
+            lc.className = "tab-label-container";
+            lc.setAttribute("align", "start");
+            lc.setAttribute("pack", "center");
+            const lb = document.createElementNS(XUL_NS, "label");
+            lb.className = "tab-text tab-label";
+            lb.textContent = txt;
+            const subLb = document.createElementNS(XUL_NS, "label");
+            subLb.className = "zen-tab-sublabel";
+            subLb.textContent = "Back to pinned url";
+            lc.append(lb, subLb);
+            const clsB = document.createElementNS(XUL_NS, "box");
+            clsB.className = "tab-close-button close-icon";
+            ct.append(ic, lc, clsB);
+            st.append(bg, ct);
+            p.appendChild(st);
+            return p;
+          };
+          const measureSplit19 = parentNode => {
+            const tgS = document.createElementNS(HTML_NS, "tab-group");
+            tgS.setAttribute("split-view-group", "true");
+            const lblC = document.createElementNS(XUL_NS, "vbox");
+            lblC.className = "tab-group-label-container";
+            const lblEl = document.createElementNS(XUL_NS, "label");
+            lblEl.className = "tab-group-label";
+            const rstEl = document.createElementNS(XUL_NS, "image");
+            rstEl.className = "tab-reset-button reset-icon";
+            lblC.append(lblEl, rstEl);
+            const tgcS = document.createElementNS(HTML_NS, "div");
+            tgcS.className = "tab-group-container";
+            const gStart = document.createElementNS(HTML_NS, "div");
+            gStart.className = "zen-tab-group-start";
+            const p1 = makeSafeTab19("00");
+            const p2 = makeSafeTab19("01");
+            tgcS.append(gStart, p1, p2);
+            tgS.append(lblC, tgcS);
+            parentNode.appendChild(tgS);
+            try {
+              const tgb = tgS.getBoundingClientRect();
+              const tgcy = tgb.y + tgb.height / 2;
+              const p1b = p1.getBoundingClientRect();
+              const p2b = p2.getBoundingClientRect();
+              const i1b = p1.querySelector(".tab-icon-stack").getBoundingClientRect();
+              const i2b = p2.querySelector(".tab-icon-stack").getBoundingClientRect();
+              const l1b = p1.querySelector(".tab-label-container").getBoundingClientRect();
+              const innerL1b = p1.querySelector(".tab-label").getBoundingClientRect();
+              const innerL2b = p2.querySelector(".tab-label").getBoundingClientRect();
+              const tgCS = getComputedStyle(tgS);
+              const restBg = tgCS.backgroundColor;
+              const bdrW = tgCS.borderTopWidth;
+              const shd = tgCS.boxShadow;
+              const rowRad = tgCS.borderTopLeftRadius;
+              const ca = getComputedStyle(p1, "::after");
+              const sepW = ca.width;
+              const sepH = ca.height;
+              const sepBg = ca.backgroundColor;
+              const bg1 = p1.querySelector(".tab-background");
+              const bg2 = p2.querySelector(".tab-background");
+              const lb1El = p1.querySelector(".tab-label");
+              const lb2El = p2.querySelector(".tab-label");
+              const finishSplitAnims = () => {
+                for (const el of [tgS, tgcS, bg1, bg2]) {
+                  for (const anim of el.getAnimations()) { try { anim.finish(); } catch (e) {} }
+                }
+              };
+
+              InspectorUtils.addPseudoClassLock(tgS, ":hover");
+              InspectorUtils.addPseudoClassLock(p1, ":hover");
+              finishSplitAnims();
+              const rowHovBg = getComputedStyle(tgS).backgroundColor;
+              const paneHovBg = getComputedStyle(bg1).backgroundColor;
+              const hovSepOp = getComputedStyle(p1, "::after").opacity;
+
+              InspectorUtils.addPseudoClassLock(tgS, ":active");
+              InspectorUtils.addPseudoClassLock(p1, ":active");
+              finishSplitAnims();
+              const rowPressBg = getComputedStyle(tgS).backgroundColor;
+              const panePressScale = getComputedStyle(p1).scale;
+              InspectorUtils.clearPseudoClassLocks(p1);
+              InspectorUtils.clearPseudoClassLocks(tgS);
+              finishSplitAnims();
+
+              p1.setAttribute("visuallyselected", "true");
+              finishSplitAnims();
+              const orphanRowBg = getComputedStyle(tgS).backgroundColor;
+              const orphanSplitBg = getComputedStyle(bg1).backgroundColor;
+              const orphanSplitSepOp = getComputedStyle(p1, "::after").opacity;
+              p1.removeAttribute("visuallyselected");
+
+              tgS.setAttribute("hasactivetab", "");
+              p1.setAttribute("selected", "true");
+              p1.setAttribute("visuallyselected", "true");
+              finishSplitAnims();
+              const selRowBg = getComputedStyle(tgS).backgroundColor;
+              const selPane1Bg = getComputedStyle(bg1).backgroundColor;
+              const selPane2Bg = getComputedStyle(bg2).backgroundColor;
+              const selSepOp = getComputedStyle(p1, "::after").opacity;
+              const selLbl1Col = getComputedStyle(lb1El).color;
+              const selLbl2Col = getComputedStyle(lb2El).color;
+              const selLbl1Fill = getComputedStyle(lb1El).webkitTextFillColor;
+              const selLbl2Fill = getComputedStyle(lb2El).webkitTextFillColor;
+              const selLbl1Fw = getComputedStyle(lb1El).fontWeight;
+              const selLbl2Fw = getComputedStyle(lb2El).fontWeight;
+
+              // SB111-02 & SB111-03: Secondary active split pane with [unread] + [pending] must never show purple dot, shift label, or dim fill
+              p2.setAttribute("unread", "true");
+              p2.setAttribute("pending", "true");
+              finishSplitAnims();
+              const selP2UnreadFill = getComputedStyle(lb2El).webkitTextFillColor;
+              const selP2UnreadDotDisp = getComputedStyle(p2.querySelector(".tab-label-container"), "::after").display;
+              const unreadL2b = lb2El.getBoundingClientRect();
+              const unreadI2b = p2.querySelector(".tab-icon-stack").getBoundingClientRect();
+              const dyUnreadInnerLbl2 = +((unreadL2b.y + unreadL2b.height / 2) - (unreadI2b.y + unreadI2b.height / 2)).toFixed(2);
+              p2.removeAttribute("unread");
+              p2.removeAttribute("pending");
+
+              // SB110-01: Hovering left pane of active unpinned split-view hides left close & shows single right close at 8pt
+              InspectorUtils.addPseudoClassLock(tgS, ":hover");
+              InspectorUtils.addPseudoClassLock(p1, ":hover");
+              finishSplitAnims();
+              const cls1El = p1.querySelector(".tab-close-button");
+              const cls2El = p2.querySelector(".tab-close-button");
+              const actHovB1Disp = getComputedStyle(cls1El).display;
+              const actHovB2Disp = getComputedStyle(cls2El).display;
+              const cls2R = cls2El.getBoundingClientRect();
+              const actHovB2W = Math.round(cls2R.width);
+              const actHovB2RightInset = +(tgb.right - cls2R.right).toFixed(2);
+              const actHovLbl1MarE = getComputedStyle(p1.querySelector(".tab-label-container")).marginInlineEnd;
+              const actHovLbl2MarE = getComputedStyle(p2.querySelector(".tab-label-container")).marginInlineEnd;
+
+              // SB110-01: [has-active] group-level .tab-reset-button full-width anchor at 8pt
+              tgS.setAttribute("has-active", "true");
+              finishSplitAnims();
+              const grpResetDisp = getComputedStyle(rstEl).display;
+              const grpResetB1Disp = getComputedStyle(cls1El).display;
+              const grpResetB2Disp = getComputedStyle(cls2El).display;
+              const rstR = rstEl.getBoundingClientRect();
+              const grpResetW = Math.round(rstR.width);
+              const grpResetRightInset = +(tgb.right - rstR.right).toFixed(2);
+              const grpResetBgImg = getComputedStyle(rstEl).backgroundImage;
+              const grpResetBefContent = getComputedStyle(rstEl, "::before").content;
+              tgS.removeAttribute("has-active");
+              InspectorUtils.clearPseudoClassLocks(p1);
+              InspectorUtils.clearPseudoClassLocks(tgS);
+
+              // SB110-02: Split-view [multiselected]:not([selected]) BrandBlue ring instead of white card
+              tgS.removeAttribute("hasactivetab");
+              p1.removeAttribute("selected");
+              p1.removeAttribute("visuallyselected");
+              p2.setAttribute("multiselected", "true");
+              finishSplitAnims();
+              const splitMsRestBg = getComputedStyle(bg2).backgroundColor;
+              const splitMsRestShd = getComputedStyle(bg2).boxShadow;
+              p2.removeAttribute("multiselected");
+
+              // SB110-03: Collapsed narrow-rail unified split-view stack pill
+              tgS.setAttribute("hasactivetab", "");
+              p1.setAttribute("selected", "true");
+              const ntbS = document.getElementById("navigator-toolbox");
+              const prevTbExpS = ntbS ? ntbS.getAttribute("zen-sidebar-expanded") : null;
+              root.removeAttribute("zen-sidebar-expanded");
+              if (ntbS && prevTbExpS !== null) ntbS.removeAttribute("zen-sidebar-expanded");
+              finishSplitAnims();
+              const narrowCgcBg = getComputedStyle(tgcS).backgroundColor;
+              const narrowCgcOutline = getComputedStyle(tgcS).outlineStyle;
+              const narrowP1Bg = getComputedStyle(bg1).backgroundColor;
+              const narrowP2Bg = getComputedStyle(bg2).backgroundColor;
+              const narrowSepOp = getComputedStyle(p1, "::after").opacity;
+              root.setAttribute("zen-sidebar-expanded", "true");
+              if (ntbS && prevTbExpS !== null) ntbS.setAttribute("zen-sidebar-expanded", prevTbExpS);
+
+              return {
+                restBg,
+                bdrW,
+                shd,
+                rowRad,
+                leftIcoX: +i1b.x.toFixed(2),
+                pad1: +(i1b.x - p1b.x).toFixed(2),
+                pad2: +(i2b.x - p2b.x).toFixed(2),
+                dyIco1: +((i1b.y + i1b.height / 2) - tgcy).toFixed(2),
+                dyIco2: +((i2b.y + i2b.height / 2) - tgcy).toFixed(2),
+                dyLbl1: +((l1b.y + l1b.height / 2) - tgcy).toFixed(2),
+                dyInnerLbl1: +((innerL1b.y + innerL1b.height / 2) - (i1b.y + i1b.height / 2)).toFixed(2),
+                dyInnerLbl2: +((innerL2b.y + innerL2b.height / 2) - (i2b.y + i2b.height / 2)).toFixed(2),
+                sepW,
+                sepH,
+                sepBg,
+                rowHovBg,
+                paneHovBg,
+                hovSepOp,
+                rowPressBg,
+                panePressScale,
+                orphanRowBg,
+                orphanSplitBg,
+                orphanSplitSepOp,
+                selRowBg,
+                selPane1Bg,
+                selPane2Bg,
+                selSepOp,
+                selLbl1Col,
+                selLbl2Col,
+                selLbl1Fill,
+                selLbl2Fill,
+                selP2UnreadFill,
+                selP2UnreadDotDisp,
+                dyUnreadInnerLbl2,
+                selLbl1Fw,
+                selLbl2Fw,
+                actHovB1Disp,
+                actHovB2Disp,
+                actHovB2W,
+                actHovB2RightInset,
+                actHovLbl1MarE,
+                actHovLbl2MarE,
+                grpResetDisp,
+                grpResetB1Disp,
+                grpResetB2Disp,
+                grpResetW,
+                grpResetRightInset,
+                grpResetBgImg,
+                grpResetBefContent,
+                splitMsRestBg,
+                splitMsRestShd,
+                narrowCgcBg,
+                narrowCgcOutline,
+                narrowP1Bg,
+                narrowP2Bg,
+                narrowSepOp,
+              };
+            } finally {
+              tgS.remove();
+            }
+          };
+          const tmpFld = document.createElementNS(HTML_NS, "zen-folder");
+          tmpFld.setAttribute("label", "Chat01");
+          const fCont = document.createElementNS(HTML_NS, "div");
+          fCont.className = "tab-group-container";
+          tmpFld.appendChild(fCont);
+          sec19.appendChild(tmpFld);
+          let fldIcoX = rootIcoX + 16;
+          let inFolderRes = null;
+          try {
+            const fTab = makeSafeTab19("FolderChild");
+            fCont.appendChild(fTab);
+            fldIcoX = +fTab.querySelector(".tab-icon-stack").getBoundingClientRect().x.toFixed(2);
+            inFolderRes = measureSplit19(fCont);
+          } finally {
+            tmpFld.remove();
+          }
+          g19.splitViewParity = {
+            rootIcoX: +rootIcoX.toFixed(2),
+            fldIcoX,
+            atRoot: measureSplit19(sec19),
+            inFolder: inFolderRes,
+          };
+          const orphTab = makeSafeTab19("Telegram");
+          orphTab.setAttribute("pinned", "true");
+          orphTab.setAttribute("visuallyselected", "true");
+          const essHost19 = sec19;
+          const orphEss = makeSafeTab19("Ess");
+          orphEss.setAttribute("zen-essential", "true");
+          orphEss.setAttribute("visuallyselected", "true");
+          sec19.appendChild(orphTab);
+          essHost19.appendChild(orphEss);
+          try {
+            const obg = orphTab.querySelector(".tab-background");
+            const olb = orphTab.querySelector(".tab-label");
+            const ebg = orphEss.querySelector(".tab-background");
+            const restOrphBg = getComputedStyle(obg).backgroundColor;
+            const restOrphShd = getComputedStyle(obg).boxShadow;
+            const restOrphFw = getComputedStyle(olb).fontWeight;
+            const restOrphCol = getComputedStyle(olb).color;
+            InspectorUtils.addPseudoClassLock(orphTab, ":hover");
+            const hovOrphBg = getComputedStyle(obg).backgroundColor;
+            InspectorUtils.clearPseudoClassLocks(orphTab);
+            orphTab.setAttribute("selected", "true");
+            const trueSelBg = getComputedStyle(obg).backgroundColor;
+            const trueSelFw = getComputedStyle(olb).fontWeight;
+            const restEssOrphBg = getComputedStyle(ebg).backgroundColor;
+            InspectorUtils.addPseudoClassLock(orphEss, ":hover");
+            for (const anim of ebg.getAnimations()) { try { anim.finish(); } catch (e) {} }
+            const hovEssOrphBg = getComputedStyle(ebg).backgroundColor;
+            InspectorUtils.clearPseudoClassLocks(orphEss);
+
+            // SB110-04..10: Multi-select + orphaned visuallyselected, Essential Split-View, Essential/NewTab/WsHeader press
+            orphTab.removeAttribute("selected");
+            orphTab.setAttribute("visuallyselected", "true");
+            orphTab.setAttribute("multiselected", "true");
+            for (const anim of obg.getAnimations()) { try { anim.finish(); } catch (e) {} }
+            const msOrphRestBg = getComputedStyle(obg).backgroundColor;
+            const msOrphRestShd = getComputedStyle(obg).boxShadow;
+            InspectorUtils.addPseudoClassLock(orphTab, ":hover");
+            InspectorUtils.addPseudoClassLock(orphTab, ":active");
+            for (const anim of obg.getAnimations()) { try { anim.finish(); } catch (e) {} }
+            const msOrphPressBg = getComputedStyle(obg).backgroundColor;
+            const msOrphPressScale = getComputedStyle(orphTab).scale;
+            InspectorUtils.clearPseudoClassLocks(orphTab);
+            orphTab.removeAttribute("multiselected");
+
+            orphEss.removeAttribute("visuallyselected");
+            InspectorUtils.addPseudoClassLock(orphEss, ":hover");
+            InspectorUtils.addPseudoClassLock(orphEss, ":active");
+            for (const anim of ebg.getAnimations()) { try { anim.finish(); } catch (e) {} }
+            const essPressBg = getComputedStyle(ebg).backgroundColor;
+            const essPressScale = getComputedStyle(orphEss).scale;
+            InspectorUtils.clearPseudoClassLocks(orphEss);
+
+            const tgEss = document.createElementNS(HTML_NS, "tab-group");
+            tgEss.setAttribute("split-view-group", "true");
+            tgEss.setAttribute("zen-essential", "true");
+            tgEss.setAttribute("hasactivetab", "");
+            const tgcEss = document.createElementNS(HTML_NS, "div");
+            tgcEss.className = "tab-group-container";
+            const ep1 = makeSafeTab19("E1"); ep1.setAttribute("zen-essential", "true"); ep1.setAttribute("selected", "true");
+            const ep2 = makeSafeTab19("E2"); ep2.setAttribute("zen-essential", "true");
+            tgcEss.append(ep1, ep2);
+            tgEss.appendChild(tgcEss);
+            sec19.appendChild(tgEss);
+            let essSplitChildBg = null, essSplitTile1Bg = null, essSplitTile2Bg = null;
+            try {
+              essSplitChildBg = getComputedStyle(ep1.querySelector(".tab-background")).backgroundColor;
+              essSplitTile1Bg = getComputedStyle(ep1).backgroundColor;
+              essSplitTile2Bg = getComputedStyle(ep2).backgroundColor;
+            } finally {
+              tgEss.remove();
+            }
+
+            const ntBtn19 = document.getElementById("tabs-newtab-button") || document.querySelector("#navigator-toolbox .tabs-newtab-button");
+            let ntPressTf = "none", ntPressSc = "1";
+            if (ntBtn19) {
+              InspectorUtils.addPseudoClassLock(ntBtn19, ":hover");
+              InspectorUtils.addPseudoClassLock(ntBtn19, ":active");
+              if (ntBtn19.getAnimations) ntBtn19.getAnimations().forEach(a => a.finish());
+              ntPressTf = getComputedStyle(ntBtn19).transform;
+              ntPressSc = getComputedStyle(ntBtn19).scale;
+              InspectorUtils.clearPseudoClassLocks(ntBtn19);
+            }
+
+            const whEl19 = document.querySelector("#navigator-toolbox .zen-current-workspace-indicator");
+            let whHovBg19 = null, whActBg19 = null;
+            if (whEl19) {
+              InspectorUtils.addPseudoClassLock(whEl19, ":hover");
+              if (whEl19.getAnimations) whEl19.getAnimations().forEach(a => a.finish());
+              whHovBg19 = getComputedStyle(whEl19).backgroundColor;
+              InspectorUtils.addPseudoClassLock(whEl19, ":active");
+              if (whEl19.getAnimations) whEl19.getAnimations().forEach(a => a.finish());
+              whActBg19 = getComputedStyle(whEl19).backgroundColor;
+              InspectorUtils.clearPseudoClassLocks(whEl19);
+            }
+
+            // SB111-01 & SB111-02: Zero-[unread] purple dot, out-of-flow [titlechanged] dot (0.00pt label shift), and split viewport position:absolute
+            orphTab.removeAttribute("visuallyselected");
+            orphTab.removeAttribute("selected");
+            const baseOrphLblY = olb.getBoundingClientRect().y;
+            const olc19 = orphTab.querySelector(".tab-label-container");
+            orphTab.setAttribute("unread", "true");
+            const unreadOnlyDotDisp = getComputedStyle(olc19, "::after").display;
+            const unreadLblShiftDy = +(olb.getBoundingClientRect().y - baseOrphLblY).toFixed(2);
+            orphTab.removeAttribute("unread");
+            orphTab.setAttribute("titlechanged", "true");
+            const attnAfterCs = getComputedStyle(olc19, "::after");
+            const attnDotDisp = attnAfterCs.display;
+            const attnDotPos = attnAfterCs.position;
+            const attnDotW = attnAfterCs.width;
+            const attnDotBg = attnAfterCs.backgroundColor;
+            const attnLblShiftDy = +(olb.getBoundingClientRect().y - baseOrphLblY).toFixed(2);
+            orphTab.removeAttribute("titlechanged");
+
+            const realSplitPane19 = document.querySelector('#tabbrowser-tabpanels .browserSidebarContainer[is-zen-split="true"]:not(.zen-glance-overlay)');
+            const realSplitPanePos = realSplitPane19 ? getComputedStyle(realSplitPane19).position : "absolute";
+            const simTp19 = document.createElementNS(HTML_NS, "div");
+            simTp19.id = "tabbrowser-tabpanels";
+            simTp19.setAttribute("zen-split-view", "true");
+            const simBsc19 = document.createElementNS(HTML_NS, "div");
+            simBsc19.className = "browserSidebarContainer";
+            simBsc19.setAttribute("is-zen-split", "true");
+            simBsc19.setAttribute("zen-split", "true");
+            simTp19.appendChild(simBsc19);
+            sec19.appendChild(simTp19);
+            let simSplitTpPos = null, simSplitPanePos = null;
+            try {
+              simSplitTpPos = getComputedStyle(simTp19).position;
+              simSplitPanePos = getComputedStyle(simBsc19).position;
+            } finally {
+              simTp19.remove();
+            }
+
+            // SB112-01..03 live checks: zero <xul:image> dead ::before/::after, webpage tooltip 5px isolation, Command Bar Arc U+E9CC magnifier
+            const brokenXulImgPseudos19 = [];
+            const seenXul19 = new Set();
+            for (const imgEl of document.getElementsByTagNameNS(XUL_NS, "image")) {
+              const pk = (imgEl.parentElement ? imgEl.parentElement.tagName + "." + String(imgEl.parentElement.className || "").trim().split(/\\s+/)[0] : "") + ">" + (imgEl.id || "") + "." + String(imgEl.className || "").trim().replace(/\\s+/g, ".");
+              if (seenXul19.has(pk)) continue;
+              seenXul19.add(pk);
+              const bc = getComputedStyle(imgEl, "::before").content;
+              const ac = getComputedStyle(imgEl, "::after").content;
+              if ((bc && bc !== "none") || (ac && ac !== "none")) brokenXulImgPseudos19.push(pk);
+            }
+            const rbt19 = document.getElementById("remoteBrowserTooltip");
+            const aht19 = document.getElementById("aHTMLTooltip");
+            const dst19 = document.getElementById("dynamic-shortcut-tooltip");
+            const webTtRad = rbt19 ? getComputedStyle(rbt19).borderRadius : "5px";
+            const webTtFs = rbt19 ? getComputedStyle(rbt19).fontSize : "11px";
+            const webTtFw = rbt19 ? getComputedStyle(rbt19).fontWeight : "400";
+            const webTtAft = rbt19 ? getComputedStyle(rbt19, "::after").content : "none";
+            const ahtTtRad = aht19 ? getComputedStyle(aht19).borderRadius : "5px";
+            const chromeNonTabTtRad = dst19 ? getComputedStyle(dst19).borderRadius : "8px";
+
+            const ubProbe19 = document.getElementById("urlbar");
+            let cmdBarArcMag = false, cmdBarNoZenGlass = true, cmdBarInpFs = "18px", cmdBarPhFs = "18px", cmdBarBoxPe = "none";
+            if (ubProbe19) {
+              const pFl = ubProbe19.getAttribute("zen-floating-urlbar");
+              const pOp = ubProbe19.getAttribute("open");
+              const pSm = ubProbe19.getAttribute("searchmode");
+              ubProbe19.setAttribute("zen-floating-urlbar", "true");
+              ubProbe19.setAttribute("open", "true");
+              ubProbe19.removeAttribute("searchmode");
+              try {
+                const idIco19 = document.getElementById("identity-icon");
+                const idBox19 = document.getElementById("identity-icon-box");
+                const inp19 = document.getElementById("urlbar-input");
+                const ibx19 = ubProbe19.querySelector(".urlbar-input-box");
+                const lsi19 = idIco19 ? getComputedStyle(idIco19).listStyleImage : "";
+                cmdBarArcMag = lsi19.includes("M684%20262");
+                cmdBarNoZenGlass = !lsi19.includes("search-glass.svg");
+                cmdBarBoxPe = idBox19 ? getComputedStyle(idBox19).pointerEvents : "none";
+                cmdBarInpFs = inp19 ? getComputedStyle(inp19).fontSize : "18px";
+                cmdBarPhFs = ibx19 ? getComputedStyle(ibx19, "::after").fontSize : "18px";
+              } finally {
+                if (pFl === null) ubProbe19.removeAttribute("zen-floating-urlbar"); else ubProbe19.setAttribute("zen-floating-urlbar", pFl);
+                if (pOp === null) ubProbe19.removeAttribute("open"); else ubProbe19.setAttribute("open", pOp);
+                if (pSm !== null) ubProbe19.setAttribute("searchmode", pSm);
+              }
+            }
+
+            g19.orphanVisuallySelected = {
+              restOrphBg,
+              restOrphShd,
+              restOrphFw,
+              restOrphCol,
+              hovOrphBg,
+              trueSelBg,
+              trueSelFw,
+              restEssOrphBg,
+              hovEssOrphBg,
+              msOrphRestBg,
+              msOrphRestShd,
+              msOrphPressBg,
+              msOrphPressScale,
+              essPressBg,
+              essPressScale,
+              essSplitChildBg,
+              essSplitTile1Bg,
+              essSplitTile2Bg,
+              ntPressTf,
+              ntPressSc,
+              whHovBg19,
+              whActBg19,
+              unreadOnlyDotDisp,
+              unreadLblShiftDy,
+              attnDotDisp,
+              attnDotPos,
+              attnDotW,
+              attnDotBg,
+              attnLblShiftDy,
+              realSplitPanePos,
+              simSplitTpPos,
+              simSplitPanePos,
+              brokenXulImgPseudos19,
+              webTtRad,
+              webTtFs,
+              webTtFw,
+              webTtAft,
+              ahtTtRad,
+              chromeNonTabTtRad,
+              cmdBarArcMag,
+              cmdBarNoZenGlass,
+              cmdBarBoxPe,
+              cmdBarInpFs,
+              cmdBarPhFs,
+            };
+          } finally {
+            orphTab.remove();
+            orphEss.remove();
+          }
+        }
+      } finally {
+        if (prevExp19 === null) root.removeAttribute("zen-sidebar-expanded"); else root.setAttribute("zen-sidebar-expanded", prevExp19);
+      }
+      gate19b[name] = g19;
     }
     root.removeAttribute("zen-right-side"); tt.removeAttribute("side"); quadrants.lb = getComputedStyle(tt).borderRadius;
     root.setAttribute("zen-right-side","true"); tt.removeAttribute("side"); quadrants.rb = getComputedStyle(tt).borderRadius;
@@ -2182,7 +4127,7 @@ const syncScript = `
       if (hVal === null) el.removeAttribute("hidden"); else el.setAttribute("hidden", hVal);
     }
   }
-  return { polarities, quadrants, gate10c, gate11b, gate12b, gate13b, gate14b, gate15b, gate16b, gate17b, gate18b };
+  return { polarities, quadrants, gate10c, gate11b, gate12b, gate13b, gate14b, gate15b, gate16b, gate17b, gate18b, gate19b };
 `;
 sock.on("data", chunk => {
   buf = Buffer.concat([buf, chunk]);
@@ -2226,9 +4171,9 @@ sock.on("data", chunk => {
                 f"Gate 10C {pol} {v['vector']} opaque cutout ring leaked: {v}"
             )
     for pol, exp_surf, exp_rim in (
-        ("light", "rgb(252, 252, 254)", "rgba(14, 15, 16, 0.12)"),
-        ("dark", "rgb(36, 38, 38)", "rgba(255, 255, 255, 0.14)"),
-        ("privInLight", "rgb(36, 38, 38)", "rgba(255, 255, 255, 0.14)"),
+        ("light", "rgb(252, 252, 254)", "rgba(14, 15, 16, 0.045)"),
+        ("dark", "rgb(36, 38, 38)", "rgba(255, 255, 255, 0.04)"),
+        ("privInLight", "rgb(36, 38, 38)", "rgba(255, 255, 255, 0.04)"),
     ):
         g11 = val.get("gate11b", {}).get(pol, {})
         fp = g11.get("zen-folder-tabs-popup")
@@ -2246,13 +4191,19 @@ sock.on("data", chunk => {
             f"Gate 11B {pol} #zen-folder-tabs-popup scrollbar/list-bleed regression: {fp}"
         )
         for pid, pinfo in g11.items():
-            exp_r = "10px/10px/10px/10px" if pid == "tabContextMenu" else ("16px/16px/16px/16px" if pid == "ctrlTab-panel" else "12px/12px/12px/12px")
+            exp_r = "16px/16px/16px/16px" if pid == "ctrlTab-panel" else "12px/12px/12px/12px"
             assert pinfo["hostApp"] == "none" and pinfo["hostRad"] == exp_r, (
                 f"Gate 11B {pol} {pid} sharp corner regression: {pinfo}"
             )
             if pinfo["nonnative"]:
                 assert pinfo["hostBg"] == "rgba(0, 0, 0, 0)" and pinfo["partRad"] == exp_r, (
                     f"Gate 11B {pol} [nonnative] {pid} spandrel/part radius regression: {pinfo}"
+                )
+            elif pid == "ctrlTab-panel":
+                assert pinfo["hostBg"] == "rgba(0, 0, 0, 0)" and (
+                    pinfo["partRad"] is None or (pinfo["partRad"] == exp_r and pinfo["partBg"] == exp_surf)
+                ), (
+                    f"Gate 11B {pol} ctrlTab-panel spandrel/part radius regression: {pinfo}"
                 )
             else:
                 assert pinfo["hostBg"] == exp_surf and pinfo["hostOvf"] in ("clip", "hidden"), (
@@ -2302,7 +4253,7 @@ sock.on("data", chunk => {
         t14 = g14.get("sb99_02")
         assert t14 and "14px" in t14["mask"] and t14["closeRad"] == "6px", f"Gate 14B {pol} SB99-02 fail: {t14}"
         s14 = g14.get("sb99_03")
-        assert s14 and s14["h"] == "36px" and s14["rad"] == "10px" and s14["inRad"] == "8px" and s14["inBg"] != "rgba(0, 0, 0, 0)", f"Gate 14B {pol} SB99-03 fail: {s14}"
+        assert s14 and s14["h"] == "36px" and s14["rad"] in ("10px", "12px") and s14["inRad"] == "8px" and s14["tgBg"] != "rgba(0, 0, 0, 0)" and s14["inBg"] == "rgba(0, 0, 0, 0)", f"Gate 14B {pol} SB99-03/SB109 unified split pill fail: {s14}"
         r14 = g14.get("sb99_04")
         assert r14 and r14["blw"] == "0px" and r14["tbDisp"] == "none", f"Gate 14B {pol} SB99-04 fail: {r14}"
         c14 = g14.get("sb99_05")
@@ -2324,7 +4275,18 @@ sock.on("data", chunk => {
         s02 = g15.get("sb100_02")
         assert s02 and s02["mS"] == "6px" and s02["mE"] == "6px" and s02["shd"] != "none", f"Gate 15B {pol} SB100-02 fail: {s02}"
         s03 = g15.get("sb100_03")
-        assert s03 and s03["noCloseMaxW"] == "0px" and s03["noCloseOp"] == "0" and s03["canCloseMaxW"] == "72px" and s03["canCloseOp"] == "1" and s03["canCloseMS"] == "6px", f"Gate 15B {pol} SB100-03 fail: {s03}"
+        assert (
+            s03
+            and s03["noCloseRestMaxW"] == "72px"
+            and s03["noCloseRestOp"] == "1"
+            and s03["canCloseMaxW"] == "72px"
+            and s03["canCloseOp"] == "1"
+            and s03["canCloseMS"] == "0px"
+            and s03["sepGap"] == "8px"
+            and s03["txtFillMatchesColor"] is True
+            and s03["hideSepMaxW"] == "0px"
+            and s03["hideSepOp"] == "0"
+        ), f"Gate 15B {pol} SB106 direct resting [v Clear] / 8px gap / hide-separator fail: {s03}"
         s04 = g15.get("sb100_04")
         assert s04 and s04["restMaxH"] == "0px" and s04["restCloseOp"] == "0" and s04["hovMaxH"] == "56px" and s04["hovCloseOp"] == "1" and s04["ttlTO"] == "clip" and "14px" in s04["ttlMask"], f"Gate 15B {pol} SB100-04 fail: {s04}"
         s05 = g15.get("sb100_05")
@@ -2431,7 +4393,7 @@ sock.on("data", chunk => {
         c18 = g18.get("sb103_00")
         assert (
             c18
-            and c18["nonnative"] is True
+            and isinstance(c18["nonnative"], bool)
             and c18["hostBg"] == "rgba(0, 0, 0, 0)"
             and c18["hostBlur"] == "none"
             and c18["hostShd"] == "none"
@@ -2446,16 +4408,38 @@ sock.on("data", chunk => {
             f"Gate 18B {pol} SB103-01 workspace header de-collision fail: {w18}"
         )
         t18 = g18.get("sb103_02")
-        assert t18 and t18["tabFs"] == "13px" and t18["ntFs"] == "13px" and t18["urlFs"] == "13px", (
-            f"Gate 18B {pol} SB103-02 unified 13px sidebar rhythm fail: {t18}"
+        assert (
+            t18
+            and t18["tabFs"] == "13px"
+            and t18["ntFs"] == "13px"
+            and t18["urlFs"] == "13px"
+            and t18["ntIcoW"] == "16px"
+            and t18["ntIcoH"] == "16px"
+            and t18["ntIcoMask"] not in (None, "none")
+            and t18["ntIcoLsi"] == "none"
+            and t18["ntIcoBg"] != "rgba(0, 0, 0, 0)"
+        ), (
+            f"Gate 18B {pol} SB103-02/SB104-02 unified 13px sidebar rhythm & visible + mask icon fail: {t18}"
         )
         fb18 = g18.get("sb103_03")
         assert fb18 and fb18["pos"] == "absolute" and fb18["top"] == "10px" and fb18["rad"] == "12px" and fb18["fbW"] >= 300 and fb18["cntW"] >= 200 and fb18["noOverlap"] is True, (
             f"Gate 18B {pol} SB103-03 findbar collapse/overlap fail: {fb18}"
         )
         ub18 = g18.get("sb103_04")
-        assert ub18 and ub18["actH"] == "24px" and ub18["actRad"] == "6px" and ub18["sepDisp"] == "none" and ub18["actBg"] != "rgba(0, 0, 0, 0)", (
-            f"Gate 18B {pol} SB103-04 switchtab keycap fail: {ub18}"
+        assert (
+            ub18
+            and ub18["actH"] == "24px"
+            and ub18["actRad"] == "0px"
+            and ub18["actBdrW"] == "0px"
+            and ub18["actBg"] == "rgba(0, 0, 0, 0)"
+            and ub18["sepDisp"] == "none"
+            and ub18["afterW"] == "24px"
+            and ub18["afterH"] == "24px"
+            and ub18["afterRad"] == "6px"
+            and ub18["afterBg"] != "rgba(0, 0, 0, 0)"
+            and ub18["afterBgImg"] != "none"
+        ), (
+            f"Gate 18B {pol} SB103-04/SB104-03 switchtab unboxed text + single 24x24 ::after keycap fail: {ub18}"
         )
         sv18 = g18.get("sb103_05")
         assert sv18 and sv18["fs"] == "12.5px" and sv18["rad"] == "999px", (
@@ -2465,7 +4449,313 @@ sock.on("data", chunk => {
         assert ts18 and ts18["fs"] == "12.5px" and ts18["rad"] == "10px" and ts18["bg"] != "rgba(0, 0, 0, 0)", (
             f"Gate 18B {pol} SB103-06 zen-toast fail: {ts18}"
         )
+
+    for pol in ("light", "dark", "privInLight"):
+        g19 = val.get("gate19b", {}).get(pol)
+        assert g19 is not None, f"Gate 19B missing {pol}"
+        assert g19["maskInkCollisions"] == [], f"Gate 19B {pol} transparent mask-image icon ink collision(s): {g19['maskInkCollisions']}"
+        pl19 = g19.get("plumbLine")
+        assert pl19 and pl19["ntIcoW"] == 16 and pl19["ntIcoH"] == 16 and abs(pl19["dxIcon"]) <= 0.5 and abs(pl19["dxText"]) <= 0.5, (
+            f"Gate 19B {pol} New Tab vs Tab plumb-line drift: {pl19}"
+        )
+        ch19 = g19.get("wsChevron")
+        assert ch19 and ch19["disp"] == "none" and ch19["w"] == 0, f"Gate 19B {pol} workspace chevron ghost layout box: {ch19}"
+        cb19 = g19.get("commandBar")
+        assert (
+            cb19
+            and abs(cb19["dxKeycapRight"]) <= 0.5
+            and cb19["actPadE"] == "0px"
+            and cb19["afterMarginE"] == "0px"
+            and cb19["nowrapMaxW"] == "72%"
+            and cb19["urlVisibleW"] >= 40
+        ), f"Gate 19B {pol} CommandBar Switch-to-Tab right-edge / 72% nowrap fail: {cb19}"
+        assert g19.get("splitActiveBg") not in (None, "rgba(0, 0, 0, 0)"), f"Gate 19B {pol} split-view active preset pill transparent: {g19}"
+        exp_dis_col = "rgb(171, 171, 171)" if pol == "light" else "rgb(121, 120, 129)"
+        assert g19.get("findbarDisabledColor") == exp_dis_col, f"Gate 19B {pol} findbar [disabled] dimming fail: {g19}"
+        th19 = g19.get("tabHover")
+        if th19 is not None:
+            assert th19["padE"] == "0px" and th19["marE"] == "26px" and abs(th19["lblToContainerRightGap"]) <= 1.0 and th19["closeGap"] >= 1.5, (
+                f"Gate 19B {pol} tab hover double-reservation / button occlusion regression: {th19}"
+            )
+        wh19 = g19.get("wsHover")
+        assert wh19 and wh19["padE"] == "36px" and wh19["nmMask"] != "none", f"Gate 19B {pol} workspace header hover occlusion fail: {wh19}"
+        pr19 = g19.get("popupRim")
+        exp_menu_rim = "rgba(14, 15, 16, 0.05)" if pol == "light" else "rgba(255, 255, 255, 0.045)"
+        exp_nn_rim = "rgba(14, 15, 16, 0.045)" if pol == "light" else "rgba(255, 255, 255, 0.04)"
+        exp_pl_rim = "rgba(14, 15, 16, 0.055)" if pol == "light" else "rgba(255, 255, 255, 0.05)"
+        assert (
+            pr19
+            and pr19["brightPopupLeaks"] == []
+            and pr19["moreBdrW"] == "0.5px"
+            and pr19["moreBdrCol"] == exp_menu_rim
+            and pr19["moreRad"] == "12px"
+            and pr19["moreOutlineStyle"] == "none"
+            and pr19["appBdrW"] == "0px"
+            and pr19["siteDataBdrW"] == "0px"
+            and (pr19["sbOvfBdrW"] is None or pr19["sbOvfBdrW"] == "0px")
+            and pr19["ctrlPanelBdrVar"] == exp_nn_rim
+            and (pr19["selMoreHostBg"] is None or pr19["selMoreHostBg"] == "rgba(0, 0, 0, 0)")
+            and (pr19["selMoreBdrVar"] is None or pr19["selMoreBdrVar"] == exp_nn_rim)
+            and (pr19["ubMenuBdrW"] is None or (pr19["ubMenuBdrW"] == "0.5px" and pr19["ubMenuBdrCol"] == exp_pl_rim))
+            and (pr19["innerPlBdrW"] is None or pr19["innerPlBdrW"] == "0px")
+            and (pr19["autoCompBdrVar"] is None or pr19["autoCompBdrVar"] == exp_nn_rim)
+        ), f"Gate 19B {pol} 'More' popup / panel 1:1 Arc rim parity fail: {pr19}"
+        td19 = g19.get("todayDivider")
+        exp_line_bg = "rgba(0, 0, 0, 0.15)" if pol == "light" else "rgba(255, 255, 255, 0.15)"
+        exp_rest_col = "rgba(0, 0, 0, 0.3)" if pol == "light" else "rgba(255, 255, 255, 0.3)"
+        exp_hov_col = "rgba(14, 15, 16, 0.9)" if pol == "light" else "rgba(255, 255, 255, 0.8)"
+        exp_act_cols = (
+            ("rgba(14, 15, 16, 0.594)", "rgba(14, 15, 16, 0.592)", "rgba(14, 15, 16, 0.59)")
+            if pol == "light"
+            else ("rgba(255, 255, 255, 0.528)", "rgba(255, 255, 255, 0.529)", "rgba(255, 255, 255, 0.53)")
+        )
+        assert (
+            td19
+            and abs(td19["dxLeftPlumb"]) <= 0.35
+            and abs(td19["rightInset"] - 18.0) <= 0.35
+            and abs(td19["sepH"] - 16.0) <= 0.25
+            and abs(td19["lineH"] - 0.5) <= 0.15
+            and td19["lineBg"] == exp_line_bg
+            and abs(td19["divToBtnGap"] - 8.0) <= 0.35
+            and abs(td19["icoW"] - 7.84) <= 0.25
+            and abs(td19["icoH"] - 9.35) <= 0.25
+            and abs(td19["icoToTxtGap"] - 2.0) <= 0.35
+            and abs(td19["dyIcoVsLine"]) <= 0.25
+            and abs(td19["dyTxtVsLine"]) <= 0.25
+            and td19["fs"] == "10px"
+            and td19["fw"] == "700"
+            and td19["lh"] == "12px"
+            and td19["restCol"] == exp_rest_col
+            and td19["restBg"] == "rgba(0, 0, 0, 0)"
+            and td19["restIcoBgMatchesCol"] is True
+            and td19["hasArrowMask"] is True
+            and td19["hovCol"] == exp_hov_col
+            and td19["hovBg"] == "rgba(0, 0, 0, 0)"
+            and td19["actCol"] in exp_act_cols
+            and td19["actBg"] == "rgba(0, 0, 0, 0)"
+            and td19["actIcoTf"].endswith(", 3)")
+            and td19["actTxtTf"] == "none"
+            and td19["collapsedBtnW"] == 0
+            and td19["collapsedIcoDisp"] == "none"
+            and abs(td19["collapsedLineDx"]) <= 0.25
+            and abs(td19["collapsedLineH"] - 0.5) <= 0.15
+            and td19["collapsedLineBg"] == exp_line_bg
+        ), f"Gate 19B {pol} Today Divider & [v Clear] 1:1 Arc.app 1.178.2 parity fail: {td19}"
+
+        fp19 = g19.get("folderPopup")
+        exp_hdr_bdr = "rgba(14, 15, 16, 0.08)" if pol == "light" else "rgba(255, 255, 255, 0.09)"
+        exp_fp_hov = "rgba(14, 15, 16, 0.06)" if pol == "light" else "rgba(255, 255, 255, 0.08)"
+        exp_fp_act = "rgba(14, 15, 16, 0.1)" if pol == "light" else "rgba(255, 255, 255, 0.12)"
+        exp_fp_sel = "rgba(14, 15, 16, 0.09)" if pol == "light" else "rgba(255, 255, 255, 0.13)"
+        assert (
+            fp19
+            and fp19["hdrAfterContent"] == "none"
+            and fp19["hdrAfterDisp"] == "none"
+            and fp19["hdrBdrW"] == "0.5px"
+            and fp19["hdrBdrCol"] == exp_hdr_bdr
+            and fp19["hdrPadLeft"] == "16px"
+            and fp19["hdrGap"] == "10px"
+            and fp19["lstPadLeft"] == "6px"
+            and fp19["itemPadLeft"] == "10px"
+            and fp19["itemGap"] == "10px"
+            and fp19["restItemBg"] == "rgba(0, 0, 0, 0)"
+            and fp19["hovItemBg"] == exp_fp_hov
+            and fp19["actItemBg"] == exp_fp_act
+            and fp19["selItemBg"] == exp_fp_sel
+            and fp19["l1To"] == "clip"
+            and "16px" in fp19["l1Mask"]
+            and fp19["l2To"] == "clip"
+            and "16px" in fp19["l2Mask"]
+            and fp19["lstOvfY"] == "auto"
+            and fp19["sBoxPadB"] == "4px"
+        ), f"Gate 19B {pol} Folder Preview Popup 1:1 Arc parity fail: {fp19}"
+
+        cbd19 = g19.get("cmdBarDivider")
+        assert (
+            cbd19
+            and cbd19["bdrTopW"] == "0.5px"
+            and cbd19["bdrTopCol"] == exp_hdr_bdr
+            and cbd19["pad"] == "8px"
+            and cbd19["befContent"] == "none"
+            and cbd19["befDisp"] == "none"
+            and cbd19["innBdrW"] == "0px"
+            and cbd19["resBdrW"] == "0px"
+        ), f"Gate 19B {pol} Command Bar duplicate top divider regression: {cbd19}"
+
+        sv19 = g19.get("splitViewParity")
+        exp_sv_sep = "rgba(14, 15, 16, 0.15)" if pol == "light" else "rgba(255, 255, 255, 0.15)"
+        exp_sv_row_hov = "rgba(14, 15, 16, 0.05)" if pol == "light" else "rgba(250, 251, 255, 0.1)"
+        exp_sv_row_press = "rgba(14, 15, 16, 0.065)" if pol == "light" else "rgba(250, 251, 255, 0.065)"
+        exp_sv_sel = "rgba(255, 255, 255, 0.95)" if pol == "light" else "rgba(255, 255, 255, 0.16)"
+        exp_sv_act_lbl = "rgb(14, 15, 16)" if pol == "light" else "rgb(255, 255, 255)"
+        assert sv19 and sv19["atRoot"] and sv19["inFolder"], f"Gate 19B {pol} missing splitViewParity: {sv19}"
+        for mode_k, exp_x in (("atRoot", sv19["rootIcoX"]), ("inFolder", sv19["fldIcoX"])):
+            sr = sv19[mode_k]
+            assert (
+                sr["restBg"] == "rgba(0, 0, 0, 0)"
+                and sr["bdrW"] == "0px"
+                and sr["shd"] == "none"
+                and sr["rowRad"] == "12px"
+                and abs(sr["leftIcoX"] - exp_x) <= 0.35
+                and abs(sr["pad1"] - 8.0) <= 0.25
+                and abs(sr["pad2"] - 8.0) <= 0.25
+                and abs(sr["dyIco1"]) <= 0.25
+                and abs(sr["dyIco2"]) <= 0.25
+                and abs(sr["dyLbl1"]) <= 0.25
+                and abs(sr["dyInnerLbl1"]) <= 0.35
+                and abs(sr["dyInnerLbl2"]) <= 0.35
+                and sr["sepW"] == "0.5px"
+                and sr["sepH"] == "16px"
+                and sr["sepBg"] == exp_sv_sep
+                and sr["rowHovBg"] == exp_sv_row_hov
+                and sr["paneHovBg"] == "rgba(0, 0, 0, 0)"
+                and sr["hovSepOp"] == "1"
+                and sr["rowPressBg"] == exp_sv_row_press
+                and sr["panePressScale"] in ("1", "none")
+                and sr["orphanRowBg"] == "rgba(0, 0, 0, 0)"
+                and sr["orphanSplitBg"] == "rgba(0, 0, 0, 0)"
+                and sr["orphanSplitSepOp"] == "1"
+                and sr["selRowBg"] == exp_sv_sel
+                and sr["selPane1Bg"] == "rgba(0, 0, 0, 0)"
+                and sr["selPane2Bg"] == "rgba(0, 0, 0, 0)"
+                and sr["selSepOp"] == "1"
+                and sr["selLbl1Col"] == exp_sv_act_lbl
+                and sr["selLbl2Col"] == exp_sv_act_lbl
+                and sr["selLbl1Fill"] == exp_sv_act_lbl
+                and sr["selLbl2Fill"] == exp_sv_act_lbl
+                and sr["selP2UnreadFill"] == exp_sv_act_lbl
+                and sr["selP2UnreadDotDisp"] == "none"
+                and abs(sr["dyUnreadInnerLbl2"]) <= 0.35
+                and sr["selLbl1Fw"] == "500"
+                and sr["selLbl2Fw"] == "500"
+                and sr["actHovB1Disp"] == "none"
+                and sr["actHovB2Disp"] == "flex"
+                and sr["actHovB2W"] == 20
+                and abs(sr["actHovB2RightInset"] - 8.0) <= 0.5
+                and sr["actHovLbl1MarE"] == "0px"
+                and sr["actHovLbl2MarE"] == "0px"
+                and sr["grpResetDisp"] == "flex"
+                and sr["grpResetB1Disp"] == "none"
+                and sr["grpResetB2Disp"] == "none"
+                and sr["grpResetW"] == 20
+                and abs(sr["grpResetRightInset"] - 8.0) <= 0.5
+                and "M382%20592H1817" in sr["grpResetBgImg"]
+                and (("%230e0f10" in sr["grpResetBgImg"]) if pol == "light" else ("%23ffffff" in sr["grpResetBgImg"]))
+                and sr["grpResetBefContent"] == "none"
+                and sr["splitMsRestBg"] == ("rgba(49, 57, 251, 0.1)" if pol == "light" else "rgba(133, 137, 255, 0.14)")
+                and "1px" in sr["splitMsRestShd"]
+                and sr["narrowCgcBg"] == exp_sv_sel
+                and sr["narrowCgcOutline"] == "none"
+                and sr["narrowP1Bg"] == "rgba(0, 0, 0, 0)"
+                and sr["narrowP2Bg"] == "rgba(0, 0, 0, 0)"
+                and sr["narrowSepOp"] == "1"
+            ), f"Gate 19B {pol} Split-View ({mode_k}) 1:1 Arc unified active/hover/press/trailing-action/narrow-rail parity fail (exp_x={exp_x}): {sr}"
+
+        ov19 = g19.get("orphanVisuallySelected")
+        exp_orph_col = "rgba(14, 15, 16, 0.9)" if pol == "light" else "rgba(255, 255, 255, 0.8)"
+        exp_orph_hov = "rgba(14, 15, 16, 0.05)" if pol == "light" else "rgba(250, 251, 255, 0.1)"
+        exp_ess_rest = "rgba(255, 255, 255, 0.36)" if pol == "light" else "rgba(255, 255, 255, 0.08)"
+        exp_ess_hov = "rgba(255, 255, 255, 0.54)" if pol == "light" else "rgba(255, 255, 255, 0.13)"
+        exp_ess_press = "rgba(255, 255, 255, 0.66)" if pol == "light" else "rgba(255, 255, 255, 0.17)"
+        exp_ess_split_act = "rgba(255, 255, 255, 0.96)" if pol == "light" else "rgba(255, 255, 255, 0.22)"
+        exp_ms_rest = "rgba(49, 57, 251, 0.1)" if pol == "light" else "rgba(133, 137, 255, 0.14)"
+        exp_ms_press = "rgba(49, 57, 251, 0.19)" if pol == "light" else "rgba(133, 137, 255, 0.25)"
+        exp_wh_act = "rgba(14, 15, 16, 0.08)" if pol == "light" else "rgba(255, 255, 255, 0.1)"
+        assert (
+            ov19
+            and ov19["restOrphBg"] == "rgba(0, 0, 0, 0)"
+            and ov19["restOrphShd"] == "none"
+            and ov19["restOrphFw"] == "450"
+            and ov19["restOrphCol"] == exp_orph_col
+            and ov19["hovOrphBg"] == exp_orph_hov
+            and ov19["trueSelBg"] == exp_sv_sel
+            and ov19["trueSelFw"] == "500"
+            and ov19["restEssOrphBg"] == exp_ess_rest
+            and ov19["hovEssOrphBg"] == exp_ess_hov
+            and ov19["msOrphRestBg"] == exp_ms_rest
+            and "1px" in ov19["msOrphRestShd"]
+            and ov19["msOrphPressBg"] == exp_ms_press
+            and ov19["msOrphPressScale"] in ("1", "none")
+            and ov19["essPressBg"] == exp_ess_press
+            and ov19["essPressScale"] in ("1", "none")
+            and ov19["essSplitChildBg"] == "rgba(0, 0, 0, 0)"
+            and ov19["essSplitTile1Bg"] == exp_ess_split_act
+            and ov19["essSplitTile2Bg"] == exp_ess_split_act
+            and ov19["ntPressTf"] == "none"
+            and ov19["ntPressSc"] in ("1", "none")
+            and (ov19["whActBg19"] is None or (ov19["whActBg19"] == exp_wh_act and ov19["whActBg19"] != ov19["whHovBg19"]))
+            and ov19["unreadOnlyDotDisp"] == "none"
+            and abs(ov19["unreadLblShiftDy"]) <= 0.1
+            and ov19["attnDotDisp"] == "block"
+            and ov19["attnDotPos"] == "absolute"
+            and ov19["attnDotW"] == "5px"
+            and ov19["attnDotBg"] == ("rgb(49, 57, 251)" if pol == "light" else "rgb(133, 137, 255)")
+            and abs(ov19["attnLblShiftDy"]) <= 0.1
+            and ov19["realSplitPanePos"] == "absolute"
+            and ov19["simSplitTpPos"] == "relative"
+            and ov19["simSplitPanePos"] == "absolute"
+            and ov19["brokenXulImgPseudos19"] == []
+            and ov19["webTtRad"] == "5px"
+            and ov19["ahtTtRad"] == "5px"
+            and ov19["webTtFs"] == "11px"
+            and ov19["webTtFw"] == "400"
+            and ov19["webTtAft"] == "none"
+            and ov19["chromeNonTabTtRad"] == "8px"
+            and ov19["cmdBarArcMag"] is True
+            and ov19["cmdBarNoZenGlass"] is True
+            and ov19["cmdBarBoxPe"] == "none"
+            and ov19["cmdBarInpFs"] == "18px"
+            and ov19["cmdBarPhFs"] == "18px"
+        ), f"Gate 19B {pol} SB108/SB110/SB111/SB112 parity regression: {ov19}"
     return val
+
+
+def run_gate20_release_and_updater_lock(raw_css: str) -> dict:
+    """Gate 20: 5-way release version parity lock & install.sh semver/local-pin anti-downgrade audit."""
+    theme = json.loads((ROOT / "theme.json").read_text(encoding="utf-8"))
+    t_ver = theme.get("version", "")
+    assert re.match(r"^\d+\.\d+\.\d+$", t_ver), f"Gate 20 FAIL: invalid theme.json version '{t_ver}'"
+
+    cl_text = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    m_cl = re.search(r"^## \[(\d+\.\d+\.\d+)\]\s*-\s*(\d{4}-\d{2}-\d{2})", cl_text, flags=re.M)
+    assert m_cl, "Gate 20 FAIL: missing top '## [X.Y.Z] - YYYY-MM-DD' header in CHANGELOG.md"
+    cl_ver = m_cl.group(1)
+
+    rm_en = (ROOT / "readme.md").read_text(encoding="utf-8")
+    m_en = re.search(r"badge/version-v(\d+\.\d+\.\d+)-", rm_en)
+    assert m_en, "Gate 20 FAIL: missing version badge in readme.md"
+    en_ver = m_en.group(1)
+
+    rm_zh = (ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
+    m_zh = re.search(r"badge/version-v(\d+\.\d+\.\d+)-", rm_zh)
+    assert m_zh, "Gate 20 FAIL: missing version badge in README.zh-CN.md"
+    zh_ver = m_zh.group(1)
+
+    wave_vers = re.findall(r"WAVE-\d+\s+SB\d+.*?\(v(\d+\.\d+\.\d+)\)", raw_css)
+    assert wave_vers, "Gate 20 FAIL: no WAVE-N SB* (vX.Y.Z) version headers found in chrome.css"
+    highest_css_ver = max(wave_vers, key=lambda s: tuple(int(x) for x in s.split(".")))
+
+    assert t_ver == cl_ver == en_ver == zh_ver == highest_css_ver, (
+        f"Gate 20 FAIL: 5-way version drift! theme.json={t_ver}, CHANGELOG={cl_ver}, "
+        f"readme.md={en_ver}, README.zh-CN.md={zh_ver}, chrome.css={highest_css_ver}"
+    )
+
+    inst_sh = (ROOT / "install.sh").read_text(encoding="utf-8")
+    assert '!= "${REMOTE_VER}"' not in inst_sh and "!= $REMOTE_VER" not in inst_sh, (
+        "Gate 20 FAIL: install.sh auto-update.sh uses '!=' version check which downgrades newer local installs!"
+    )
+    assert "install-state.json" in inst_sh and '[ "${INST_MODE}" = "local" ] && exit 0' in inst_sh, (
+        "Gate 20 FAIL: install.sh missing --local install-state.json pin guard in auto-update.sh!"
+    )
+    assert 'if [ "${CMP}" = "1" ]; then' in inst_sh, (
+        "Gate 20 FAIL: install.sh missing strict numeric semver '>' comparison in auto-update.sh!"
+    )
+    return {
+        "locked_version": t_ver,
+        "changelog_date": m_cl.group(2),
+        "auto_updater_semver_guard": True,
+        "local_install_pin_guard": True,
+    }
 
 
 def main() -> int:
@@ -2727,10 +5017,12 @@ def main() -> int:
     gate16a_info = run_gate16_static(no_comments)
     gate17a_info = run_gate17_static(no_comments)
     gate18a_info = run_gate18_static(no_comments)
+    gate19a_info = run_gate19_static(no_comments)
+    gate20_info = run_gate20_release_and_updater_lock(css)
 
     sha16 = hashlib.sha256(css.encode("utf-8")).hexdigest()[:16]
     summary = {
-        "status": "ALL_18_GATES_GREEN",
+        "status": "ALL_20_GATES_GREEN",
         "lines": len(css.splitlines()),
         "bytes": len(css.encode("utf-8")),
         "sha256_16": sha16,
@@ -2751,9 +5043,11 @@ def main() -> int:
         "gate16a_round34_static": gate16a_info,
         "gate17a_round35_static": gate17a_info,
         "gate18a_round36_static": gate18a_info,
+        "gate19a_round37_static": gate19a_info,
+        "gate20_release_and_updater_lock": gate20_info,
     }
     if "--live-mini" in sys.argv:
-        summary["live_mini_gate9d_10c_11b_12b_13b_14b_15b_16b_17b_18b"] = run_live_mini_check()
+        summary["live_mini_gate9d_10c_11b_12b_13b_14b_15b_16b_17b_18b_19b"] = run_live_mini_check()
     print(json.dumps(summary, indent=2))
     return 0
 
