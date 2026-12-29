@@ -3,6 +3,13 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.307] - 2026-12-29
+
+### Fixed
+- **SB114-A (Native Arc 3D Blue Default Folder)**: Restored and locked `zen-folder` default palette to native Arc 3D blue (`#868cff` back / `#1f2aff` front / `#ffffff` stroke & icon, `SB66-00` parity) at `98x #main-window`, reverting `SB113-D`'s unintended dark-navy `color-mix` regression while preserving explicit `folder.icon_preset` options (`native`, `slate`, `amber`, `emerald`, `violet`).
+- **SB114-B (Pinned Tab Permanent "/" Slash Fix)**: Suppressed `.tab-reset-pin-button::after` permanent diagonal `/` slash on navigated pinned tabs at `98x #main-window`, restoring clean Arc coaxial hover-to-reset original-favicon behavior with zero title drift.
+- **SB114-C (Sidebar Scrollbar Visibility Restoration)**: Restored `color: var(--toolbox-textcolor)`, `scrollbar-width: thin`, 3-polarity `scrollbar-color`, and 100% width inside `@media not (-moz-overlay-scrollbars)` on `zen-workspace > arrowscrollbox` / `.workspace-arrowscrollbox`, undoing `SB19-01`/`SB59-A1` invisible-thumb and classic-gutter clipping rules.
+
 ## [1.0.306] - 2026-12-29
 
 ### Fixed (Wave-18 SB113 -- 97x Specificity Layer: Site Control Center Grid, Peek Single-Rim Closure, Navigated Pinned-Tab "/" Indicator & Collapsed Active Folder Parity)

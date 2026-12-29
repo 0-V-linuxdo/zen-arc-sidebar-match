@@ -1378,6 +1378,10 @@ def run_gate19_static(no_comments: str) -> dict:
         "SB113-10_pinned_changed_slash_3pol": 0,
         "SB113-11_collapsed_active_folder_transparent": False,
         "SB113-12_folder_icon_semantic_palette_3pol": 0,
+        "SB114-01_folder_3d_blue_lock": False,
+        "SB114-02_pinned_slash_suppressed": False,
+        "SB114-03_sidebar_scrollbar_restored_3pol": 0,
+        "SB114-04_classic_scrollbar_gutter_reset": False,
     }
     max_cmdbar_arc_mag_mwd = 0
     max_cmdbar_zen_searchglass_mwd = 0
@@ -2230,6 +2234,34 @@ def run_gate19_static(no_comments: str) -> dict:
                     and "--zen-folder-front-bgcolor" in dmap
                 ):
                     checks["SB113-12_folder_icon_semantic_palette_3pol"] += 1
+            if mwd >= 98:
+                if (
+                    "zen-folder:is(:hover, [selected], [has-active])" in sel
+                    and "icon_preset" not in sel
+                    and dmap.get("--zen-folder-behind-bgcolor", "").lower() == "#868cff"
+                    and dmap.get("--zen-folder-front-bgcolor", "").lower() == "#1f2aff"
+                    and dmap.get("--zen-folder-stroke", "").lower() == "#ffffff"
+                ):
+                    checks["SB114-01_folder_3d_blue_lock"] = True
+                if (
+                    '.tabbrowser-tab[zen-pinned-changed="true"]:not([zen-essential])' in sel
+                    and ".tab-reset-pin-button::after" in sel
+                    and dmap.get("content") == "none"
+                    and dmap.get("display") == "none"
+                ):
+                    checks["SB114-02_pinned_slash_suppressed"] = True
+                if (
+                    "zen-workspace > arrowscrollbox" in sel
+                    and "overflowing" not in sel
+                    and "scrollbar-color" in dmap
+                ):
+                    checks["SB114-03_sidebar_scrollbar_restored_3pol"] += 1
+                if (
+                    "zen-workspace > arrowscrollbox[overflowing]" in sel
+                    and dmap.get("width") == "100%"
+                    and dmap.get("margin-inline-end") in ("0", "0px")
+                ):
+                    checks["SB114-04_classic_scrollbar_gutter_reset"] = True
 
     assert max_newtab_icon_currentcolor_mwd > max_newtab_icon_transparent_mwd, (
         f"Gate 19A FAIL: newtab .toolbarbutton-icon currentColor ({max_newtab_icon_currentcolor_mwd}x) <= transparent ({max_newtab_icon_transparent_mwd}x)!"
@@ -2271,6 +2303,7 @@ def run_gate19_static(no_comments: str) -> dict:
         "SB111-01_split_viewport_pane_abs": 2,
         "SB111-02_unread_and_active_split_dot_none": 5,
         "SB113-05_sitedata_icon_16px_plus_14px": 2,
+        "SB114-03_sidebar_scrollbar_restored_3pol": 3,
     }
     failed = [
         k for k, v in checks.items()
@@ -3369,7 +3402,7 @@ const syncScript = `
 
               g19.todayDivider = {
                 dxLeftPlumb: +(lineR19.left - tbIcoR19.left).toFixed(2),
-                rightInset: +(ntbR19.right - btnR19.right).toFixed(2),
+                rightInset: +((ntbR19.right - ((() => { const asb19 = pSep19.closest("arrowscrollbox"); const sb19 = asb19 && (asb19.scrollbox || (asb19.shadowRoot && asb19.shadowRoot.querySelector("scrollbox")) || asb19); return sb19 ? Math.max(0, Math.round(sb19.getBoundingClientRect().width - sb19.clientWidth)) : 0; })())) - btnR19.right).toFixed(2),
                 sepH: +sepR19.height.toFixed(2),
                 lineH: +lineR19.height.toFixed(2),
                 lineBg: lineCS19.backgroundColor,
@@ -4390,6 +4423,8 @@ const syncScript = `
                   lblFw: lbCs.fontWeight,
                   lblCol: lbCs.color,
                   strokeVar: fldCs.getPropertyValue("--zen-folder-stroke").trim(),
+                  frontVar: fldCs.getPropertyValue("--zen-folder-front-bgcolor").trim(),
+                  behindVar: fldCs.getPropertyValue("--zen-folder-behind-bgcolor").trim(),
                   frontSw: frCs.strokeWidth,
                   dotsDisp: dtCs.display,
                   customOp: cuCs.opacity,
@@ -4397,6 +4432,15 @@ const syncScript = `
               } finally {
                 colFld.remove();
               }
+              // SB114-C live sidebar scrollbar visibility probe
+              const ws114 = document.querySelector('zen-workspace[active="true"]') || document.querySelector("zen-workspace");
+              const asb114 = ws114 ? ws114.querySelector(":scope > arrowscrollbox") : null;
+              const asbCs114 = asb114 ? getComputedStyle(asb114) : null;
+              g19.sidebarScrollbar114 = asbCs114 ? {
+                sbW: asbCs114.scrollbarWidth,
+                sbC: asbCs114.scrollbarColor,
+                color: asbCs114.color,
+              } : null;
               g19.siteDataGrid113 = {
                 viewOvfY: vwCs.overflowY,
                 viewSw: vwCs.scrollbarWidth,
@@ -5162,19 +5206,15 @@ sock.on("data", chunk => {
             and gl113["inactiveOut"] == "none"
         ), f"Gate 19B {pol} SB113-B Peek single-rim & inactive-deck zero-shadow fail: {gl113}"
         pc113 = g19.get("pinnedChangedSlash113")
-        exp_slash_bg113 = "rgba(14, 15, 16, 0.4)" if pol == "light" else "rgba(255, 255, 255, 0.42)"
         assert (
             pc113
-            and pc113["aftDisp"] == "block"
-            and pc113["aftOp"] == "1"
-            and pc113["aftBg"] == exp_slash_bg113
+            and pc113["aftDisp"] == "none"
             and pc113["imgRestOp"] == "0"
             and pc113["stkRestOp"] == "1"
-            and pc113["aftHovOp"] == "0"
             and pc113["imgHovOp"] == "1"
             and pc113["stkHovOp"] == "0"
             and pc113["lblDelta"] <= 0.5
-        ), f"Gate 19B {pol} SB113-C [zen-pinned-changed] slash & hover swap fail: {pc113}"
+        ), f"Gate 19B {pol} SB114-B [zen-pinned-changed] slash suppression & hover swap fail: {pc113}"
         cf113 = g19.get("collapsedActiveFolder113")
         exp_fld_hov113 = "rgba(14, 15, 16, 0.05)" if pol == "light" else "rgba(250, 251, 255, 0.1)"
         exp_fld_col113 = "rgba(14, 15, 16, 0.85)" if pol == "light" else "rgba(255, 255, 255, 0.8)"
@@ -5186,11 +5226,20 @@ sock.on("data", chunk => {
             and cf113["lblFs"] == "13px"
             and cf113["lblFw"] == "500"
             and cf113["lblCol"] == exp_fld_col113
-            and "#ffffff" not in cf113["strokeVar"].lower()
+            and cf113["strokeVar"].lower() == "#ffffff"
+            and cf113["frontVar"].lower() == "#1f2aff"
+            and cf113["behindVar"].lower() == "#868cff"
             and cf113["frontSw"] == "1.25px"
             and cf113["dotsDisp"] == "none"
             and cf113["customOp"] == "1"
-        ), f"Gate 19B {pol} SB113-D collapsed active folder single-card & FolderIconView fail: {cf113}"
+        ), f"Gate 19B {pol} SB114-A collapsed active folder & 3D blue FolderIconView fail: {cf113}"
+        sb114 = g19.get("sidebarScrollbar114")
+        assert (
+            sb114
+            and sb114["sbW"] == "thin"
+            and sb114["color"] != "rgba(0, 0, 0, 0)"
+            and "rgba(" in sb114["sbC"]
+        ), f"Gate 19B {pol} SB114-C sidebar scrollbar visibility fail: {sb114}"
     return val
 
 
