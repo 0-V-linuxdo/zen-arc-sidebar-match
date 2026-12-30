@@ -4886,8 +4886,8 @@ sock.on("data", chunk => {
         t18 = g18.get("sb103_02")
         assert (
             t18
-            and t18["tabFs"] == "13px"
-            and t18["ntFs"] == "13px"
+            and t18["tabFs"] == "14px"
+            and t18["ntFs"] == "14px"
             and t18["urlFs"] == "13px"
             and t18["ntIcoW"] == "16px"
             and t18["ntIcoH"] == "16px"
@@ -4895,7 +4895,7 @@ sock.on("data", chunk => {
             and t18["ntIcoLsi"] == "none"
             and t18["ntIcoBg"] != "rgba(0, 0, 0, 0)"
         ), (
-            f"Gate 18B {pol} SB103-02/SB104-02 unified 13px sidebar rhythm & visible + mask icon fail: {t18}"
+            f"Gate 18B {pol} SB118/SB104-02 Arc 14px tab/newtab rhythm & visible + mask icon fail: {t18}"
         )
         fb18 = g18.get("sb103_03")
         assert fb18 and fb18["pos"] == "absolute" and fb18["top"] == "10px" and fb18["rad"] == "12px" and fb18["fbW"] >= 300 and fb18["cntW"] >= 200 and fb18["noOverlap"] is True, (
@@ -5102,8 +5102,8 @@ sock.on("data", chunk => {
                 and sr["selP2UnreadFill"] == exp_sv_act_lbl
                 and sr["selP2UnreadDotDisp"] == "none"
                 and abs(sr["dyUnreadInnerLbl2"]) <= 0.35
-                and sr["selLbl1Fw"] == "500"
-                and sr["selLbl2Fw"] == "500"
+                and sr["selLbl1Fw"] == "400"
+                and sr["selLbl2Fw"] == "400"
                 and sr["actHovB1Disp"] == "none"
                 and sr["actHovB2Disp"] == "flex"
                 and sr["actHovB2W"] == 20
@@ -5141,11 +5141,11 @@ sock.on("data", chunk => {
             ov19
             and ov19["restOrphBg"] == "rgba(0, 0, 0, 0)"
             and ov19["restOrphShd"] == "none"
-            and ov19["restOrphFw"] == "450"
+            and ov19["restOrphFw"] == "400"
             and ov19["restOrphCol"] == exp_orph_col
             and ov19["hovOrphBg"] == exp_orph_hov
             and ov19["trueSelBg"] == exp_sv_sel
-            and ov19["trueSelFw"] == "500"
+            and ov19["trueSelFw"] == "400"
             and ov19["restEssOrphBg"] == exp_ess_rest
             and ov19["hovEssOrphBg"] == exp_ess_hov
             and ov19["msOrphRestBg"] == exp_ms_rest
@@ -5249,8 +5249,8 @@ sock.on("data", chunk => {
             and cf113["restBg"] == "rgba(0, 0, 0, 0)"
             and cf113["restShd"] == "none"
             and cf113["hovBg"] == exp_fld_hov113
-            and cf113["lblFs"] == "13px"
-            and cf113["lblFw"] == "500"
+            and cf113["lblFs"] == "14px"
+            and cf113["lblFw"] == "600"
             and cf113["lblCol"] == exp_fld_col113
             and cf113["strokeVar"].lower() == "#ffffff"
             and cf113["frontVar"].lower() == "#1f2aff"

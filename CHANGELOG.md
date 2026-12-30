@@ -3,6 +3,9 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.311] - 2026-12-29
+- **Arc 1:1 Folder + Tab Typography Scale (`SB118`)**: Upgraded expanded-sidebar tab titles (pinned, normal, folder-child, active, split-view) to Arc's exact `14px` Regular (`400`, `line-height: 18px`), folder titles (expanded, collapsed, collapsed active) to Arc's exact `14px` Semibold (`600`, `line-height: 18px`), `+ New Tab` row text to `14px` Regular (`400`), and inline rename inputs to match (`14px / 400` for tabs, `14px / 600` for folders).
+
 ## [1.0.310] - 2026-12-29
 - **Responsive Narrow Sidebar Top Bar (`SB117`)**: Added `@container` responsive sizing on `#zen-sidebar-top-buttons` (`<=196px` and `<=162px`) so dragging the sidebar narrower than `210px` shrinks smoothly down to `169px`/`164px` with zero reload/forward button overflow onto the webpage.
 - **Exact Arc Favorites/Essentials Breakpoints & Last-Row Alignment (`SB117`)**: Adjusted `@container` breakpoints to account for `4px` inner padding (`<=215.99px` 3-col, `<=160.99px` 2-col so `169px` reflows to 2 columns with `>=47px` tiles) and aligned multi-row last-row items to same-width left-aligned like Arc.
