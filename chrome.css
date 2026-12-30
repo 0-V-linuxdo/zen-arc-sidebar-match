@@ -75972,3 +75972,30 @@ tooltip,
   font-weight: 600 !important;
   line-height: 18px !important;
 }
+
+/* ==========================================================================
+   WAVE-24 SB119 (v1.0.312): Arc 1:1 Folder Icon Size (103x #main-window)
+   ZenFolder.mjs renders a 16.75x16.75 folder glyph inside viewBox="0 0 27 27".
+   At svg 24x24px, the visible glyph was only 14.89px (2.11px smaller than Arc).
+   Keeping the outer .tab-group-folder-icon flex slot at 24x24px (preserving
+   the x=42 label plumb line) and sizing the centered > svg to 27.4x27.4px
+   yields 27.4 * (16.75 / 27) = 17.0px, matching Arc's ListHeader.folderIconSize.
+   ========================================================================== */
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] :is(#navigator-toolbox, .zen-library-space-body) zen-folder:not([split-view-group]) > .tab-group-label-container .tab-group-folder-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+
+:root#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window#main-window[zen-sidebar-expanded="true"] :is(#navigator-toolbox, .zen-library-space-body) zen-folder:not([split-view-group]) > .tab-group-label-container .tab-group-folder-icon > svg {
+  width: 27.4px !important;
+  height: 27.4px !important;
+  min-width: 27.4px !important;
+  max-width: 27.4px !important;
+  min-height: 27.4px !important;
+  max-height: 27.4px !important;
+  flex: 0 0 27.4px !important;
+  overflow: visible !important;
+}
