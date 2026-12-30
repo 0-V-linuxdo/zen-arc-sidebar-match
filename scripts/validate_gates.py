@@ -4439,6 +4439,7 @@ const syncScript = `
                   behindVar: fldCs.getPropertyValue("--zen-folder-behind-bgcolor").trim(),
                   frontSw: frCs.strokeWidth,
                   dotsDisp: dtCs.display,
+                  dotsOp: dtCs.opacity,
                   customOp: cuCs.opacity,
                 };
               } finally {
@@ -5256,8 +5257,9 @@ sock.on("data", chunk => {
             and cf113["frontVar"].lower() == "#1f2aff"
             and cf113["behindVar"].lower() == "#868cff"
             and cf113["frontSw"] == "1.25px"
-            and cf113["dotsDisp"] == "none"
-            and cf113["customOp"] == "1"
+            and cf113["dotsDisp"] != "none"
+            and cf113.get("dotsOp") == "1"
+            and cf113["customOp"] == "0"
         ), f"Gate 19B {pol} SB114-A collapsed active folder & 3D blue FolderIconView fail: {cf113}"
         sb114 = g19.get("sidebarScrollbar114")
         assert (

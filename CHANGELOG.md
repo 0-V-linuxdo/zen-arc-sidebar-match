@@ -3,6 +3,11 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.313] - 2026-12-29
+
+- Restore active collapsed folder three-dot indicator (`.dots` on `svg[active="true"]`) and hide overlapping `.icon` while active, matching native Zen & Arc behavior (SB119).
+- Align folder icon visual size to Arc `17.0px` (`27.4x27.4px` SVG centered in `24x24px` slot, preserving `x=42` label alignment) and fix `native` preset Light-mode custom SVG icon contrast.
+
 ## [1.0.311] - 2026-12-29
 - **Arc 1:1 Folder + Tab Typography Scale (`SB118`)**: Upgraded expanded-sidebar tab titles (pinned, normal, folder-child, active, split-view) to Arc's exact `14px` Regular (`400`, `line-height: 18px`), folder titles (expanded, collapsed, collapsed active) to Arc's exact `14px` Semibold (`600`, `line-height: 18px`), `+ New Tab` row text to `14px` Regular (`400`), and inline rename inputs to match (`14px / 400` for tabs, `14px / 600` for folders).
 
