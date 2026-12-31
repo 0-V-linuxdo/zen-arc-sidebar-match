@@ -3,6 +3,14 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.323] - 2026-12-31
+
+### Fixed
+- **Chrome-Wide `0ms` Action-Button & Slot-Transition Synchrony (`WAVE-24 SB121`)**: Audited and eliminated all remaining half-beat hiding/showing lags, pre-open state flashes, and fade-over-text collisions across the sidebar and URL bars:
+  - **URL Bar Pre-Open Continuity & Residual Transition Cleanup**: Eliminated the `0.86 -> 0.64 -> 0.96` `#urlbar-input` brightness dip and `mousedown` `1.5px` purple ring flash during Zen's `~260ms` `[focused]`-before-`[open]` click window on the docked sidebar `#urlbar` (preserving the `1.5px` `#3139fb` / `#8589ff` ring for inline keyboard focus), stripped `zen-omnibox.css`'s `0.15s` / `0.2s` transitions from `#identity-icon-box`, `#identity-permission-box`, and `#notification-popup-box`, and extended `0ms` click/focus hiding of `#zen-copy-url-button` & `#urlbar-zoom-button` to Top-Toolbar and Little Arc windows.
+  - **Synchronous `0ms` Sidebar Trailing Action Chips**: Removed `120ms` `opacity` / `inset-inline-end` transitions (and `100ms` Space-header hover delay) from `zen-folder`, `zen-workspace-collapsible-pins`, `.zen-current-workspace-indicator` (`...`), `.tabbrowser-tab` (`.tab-close-button`, `.tab-reset-button`, `.tab-audio-button`), and Split-View trailing chips so button visibility and `.tab-audio-button` slot shifts switch in `0.0ms` lockstep with `0ms` label padding/margin/mask changes (eliminating unhover fade-over-title overlap while preserving `100ms` chip hover feedback).
+  - **Coaxial `[zen-pinned-changed]` Favicon Swap, Inline Rename & Tab Drag**: Stripped residual `120ms` `.tab-icon-image` opacity lag during navigated-pinned coaxial icon swaps, fixed root-level `:root[zen-renaming-tab="true"]` trailing-button suppression and full-width `#tab-label-input` clearance across tabs, active folders, and Space headers, suppressed hover trailing chips during `#tabbrowser-tabs[movingtab]`, and removed `150ms` opacity fade when collapsing `[v Clear]` (`.zen-workspace-close-unpinned-tabs-button`) while preserving Arc `SidebarClearButton`'s `175ms` hover ink transition.
+
 ## [1.0.322] - 2026-12-31
 
 ### Fixed
