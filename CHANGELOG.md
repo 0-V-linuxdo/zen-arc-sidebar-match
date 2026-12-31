@@ -3,6 +3,11 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.322] - 2026-12-31
+
+### Fixed
+- **Instant `0ms` Docked Sidebar URL Bar Action-Strip Hide on Click / Focus (`WAVE-24 SB120`)**: Eliminated the `~260ms + 150ms` half-beat hiding lag across the entire docked `#urlbar` right-side button bar (`.unified-extensions-item` pinned extensions, `#zen-copy-url-button` Copy Link, `#zen-site-data-icon-button` Site Control Center, and `#page-action-buttons`) when clicking the sidebar address bar. Zen's single-toolbar `_on_mousedown` defers `view.autoOpen()` (`[open]` / `[breakout-extend]`) until `mouseup`/`click` + async `UrlbarView` query while `_on_focus` immediately untrims the full URL on `mousedown`; hiding the entire action strip and clearing `.urlbar-input-box` hover `mask-image` immediately on `.urlbar-input-box:active` and `[focused]` (plus stripping Gecko's `0.15s` `opacity` transition) makes the whole button strip disappear in lockstep (`0.0ms`) with URL expansion while preserving action-button clickability and empty-Space hover reveal.
+
 ## [1.0.321] - 2026-12-30
 
 ### Fixed
