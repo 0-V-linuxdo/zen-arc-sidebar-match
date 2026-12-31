@@ -3,6 +3,36 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.321] - 2026-12-30
+
+### Fixed
+- **Top Loading Progress Bar (`#zen-loading-progress-bar`) 1:1 Arc 1.178.2 Parity (`WAVE-24 SB119`)**: Removed the bright blue initial-load regression (`#3139fb` / `#458aff` from legacy 63x `#main-window` rule) and aligned `#zen-loading-progress-bar` across all 3 polarities (Light / Dark / Private) and both initial and `[long-load="true"]` phases to Arc 1.178.2 `_TtC5ARCUI25ScrimLoadingIndicatorView` (`128x4px` capsule, neutral foreground ink at `0.28` Light / `0.46` Dark-Private alpha, track `0.10`/`0.14`, active sweep `0.45`/`0.58`).
+
+## [1.0.320] - 2026-12-30
+
+- **Arc 1.178.2 StatusTextView Color & Material Alignment (`#statuspanel-label`)**: Matched `FloatingScrimBorder` from Arc `Assets.car` (`rgba(0, 0, 0, 0.10)` Light / `rgba(255, 255, 255, 0.20)` Dark), `NSVisualEffectView.Material.popover` translucent frosted surface (`rgba(246, 246, 246, 0.72)` / `rgba(38, 38, 38, 0.72)` with `blur(20px) saturate(180%)`), `NSColor.labelColor` text (`rgba(0, 0, 0, 0.85)` / `rgba(255, 255, 255, 0.85)`), and uniform `0 0 10px rgba(0, 0, 0, 0.12)` shadow.
+
+## [1.0.319] - 2026-12-30
+
+- **Restore Mod Preferences Reactivity (`essentials.height`, `essentials.radius`, `footer.compact_spacing`)**: Rebound Essentials tile height/radius and split-view Essential container radius at `103x` specificity to `var(--zen-arc-essential-height, 47px)` and `var(--zen-arc-essential-radius, 12px)` so non-default dropdown options (`40px`/`52px`, `8px`/`16px`) take effect instead of being locked to `47px`/`12px`, and lifted `footer.compact_spacing = false` (`gap: 6px`) above the `56x` `gap: 0` lock.
+
+## [1.0.318] - 2026-12-30
+
+- **Arc 1.178.2 StatusTextView Capsule Alignment (`#statuspanel`)**: Aligned bottom-left webpage loading and link-hover status pill (`#statuspanel` / `#statuspanel-label`) to Arc 1.178.2 `StatusTextView` binary geometry: full capsule radius (`999px`), `9px` horizontal inset (`padding: 3px 9px`), `max-width: min(46vw, 400px)` with `min-width: 0; width: fit-content` to remove Zen's `23em` empty right tail, `1px` border, and centered soft shadow (`0 0 10px`).
+
+## [1.0.317] - 2026-12-29
+- Plumb-align Space header (`.zen-current-workspace-indicator`) icon center and label left edge with folder rows (`0.00px` delta) by correcting SB103-01 `padding-inline-start: 10px; gap: 7px;` to `padding-inline-start: 6px; gap: 6px;` (inside `margin-inline: 2px`).
+
+## [1.0.316] - 2026-12-29
+- Increase folder row icon-to-label gap from `4px` to `6px` to match Arc 1.178.2 `ListHeaderCellView._stackView.spacing` (`6.0pt`) and restore crisp breathing room next to the `@2x` `18.50px` folder icon.
+
+## [1.0.315] - 2026-12-29
+- Dock classic thin sidebar scrollbar into the outer 6px gutter (matching Arc ~2-3px right edge inset) by replacing `overflow-x: visible; overflow-y: hidden;` (which CSS coerces to `auto` and clips the thumb) with `overflow-x: clip; overflow-y: clip; overflow-clip-margin: 6px;` on `zen-workspace` and `#zen-tabs-wrapper`.
+
+## [1.0.314] - 2026-12-29
+- Align `@2x` Retina folder icon stroke width with Arc 1.178.2 `FolderIconView.layout` (`px(1.25, 2) = 1.5px`), bringing the visual outer bounding box to exact `18.50 x 18.50px` (matching Arc `18.50pt`).
+- Fix classic sidebar scrollbar thumb clipped in half on the right edge by undoing SB115-B `calc(100% + 6px)` / `margin-inline-end: -6px` overflow push.
+
 ## [1.0.313] - 2026-12-29
 
 - Restore active collapsed folder three-dot indicator (`.dots` on `svg[active="true"]`) and hide overlapping `.icon` while active, matching native Zen & Arc behavior (SB119).

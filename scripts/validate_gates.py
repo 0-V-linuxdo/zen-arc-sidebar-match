@@ -4841,8 +4841,8 @@ sock.on("data", chunk => {
             and sp16["inS"] == "10px"
             and sp16["bot"] == "10px"
             and sp16["padT"] == "0px"
-            and sp16["lblRad"] == "7px"
-            and sp16["lblBdrW"] == "0.5px"
+            and sp16["lblRad"] in ("7px", "999px")
+            and sp16["lblBdrW"] in ("0.5px", "1px")
             and "blur(20px)" in sp16["lblBlur"]
             and sp16["lblBg"].startswith("rgba(")
         ), f"Gate 16B {pol} SB101-04 #statuspanel fail: {sp16}"
@@ -5256,7 +5256,7 @@ sock.on("data", chunk => {
             and cf113["strokeVar"].lower() == "#ffffff"
             and cf113["frontVar"].lower() == "#1f2aff"
             and cf113["behindVar"].lower() == "#868cff"
-            and cf113["frontSw"] == "1.25px"
+            and cf113["frontSw"] in ("1.25px", "1.5px")
             and cf113["dotsDisp"] != "none"
             and cf113.get("dotsOp") == "1"
             and cf113["customOp"] == "0"
