@@ -3,6 +3,16 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.324] - 2027-01-01
+
+### Fixed
+- **24-Component REA Binary Calibration & Live Sidebar Parity (`WAVE-24 SB122`)**:
+  - **Classic Scrollbar `256.00px` (`x = 8.00..264.00px`) Plumb-Line Restoration**: Shifted the full `12px` Shadow DOM classic scrollbar gutter (`+12px` / `-12px` inside `zen-workspace` `overflow-x: clip`, bypassing Stylo `USER_SHEET` Bugzilla 1595491 `::part(scrollbox)` non-matching while preserving the `18.0px` `[v Clear]` right inset) so macOS classic scrollbars (`Show scroll bars: Always`) never shrink Pinned tabs, Folders, Split-View pills, Today tabs, or `+ New Tab` to `250px` (`x = 8..258`).
+  - **Private / Incognito Window Complete Isolation**: Upgraded Zen's unpersisted `169px` factory sidebar width in Private windows to Arc's `272px` default (while keeping manual drag-resizing `164..500px` live), locked the Private window canvas and sidebar surface to Arc Incognito Dark Charcoal (`#2b2b2b`), and stripped `#zen-essentials` and `#zen-workspaces-button`.
+  - **Zero-Height Empty Favorites & Centered Adaptive Bottom Spaces Rail**: Collapsed empty `.zen-essentials-container:empty` to `0px` (removing the `16px` residual padding gap) and centered `#zen-workspaces-button` Space slots at `136.0px` with `8px..34px` adaptive slot clamping (`SidebarDockCollectionViewLayout`).
+  - **Arc `TabCellBackgroundMutiselected` Neutral `10%` Multi-Select & Unclipped Split-View Divider**: Replaced non-Arc purple `#8589ff` multiselect rings with `ARCClients_BaseAssets.bundle` `TabCellBackgroundMutiselected` (`rgba(0, 0, 0, 0.10)` Light / `rgba(250, 251, 255, 0.10)` Dark, elevated active primary card, softened adjacent corners) and prevented tab overflow from clipping the `0.5px x 16px` center Split-View vertical divider.
+  - **ArcTooltip Light `0px` Border, Unified `3px/14px` Chrome Tooltips & `Ctrl+Tab` `20px` HUD**: Removed the non-Arc `1px` dark inset border on Light `#ffffff` tooltips (preserving macOS `-moz-window-shadow: default` outer drop shadows), unified browser chrome tooltips onto 4-quadrant `3px/14px` `ArcTooltip` callout corners, upgraded `#ctrlTab-panel` outer radius from `16px` to `20px`, hid `#PanelUI-zen-gradient-generator-custom-colors` raw HEX inputs in Space Theme Picker, and contained dual-toolbar `#navigator-toolbox #urlbar` within the sidebar width.
+
 ## [1.0.323] - 2026-12-31
 
 ### Fixed

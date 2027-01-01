@@ -402,7 +402,7 @@ def run_gate11_static(no_comments: str) -> dict:
         "#selection-more-actions-panel": (12.0, True, True, ["panel[nonnative]"]),
         "#chat-shortcuts-options-panel": (12.0, True, True, ["panel[nonnative]"]),
         "#selection-shortcut-action-panel": (12.0, True, True, ["panel[nonnative]"]),
-        "#ctrlTab-panel": (16.0, True, True, ["panel[nonnative]"]),
+        "#ctrlTab-panel": (20.0, True, True, ["panel[nonnative]"]),
         "#PanelUI-zen-gradient-generator": (12.0, True, False, ['panel[type="arrow"]']),
         "#PanelUI-zen-emojis-picker": (12.0, True, False, ['panel[type="arrow"]']),
         "#downloadsPanel": (12.0, True, False, ['panel[type="arrow"]']),
@@ -4668,7 +4668,7 @@ sock.on("data", chunk => {
             f"Gate 11B {pol} #zen-folder-tabs-popup scrollbar/list-bleed regression: {fp}"
         )
         for pid, pinfo in g11.items():
-            exp_r = "16px/16px/16px/16px" if pid == "ctrlTab-panel" else "12px/12px/12px/12px"
+            exp_r = "20px/20px/20px/20px" if pid == "ctrlTab-panel" else "12px/12px/12px/12px"
             assert pinfo["hostApp"] == "none" and pinfo["hostRad"] == exp_r, (
                 f"Gate 11B {pol} {pid} sharp corner regression: {pinfo}"
             )
@@ -4736,7 +4736,7 @@ sock.on("data", chunk => {
         c14 = g14.get("sb99_05")
         assert c14 and c14["disp"] == "block" and c14["bg"] == "rgb(55, 173, 255)", f"Gate 14B {pol} SB99-05 fail: {c14}"
         ct14 = g14.get("sb99_06")
-        assert ct14 and ct14["bg"] == "rgba(0, 0, 0, 0)" and ct14["shd"] == "none" and ct14["blur"] == "none" and ct14["rad"] == "16px", f"Gate 14B {pol} SB99-06/SB103-00 anti-spandrel fail: {ct14}"
+        assert ct14 and ct14["bg"] == "rgba(0, 0, 0, 0)" and ct14["shd"] == "none" and ct14["blur"] == "none" and ct14["rad"] == "20px", f"Gate 14B {pol} SB99-06/SB103-00 anti-spandrel fail: {ct14}"
         sp14 = g14.get("sb99_07")
         assert sp14 and sp14["w"] == "4px" and sp14["bg"] != "rgba(0, 0, 0, 0)", f"Gate 14B {pol} SB116-B Arc 4px splitter pill fail: {sp14}"
 
@@ -4769,7 +4769,8 @@ sock.on("data", chunk => {
         s05 = g15.get("sb100_05")
         assert s05 and s05["cPadS"] == "0px" and s05["cPadE"] == "0px" and s05["dlPadT"] == "0px", f"Gate 15B {pol} SB100-05 fail: {s05}"
         s06 = g15.get("sb100_06")
-        assert s06 and s06["shd"] != "none" and "1px" in s06["shd"], f"Gate 15B {pol} SB100-06 fail: {s06}"
+        exp_s06_bg = "rgba(0, 0, 0, 0.1)" if pol == "light" else "rgba(250, 251, 255, 0.1)"
+        assert s06 and s06["bg"] == exp_s06_bg and s06["shd"] == "none", f"Gate 15B {pol} SB100-06/SB122-03 fail: {s06}"
         s07 = g15.get("sb100_07")
         assert s07 and exp_ring_rgb in s07["focShd"] and "1.5px" in s07["focShd"], f"Gate 15B {pol} SB100-07 fail: {s07}"
         s08 = g15.get("sb100_08")
@@ -4814,7 +4815,7 @@ sock.on("data", chunk => {
         assert (
             ct16
             and ct16["hostInlineStyleOverridden"] is True
-            and ct16["hostRad"] == "16px"
+            and ct16["hostRad"] == "20px"
             and ct16["hostBg"] == "rgba(0, 0, 0, 0)"
             and ct16["hostBlur"] == "none"
             and ct16["hostShd"] == "none"
@@ -4878,7 +4879,7 @@ sock.on("data", chunk => {
             and (c18["partBg"] is None or c18["partBg"] == exp_ct_rgb)
             and (c18["partBlur"] is None or c18["partBlur"] == "none")
             and (c18["partShd"] is None or c18["partShd"] == "none")
-            and (c18["partRad"] is None or c18["partRad"] == "16px")
+            and (c18["partRad"] is None or c18["partRad"] == "20px")
         ), f"Gate 18B {pol} SB103-00 #ctrlTab-panel 4-corner spandrel fail: {c18}"
         w18 = g18.get("sb103_01")
         assert w18 and w18["chvOp"] == "0" and w18["chvVis"] == "hidden" and w18["nmFs"] == "13px" and w18["actOp"] == "0", (
@@ -5119,8 +5120,8 @@ sock.on("data", chunk => {
                 and "M382%20592H1817" in sr["grpResetBgImg"]
                 and (("%230e0f10" in sr["grpResetBgImg"]) if pol == "light" else ("%23ffffff" in sr["grpResetBgImg"]))
                 and sr["grpResetBefContent"] == "none"
-                and sr["splitMsRestBg"] == ("rgba(49, 57, 251, 0.1)" if pol == "light" else "rgba(133, 137, 255, 0.14)")
-                and "1px" in sr["splitMsRestShd"]
+                and sr["splitMsRestBg"] == ("rgba(0, 0, 0, 0.1)" if pol == "light" else "rgba(250, 251, 255, 0.1)")
+                and sr["splitMsRestShd"] == "none"
                 and sr["narrowCgcBg"] == exp_sv_sel
                 and sr["narrowCgcOutline"] == "none"
                 and sr["narrowP1Bg"] == "rgba(0, 0, 0, 0)"
@@ -5135,8 +5136,8 @@ sock.on("data", chunk => {
         exp_ess_hov = "rgba(255, 255, 255, 0.54)" if pol == "light" else "rgba(255, 255, 255, 0.13)"
         exp_ess_press = "rgba(255, 255, 255, 0.66)" if pol == "light" else "rgba(255, 255, 255, 0.17)"
         exp_ess_split_act = "rgba(255, 255, 255, 0.96)" if pol == "light" else "rgba(255, 255, 255, 0.22)"
-        exp_ms_rest = "rgba(49, 57, 251, 0.1)" if pol == "light" else "rgba(133, 137, 255, 0.14)"
-        exp_ms_press = "rgba(49, 57, 251, 0.19)" if pol == "light" else "rgba(133, 137, 255, 0.25)"
+        exp_ms_rest = "rgba(0, 0, 0, 0.1)" if pol == "light" else "rgba(250, 251, 255, 0.1)"
+        exp_ms_press = "rgba(0, 0, 0, 0.14)" if pol == "light" else "rgba(250, 251, 255, 0.14)"
         exp_wh_act = "rgba(14, 15, 16, 0.08)" if pol == "light" else "rgba(255, 255, 255, 0.1)"
         assert (
             ov19
@@ -5150,7 +5151,7 @@ sock.on("data", chunk => {
             and ov19["restEssOrphBg"] == exp_ess_rest
             and ov19["hovEssOrphBg"] == exp_ess_hov
             and ov19["msOrphRestBg"] == exp_ms_rest
-            and "1px" in ov19["msOrphRestShd"]
+            and ov19["msOrphRestShd"] == "none"
             and ov19["msOrphPressBg"] == exp_ms_press
             and ov19["msOrphPressScale"] in ("1", "none")
             and ov19["essPressBg"] == exp_ess_press
@@ -5177,7 +5178,7 @@ sock.on("data", chunk => {
             and ov19["webTtFs"] == "11px"
             and ov19["webTtFw"] == "400"
             and ov19["webTtAft"] == "none"
-            and ov19["chromeNonTabTtRad"] == "8px"
+            and ov19["chromeNonTabTtRad"] in ("3px 14px 14px", "3px 14px 14px 14px")
             and ov19["cmdBarArcMag"] is True
             and ov19["cmdBarNoZenGlass"] is True
             and ov19["cmdBarBoxPe"] == "none"
