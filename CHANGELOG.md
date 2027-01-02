@@ -3,6 +3,15 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.326] - 2027-01-01
+
+### Fixed
+- **24-Component REA Calibration Batch-3 Pure-CSS Closure (`WAVE-24 SB124`)**:
+  - **Little Arc Popup & Incognito Isolation (`SB124-01..02`)**: Stripped the residual `12px` left `#navigator-toolbox` / `#zen-sidebar-splitter` stub in Little Arc popup windows (`[popup-window]`, `[zen-little-window]`, `[chromehidden~="toolbar"]`) and hid `.zen-workspaces-actions` (`...`) and `#zen-create-new-button` (`+`) Space management buttons inside Private / Incognito windows.
+  - **Docked & Dual-Toolbar URL Capsule Parity (`SB124-03..04`)**: Upgraded docked `#urlbar` hover/active fills to `Assets.car` `SidebarItemHoveredBackground` (`rgba(14, 15, 16, 0.10)` Light / `rgba(250, 251, 255, 0.15)` Dark, eliminating the `0.10 -> 0.105` Dark hover plateau), aligned `#urlbar-input` weight to Regular `400` (`FontSet` @ `0x100ddada8`) with `0.30` `CommandBarPlaceholderPlaceholderText` empty-tab placeholder alpha, and clamped dual-toolbar (`:not([zen-single-toolbar="true"])`) sidebar `#nav-bar` / `#urlbar` strictly within `x = 8..264px` (eliminating `4px` right overflow).
+  - **`x = 42.0px` Vertical Spine, `41.0px` Row Rhythm & `20x20px` Close Chip (`SB124-05..08`)**: Unified Space Header (`.zen-current-workspace-indicator`) and Folder Header (`zen-folder > .tab-group-label-container`) title origins from `x = 44px` to `x = 42.0px` (`gap: 4px`) colinear with Pinned/Today tabs and `+ New Tab`, restored Space Header `100ms` hover-in delay / `100ms` fade (`SidebarSectionHeaderView` @ `0x1001e2744`) with `0px -> 24x26px` (`r = 7px`) `...` expansion, added `1px` `setIntercellSpacing:` (`0x1001938d0`) for `41.0px` row center rhythm, and converged `.tab-close-button` / `.tab-reset-button` from `24x24px` to `20x20px` (`r = 6px`, `8px` right inset, `SidebarCellButtonCloseContentView` @ `0x100a8469c`).
+  - **Essentials `2px` Audio Ring, Multi-State Scroll Fade Masks, `Cmd+F` `PopoverBackground` & `12px` Viewport Card (`SB124-09..12`)**: Added `AppTrayItemHighlightRingView` (`0x101da77cc`) `2px` audio highlight rings on `[zen-essential][soundplaying]` tiles, 4-state `16px` top/bottom scroll overflow alpha masks, 3-polarity `PopoverBackground` (`#fafbff` / `#151c30` / `#2b2b2b`) + `0.5px` `PopoverBorder` on floating `findbar`, `12px` inner corner radius + `1px` `FloatingScrimBorder` (`0.10` Light / `0.20` Dark) on `.browserSidebarContainer`, `-moz-window-dragging: drag` fallback + `0.80 / 0.30` icon contrast on `#zen-sidebar-top-buttons`, and `0.35` (`0.3538` @ `0x10292a348`) inactive Space icon opacity on `#zen-workspaces-button`.
+
 ## [1.0.325] - 2027-01-01
 
 ### Fixed
