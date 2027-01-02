@@ -3,6 +3,13 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.329] - 2027-01-02
+
+### Fixed (WAVE-27 SB127 -- 24-Component REA Calibration Batch-6 12-Item Pure-CSS Closure)
+- **Dual-Toolbar & Compact Viewport Scrim / Top Bar (`SB127-01`, `SB127-02`, `SB127-05`)**: Restored `10.0px` outer viewport Scrim margins (`#zen-tabbox-wrapper`) and `10.0px` compact floating sidebar vertical bounds in dual-toolbar mode (`:not([zen-single-toolbar="true"])`), and aligned top `#nav-bar` to `46px` height with vertically centered `28x28px` (`r=6px`) navigation buttons and a `32px` (`r=10px`) 3-polarity URL capsule (`TopBarPanelContainerView @ 0x10047c2c0`, `ViewWithScrimInset @ 0x100444fa0`, `LittleBrowser @ 0x102365248`).
+- **Incognito Pure-Neutral Isolation & Narrow-Rail Centering (`SB127-03`, `SB127-04`, `SB127-11`, `SB127-12`)**: Eliminated cool/teal dark-mode tint residue on Incognito compact floating sidebar (`rgba(28, 28, 28, 0.94)` + `0.5px rgba(255, 255, 255, 0.23)`), Incognito `.zen-toast` & `#zen-split-view-actions` (`#111111` + `0.23` white rim), and MiniPlayer `.zen-media-card` (`12px` Tahoe radius + pure-neutral Incognito glass); horizontally centered `60px` collapsed narrow-rail `#zen-essentials` & `#zen-sidebar-foot-buttons` (`x=12..48` / right-side `x=1232..1268`) and safeguarded right-side narrow-rail traffic-light visibility.
+- **Global `#458AFF` FocusRing, Split-View Splitter & Concentric Menu Padding (`SB127-06`, `SB127-07`, `SB127-08`, `SB127-09`, `SB127-10`)**: Unified Little Arc `#urlbar[focused]`, `findbar` input/buttons, and shell `:focus-visible` controls to `Assets.car` `FocusRing` `#458AFF`; eliminated the `9px` top Scrim protrusion and `1px` horizontal offset on `.zen-split-view-splitter`; and unified `#contentAreaContextMenu` & non-native `menupopup` padding to `4px` (`12px - 4px = 8px` concentric item radius).
+
 ## [1.0.328] - 2027-01-02
 
 ### Fixed
