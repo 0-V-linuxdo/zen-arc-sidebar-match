@@ -3,6 +3,15 @@
 All notable changes to **Arc Match** (`zen-arc-sidebar-match`) are documented in this file.
 Every visual and geometric milestone is verified at `@2x` Retina resolution against native macOS **Arc 1.178.2 (`Build 93916`)** on **Zen Browser 1.27.1b** (Gecko 162.0.1).
 
+## [1.0.325] - 2027-01-01
+
+### Fixed
+- **24-Component REA Calibration Batch-2 Pure-CSS Closure (`WAVE-24 SB123`)**:
+  - **Compact Floating / Peek Sidebar Zero-Clip `10px` Inset & `200ms` Slide (`SB123-01`)**: Fixed `-6px` left/right edge clipping across all active/peek states (`[zen-compact-mode-active]`, `[has-popup-menu]`, `[flash-popup]`, `[movingtab]`, `[zen-has-empty-tab]`, `[zen-user-show]`, `[zen-has-hover]`, `:focus-within`, `[zen-renaming-tab="true"]`) and eliminated the `0ms` snap-to-`-6px` jump during hover-exit `transition-delay`. Parked the hidden card 100% offscreen (`calc(-100% - 10px)` / `calc(100% + 10px)`) with a transparent `10px` `::before` edge trigger zone matching `Arc.WindowHoverTracker.innerLeftEdgeZoneRect` (`0x1000305c8` = `10.0pt`), and aligned slide duration and hover-in/leave grace to `Arc.WindowLayoutController` (`0x10023a930` `setDuration:` `200ms`, `80ms` enter, `250ms` leave).
+  - **Unfocused Window Attenuation Restoration (`SB123-02`, `:-moz-window-inactive`)**: Restored `~0.50x` foreground and icon dimming at `103x` across `#zen-sidebar-top-buttons`, docked `#urlbar`, Space header, Essentials tiles, Pinned/Today tabs, `zen-folder` headers, `+ New Tab`, `[v Clear]`, and `#zen-sidebar-foot-buttons` (respecting `mod.arc-sidebar-match.shell.inactive_dim_foreground`).
+  - **`Arc.ViewWithScrimInset` `10.0pt` (`10px`) Window Canvas Bezel (`SB123-03`)**: Upgraded `#zen-appcontent-navbar-wrapper` top spacer and `#zen-tabbox-wrapper` outer margins (both docked and compact floating modes) from `8px` to `10px` (`ViewWithScrimInset` @ `0x100444fa0`).
+  - **Command Bar `PopoverBackground` (`#FAFBFF` / `#151C30`), URL Placeholder Surface & Space Header `600` Weight (`SB123-04..06`)**: Aligned centered floating Command Bar surface to `Assets.car` `PopoverBackground` (`#fafbff` Light / `#151c30` Dark & Private), `PopoverBorder` (`rgba(211, 206, 237, 0.20)` Dark), and `PopoverShadow` (`rgba(21, 28, 50, 0.30 / 0.80)`) with a `246px` 5-row scrollable cap; aligned docked & Little Arc URL pills to `SidebarItemBackground` (`0.05` / `0.10`), `CommandBarPlaceholderIncognitoBackground` (`0.15`), `CommandBarPlaceholderText` (`0.60`), and `LittleBrowserCommandBarPlaceholderBackground` (`0.06` / `0.10`); and upgraded `.zen-current-workspace-indicator-name` to Semibold `600` (`FontSet` @ `0x100ddadfc`).
+
 ## [1.0.324] - 2027-01-01
 
 ### Fixed
